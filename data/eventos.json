@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T13:10:38.284Z",
+ "actualizado": "2026-11-28T19:02:00.679Z",
  "videos": [
   {
    "id": "3aN8sGeDNMw",
@@ -522,7 +522,7 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | USSF-380",
-   "fecha": "2026-11-29T04:39:03Z",
+   "fecha": "2026-11-29T06:26:45Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -535,7 +535,7 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25",
-   "fecha": "2026-11-29T15:47:00Z",
+   "fecha": "2026-11-29T15:47:23Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
