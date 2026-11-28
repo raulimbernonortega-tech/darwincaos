@@ -1,0 +1,8 @@
+{
+ "_ayuda": "Fotos de cabecera de las fichas (img/fotos). f: archivo; es/en: pie de foto; credito: autoría y licencia.",
+ "saturn": [
+  { "f": "saturn-1.webp", "es": "Saturno visto por la sonda Cassini en 2004, con la sombra del planeta sobre los anillos.", "en": "Saturn seen by the Cassini probe in 2004, its shadow falling across the rings.", "credito": "NASA / JPL / Space Science Institute" },
+  { "f": "saturn-2.webp", "es": "«El día que la Tierra sonrió» (2013): Saturno a contraluz del Sol. La Tierra es un punto azul abajo a la derecha de los anillos.", "en": "'The Day the Earth Smiled' (2013): Saturn backlit by the Sun. Earth is a blue dot below and right of the rings.", "credito": "NASA / JPL-Caltech / Space Science Institute" },
+  { "f": "saturn-3.webp", "es": "Retrato desde arriba tomado por Cassini en 2016, un año antes de lanzarse contra el planeta.", "en": "A view from above taken by Cassini in 2016, a year before it plunged into the planet.", "credito": "NASA / JPL-Caltech / Space Science Institute" }
+ ]
+}

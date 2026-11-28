@@ -2,15 +2,15 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.1.1';
-import { createSatellites } from './satelites.js?v=2.1.1';
+import { createObjectView } from './objeto.js?v=2.1.2';
+import { createSatellites } from './satelites.js?v=2.1.2';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.1.1';
+const APP_VERSION = '2.1.2';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -653,7 +653,7 @@ const ringTex = (() => {
 })();
 
 // ───────────── Estrellas reales ─────────────
-let DATA = null, DESC = {};
+let DATA = null, DESC = {}, FOTOS = {};
 const starsGroup = new THREE.Group(), linesGroup = new THREE.Group(), artGroup = new THREE.Group();
 const conNameGroup = new THREE.Group(), starNameGroup = new THREE.Group(), dsoGroup = new THREE.Group(), eclipticGroup = new THREE.Group();
 const bodiesGroup = new THREE.Group();
@@ -1274,6 +1274,7 @@ function openInfo(entry) {
   $('infoName').textContent = entry.name();
   $('infoType').textContent = entry.sub();
   refreshInfo();
+  renderHero(entry);
   renderInfoText(entry);
   renderInfoVideos(entry);
   $('infoVideo').href = videoUrl(entry);
@@ -1329,13 +1330,49 @@ function addMythology(MYTH) {
     DESC['c:' + con.id] = entry;
   }
 }
+// Cabecera de fotos (carrusel deslizable con pie y crédito) y modo pantalla completa
+function renderHero(entry) {
+  const list = FOTOS[entry.id] || [], card = $('infoCard');
+  card.classList.remove('full');
+  $('infoExpand').textContent = '⤢';
+  card.classList.toggle('hero', list.length > 0);
+  $('infoHero').hidden = !list.length;
+  if (!list.length) return;
+  const strip = $('heroTrack');
+  strip.replaceChildren(...list.map((f, i) => Object.assign(document.createElement('img'), { src: `img/fotos/${f.f}`, alt: f[S.lang] || '', loading: i ? 'lazy' : 'eager', decoding: 'async' })));
+  strip.scrollLeft = 0;
+  $('heroDots').replaceChildren(...list.map(() => document.createElement('i')));
+  $('heroDots').hidden = list.length < 2;
+  const paint = () => {
+    const k = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+    const f = list[Math.min(k, list.length - 1)];
+    $('heroCap').textContent = f[S.lang] || f.es || '';
+    $('heroCredit').textContent = f.credito ? `📷 ${f.credito}` : '';
+    [...$('heroDots').children].forEach((d, i) => d.classList.toggle('on', i === k));
+  };
+  strip.onscroll = paint; paint();
+}
+function setFull(on) {
+  const card = $('infoCard');
+  card.classList.toggle('full', on);
+  $('infoExpand').textContent = on ? '⤡' : '⤢';
+  if (on) { card.scrollTop = 0; track('ficha-completa', { objeto: S.selected?.id }); }
+  const more = $('infoMore');
+  if (on && more.dataset.open !== '1' && !more.hidden) more.onclick();
+}
+$('infoExpand').onclick = () => setFull(!$('infoCard').classList.contains('full'));
+$('heroClose').onclick = () => closeInfo();
 function renderInfoText(entry) {
   const d = DESC[entry.id]?.[S.lang];
   const paras = d?.texto?.length ? d.texto : (entry.shortFact ? [entry.shortFact] : []);
   const box = $('infoText');
   box.replaceChildren(...paras.map((t, i) => { const p = document.createElement('p'); p.textContent = t; if (i > 0) p.hidden = true; return p; }));
+  const cur = d?.curiosidades || [], curBox = $('infoCurio');
+  const h = document.createElement('h4'); h.textContent = S.lang === 'en' ? '✨ Did you know?' : '✨ Curiosidades';
+  const ul = document.createElement('ul'); ul.append(...cur.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+  curBox.replaceChildren(h, ul); curBox.hidden = true;
   const more = $('infoMore');
-  more.hidden = paras.length < 2 && !(d?.datos?.length);
+  more.hidden = paras.length < 2 && !(d?.datos?.length) && !cur.length;
   $('infoKeyData').hidden = true;
   more.textContent = T().readMore;
   more.onclick = () => {
@@ -1343,11 +1380,13 @@ function renderInfoText(entry) {
     more.dataset.open = open ? '1' : '';
     box.querySelectorAll('p').forEach((p, i) => { if (i > 0) p.hidden = !open; });
     $('infoKeyData').hidden = !open;
+    curBox.hidden = !open || !cur.length;
     more.textContent = open ? T().readLess : T().readMore;
+    if (open && $('infoCard').classList.contains('hero') && !$('infoCard').classList.contains('full')) setFull(true); // con fotos, «Leer más» abre la ficha a pantalla completa
   };
   more.dataset.open = '';
 }
-function closeInfo() { SATS.hidePath(); SATS.clearExtra(); S.selected = null; S.tracking = null; $('infoCard').classList.remove('open'); stopFinding(); updateViewOffset(); }
+function closeInfo() { $('infoCard').classList.remove('full'); SATS.hidePath(); SATS.clearExtra(); S.selected = null; S.tracking = null; $('infoCard').classList.remove('open'); stopFinding(); updateViewOffset(); }
 function startFinding(entry) {
   S.finding = entry; S.found = false;
   $('infoCard').classList.remove('open'); // la ficha se recoge en una pastilla para dejar ver el cielo
@@ -3412,6 +3451,7 @@ async function init() {
   let MYTH;
   [DATA, DESC, MYTH] = await Promise.all([fetch(`data/cielo.json?v=${APP_VERSION}`).then(r => r.json()), fetch(`data/descripciones.json?v=${APP_VERSION}`).then(r => r.json()).catch(() => ({})),
     fetch(`data/mitologia.json?v=${APP_VERSION}`).then(r => r.json()).catch(() => ({}))]);
+  fetch(`data/fotos.json?v=${APP_VERSION}`).then(r => r.json()).then(j => { FOTOS = j; }).catch(() => {});
   buildStars();
   buildConstellations();
   addMythology(MYTH);
