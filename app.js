@@ -2,15 +2,15 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.2.0';
-import { createSatellites } from './satelites.js?v=2.2.0';
+import { createObjectView } from './objeto.js?v=2.3.0';
+import { createSatellites } from './satelites.js?v=2.3.0';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.3.0';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -1136,7 +1136,8 @@ function buildCatalog() {
     sub: () => o.kind[S.lang === 'en' ? 1 : 0] + (o.eye ? '' : ` · ${T().notNaked}`), world: () => o.holder.getWorldPosition(new THREE.Vector3()), layer: 'deep' }));
   DATA.names.forEach(([idx, es, en]) => {
     const con = DATA.cons.find(c => c.l.some(p => p.includes(idx)));
-    CATALOG.push({ id: 's:' + en, kind: 'star', idx, names: [es, en], name: () => (S.lang === 'en' ? en : es),
+    const sid = CATALOG.some(e => e.id === 's:' + en) ? `s:${en}#${idx}` : 's:' + en; // dos estrellas distintas con el mismo nombre (Alnair)
+    CATALOG.push({ id: sid, kind: 'star', idx, names: [es, en], name: () => (S.lang === 'en' ? en : es),
       sub: () => `${T().star}${con ? ` · ${T().inConst} ${S.lang === 'en' ? con.en : con.es}` : ''}`,
       world: () => DATA.starVec[idx].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix) });
   });
@@ -1354,7 +1355,7 @@ function renderHero(entry) {
     const k = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
     const f = list[Math.min(k, list.length - 1)];
     $('heroCap').textContent = f[S.lang] || f.es || '';
-    $('heroCredit').textContent = f.credito ? `📷 ${f.credito}` : '';
+    $('heroCredit').textContent = f.ia ? (S.lang === 'en' ? "🎨 Artist's impression (AI) · DarwinCaos" : '🎨 Recreación artística (IA) · DarwinCaos') : f.credito ? `📷 ${f.credito}` : '';
     [...$('heroDots').children].forEach((d, i) => d.classList.toggle('on', i === k));
   };
   strip.onscroll = paint; paint();
