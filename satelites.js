@@ -35,7 +35,8 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
     const tryGet = i => i >= urls.length ? Promise.reject(new Error('sin datos')) : fetch(urls[i]).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(() => tryGet(i + 1));
     tryGet(0).then(txt => {
       SL.lines = txt.split(/\r?\n/);
-      SL.worker = new Worker('starlink-worker.js?v=1.7');
+      try { SL.epoch = epochOf(SAT.twoline2satrec(SL.lines[1], SL.lines[2])); } catch { SL.epoch = Date.now(); }
+      SL.worker = new Worker('starlink-worker.js?v=2.4');
       SL.worker.onmessage = ({ data }) => {
         if (data.type === 'ready') { SL.n = data.n; buildPoints(); SL.state = 'ok'; }
         if (data.type === 'pos') { SL.data = data.out; SL.t0 = data.times[0]; SL.t1 = data.times[1]; SL.waiting = false; }
@@ -51,10 +52,13 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
     SL.points.renderOrder = 18; SL.points.frustumCulled = false;
     scene.add(SL.points);
   }
+  const STARLINK_DAYS = 30, STARLINK_FIRST = Date.UTC(2019, 4, 24); // primer lanzamiento de 60 Starlink: 24 de mayo de 2019
+  function starlinkRange(date) { const t = +date; return t < STARLINK_FIRST ? 'prelaunch' : SL.epoch && Math.abs(t - SL.epoch) > STARLINK_DAYS * DAY ? 'range' : 'ok'; }
   function updateStarlink(date, on) {
     if (on && SL.state === 'off') starlinkStart();
-    if (SL.points) SL.points.visible = !!on;
-    if (!on || SL.state !== 'ok') return;
+    const inRange = starlinkRange(date) === 'ok';
+    if (SL.points) SL.points.visible = !!on && inRange;
+    if (!on || SL.state !== 'ok' || !inRange) return;
     const now = +date;
     // Pedimos posiciones para [ahora, ahora+3 s] cada ~2 s; mientras, interpolamos
     if (!SL.waiting && (!SL.data || now > SL.t1 - 1000 || now < SL.t0 - 5000)) {
@@ -79,7 +83,7 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   }
   // El Starlink más cercano a un toque en pantalla (si lo hay a menos de 22 px)
   function pickStarlink(x, y, camera) {
-    if (SL.state !== 'ok' || !SL.points?.visible) return null;
+    if (SL.state !== 'ok' || !SL.points?.visible) return null; // (oculto también fuera de fechas)
     const pos = SL.points.geometry.attributes.position.array, v = new THREE.Vector3();
     let best = -1, bestD = 22;
     for (let i = 0; i < SL.n; i++) {
@@ -146,8 +150,21 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
     return new Promise(res => loader.load(`img/satelites/${inf.modelo}`, g => res(tweak(g.scene)), undefined, () => res(normalize(buildApprox('gps')))));
   }
 
+  // ── Fechas en que se puede mostrar ──
+  // Una órbita (TLE) solo sirve para predecir unas semanas o meses alrededor de su fecha; y antes de su
+  // lanzamiento el satélite no existía. Fuera de eso no se dibuja (viajando en el tiempo, por ejemplo).
+  const DAY = 864e5, MARGIN = { baja: 45, media: 365, geo: 365, eliptica: 180 };
+  const epochOf = rec => (rec.jdsatepoch + (rec.jdsatepochF || 0) - 2440587.5) * DAY;
+  function launchT(s) { return s.lanzamiento ? Date.parse(s.lanzamiento + 'T00:00:00Z') : s.anio ? Date.UTC(s.anio, 0, 1) : null; }
+  function service(s, date) {
+    const t = +date, l = launchT(s);
+    if (l && t < l) return 'prelaunch';
+    if (Math.abs(t - epochOf(s.satrec)) > (MARGIN[s.info?.orbita] ?? 45) * DAY) return 'range';
+    return 'ok';
+  }
   // ── Posición, iluminación y brillo ──
   function lookAt(s, date) {
+    if (service(s, date) !== 'ok') return null;
     const pv = SAT.propagate(s.satrec, date);
     if (!pv.position) return null;
     const gmst = SAT.gstime(date), p = place();
@@ -283,7 +300,7 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   }
 
   return {
-    load, update, buildModel, showPath, hidePath, nextVisiblePass, visibility, lookAt, buildLabels, nameOf, pickStarlink, clearExtra, starlinkCount,
+    load, update, service, starlinkRange, buildModel, showPath, hidePath, nextVisiblePass, visibility, lookAt, buildLabels, nameOf, pickStarlink, clearExtra, starlinkCount,
     get list() { return sats; }, get status() { return status; },
   };
 }

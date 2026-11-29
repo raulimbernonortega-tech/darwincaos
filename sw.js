@@ -1,11 +1,11 @@
 // «Ayudante» de la app instalable (service worker): guarda la app en el móvil para que abra al
 // instante y funcione sin cobertura. Lo que cambia (noticias, vídeos, órbitas) se pide primero a
 // internet y, si no hay conexión, se usa lo último guardado.
-const VERSION = '2.4.1';
+const VERSION = '2.5.0';
 const CACHE = `planetario-${VERSION}`;
 // Lo imprescindible para arrancar sin conexión
 const CORE = [
-  './', 'index.html', 'manifest.webmanifest', `app.js?v=${VERSION}`, `objeto.js?v=${VERSION}`, `satelites.js?v=${VERSION}`,
+  './', 'index.html', 'manifest.webmanifest', `app.js?v=${VERSION}`, `objeto.js?v=${VERSION}`, `satelites.js?v=${VERSION}`, `musica.js?v=${VERSION}`, 'starlink-worker.js?v=2.4',
   `vendor/three.module.min.js`, `vendor/astronomy.browser.min.js?v=${VERSION}`, `vendor/satellite.min.js?v=${VERSION}`, `vendor/geomag.min.js?v=${VERSION}`,
   'vendor/addons/GLTFLoader.js', 'vendor/addons/utils/BufferGeometryUtils.js', 'vendor/addons/libs/meshopt_decoder.module.js',
   `data/cielo.json?v=${VERSION}`, `data/descripciones.json?v=${VERSION}`, `data/mitologia.json?v=${VERSION}`,
