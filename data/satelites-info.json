@@ -1,51 +1,336 @@
 {
   "_ayuda": "Fichas de los satélites destacados. Las órbitas y la fecha de lanzamiento llegan del robot (data/satelites.json, CelesTrak). modelo: archivo en img/satelites (NASA 3D Resources, dominio público) o forma aproximada generada en la app. tam: tamaño mayor en metros. mag: brillo intrínseco aproximado (a 1.000 km y medio iluminado), para estimar si se ve.",
   "tipos": {
-    "iss": { "modelo": "iss.glb", "tam": 109, "mag": -1.8 },
-    "tiangong": { "es": "Tiangong (estación espacial china)", "en": "Tiangong (Chinese space station)", "agencia": "CMSA (China)", "aprox": "tiangong", "tam": 55, "mag": -0.9, "orbita": "baja",
+    "iss": {
+      "modelo": "iss.glb",
+      "tam": 109,
+      "mag": -1.8,
+      "cur_es": [
+        "Viaja a unos 28.000 km/h: cruzaría España en menos de dos minutos.",
+        "Su presupuesto total supera los 100.000 millones de euros: el objeto más caro construido nunca.",
+        "Se montó en órbita pieza a pieza en más de 40 vuelos de ensamblaje."
+      ],
+      "cur_en": [
+        "It travels at about 28,000 km/h: it would cross Spain in under two minutes.",
+        "Its total cost exceeds 100 billion euros: the most expensive object ever built.",
+        "It was assembled in orbit piece by piece over more than 40 assembly flights."
+      ]
+    },
+    "tiangong": {
+      "es": "Tiangong (estación espacial china)",
+      "en": "Tiangong (Chinese space station)",
+      "agencia": "CMSA (China)",
+      "aprox": "tiangong",
+      "tam": 55,
+      "mag": -0.9,
+      "orbita": "baja",
       "es_txt": "La estación espacial de China. Su primer módulo, Tianhe, despegó en 2021 y se completó en 2022 con los laboratorios Wentian y Mengtian. Vuela a unos 390 km con tripulaciones de tres taikonautas que llegan en las naves Shenzhou. Es de lo más brillante que cruza el cielo.",
-      "en_txt": "China's space station. Its first module, Tianhe, launched in 2021 and it was completed in 2022 with the Wentian and Mengtian labs. It flies about 390 km up with crews of three taikonauts who arrive on Shenzhou spacecraft. It is one of the brightest things to cross the sky." },
-    "hubble": { "es": "Telescopio espacial Hubble", "en": "Hubble Space Telescope", "agencia": "NASA / ESA", "modelo": "hubble.glb", "tam": 13.2, "mag": 2.2, "orbita": "baja",
+      "en_txt": "China's space station. Its first module, Tianhe, launched in 2021 and it was completed in 2022 with the Wentian and Mengtian labs. It flies about 390 km up with crews of three taikonauts who arrive on Shenzhou spacecraft. It is one of the brightest things to cross the sky.",
+      "cur_es": [
+        "Al principio China fue excluida de la ISS, así que construyó su propia estación.",
+        "Tiene un brazo robótico de 10 m que puede «caminar» por el exterior de la estación, como una oruga.",
+        "Ha recibido experimentos de varios países y ha cultivado arroz en órbita, de semilla a semilla."
+      ],
+      "cur_en": [
+        "China was excluded from the ISS, so it built its own station.",
+        "It has a 10 m robotic arm that can 'walk' along the outside of the station like an inchworm.",
+        "It has hosted experiments from several countries and grown rice in orbit, from seed to seed."
+      ]
+    },
+    "hubble": {
+      "es": "Telescopio espacial Hubble",
+      "en": "Hubble Space Telescope",
+      "agencia": "NASA / ESA",
+      "modelo": "hubble.glb",
+      "tam": 13.2,
+      "mag": 2.2,
+      "orbita": "baja",
       "es_txt": "Telescopio de la NASA y la ESA con un espejo de 2,4 m. Lleva en órbita desde 1990 y los astronautas lo repararon en cinco misiones del transbordador. Mide 13,2 m, pesa unas 11 toneladas y da una vuelta a la Tierra cada 95 minutos.",
-      "en_txt": "A NASA/ESA telescope with a 2.4 m mirror. In orbit since 1990, it was repaired by astronauts on five Shuttle missions. It is 13.2 m long, weighs about 11 tonnes and circles Earth every 95 minutes." },
-    "landsat9": { "es": "Landsat 9", "en": "Landsat 9", "agencia": "NASA / USGS", "modelo": "landsat.glb", "modeloNota": "modelo de Landsat 8, su gemelo", "tam": 9, "mag": 4.5, "orbita": "baja",
+      "en_txt": "A NASA/ESA telescope with a 2.4 m mirror. In orbit since 1990, it was repaired by astronauts on five Shuttle missions. It is 13.2 m long, weighs about 11 tonnes and circles Earth every 95 minutes.",
+      "cur_es": [
+        "Al lanzarlo, su espejo tenía un defecto de 2 micras (50 veces más fino que un pelo) que desenfocaba las imágenes; los astronautas le pusieron «gafas» en 1993.",
+        "Ha hecho más de 1,6 millones de observaciones y ayudó a medir la edad del universo: unos 13.800 millones de años.",
+        "No tiene propulsores propios: se orienta con giróscopos y ruedas de inercia, con la precisión de apuntar a una moneda a 300 km."
+      ],
+      "cur_en": [
+        "At launch its mirror had a 2-micron flaw (50 times thinner than a hair) that blurred its images; astronauts gave it 'glasses' in 1993.",
+        "It has made over 1.6 million observations and helped measure the age of the universe: about 13.8 billion years.",
+        "It has no thrusters of its own: it points using gyroscopes and reaction wheels, accurately enough to hold on a coin 300 km away."
+      ]
+    },
+    "landsat9": {
+      "es": "Landsat 9",
+      "en": "Landsat 9",
+      "agencia": "NASA / USGS",
+      "modelo": "landsat.glb",
+      "modeloNota": "modelo de Landsat 8, su gemelo",
+      "tam": 9,
+      "mag": 4.5,
+      "orbita": "baja",
       "es_txt": "Fotografía toda la superficie de la Tierra cada 16 días para vigilar bosques, cultivos, ciudades y glaciares. El programa Landsat observa el planeta sin interrupción desde 1972: es el archivo de imágenes de la Tierra más largo que existe.",
-      "en_txt": "It images Earth's entire surface every 16 days to monitor forests, crops, cities and glaciers. The Landsat programme has watched the planet without a break since 1972: the longest record of Earth images there is." },
-    "aqua": { "es": "Aqua", "en": "Aqua", "agencia": "NASA", "modelo": "aqua.glb", "tam": 16.7, "mag": 4.0, "orbita": "baja",
+      "en_txt": "It images Earth's entire surface every 16 days to monitor forests, crops, cities and glaciers. The Landsat programme has watched the planet without a break since 1972: the longest record of Earth images there is.",
+      "cur_es": [
+        "Sus imágenes son gratuitas para todo el mundo desde 2008, y su uso se disparó.",
+        "Ve con tanta precisión que distingue campos de cultivo de unos 30 m de lado.",
+        "Es gemelo de Landsat 8: juntos fotografían toda la Tierra cada 8 días."
+      ],
+      "cur_en": [
+        "Its images have been free for everyone since 2008, and their use exploded.",
+        "It sees sharply enough to make out fields about 30 m across.",
+        "It is a twin of Landsat 8: together they image the whole Earth every 8 days."
+      ]
+    },
+    "aqua": {
+      "es": "Aqua",
+      "en": "Aqua",
+      "agencia": "NASA",
+      "modelo": "aqua.glb",
+      "tam": 16.7,
+      "mag": 4.0,
+      "orbita": "baja",
       "es_txt": "Estudia el agua de la Tierra: océanos, nubes, vapor, hielo, nieve y lluvia. Lleva en órbita desde 2002 a 705 km, cruzando el ecuador siempre a primera hora de la tarde.",
-      "en_txt": "It studies Earth's water: oceans, clouds, vapour, ice, snow and rain. In orbit since 2002 at 705 km, it always crosses the equator in the early afternoon." },
-    "suomi": { "es": "Suomi NPP", "en": "Suomi NPP", "agencia": "NASA / NOAA", "modelo": "suomi.glb", "tam": 7, "mag": 4.5, "orbita": "baja",
+      "en_txt": "It studies Earth's water: oceans, clouds, vapour, ice, snow and rain. In orbit since 2002 at 705 km, it always crosses the equator in the early afternoon.",
+      "cur_es": [
+        "Viaja en el «tren de la tarde» (A-Train), una fila de satélites que pasan uno tras otro por el mismo sitio con minutos de diferencia.",
+        "Debía durar 6 años y lleva más de 20 funcionando.",
+        "Mide la temperatura del mar, la lluvia y el hielo incluso a través de las nubes."
+      ],
+      "cur_en": [
+        "It flew in the 'Afternoon Train' (A-Train), a line of satellites passing over the same spot minutes apart.",
+        "It was meant to last 6 years and has been working for over 20.",
+        "It measures sea temperature, rain and ice, even through clouds."
+      ]
+    },
+    "suomi": {
+      "es": "Suomi NPP",
+      "en": "Suomi NPP",
+      "agencia": "NASA / NOAA",
+      "modelo": "suomi.glb",
+      "tam": 7,
+      "mag": 4.5,
+      "orbita": "baja",
       "es_txt": "Satélite meteorológico y climático de la NASA y la NOAA (2011). Su cámara VIIRS toma las famosas imágenes de la Tierra de noche, con las luces de las ciudades.",
-      "en_txt": "A NASA/NOAA weather and climate satellite (2011). Its VIIRS camera takes the famous images of Earth at night, with city lights." },
-    "sentinel6": { "es": "Sentinel-6 Michael Freilich", "en": "Sentinel-6 Michael Freilich", "agencia": "ESA / EUMETSAT / NASA / NOAA", "modelo": "sentinel6.glb", "tam": 5.3, "mag": 5.0, "orbita": "baja",
+      "en_txt": "A NASA/NOAA weather and climate satellite (2011). Its VIIRS camera takes the famous images of Earth at night, with city lights.",
+      "cur_es": [
+        "Su cámara es tan sensible que capta la luz de un solo barco pesquero de noche en mitad del océano.",
+        "Lleva el nombre de Verner Suomi, el «padre de la meteorología por satélite».",
+        "Gracias a él se hizo la famosa imagen de la «Tierra de noche» (Black Marble)."
+      ],
+      "cur_en": [
+        "Its camera is so sensitive it picks up the lights of a single fishing boat at night in the middle of the ocean.",
+        "It is named after Verner Suomi, the 'father of satellite meteorology'.",
+        "It made the famous 'Earth at night' (Black Marble) image."
+      ]
+    },
+    "sentinel6": {
+      "es": "Sentinel-6 Michael Freilich",
+      "en": "Sentinel-6 Michael Freilich",
+      "agencia": "ESA / EUMETSAT / NASA / NOAA",
+      "modelo": "sentinel6.glb",
+      "tam": 5.3,
+      "mag": 5.0,
+      "orbita": "baja",
       "es_txt": "Mide la altura del mar con precisión de centímetros para vigilar cómo sube el nivel de los océanos. Forma parte del programa europeo Copernicus y vuela a 1.336 km.",
-      "en_txt": "It measures sea height to within centimetres to track how ocean levels are rising. Part of Europe's Copernicus programme, it flies at 1,336 km." },
-    "chandra": { "es": "Observatorio de rayos X Chandra", "en": "Chandra X-ray Observatory", "agencia": "NASA", "modelo": "chandra.glb", "tam": 13.8, "mag": 6.5, "orbita": "eliptica",
+      "en_txt": "It measures sea height to within centimetres to track how ocean levels are rising. Part of Europe's Copernicus programme, it flies at 1,336 km.",
+      "cur_es": [
+        "Si el nivel del mar sube 1 mm, lo nota: mide la altura del océano con un radar que rebota en el agua.",
+        "Lleva el nombre de Michael Freilich, director de Ciencias de la Tierra de la NASA.",
+        "Continúa una serie de medidas que empezó en 1992: más de 30 años vigilando la subida del mar."
+      ],
+      "cur_en": [
+        "If sea level rises by 1 mm, it notices: it measures ocean height with a radar that bounces off the water.",
+        "It is named after Michael Freilich, NASA's Earth Science director.",
+        "It continues a record that began in 1992: over 30 years tracking sea-level rise."
+      ]
+    },
+    "chandra": {
+      "es": "Observatorio de rayos X Chandra",
+      "en": "Chandra X-ray Observatory",
+      "agencia": "NASA",
+      "modelo": "chandra.glb",
+      "tam": 13.8,
+      "mag": 6.5,
+      "orbita": "eliptica",
       "es_txt": "El gran telescopio de rayos X de la NASA (1999). Observa agujeros negros, restos de supernovas y cúmulos de galaxias. Su órbita es muy alargada: se aleja a más de 100.000 km de la Tierra.",
-      "en_txt": "NASA's great X-ray telescope (1999). It observes black holes, supernova remnants and galaxy clusters. Its orbit is very elongated, reaching more than 100,000 km from Earth." },
-    "tdrs13": { "es": "TDRS-13", "en": "TDRS-13", "agencia": "NASA", "modelo": "tdrs.glb", "tam": 21, "mag": 5.0, "orbita": "geo",
+      "en_txt": "NASA's great X-ray telescope (1999). It observes black holes, supernova remnants and galaxy clusters. Its orbit is very elongated, reaching more than 100,000 km from Earth.",
+      "cur_es": [
+        "Sus espejos son los más lisos jamás fabricados: si la Tierra fuera igual de lisa, la montaña más alta no llegaría a 2 metros.",
+        "Fue lo más pesado que lanzó nunca un transbordador espacial: unas 22,7 toneladas con su etapa de impulso.",
+        "Lleva el nombre del astrofísico indio Subrahmanyan Chandrasekhar, premio Nobel."
+      ],
+      "cur_en": [
+        "Its mirrors are the smoothest ever made: if Earth were as smooth, the tallest mountain would be less than 2 metres high.",
+        "It was the heaviest payload ever launched by a Space Shuttle: about 22.7 tonnes with its booster stage.",
+        "It is named after the Indian astrophysicist Subrahmanyan Chandrasekhar, a Nobel laureate."
+      ]
+    },
+    "tdrs13": {
+      "es": "TDRS-13",
+      "en": "TDRS-13",
+      "agencia": "NASA",
+      "modelo": "tdrs.glb",
+      "tam": 21,
+      "mag": 5.0,
+      "orbita": "geo",
       "es_txt": "Satélite de comunicaciones en órbita geoestacionaria (36.000 km). La red TDRS hace de «repetidor» entre la Tierra y la ISS, el Hubble y otras naves.",
-      "en_txt": "A communications satellite in geostationary orbit (36,000 km). The TDRS network relays signals between Earth and the ISS, Hubble and other spacecraft." },
-    "goes19": { "es": "GOES-19", "en": "GOES-19", "agencia": "NOAA / NASA", "modelo": "goes.glb", "tam": 9, "mag": 4.5, "orbita": "geo",
+      "en_txt": "A communications satellite in geostationary orbit (36,000 km). The TDRS network relays signals between Earth and the ISS, Hubble and other spacecraft.",
+      "cur_es": [
+        "Antes de la red TDRS los astronautas solo podían hablar con la Tierra unos minutos en cada vuelta; ahora, casi siempre.",
+        "Las fotos del Hubble y los vídeos en directo desde la ISS viajan a través de estos satélites.",
+        "Su señal recorre unos 72.000 km (subida y bajada) en apenas un cuarto de segundo."
+      ],
+      "cur_en": [
+        "Before the TDRS network, astronauts could only talk to Earth for a few minutes per orbit; now, almost all the time.",
+        "Hubble's images and live video from the ISS travel through these satellites.",
+        "Its signal travels about 72,000 km (up and down) in just a quarter of a second."
+      ]
+    },
+    "goes19": {
+      "es": "GOES-19",
+      "en": "GOES-19",
+      "agencia": "NOAA / NASA",
+      "modelo": "goes.glb",
+      "tam": 9,
+      "mag": 4.5,
+      "orbita": "geo",
       "es_txt": "Satélite meteorológico geoestacionario de Estados Unidos (2024). Vigila huracanes y tormentas sobre América y el Atlántico y toma una imagen completa de su lado de la Tierra cada 10 minutos.",
-      "en_txt": "A US geostationary weather satellite (2024). It watches hurricanes and storms over the Americas and the Atlantic, taking a full image of its side of Earth every 10 minutes." },
-    "meteosat12": { "es": "Meteosat-12", "en": "Meteosat-12", "agencia": "EUMETSAT / ESA", "aprox": "meteosat", "tam": 7, "mag": 4.5, "orbita": "geo",
+      "en_txt": "A US geostationary weather satellite (2024). It watches hurricanes and storms over the Americas and the Atlantic, taking a full image of its side of Earth every 10 minutes.",
+      "cur_es": [
+        "Su detector de rayos ve los relámpagos día y noche, a veces antes de que lleguen las tormentas más violentas.",
+        "Vigila también el Sol: lleva un coronógrafo para avisar de tormentas solares.",
+        "Puede tomar una imagen de una tormenta concreta cada 30 segundos."
+      ],
+      "cur_en": [
+        "Its lightning mapper sees flashes day and night, sometimes before the most violent storms arrive.",
+        "It also watches the Sun: it carries a coronagraph to warn of solar storms.",
+        "It can image a single storm every 30 seconds."
+      ]
+    },
+    "meteosat12": {
+      "es": "Meteosat-12",
+      "en": "Meteosat-12",
+      "agencia": "EUMETSAT / ESA",
+      "aprox": "meteosat",
+      "tam": 7,
+      "mag": 4.5,
+      "orbita": "geo",
       "es_txt": "Primer satélite de la tercera generación Meteosat (2022). Desde 36.000 km de altura vigila el tiempo de Europa y África: sus imágenes son las que ves en los mapas del tiempo. Lleva además un detector de rayos.",
-      "en_txt": "The first third-generation Meteosat (2022). From 36,000 km up it watches the weather over Europe and Africa: its images are the ones in weather maps. It also carries a lightning detector." },
-    "gps3": { "es": "GPS III-1 «Vespucci»", "en": "GPS III-1 'Vespucci'", "agencia": "Fuerza Espacial de EE. UU.", "aprox": "gps", "tam": 7, "mag": 6.0, "orbita": "media",
+      "en_txt": "The first third-generation Meteosat (2022). From 36,000 km up it watches the weather over Europe and Africa: its images are the ones in weather maps. It also carries a lightning detector.",
+      "cur_es": [
+        "Es el primer satélite europeo que cartografía rayos desde el espacio, día y noche.",
+        "Su imagen completa de la Tierra se renueva cada 10 minutos (cada 2,5 minutos sobre Europa en el modo rápido).",
+        "Los satélites Meteosat vigilan el tiempo de Europa desde 1977."
+      ],
+      "cur_en": [
+        "It is the first European satellite to map lightning from space, day and night.",
+        "Its full image of Earth refreshes every 10 minutes (every 2.5 minutes over Europe in rapid mode).",
+        "Meteosat satellites have watched Europe's weather since 1977."
+      ]
+    },
+    "gps3": {
+      "es": "GPS III-1 «Vespucci»",
+      "en": "GPS III-1 'Vespucci'",
+      "agencia": "Fuerza Espacial de EE. UU.",
+      "aprox": "gps",
+      "tam": 7,
+      "mag": 6.0,
+      "orbita": "media",
       "es_txt": "Primer satélite GPS de tercera generación (2018). Unos 30 satélites GPS orbitan a 20.200 km y tu móvil usa sus señales para saber dónde estás.",
-      "en_txt": "The first third-generation GPS satellite (2018). About 30 GPS satellites orbit at 20,200 km, and your phone uses their signals to work out where you are." },
-    "galileo": { "es": "Galileo GSAT0101", "en": "Galileo GSAT0101", "agencia": "ESA / UE", "aprox": "galileo", "tam": 14.5, "mag": 6.0, "orbita": "media",
+      "en_txt": "The first third-generation GPS satellite (2018). About 30 GPS satellites orbit at 20,200 km, and your phone uses their signals to work out where you are.",
+      "cur_es": [
+        "Cada satélite lleva relojes atómicos; sin corregir la relatividad de Einstein, el GPS se desviaría unos 10 km al día.",
+        "Tu móvil necesita la señal de al menos cuatro satélites para saber dónde estás.",
+        "El sistema es del ejército de EE. UU., pero su uso civil es gratuito desde los años 80."
+      ],
+      "cur_en": [
+        "Each satellite carries atomic clocks; without correcting for Einstein's relativity, GPS would drift by about 10 km a day.",
+        "Your phone needs signals from at least four satellites to know where you are.",
+        "The system belongs to the US military, but civilian use has been free since the 1980s."
+      ]
+    },
+    "galileo": {
+      "es": "Galileo GSAT0101",
+      "en": "Galileo GSAT0101",
+      "agencia": "ESA / UE",
+      "aprox": "galileo",
+      "tam": 14.5,
+      "mag": 6.0,
+      "orbita": "media",
       "es_txt": "Uno de los primeros satélites de Galileo, el sistema de navegación europeo (2011). Galileo tiene más de 20 satélites a 23.222 km de altura y tu móvil también los usa.",
-      "en_txt": "One of the first satellites of Galileo, Europe's navigation system (2011). Galileo has more than 20 satellites at 23,222 km, and your phone uses them too." },
-    "bluewalker3": { "es": "BlueWalker 3", "en": "BlueWalker 3", "agencia": "AST SpaceMobile", "aprox": "bluebird", "tam": 8, "mag": 1.0, "orbita": "baja",
+      "en_txt": "One of the first satellites of Galileo, Europe's navigation system (2011). Galileo has more than 20 satellites at 23,222 km, and your phone uses them too.",
+      "cur_es": [
+        "Galileo es el sistema de navegación más preciso para uso civil: localiza con un error de unos 20 cm con su servicio de alta precisión.",
+        "Cada satélite lleva el nombre de un niño o niña europeo que ganó un concurso de dibujo.",
+        "Ayuda a localizar personas en peligro: recibe señales de socorro y avisa al emisor de que ya le han oído."
+      ],
+      "cur_en": [
+        "Galileo is the most accurate navigation system for civilian use: down to about 20 cm with its high-accuracy service.",
+        "Each satellite is named after a European child who won a drawing competition.",
+        "It helps find people in distress: it picks up emergency beacons and tells the sender their call has been heard."
+      ]
+    },
+    "bluewalker3": {
+      "es": "BlueWalker 3",
+      "en": "BlueWalker 3",
+      "agencia": "AST SpaceMobile",
+      "aprox": "bluebird",
+      "tam": 8,
+      "mag": 1.0,
+      "orbita": "baja",
       "es_txt": "Prototipo (2022) para dar cobertura móvil directa desde el espacio. Su antena de 64 m² lo convierte en uno de los objetos más brillantes del cielo nocturno, algo que preocupa a los astrónomos.",
-      "en_txt": "A prototype (2022) for direct-to-phone mobile coverage from space. Its 64 m² antenna makes it one of the brightest objects in the night sky, which worries astronomers." },
-    "bluebird": { "es": "BlueBird", "en": "BlueBird", "agencia": "AST SpaceMobile", "aprox": "bluebird", "tam": 8, "mag": 1.0, "orbita": "baja",
+      "en_txt": "A prototype (2022) for direct-to-phone mobile coverage from space. Its 64 m² antenna makes it one of the brightest objects in the night sky, which worries astronomers.",
+      "cur_es": [
+        "Su antena es tan grande que, plegada, cabía en un cohete, y en órbita se desplegó como un origami.",
+        "Logró la primera llamada de voz por 5G desde el espacio a un móvil normal (2023).",
+        "Es más brillante que el 99 % de las estrellas: los astrónomos piden reducir su reflejo."
+      ],
+      "cur_en": [
+        "Its antenna is so large that it was folded to fit in a rocket and unfolded in orbit like origami.",
+        "It made the first 5G voice call from space to an ordinary phone (2023).",
+        "It is brighter than 99% of stars: astronomers are asking for its glare to be reduced."
+      ]
+    },
+    "bluebird": {
+      "es": "BlueBird",
+      "en": "BlueBird",
+      "agencia": "AST SpaceMobile",
+      "aprox": "bluebird",
+      "tam": 8,
+      "mag": 1.0,
+      "orbita": "baja",
       "es_txt": "Satélites de AST SpaceMobile para dar cobertura móvil directa desde el espacio, sin antenas en tierra. Sus enormes antenas desplegables los hacen muy brillantes.",
-      "en_txt": "AST SpaceMobile satellites that give mobile coverage straight from space, with no ground towers. Their huge unfolding antennas make them very bright." },
-    "starlink": { "es": "Starlink", "en": "Starlink", "agencia": "SpaceX", "aprox": "starlink", "tam": 30, "mag": 6.0, "orbita": "baja",
+      "en_txt": "AST SpaceMobile satellites that give mobile coverage straight from space, with no ground towers. Their huge unfolding antennas make them very bright.",
+      "cur_es": [
+        "Cada antena mide hasta 223 m²: más que una pista de tenis.",
+        "Su objetivo es que tu móvil tenga cobertura en cualquier lugar del planeta sin antenas en tierra.",
+        "Su brillo preocupa a los astrónomos porque estropea las fotos de los telescopios."
+      ],
+      "cur_en": [
+        "Each antenna measures up to 223 m²: larger than a tennis court.",
+        "The goal is for your phone to have coverage anywhere on the planet without ground towers.",
+        "Their brightness worries astronomers because it ruins telescope images."
+      ]
+    },
+    "starlink": {
+      "es": "Starlink",
+      "en": "Starlink",
+      "agencia": "SpaceX",
+      "aprox": "starlink",
+      "tam": 30,
+      "mag": 6.0,
+      "orbita": "baja",
       "es_txt": "Satélite de internet de SpaceX. Hay más de 10.000 en órbita, a unos 340–570 km. Recién lanzados viajan en fila (el «tren de Starlink»); ya en su órbita final son débiles y se ven mejor al anochecer y al amanecer.",
-      "en_txt": "A SpaceX internet satellite. There are more than 10,000 in orbit, about 340–570 km up. Freshly launched ones travel in a line (the 'Starlink train'); in their final orbit they are faint and best seen at dusk and dawn." }
+      "en_txt": "A SpaceX internet satellite. There are more than 10,000 in orbit, about 340–570 km up. Freshly launched ones travel in a line (the 'Starlink train'); in their final orbit they are faint and best seen at dusk and dawn.",
+      "cur_es": [
+        "Más de la mitad de los satélites activos que hay en órbita son Starlink.",
+        "Recién lanzados viajan en fila: el «tren de Starlink» ha generado avistamientos de «ovnis» en todo el mundo.",
+        "Se comunican entre ellos con láseres y su vida útil es de unos 5 años: después se queman al reentrar en la atmósfera."
+      ],
+      "cur_en": [
+        "More than half of all active satellites in orbit are Starlinks.",
+        "Freshly launched, they fly in a line: the 'Starlink train' has triggered 'UFO' sightings all over the world.",
+        "They talk to each other with lasers and last about 5 years, then burn up as they re-enter the atmosphere."
+      ]
+    }
   }
 }
