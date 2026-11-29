@@ -2,15 +2,15 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.3.1';
-import { createSatellites } from './satelites.js?v=2.3.1';
+import { createObjectView } from './objeto.js?v=2.4.0';
+import { createSatellites } from './satelites.js?v=2.4.0';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.3.1';
+const APP_VERSION = '2.4.0';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -1346,6 +1346,13 @@ function renderHero(entry) {
   strip.replaceChildren(...list.map((f, i) => {
     if (f.tile) { // teselas del cielo pintadas en un lienzo, centradas en la estrella; si falla la principal, la diapositiva desaparece
       const box = document.createElement('div'); box.className = 'heroTile loading'; box.dataset.i = i;
+      if (f.tile.local) { // foto ya guardada en la app
+        const im = Object.assign(document.createElement('img'), { className: 'sq', src: f.tile.local, alt: f[S.lang] || '', decoding: 'async' });
+        im.onload = () => box.classList.remove('loading'); im.onerror = () => drop(box);
+        box.append(im);
+        if (f.mark) box.append(Object.assign(document.createElement('i'), { className: 'mk' }));
+        return box;
+      }
       const cv = document.createElement('canvas'); cv.className = 'sq'; cv.width = cv.height = 900; box.append(cv);
       if (f.mark) box.append(Object.assign(document.createElement('i'), { className: 'mk' }));
       const ctx = cv.getContext('2d'), k = 900 / f.tile.L;
@@ -1674,12 +1681,14 @@ function starCrop(raDeg, dec, fov) {
     }
   return { L, tiles };
 }
+let STAR_SAVED = new Set(); // estrellas con sus fotos guardadas en la app (img/estrellas)
 function starPhotos(entry) {
   const [ra, dec, mag] = DATA.stars[entry.idx];
   const fov = Math.max(0.3, 2.4 * Math.pow(0.72, mag + 1));
   const cred = 'DSS2 (STScI / Caltech / Palomar) · CDS';
-  return [{ tile: starCrop(ra * 15, dec, fov), es: `Foto real de ${entry.name()} tomada con telescopio (Digitized Sky Survey). Los destellos alrededor son efecto de la óptica.`, en: `A real telescope photo of ${entry.name()} (Digitized Sky Survey). The spikes and glow come from the optics.`, credito: cred },
-    { tile: starCrop(ra * 15, dec, Math.min(fov * 5, 5)), es: 'Su vecindario: la estrella está en el centro del círculo.', en: 'Its neighbourhood: the star is in the centre of the circle.', credito: cred, mark: true }];
+  const saved = STAR_SAVED.has(entry.idx) ? n => ({ local: `img/estrellas/${entry.idx}-${n}.webp` }) : null;
+  return [{ tile: saved ? saved(1) : starCrop(ra * 15, dec, fov), es: `Foto real de ${entry.name()} tomada con telescopio (Digitized Sky Survey). Los destellos alrededor son efecto de la óptica.`, en: `A real telescope photo of ${entry.name()} (Digitized Sky Survey). The spikes and glow come from the optics.`, credito: cred },
+    { tile: saved ? saved(2) : starCrop(ra * 15, dec, Math.min(fov * 5, 5)), es: 'Su vecindario: la estrella está en el centro del círculo.', en: 'Its neighbourhood: the star is in the centre of the circle.', credito: cred, mark: true }];
 }
 
 // ───────────── Selección por toque ─────────────
@@ -3705,6 +3714,7 @@ async function init() {
     fetch(`data/mitologia.json?v=${APP_VERSION}`).then(r => r.json()).catch(() => ({}))]);
   fetch(`data/fotos.json?v=${APP_VERSION}`).then(r => r.json()).then(j => { FOTOS = j; }).catch(() => {});
   loadStarDb();
+  fetch(`data/estrellas-fotos.json?v=${APP_VERSION}`).then(r => r.json()).then(j => { STAR_SAVED = new Set(j.i); }).catch(() => {});
   buildStars();
   buildConstellations();
   addMythology(MYTH);
