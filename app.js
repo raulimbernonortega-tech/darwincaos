@@ -2,15 +2,15 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.1.3';
-import { createSatellites } from './satelites.js?v=2.1.3';
+import { createObjectView } from './objeto.js?v=2.2.0';
+import { createSatellites } from './satelites.js?v=2.2.0';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.1.3';
+const APP_VERSION = '2.2.0';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -1257,8 +1257,10 @@ function infoStats(entry) {
     fact = o.fact[S.lang === 'en' ? 1 : 0];
     stats.push([t.dist, fmtLy(o.ly)], ...riseSetStats(riseSet(defineStar(o.ra, o.dec)), aa.alt));
   } else if (entry.kind === 'star') {
-    const [ra, dec, mag] = DATA.stars[entry.idx];
-    stats.push([t.mag, fmtNum(mag, 2)], ...riseSetStats(riseSet(defineStar(ra, dec)), aa.alt));
+    const [ra, dec, mag] = DATA.stars[entry.idx], r = starRow(entry.idx);
+    stats.push([t.mag, fmtNum(mag, 2)]);
+    if (r?.ly) stats.push([t.dist, `${fmtInt(r.ly)} ${S.lang === 'en' ? 'ly' : 'a.l.'}`]);
+    stats.push(...riseSetStats(riseSet(defineStar(ra, dec)), aa.alt));
   } else if (entry.kind === 'con') {
     const c = entry.ref.center, ra = ((Math.atan2(c.x, c.z) * R2D + 360) % 360) / 15, dec = Math.asin(c.y) * R2D;
     stats.push(...riseSetStats(riseSet(defineStar(ra, dec)), aa.alt));
@@ -1299,7 +1301,7 @@ function refreshInfo() {
     d.append(s, b); return d;
   }));
   // Datos clave fijos de la ficha (diámetro, lunas, año…)
-  const d = DESC[S.selected.id]?.[S.lang];
+  const d = descFor(S.selected);
   $('infoKeyData').replaceChildren(...(d?.datos || []).map(([k, v]) => {
     const row = document.createElement('div'); const a = document.createElement('span'); a.textContent = k;
     const b = document.createElement('b'); b.textContent = v; row.append(a, b); return row;
@@ -1339,7 +1341,12 @@ function renderHero(entry) {
   $('infoHero').hidden = !list.length;
   if (!list.length) return;
   const strip = $('heroTrack');
-  strip.replaceChildren(...list.map((f, i) => Object.assign(document.createElement('img'), { src: `img/fotos/${f.f}`, alt: f[S.lang] || '', loading: i ? 'lazy' : 'eager', decoding: 'async' })));
+  strip.replaceChildren(...list.map((f, i) => {
+    const img = Object.assign(document.createElement('img'), { src: f.src || `img/fotos/${f.f}`, alt: f[S.lang] || '', loading: i ? 'lazy' : 'eager', decoding: 'async' });
+    img.onerror = () => { img.remove(); if (!strip.children.length) { $('infoHero').hidden = true; card.classList.remove('hero'); } }; // sin conexión con el archivo de fotos
+    if (!f.mark) return img;
+    const box = document.createElement('div'); box.className = 'heroMark'; box.append(img); return box;
+  }));
   strip.scrollLeft = 0;
   $('heroDots').replaceChildren(...list.map(() => document.createElement('i')));
   $('heroDots').hidden = list.length < 2;
@@ -1362,8 +1369,16 @@ function setFull(on) {
 }
 $('infoExpand').onclick = () => setFull(!$('infoCard').classList.contains('full'));
 $('heroClose').onclick = () => closeInfo();
-function renderInfoText(entry) {
+function descFor(entry) {
   const d = DESC[entry.id]?.[S.lang];
+  if (entry.kind !== 'star' || !STARDB) return d;
+  const g = starTexts(entry);
+  if (!g) return d;
+  if (!d) return g;
+  return { ...d, datos: [...(d.datos || []), ...g.datos.filter(([k]) => !(d.datos || []).some(([k2]) => k2 === k))], curiosidades: [...(d.curiosidades || []), ...g.curiosidades] };
+}
+function renderInfoText(entry) {
+  const d = descFor(entry);
   const paras = d?.texto?.length ? d.texto : (entry.shortFact ? [entry.shortFact] : []);
   const box = $('infoText');
   box.replaceChildren(...paras.map((t, i) => { const p = document.createElement('p'); p.textContent = t; if (i > 0) p.hidden = true; return p; }));
@@ -1434,6 +1449,178 @@ async function share(entry) {
   } catch { /* cancelado */ }
 }
 
+// ───────────── Las 8.878 estrellas: ficha de cualquier estrella ─────────────
+// Datos reales del catálogo HYG (distancia, tipo espectral, luminosidad, designación) y foto real de su zona
+// del cielo (DSS2, a través del servicio hips2fits del CDS). El texto se construye con esos datos.
+let STARDB = null, NAMED_BY_IDX = null;
+function loadStarDb() { return STARDB ? Promise.resolve(STARDB) : fetch(`data/estrellas.json?v=${APP_VERSION}`).then(r => r.json()).then(j => (STARDB = j.s)).catch(() => null); }
+const starRow = idx => { const r = STARDB?.[idx]; return r ? { hip: r[0], hd: r[1], des: r[2], ly: r[3], sp: r[4] || '', lum: r[5], vr: r[6], proper: r[7], con: r[8] } : null; };
+const conLabel = abbr => { const c = DATA.cons.find(x => x.id === abbr); return c ? (S.lang === 'en' ? c.en : c.es) : abbr; };
+function starLabel(idx) {
+  const r = starRow(idx);
+  if (!r) return S.lang === 'en' ? 'Star' : 'Estrella';
+  return r.des || (r.hd ? `HD ${r.hd}` : r.hip ? `HIP ${r.hip}` : (S.lang === 'en' ? 'Star' : 'Estrella'));
+}
+// Entrada de catálogo para cualquier estrella (si tiene nombre, la de siempre)
+function anyStarEntry(idx) {
+  NAMED_BY_IDX ||= new Map(CATALOG.filter(e => e.kind === 'star').map(e => [e.idx, e]));
+  if (NAMED_BY_IDX.has(idx)) return NAMED_BY_IDX.get(idx);
+  return { id: 'st:' + idx, kind: 'star', idx, generic: true, get names() { return [starLabel(idx)]; }, name: () => starLabel(idx),
+    sub: () => { const r = starRow(idx); return `${T().star}${r?.con ? ` · ${T().inConst} ${conLabel(r.con)}` : ''}`; },
+    world: () => DATA.starVec[idx].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix) };
+}
+// Búsqueda por catálogo: «HD 11353», «HIP 8645», «ζ Cet» o «zeta cet»
+const GREEK_NAMES = { alfa: 'α', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', omicron: 'ο', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω' };
+function starSearch(text) {
+  if (!STARDB) return [];
+  const q = text.trim().toLowerCase().replace(/\s+/g, ' ');
+  const m = q.match(/^(hd|hip)\s*(\d+)$/);
+  if (m) { const k = m[1] === 'hd' ? 1 : 0, n = +m[2]; const i = STARDB.findIndex(r => r && r[k] === n); return i >= 0 ? [i] : []; }
+  const g = q.replace(/^([a-z]+)(?=\s|\d)/, w => GREEK_NAMES[w] || w);
+  if (g.length < 3) return [];
+  const out = [];
+  for (let i = 0; i < STARDB.length && out.length < 10; i++) { const d = STARDB[i]?.[2]; if (d && d.toLowerCase().startsWith(g)) out.push(i); }
+  return out;
+}
+// La estrella visible más cercana al dedo (las más brillantes ganan si hay varias juntas)
+function pickStar(x, y) {
+  const lim = starUniforms.uLimit.value - 0.2, v = new THREE.Vector3();
+  let best = -1, bestS = Infinity;
+  for (let i = 0; i < DATA.stars.length; i++) {
+    const m = DATA.stars[i][2];
+    if (m > lim) continue;
+    v.copy(DATA.starVec[i]).multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix).project(camera);
+    if (v.z > 1) continue;
+    const d = Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y);
+    if (d > 26) continue;
+    const s = d - (lim - m) * 3;
+    if (s < bestS) { bestS = s; best = i; }
+  }
+  return best;
+}
+// Tipo espectral → clase, temperatura y tamaño
+const SP_T = { O: [45000, 30000], B: [30000, 10000], A: [10000, 7400], F: [7400, 6000], G: [6000, 5300], K: [5300, 3900], M: [3900, 2400] };
+function spectral(sp) {
+  const s = (sp || '').trim();
+  if (/^D/.test(s)) return { cls: 'D', T: 12000, lc: 'D' };
+  const m = s.match(/([OBAFGKM])(\d(?:\.\d)?)?/);
+  if (!m) return null;
+  const [hi, lo] = SP_T[m[1]], sub = m[2] ? +m[2] : 5;
+  const lcm = s.slice(m.index + m[0].length).match(/^\s*(Iab|Ia|Ib|III|II|IV|VI|V|I)/);
+  return { cls: m[1], sub, T: Math.round(hi - (hi - lo) * sub / 10), lc: lcm ? lcm[1] : '' };
+}
+const ORBITS = [[83, 'Mercurio', 'Mercury'], [156, 'Venus', 'Venus'], [215, 'la Tierra', 'Earth'], [328, 'Marte', 'Mars'], [1118, 'Júpiter', 'Jupiter'], [2060, 'Saturno', 'Saturn']];
+// Qué pasaba en la Tierra cuando salió la luz que vemos hoy (año aproximado)
+const HISTORY = [
+  [1969, 'el ser humano pisaba la Luna por primera vez', 'humans first walked on the Moon'], [1957, 'se lanzaba el Sputnik, el primer satélite artificial', 'Sputnik, the first artificial satellite, was launched'],
+  [1939, 'empezaba la Segunda Guerra Mundial', 'the Second World War was beginning'], [1915, 'Einstein publicaba la relatividad general', 'Einstein was publishing general relativity'],
+  [1903, 'los hermanos Wright hacían el primer vuelo en avión', 'the Wright brothers made the first powered flight'], [1876, 'se inventaba el teléfono', 'the telephone was being invented'],
+  [1859, 'Darwin publicaba «El origen de las especies»', 'Darwin was publishing On the Origin of Species'], [1830, 'circulaba uno de los primeros trenes de pasajeros', 'one of the first passenger railways was opening'],
+  [1789, 'estallaba la Revolución francesa', 'the French Revolution was breaking out'], [1776, 'se firmaba la independencia de Estados Unidos', 'the US Declaration of Independence was being signed'],
+  [1687, 'Newton publicaba su ley de la gravitación', 'Newton was publishing his law of gravitation'], [1610, 'Galileo apuntaba por primera vez un telescopio al cielo', 'Galileo first turned a telescope to the sky'],
+  [1605, 'se publicaba «El Quijote»', 'Don Quixote was being published'], [1543, 'Copérnico proponía que la Tierra gira alrededor del Sol', 'Copernicus proposed that Earth orbits the Sun'],
+  [1492, 'Colón llegaba a América', 'Columbus was reaching the Americas'], [1450, 'Gutenberg inventaba la imprenta', 'Gutenberg was inventing the printing press'],
+  [1347, 'la peste negra llegaba a Europa', 'the Black Death was reaching Europe'], [1271, 'Marco Polo partía hacia China', 'Marco Polo was setting off for China'],
+  [1163, 'empezaba la construcción de Notre-Dame de París', 'construction of Notre-Dame de Paris was beginning'], [1054, 'se veía la supernova que creó la Nebulosa del Cangrejo', 'the supernova that created the Crab Nebula was seen'],
+  [1000, 'los vikingos llegaban a América', 'the Vikings were reaching the Americas'], [800, 'Carlomagno era coronado emperador', 'Charlemagne was crowned emperor'],
+  [711, 'comenzaba al-Ándalus en la península ibérica', 'al-Andalus was beginning in Iberia'], [632, 'se expandía el islam por Arabia', 'Islam was spreading across Arabia'],
+  [476, 'caía el Imperio romano de Occidente', 'the Western Roman Empire was falling'], [325, 'se celebraba el Concilio de Nicea', 'the Council of Nicaea was being held'],
+  [150, 'Ptolomeo escribía el «Almagesto», su catálogo de estrellas', 'Ptolemy was writing the Almagest, his star catalogue'], [79, 'el Vesubio sepultaba Pompeya', 'Vesuvius was burying Pompeii'],
+  [0, 'comenzaba nuestra era', 'our calendar era was beginning'], [-44, 'asesinaban a Julio César', 'Julius Caesar was being assassinated'],
+  [-218, 'Aníbal cruzaba los Alpes con sus elefantes', 'Hannibal was crossing the Alps with his elephants'], [-240, 'Eratóstenes medía el tamaño de la Tierra', 'Eratosthenes was measuring the size of the Earth'],
+  [-332, 'Alejandro Magno fundaba Alejandría', 'Alexander the Great was founding Alexandria'], [-447, 'se construía el Partenón de Atenas', 'the Parthenon was being built in Athens'],
+  [-585, 'Tales de Mileto predecía un eclipse de Sol', 'Thales of Miletus was predicting a solar eclipse'], [-776, 'se celebraban los primeros Juegos Olímpicos', 'the first Olympic Games were being held'],
+  [-1000, 'reinaban los primeros reyes de Israel', 'the first kings of Israel were reigning'], [-1323, 'era enterrado el faraón Tutankamón', 'the pharaoh Tutankhamun was being buried'],
+  [-1750, 'se escribía el Código de Hammurabi', 'the Code of Hammurabi was being written'], [-2500, 'se levantaba la Gran Pirámide de Guiza', 'the Great Pyramid of Giza was rising'],
+  [-3000, 'se levantaba Stonehenge', 'Stonehenge was being raised'], [-3200, 'se inventaba la escritura en Mesopotamia', 'writing was being invented in Mesopotamia'],
+  [-5000, 'se extendía la agricultura por Europa', 'farming was spreading across Europe'], [-9500, 'se construía Göbekli Tepe, el templo más antiguo conocido', 'Göbekli Tepe, the oldest known temple, was being built'],
+  [-15000, 'se pintaban las cuevas de Altamira y Lascaux', 'the caves of Altamira and Lascaux were being painted'], [-20000, 'la Tierra vivía la última gran glaciación', 'Earth was in the depths of the last Ice Age'],
+  [-40000, 'los neandertales aún vivían en Europa', 'Neanderthals still lived in Europe'], [-70000, 'nuestros antepasados empezaban a salir de África', 'our ancestors were beginning to leave Africa'],
+  [-300000, 'aparecían los primeros Homo sapiens', 'the first Homo sapiens were appearing']];
+// El hecho más cercano a ese año, solo si cae dentro del margen de error de la distancia
+function historyAt(year, ly) { const win = Math.max(8, ly * 0.12); let best = null; for (const h of HISTORY) if (Math.abs(h[0] - year) <= win && (!best || Math.abs(h[0] - year) < Math.abs(best[0] - year))) best = h; return best; }
+const NOW_Y = new Date().getFullYear();
+const fmtInt = n => Math.round(n).toLocaleString(S.lang);
+// Texto, datos y curiosidades de una estrella a partir de su catálogo
+function starTexts(entry) {
+  const en = S.lang === 'en', r = starRow(entry.idx), [, , mag] = DATA.stars[entry.idx];
+  if (!r) return null;
+  const sp = spectral(r.sp), label = entry.name(), con = conLabel(r.con);
+  const colorEs = { O: 'azul', B: 'blanco-azulada', A: 'blanca', F: 'blanco-amarillenta', G: 'amarilla', K: 'naranja', M: 'roja', D: 'blanca' }, colorEn = { O: 'blue', B: 'blue-white', A: 'white', F: 'yellow-white', G: 'yellow', K: 'orange', M: 'red', D: 'white' };
+  const giant = sp && /^(III|II)$/.test(sp.lc), sgiant = sp && /^I/.test(sp.lc) && !/^I[IV]/.test(sp.lc), dwarf = sp && /^(V|VI)$/.test(sp.lc);
+  let kindEs = 'una estrella', kindEn = 'a star';
+  if (sp) {
+    const c = sp.cls;
+    if (c === 'D') { kindEs = 'una enana blanca'; kindEn = 'a white dwarf'; }
+    else if (sgiant) { kindEs = `una supergigante ${colorEs[c]}`; kindEn = `a ${colorEn[c]} supergiant`; }
+    else if (giant) { kindEs = `una gigante ${colorEs[c]}`; kindEn = `a ${colorEn[c]} giant`; }
+    else if (sp.lc === 'IV') { kindEs = `una subgigante ${colorEs[c]}`; kindEn = `a ${colorEn[c]} subgiant`; }
+    else if (dwarf && (c === 'M' || c === 'K')) { kindEs = `una enana ${colorEs[c]}`; kindEn = `a ${colorEn[c]} dwarf`; }
+    else { kindEs = `una estrella ${colorEs[c]}`; kindEn = `a ${colorEn[c]} star`; }
+  }
+  kindEn = kindEn.replace(/^a ([aeiou])/, 'an $1');
+  const ly = r.ly, far = ly > 1000, lum = r.lum;
+  const T = sp?.T, Rsun = T && lum ? Math.sqrt(lum) * (5778 / T) ** 2 : 0;
+  const lumTxt = !lum ? '' : lum >= 1.5 ? (en ? `shines like ${fmtInt(lum)} Suns` : `brilla como ${fmtInt(lum)} soles`)
+    : lum > 0.7 ? (en ? 'shines about as brightly as the Sun' : 'brilla más o menos como el Sol') : (en ? `gives off only ${fmtNum(lum * 100, lum < 0.1 ? 1 : 0)}% of the Sun's light` : `emite solo un ${fmtNum(lum * 100, lum < 0.1 ? 1 : 0)} % de la luz del Sol`);
+  const p1 = en
+    ? `${label} is ${kindEn}${sp ? ` (type ${r.sp.split(/[ +/]/)[0]})` : ''} in the constellation ${con}${ly ? `, about ${fmtInt(ly)} light-years away${far ? ' (an approximate distance)' : ''}` : ''}.${T ? ` Its surface is at about ${fmtInt(Math.round((T - 273) / 100) * 100)} °C` : ''}${T && lumTxt ? ` and it ${lumTxt}.` : T ? '.' : lumTxt ? ` It ${lumTxt}.` : ''}`
+    : `${label} es ${kindEs}${sp ? ` (de tipo ${r.sp.split(/[ +/]/)[0]})` : ''} en la constelación de ${con}${ly ? `, a unos ${fmtInt(ly)} años luz${far ? ' (distancia aproximada)' : ''}` : ''}.${T ? ` Su superficie está a unos ${fmtInt(Math.round((T - 273) / 100) * 100)} °C` : ''}${T && lumTxt ? ` y ${lumTxt}.` : T ? '.' : lumTxt ? ` ${lumTxt[0].toUpperCase() + lumTxt.slice(1)}.` : ''}`;
+  let p2 = '';
+  if (sp) {
+    const c = sp.cls;
+    if (c === 'D') p2 = en ? 'A white dwarf is the exposed core of a dead star like the Sun: about the size of Earth, but with almost the mass of the Sun. A teaspoon of its material would weigh several tonnes.' : 'Una enana blanca es el núcleo desnudo de una estrella muerta como el Sol: del tamaño de la Tierra, pero con casi tanta masa como el Sol. Una cucharadita de su materia pesaría varias toneladas.';
+    else if (sgiant) p2 = en ? 'Supergiants are the largest and most luminous stars. They live fast, only a few million years, and end their lives exploding as supernovae.' : 'Las supergigantes son las estrellas más grandes y luminosas. Viven deprisa, apenas unos millones de años, y terminan su vida estallando como supernovas.';
+    else if (giant) p2 = en ? 'It is a star in old age: it has run out of hydrogen in its core and swollen up. Our Sun will become a giant like this in about 5 billion years.' : 'Es una estrella en su vejez: agotó el hidrógeno de su núcleo y se ha hinchado. Nuestro Sol se convertirá en una gigante así dentro de unos 5.000 millones de años.';
+    else if (c === 'O' || c === 'B') p2 = en ? 'Blue stars like this are very massive and short-lived: they burn their fuel in tens of millions of years, a blink compared with the Sun.' : 'Las estrellas azules como esta son muy masivas y viven poco: queman su combustible en decenas de millones de años, un suspiro comparado con el Sol.';
+    else if (c === 'A') p2 = en ? 'White A-type stars have between 1.5 and 3 times the mass of the Sun and often spin very fast, some so fast that they bulge at the equator.' : 'Las estrellas blancas de tipo A tienen entre 1,5 y 3 veces la masa del Sol y suelen girar muy deprisa; algunas tanto que se ensanchan por el ecuador.';
+    else if (c === 'F') p2 = en ? 'F-type stars are a little larger and hotter than the Sun, and they stay stable for billions of years: good places to look for planets.' : 'Las estrellas de tipo F son algo más grandes y calientes que el Sol y se mantienen estables durante miles de millones de años: buenos lugares para buscar planetas.';
+    else if (c === 'G') p2 = en ? 'It is the same type as our Sun: a yellow star that stays stable for about 10 billion years.' : 'Es del mismo tipo que nuestro Sol: una estrella amarilla que se mantiene estable unos 10.000 millones de años.';
+    else if (c === 'K') p2 = en ? 'Orange dwarfs are smaller and cooler than the Sun and live longer, tens of billions of years; astronomers consider them among the best hosts for life.' : 'Las enanas naranjas son más pequeñas y frías que el Sol y viven más, decenas de miles de millones de años; los astrónomos las consideran de las mejores para albergar vida.';
+    else if (c === 'M') p2 = en ? 'Red dwarfs are the most common stars in the galaxy and can live for trillions of years, far longer than the universe has existed.' : 'Las enanas rojas son las estrellas más comunes de la galaxia y pueden vivir billones de años, mucho más de lo que lleva existiendo el universo.';
+  }
+  const cur = [];
+  if (ly) {
+    const yr = NOW_Y - ly, h = historyAt(yr, ly), when = h ? (en ? `, when ${h[2]}` : `, cuando ${h[1]}`) : '';
+    if (ly < 60) cur.push(en ? `Its light takes ${fmtInt(ly)} years to reach us: the light you see tonight left it in ${yr}${when}.` : `Su luz tarda ${fmtInt(ly)} años en llegar: la que ves esta noche salió de ella en ${yr}${when}.`);
+    else cur.push(en ? `The light you see tonight left it around ${yr < 0 ? `${fmtInt(-yr)} BC` : `the year ${yr}`}${when}.` : `La luz que ves esta noche salió de ella hacia ${yr < 0 ? `el año ${fmtInt(-yr)} a. C.` : `el año ${yr}`}${when}.`);
+    const msun = 4.83 + 5 * Math.log10(ly / 3.26156 / 10);
+    cur.push(msun < 6 ? (en ? `From there, our Sun would look like just another star, of magnitude ${fmtNum(msun, 1)}, visible to the naked eye.` : `Desde allí, nuestro Sol se vería como una estrella más, de magnitud ${fmtNum(msun, 1)}, visible a simple vista.`)
+      : (en ? `From there, our Sun would be invisible to the naked eye (magnitude ${fmtNum(msun, 1)}): you would need a telescope to find it.` : `Desde allí, nuestro Sol sería invisible a simple vista (magnitud ${fmtNum(msun, 1)}): haría falta un telescopio para encontrarlo.`));
+    const years = ly * 17700;
+    cur.push(en ? `Travelling as fast as the Voyager 1 probe (61,000 km/h), it would take about ${years >= 1e6 ? `${fmtNum(years / 1e6, 1)} million` : fmtInt(Math.round(years / 1000) * 1000)} years to get there.` : `Viajando tan rápido como la sonda Voyager 1 (61.000 km/h), tardaríamos unos ${years >= 1e6 ? `${fmtNum(years / 1e6, 1)} millones de` : fmtInt(Math.round(years / 1000) * 1000)} años en llegar.`);
+  }
+  if (Rsun >= 8 && sp?.cls !== 'D') {
+    const orb = [...ORBITS].reverse().find(o => Rsun > o[0]);
+    cur.push(orb ? (en ? `It is huge: about ${fmtInt(Rsun)} times wider than the Sun. Put in the Sun's place, it would reach beyond the orbit of ${orb[2]}.` : `Es enorme: unas ${fmtInt(Rsun)} veces más ancha que el Sol. Puesta en su lugar, llegaría más allá de la órbita de ${orb[1]}.`)
+      : (en ? `It is about ${fmtInt(Rsun)} times wider than the Sun: some ${fmtInt(Number((Rsun ** 3).toPrecision(2)))} Suns would fit inside it.` : `Es unas ${fmtInt(Rsun)} veces más ancha que el Sol: dentro cabrían unos ${fmtInt(Number((Rsun ** 3).toPrecision(2)))} soles.`));
+  } else if (Rsun > 0 && Rsun < 0.8 && sp?.cls !== 'D') cur.push(en ? `It is smaller than the Sun: about ${fmtNum(Rsun * 100, 0)}% of its size.` : `Es más pequeña que el Sol: alrededor del ${fmtNum(Rsun * 100, 0)} % de su tamaño.`);
+  if (r.vr) cur.push(en ? 'It is a variable star: its brightness changes over time, so some nights it looks brighter than others.' : 'Es una estrella variable: su brillo cambia con el tiempo, así que unas noches se ve más brillante que otras.');
+  cur.push(mag < 1.5 ? (en ? 'It is one of the brightest stars in the whole sky.' : 'Es una de las estrellas más brillantes de todo el cielo.')
+    : mag < 4 ? (en ? 'You can see it with the naked eye even from towns with some light pollution.' : 'Se ve a simple vista incluso desde pueblos y ciudades con algo de contaminación lumínica.')
+    : mag < 6 ? (en ? 'To see it with the naked eye you need a dark sky, away from city lights.' : 'Para verla a simple vista hace falta un cielo oscuro, lejos de las luces de la ciudad.')
+    : (en ? 'It sits right at the limit of the naked eye: binoculars show it easily.' : 'Está justo al límite de la vista: con unos prismáticos se ve sin problema.'));
+  const ids = [r.hip && `HIP ${r.hip}`, r.hd && `HD ${r.hd}`].filter(Boolean).join(' · ');
+  if (ids) cur.push(en ? `In star catalogues it appears as ${ids}.` : `En los catálogos de estrellas aparece como ${ids}.`);
+  const datos = [];
+  if (r.sp) datos.push([en ? 'Spectral type' : 'Tipo espectral', r.sp.split(/[ +/]/)[0]]);
+  if (T) datos.push([en ? 'Temperature' : 'Temperatura', `≈ ${fmtInt(Math.round((T - 273) / 100) * 100)} °C`]);
+  if (lum) datos.push([en ? 'Luminosity' : 'Luminosidad', `${fmtNum(lum, lum < 10 ? 2 : 0)} × ${en ? 'Sun' : 'Sol'}`]);
+  if (Rsun) datos.push([en ? 'Size (approx.)' : 'Tamaño (aprox.)', `${fmtNum(Rsun, Rsun < 10 ? 1 : 0)} × ${en ? 'Sun' : 'Sol'}`]);
+  if (ly) datos.push([en ? 'Distance' : 'Distancia', `${fmtInt(ly)} ${en ? 'light-years' : 'años luz'}`]);
+  if (r.des && r.des !== label) datos.push([en ? 'Designation' : 'Designación', r.des]);
+  return { texto: [p1, p2].filter(Boolean), curiosidades: cur, datos };
+}
+// Fotos reales de la zona de la estrella (DSS2): un primer plano y una vista más amplia
+function starPhotos(entry) {
+  const [ra, dec, mag] = DATA.stars[entry.idx];
+  const fov = Math.max(0.3, 2.4 * Math.pow(0.72, mag + 1));
+  const url = f => `https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=1000&height=640&fov=${f.toFixed(2)}&projection=TAN&coordsys=icrs&ra=${(ra * 15).toFixed(4)}&dec=${dec.toFixed(4)}&format=jpg`;
+  const cred = 'DSS2 (STScI / Caltech / Palomar) · CDS Aladin';
+  return [{ src: url(fov), es: `Foto real de ${entry.name()} tomada por el telescopio (Digitized Sky Survey). Los destellos alrededor son efecto de la óptica.`, en: `A real telescope photo of ${entry.name()} (Digitized Sky Survey). The spikes and glow come from the optics.`, credito: cred },
+    { src: url(fov * 5), es: `Su vecindario: la estrella está en el centro del círculo.`, en: 'Its neighbourhood: the star is in the centre of the circle.', credito: cred, mark: true }];
+}
+
 // ───────────── Selección por toque ─────────────
 const selMarker = screenSprite(new THREE.SpriteMaterial({ map: ringTex, color: 0x38bdf8, transparent: true, depthTest: false, sizeAttenuation: false }), 40);
 selMarker.renderOrder = 70;
@@ -1457,6 +1644,7 @@ function pick(x, y) {
   // Doble toque sobre la Luna → modo Objeto
   // (se compara con el sitio del primer toque: al abrirse la ficha el cielo se desplaza y la Luna ya no está bajo el dedo)
   if ((!best || best.kind === 'con') && S.layers.starlink) { const s = SATS.pickStarlink(x, y, camera); if (s) best = satEntry(s); } // un Starlink suelto (antes que la constelación de fondo)
+  if ((!best || best.kind === 'con') && STARDB) { const i = pickStar(x, y); if (i >= 0) best = anyStarEntry(i); } // cualquiera de las 8.878 estrellas
   lastPick = { id: best?.id || null, entry: best, t: performance.now(), x, y };
   if (best) openInfo(best); else closeInfo();
 }
@@ -1791,6 +1979,7 @@ function renderSkyList(filter = '', list = $('skyList')) {
   list.replaceChildren();
   if (q) {
     const hits = CATALOG.filter(e => e.names.some(n => fold(n).includes(q))).slice(0, 30);
+    for (const i of starSearch(filter)) { const e = anyStarEntry(i); if (!hits.includes(e)) hits.push(e); } // HD 1234, HIP 567, ζ Cet…
     hits.forEach(e => list.append(rowFor(e, `${e.sub()} · ${posText(entryAltAz(e))}`)));
     if (!hits.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = t.noResults; list.append(p); }
     const city = document.createElement('button'); city.type = 'button'; city.className = 'btn ghost';
@@ -1846,7 +2035,7 @@ $('search').addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   const q = fold(e.target.value.trim());
   if (!q) return;
-  const hit = CATALOG.find(x => x.names.some(n => fold(n) === q)) || CATALOG.find(x => x.names.some(n => fold(n).includes(q)));
+  const hit = CATALOG.find(x => x.names.some(n => fold(n) === q)) || CATALOG.find(x => x.names.some(n => fold(n).includes(q))) || (starSearch(e.target.value).length ? anyStarEntry(starSearch(e.target.value)[0]) : null);
   if (hit) { clearSearch(); openInfo(hit); pointTo(hit); }
   else { toggleModal('modalPlace'); $('cityInput').value = e.target.value.trim(); searchCity(e.target.value.trim()); }
 });
@@ -3316,7 +3505,7 @@ const OBJECT_IDS = new Set(['moon', 'mars', 'sun', 'mercury', 'venus', 'earth', 
 const OBJ_ICON = { moon: '🌕', mars: '🔴', sun: '☀️', mercury: '🌑', venus: '🟡', earth: '🌍', jupiter: '🟠', saturn: '🪐', uranus: '🔵', neptune: '🔵', pluto: '⚪' };
 const photoOnly = e => e?.kind === 'sat' && !e.ref.info.modelo; // satélites sin modelo 3D fiel: en vez de una maqueta, sus fotos a pantalla completa
 const canObject = e => !!e && (OBJECT_IDS.has(e.id) || (e.kind === 'sat' && !photoOnly(e)) || e.kind === 'iss');
-const photosFor = e => FOTOS[e.id] || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || [];
+const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), ...(e.kind === 'star' && STARDB ? starPhotos(e) : [])];
 let OBJ = null, objPrev = null;
 function getObj() {
   OBJ ||= createObjectView({
@@ -3454,6 +3643,7 @@ async function init() {
   [DATA, DESC, MYTH] = await Promise.all([fetch(`data/cielo.json?v=${APP_VERSION}`).then(r => r.json()), fetch(`data/descripciones.json?v=${APP_VERSION}`).then(r => r.json()).catch(() => ({})),
     fetch(`data/mitologia.json?v=${APP_VERSION}`).then(r => r.json()).catch(() => ({}))]);
   fetch(`data/fotos.json?v=${APP_VERSION}`).then(r => r.json()).then(j => { FOTOS = j; }).catch(() => {});
+  loadStarDb();
   buildStars();
   buildConstellations();
   addMythology(MYTH);
@@ -3474,6 +3664,7 @@ async function init() {
   aim(start);
   S.home = { az: S.viewAz, alt: S.viewAlt };
   if (fromUrl) openInfo(fromUrl);
+  else if (/^st:\d+$/.test(params.get('obj') || '')) loadStarDb().then(() => { const i = +params.get('obj').slice(3); if (DATA.stars[i]) { const e = anyStarEntry(i); aim(e); openInfo(e); } }); // enlace a una estrella sin nombre
   requestAnimationFrame(frame);
   // Bienvenida: la primera vez espera al botón «Empezar» (en iPhone ese toque concede los sensores); después se desvanece sola
   const firstVisit = !saved.welcomed;
