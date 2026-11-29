@@ -317,6 +317,10 @@
     #infoCurio li:last-child { margin-bottom: 0; }
     #infoCard.full, body.ui2 #infoCard.full { left: 0 !important; right: 0; top: 0 !important; bottom: 0 !important; transform: none !important; width: 100vw !important; max-height: none !important; height: 100%; border-radius: 0 !important; z-index: 60; padding-bottom: calc(env(safe-area-inset-bottom) + 16px); background: #050914 !important; animation: none; }
     #infoCard.full::before { display: none; }
+    /* A pantalla completa, los botones ⤡ y ✕ quedan fijos bajo la barra de estado del móvil (la «isla» del iPhone) y siempre visibles al desplazar */
+    #infoCard.full { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    #infoCard.full .heroBtn { position: fixed; top: calc(env(safe-area-inset-top) + 10px); z-index: 70; width: 40px; height: 40px; font-size: 18px; background: rgba(0,0,0,.6); }
+    #infoCard.full #infoExpand { right: calc(env(safe-area-inset-right) + 60px); } #infoCard.full #heroClose { right: calc(env(safe-area-inset-right) + 12px); }
     #infoCard.full #infoHero { height: 52vh; border-radius: 0; margin-top: calc(-14px - env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
     #infoCard.full .heroCap { font-size: 13px; bottom: 24px; }
     #infoCard.full #infoText p { font-size: 14px; }
@@ -378,7 +382,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.4.0" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.4.1" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -610,7 +614,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.4.0</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.4.1</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -712,9 +716,9 @@
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.4.0"></script>
-  <script src="vendor/satellite.min.js?v=2.4.0"></script>
-  <script src="vendor/geomag.min.js?v=2.4.0"></script>
-  <script type="module" src="app.js?v=2.4.0"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.4.1"></script>
+  <script src="vendor/satellite.min.js?v=2.4.1"></script>
+  <script src="vendor/geomag.min.js?v=2.4.1"></script>
+  <script type="module" src="app.js?v=2.4.1"></script>
 </body>
 </html>
