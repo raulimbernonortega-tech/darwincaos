@@ -8,7 +8,7 @@ self.onmessage = ({ data }) => {
   if (data.type === 'init') {
     const l = data.tle.split(/\r?\n/);
     recs = [];
-    for (let i = 0; i + 2 < l.length; i += 3) if (l[i + 1]?.startsWith('1 ')) { try { recs.push(S.twoline2satrec(l[i + 1], l[i + 2])); } catch { } }
+    for (let i = 0; i + 2 < l.length; i += 3) if (l[i + 1]?.startsWith('1 ')) { try { const r = S.twoline2satrec(l[i + 1], l[i + 2]); r.epochMs = (r.jdsatepoch + (r.jdsatepochF || 0) - 2440587.5) * 864e5; recs.push(r); } catch { } }
     self.postMessage({ type: 'ready', n: recs.length });
     return;
   }
@@ -18,7 +18,9 @@ self.onmessage = ({ data }) => {
     data.times.forEach((t, k) => {
       const date = new Date(t), gmst = S.gstime(date);
       for (let i = 0; i < n; i++) {
-        const pv = S.propagate(recs[i], date), o = i * 6 + k * 3;
+        const o = i * 6 + k * 3;
+        if (Math.abs(t - recs[i].epochMs) > 30 * 864e5) { out[o + 1] = -99; continue; } // órbita demasiado lejos de su fecha: no se dibuja
+        const pv = S.propagate(recs[i], date);
         if (!pv.position) { out[o + 1] = -99; continue; }
         const look = S.ecfToLookAngles(obs, S.eciToEcf(pv.position, gmst)), r = pv.position;
         const d = r.x * su[0] + r.y * su[1] + r.z * su[2], perp = Math.hypot(r.x - d * su[0], r.y - d * su[1], r.z - d * su[2]);
