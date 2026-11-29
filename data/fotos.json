@@ -1,8 +1,473 @@
 {
  "_ayuda": "Fotos de cabecera de las fichas (img/fotos). f: archivo; es/en: pie de foto; credito: autoría y licencia.",
  "saturn": [
-  { "f": "saturn-1.webp", "es": "Saturno visto por la sonda Cassini en 2004, con la sombra del planeta sobre los anillos.", "en": "Saturn seen by the Cassini probe in 2004, its shadow falling across the rings.", "credito": "NASA / JPL / Space Science Institute" },
-  { "f": "saturn-2.webp", "es": "«El día que la Tierra sonrió» (2013): Saturno a contraluz del Sol. La Tierra es un punto azul abajo a la derecha de los anillos.", "en": "'The Day the Earth Smiled' (2013): Saturn backlit by the Sun. Earth is a blue dot below and right of the rings.", "credito": "NASA / JPL-Caltech / Space Science Institute" },
-  { "f": "saturn-3.webp", "es": "Retrato desde arriba tomado por Cassini en 2016, un año antes de lanzarse contra el planeta.", "en": "A view from above taken by Cassini in 2016, a year before it plunged into the planet.", "credito": "NASA / JPL-Caltech / Space Science Institute" }
+  {
+   "f": "saturn-1.webp",
+   "es": "Saturno visto por la sonda Cassini en 2004, con la sombra del planeta sobre los anillos.",
+   "en": "Saturn seen by the Cassini probe in 2004, its shadow falling across the rings.",
+   "credito": "NASA / JPL / Space Science Institute"
+  },
+  {
+   "f": "saturn-2.webp",
+   "es": "«El día que la Tierra sonrió» (2013): Saturno a contraluz del Sol. La Tierra es un punto azul abajo a la derecha de los anillos.",
+   "en": "'The Day the Earth Smiled' (2013): Saturn backlit by the Sun. Earth is a blue dot below and right of the rings.",
+   "credito": "NASA / JPL-Caltech / Space Science Institute"
+  },
+  {
+   "f": "saturn-3.webp",
+   "es": "Retrato desde arriba tomado por Cassini en 2016, un año antes de lanzarse contra el planeta.",
+   "en": "A view from above taken by Cassini in 2016, a year before it plunged into the planet.",
+   "credito": "NASA / JPL-Caltech / Space Science Institute"
+  }
+ ],
+ "sun": [
+  {
+   "f": "sun-1.webp",
+   "es": "Una erupción en una mancha gigante, vista por el Observatorio de Dinámica Solar (SDO) en ultravioleta.",
+   "en": "A flare from a giant sunspot, seen in ultraviolet by the Solar Dynamics Observatory (SDO).",
+   "credito": "NASA / SDO"
+  },
+  {
+   "f": "sun-2.webp",
+   "es": "El SDO capta una fulguración mientras la Luna pasa por delante del Sol.",
+   "en": "SDO catches a solar flare while the Moon passes in front of the Sun.",
+   "credito": "NASA / SDO"
+  },
+  {
+   "f": "sun-3.webp",
+   "es": "Un eclipse de Sol visto desde la nave Orión durante la misión Artemis II (2026): la Luna tapa el Sol y asoma la corona.",
+   "en": "A solar eclipse seen from the Orion spacecraft on Artemis II (2026): the Moon hides the Sun and the corona peeks out.",
+   "credito": "NASA / Artemis II"
+  }
+ ],
+ "moon": [
+  {
+   "f": "moon-1.webp",
+   "es": "La Luna llena, compuesta con imágenes de la sonda Lunar Reconnaissance Orbiter.",
+   "en": "The full Moon, built from Lunar Reconnaissance Orbiter images.",
+   "credito": "NASA / GSFC / Arizona State University"
+  },
+  {
+   "f": "moon-2.webp",
+   "es": "Terreno volcánico lunar fotografiado por la tripulación de Artemis II en su vuelta a la Luna (2026).",
+   "en": "Volcanic lunar terrain photographed by the Artemis II crew as they flew around the Moon (2026).",
+   "credito": "NASA / Artemis II"
+  },
+  {
+   "f": "moon-3.webp",
+   "es": "Buzz Aldrin en el Mar de la Tranquilidad, 20 de julio de 1969. En su visera se refleja Neil Armstrong, que hizo la foto.",
+   "en": "Buzz Aldrin in the Sea of Tranquility, 20 July 1969. Neil Armstrong, who took the photo, is reflected in his visor.",
+   "credito": "NASA / Apollo 11"
+  }
+ ],
+ "mercury": [
+  {
+   "f": "mercury-1.webp",
+   "es": "Mercurio en colores casi reales, fotografiado por la sonda MESSENGER.",
+   "en": "Mercury in near-true colour, photographed by the MESSENGER probe.",
+   "credito": "NASA / JHUAPL / Carnegie Institution"
+  },
+  {
+   "f": "mercury-2.webp",
+   "es": "Los colores realzados revelan rocas de distinta composición y edad en su superficie.",
+   "en": "Enhanced colours reveal rocks of different composition and age across its surface.",
+   "credito": "NASA / JHUAPL / Carnegie Institution"
+  }
+ ],
+ "venus": [
+  {
+   "f": "venus-1.webp",
+   "es": "Venus y sus nubes de ácido sulfúrico, fotografiado por la sonda Mariner 10 (imagen reprocesada).",
+   "en": "Venus and its sulphuric-acid clouds, photographed by Mariner 10 (reprocessed).",
+   "credito": "NASA / JPL-Caltech"
+  },
+  {
+   "f": "venus-2.webp",
+   "es": "La superficie bajo las nubes, cartografiada por el radar de la sonda Magellan (colores simulados).",
+   "en": "The surface beneath the clouds, mapped by the Magellan probe's radar (simulated colours).",
+   "credito": "NASA / JPL"
+  }
+ ],
+ "mars": [
+  {
+   "f": "mars-1.webp",
+   "es": "Marte con el gran cañón Valles Marineris cruzando el planeta.",
+   "en": "Mars with the great Valles Marineris canyon slicing across the planet.",
+   "credito": "NASA / JPL-Caltech / USGS"
+  },
+  {
+   "f": "mars-2.webp",
+   "es": "Una puesta de sol en Marte, fotografiada por el rover Curiosity: allí los atardeceres son azules.",
+   "en": "A sunset on Mars, photographed by the Curiosity rover: sunsets there are blue.",
+   "credito": "NASA / JPL-Caltech / MSSS / Texas A&M"
+  },
+  {
+   "f": "mars-3.webp",
+   "es": "Autorretrato del rover Curiosity en el cráter Gale.",
+   "en": "The Curiosity rover's selfie in Gale Crater.",
+   "credito": "NASA / JPL-Caltech / MSSS"
+  }
+ ],
+ "jupiter": [
+  {
+   "f": "jupiter-1.webp",
+   "es": "Júpiter visto por la sonda Juno, con la Gran Mancha Roja.",
+   "en": "Jupiter seen by the Juno probe, with the Great Red Spot.",
+   "credito": "NASA / JPL-Caltech / SwRI / MSSS · Kevin M. Gill"
+  },
+  {
+   "f": "jupiter-2.webp",
+   "es": "Júpiter fotografiado por el telescopio espacial Hubble en 2020. A la izquierda, su luna Europa.",
+   "en": "Jupiter photographed by the Hubble Space Telescope in 2020. On the left, its moon Europa.",
+   "credito": "NASA, ESA, A. Simon (GSFC), M. H. Wong (UC Berkeley) · CC BY 4.0"
+  },
+  {
+   "f": "jupiter-3.webp",
+   "es": "La Gran Mancha Roja de cerca: una tormenta más grande que la Tierra que dura siglos.",
+   "en": "The Great Red Spot up close: a storm larger than Earth that has lasted for centuries.",
+   "credito": "NASA / JPL-Caltech / SwRI / MSSS · Gerald Eichstädt, Seán Doran"
+  }
+ ],
+ "uranus": [
+  {
+   "f": "uranus-1.webp",
+   "es": "Urano y sus anillos en infrarrojo, por el telescopio espacial James Webb (2023).",
+   "en": "Uranus and its rings in infrared, by the James Webb Space Telescope (2023).",
+   "credito": "NASA, ESA, CSA, STScI · CC BY 4.0"
+  },
+  {
+   "f": "uranus-2.webp",
+   "es": "Urano tal como lo vio la sonda Voyager 2 en 1986, la única que lo ha visitado.",
+   "en": "Uranus as seen by Voyager 2 in 1986, the only probe to have visited it.",
+   "credito": "NASA / JPL-Caltech"
+  },
+  {
+   "f": "uranus-3.webp",
+   "es": "La última imagen de Urano de la Voyager 2 al alejarse: un fino creciente.",
+   "en": "Voyager 2's last image of Uranus as it left: a thin crescent.",
+   "credito": "NASA / JPL"
+  }
+ ],
+ "neptune": [
+  {
+   "f": "neptune-1.webp",
+   "es": "Neptuno y sus finos anillos, por el telescopio espacial James Webb (2022).",
+   "en": "Neptune and its faint rings, by the James Webb Space Telescope (2022).",
+   "credito": "NASA, ESA, CSA, STScI · CC BY 4.0"
+  },
+  {
+   "f": "neptune-2.webp",
+   "es": "Neptuno por la Voyager 2 (1989), con la Gran Mancha Oscura.",
+   "en": "Neptune by Voyager 2 (1989), with the Great Dark Spot.",
+   "credito": "NASA / JPL"
+  },
+  {
+   "f": "neptune-3.webp",
+   "es": "Los crecientes de Neptuno y su luna Tritón, despedida de la Voyager 2.",
+   "en": "The crescents of Neptune and its moon Triton, Voyager 2's farewell.",
+   "credito": "NASA / JPL"
+  }
+ ],
+ "pluto": [
+  {
+   "f": "pluto-1.webp",
+   "es": "Plutón visto por la sonda New Horizons en 2015, con su «corazón» de hielo de nitrógeno.",
+   "en": "Pluto seen by New Horizons in 2015, with its heart of nitrogen ice.",
+   "credito": "NASA / JHUAPL / SwRI"
+  },
+  {
+   "f": "pluto-2.webp",
+   "es": "La atmósfera de Plutón brilla azul a contraluz del Sol, en la despedida de New Horizons.",
+   "en": "Pluto's atmosphere glows blue backlit by the Sun, in New Horizons' farewell view.",
+   "credito": "NASA / JHUAPL / SwRI"
+  }
+ ],
+ "earth": [
+  {
+   "f": "earth-1.webp",
+   "es": "«La canica azul»: la Tierra fotografiada por la tripulación del Apolo 17 en 1972.",
+   "en": "'The Blue Marble': Earth photographed by the Apollo 17 crew in 1972.",
+   "credito": "NASA / Apollo 17"
+  },
+  {
+   "f": "earth-2.webp",
+   "es": "«Salida de la Tierra» sobre la Luna, tomada por William Anders en la Nochebuena de 1968 (Apolo 8).",
+   "en": "'Earthrise' over the Moon, taken by William Anders on Christmas Eve 1968 (Apollo 8).",
+   "credito": "NASA / Apollo 8"
+  },
+  {
+   "f": "earth-3.webp",
+   "es": "La Tierra de noche: las luces de las ciudades vistas por el satélite Suomi NPP.",
+   "en": "Earth at night: city lights seen by the Suomi NPP satellite.",
+   "credito": "NASA Earth Observatory / NOAA"
+  },
+  {
+   "f": "earth-4.webp",
+   "es": "«Un punto azul pálido»: la Tierra desde 6.000 millones de km, fotografiada por la Voyager 1 en 1990.",
+   "en": "'Pale Blue Dot': Earth from 6 billion km, photographed by Voyager 1 in 1990.",
+   "credito": "NASA / JPL-Caltech"
+  }
+ ],
+ "iss": [
+  {
+   "f": "iss-1.webp",
+   "es": "La Estación Espacial Internacional fotografiada desde una nave Soyuz al alejarse (2018).",
+   "en": "The International Space Station photographed from a departing Soyuz (2018).",
+   "credito": "NASA / Roscosmos"
+  },
+  {
+   "f": "iss-2.webp",
+   "es": "La ISS en 2000, durante su construcción, sobre la Tierra.",
+   "en": "The ISS in 2000, under construction, above Earth.",
+   "credito": "NASA"
+  }
+ ],
+ "m31": [
+  {
+   "f": "m31-1.webp",
+   "es": "La galaxia de Andrómeda en ultravioleta e infrarrojo (GALEX y WISE).",
+   "en": "The Andromeda Galaxy in ultraviolet and infrared (GALEX and WISE).",
+   "credito": "NASA / JPL-Caltech"
+  },
+  {
+   "f": "m31-2.webp",
+   "es": "Un tercio del disco de Andrómeda fotografiado por el Hubble: más de 100 millones de estrellas.",
+   "en": "A third of Andromeda's disc photographed by Hubble: over 100 million stars.",
+   "credito": "NASA, ESA, J. Dalcanton, B.F. Williams, L.C. Johnson (U. Washington), PHAT · CC BY 4.0"
+  }
+ ],
+ "m42": [
+  {
+   "f": "m42-1.webp",
+   "es": "La Nebulosa de Orión por el Hubble, una de las imágenes más detalladas jamás tomadas de una región de formación estelar.",
+   "en": "The Orion Nebula by Hubble, one of the most detailed images ever taken of a star-forming region.",
+   "credito": "NASA, ESA, M. Robberto (STScI/ESA), Hubble Orion Treasury Team · CC BY 4.0"
+  }
+ ],
+ "m45": [
+  {
+   "f": "m45-1.webp",
+   "es": "Las Pléyades en infrarrojo (telescopio Spitzer): el polvo que atraviesan brilla en rojo.",
+   "en": "The Pleiades in infrared (Spitzer telescope): the dust they are passing through glows red.",
+   "credito": "NASA / JPL-Caltech"
+  },
+  {
+   "f": "m45-2.webp",
+   "es": "Las Pléyades vistas desde Marte por el rover Spirit, junto a las lunas Fobos y Deimos.",
+   "en": "The Pleiades seen from Mars by the Spirit rover, next to the moons Phobos and Deimos.",
+   "credito": "NASA / JPL / Cornell"
+  }
+ ],
+ "m13": [
+  {
+   "f": "m13-1.webp",
+   "es": "El cúmulo de Hércules (M13) por el Hubble: unas 300.000 estrellas apiñadas.",
+   "en": "The Hercules Cluster (M13) by Hubble: about 300,000 packed stars.",
+   "credito": "NASA, ESA, Hubble Heritage Team (STScI/AURA) · CC BY 4.0"
+  },
+  {
+   "f": "m13-2.webp",
+   "es": "El corazón de M13: estrellas tan juntas que en su cielo habría cientos más brillantes que Sirio.",
+   "en": "The heart of M13: stars so close that its sky would hold hundreds brighter than Sirius.",
+   "credito": "ESA/Hubble & NASA · CC BY 4.0"
+  }
+ ],
+ "omegacen": [
+  {
+   "f": "omegacen-1.webp",
+   "es": "El centro de Omega Centauri por el Hubble: millones de estrellas de colores y edades distintas.",
+   "en": "The core of Omega Centauri by Hubble: millions of stars of different colours and ages.",
+   "credito": "NASA, ESA, Hubble SM4 ERO Team · CC BY 4.0"
+  }
+ ],
+ "lmc": [
+  {
+   "f": "lmc-1.webp",
+   "es": "Las Nubes de Magallanes sobre la Tierra, fotografiadas desde la Estación Espacial Internacional.",
+   "en": "The Magellanic Clouds above Earth, photographed from the International Space Station.",
+   "credito": "NASA"
+  },
+  {
+   "f": "lmc-2.webp",
+   "es": "«Arrecife cósmico»: nebulosas de la Gran Nube de Magallanes por el Hubble.",
+   "en": "'Cosmic Reef': nebulae in the Large Magellanic Cloud by Hubble.",
+   "credito": "NASA, ESA, STScI · CC BY 4.0"
+  },
+  {
+   "f": "lmc-3.webp",
+   "es": "La Nebulosa de la Tarántula, la mayor fábrica de estrellas cercana, en la Gran Nube.",
+   "en": "The Tarantula Nebula, the largest nearby star factory, in the Large Cloud.",
+   "credito": "NASA / CXC / STScI / JPL-Caltech"
+  }
+ ],
+ "sgra": [
+  {
+   "f": "sgra-1.webp",
+   "es": "La primera imagen de Sagitario A*, el agujero negro del centro de la Vía Láctea (2022). El anillo es gas brillante; el centro oscuro, la «sombra» del agujero.",
+   "en": "The first image of Sagittarius A*, the black hole at the centre of the Milky Way (2022). The ring is glowing gas; the dark centre is the black hole's shadow.",
+   "credito": "EHT Collaboration · CC BY 4.0"
+  }
+ ],
+ "cygx1": [
+  {
+   "f": "cygx1-1.webp",
+   "es": "La supergigante azul cede gas al agujero negro, que forma un disco incandescente y lanza chorros.",
+   "en": "The blue supergiant feeds gas to the black hole, which forms a glowing disc and launches jets.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "3c273": [
+  {
+   "f": "3c273-1.webp",
+   "es": "El cuásar 3C 273 por el Hubble, con su chorro de materia de 200.000 años luz.",
+   "en": "Quasar 3C 273 by Hubble, with its 200,000-light-year jet.",
+   "credito": "ESA/Hubble & NASA · CC BY 4.0"
+  }
+ ],
+ "sat:hubble": [
+  {
+   "f": "sat-hubble-1.webp",
+   "es": "El Hubble suelto de nuevo sobre la Tierra tras la última misión de reparación (2009).",
+   "en": "Hubble released over Earth after the final servicing mission (2009).",
+   "credito": "NASA · ESA/Hubble"
+  },
+  {
+   "f": "sat-hubble-2.webp",
+   "es": "El Hubble con sus paneles solares nuevos durante la reparación de 2002.",
+   "en": "Hubble with its new solar arrays during the 2002 servicing.",
+   "credito": "NASA · ESA/Hubble"
+  }
+ ],
+ "sat:sentinel6": [
+  {
+   "f": "sat-sentinel6-1.webp",
+   "es": "Sentinel-6 Michael Freilich en órbita (ilustración oficial).",
+   "en": "Sentinel-6 Michael Freilich in orbit (official illustration).",
+   "credito": "NASA / JPL-Caltech"
+  }
+ ],
+ "sat:starlink": [
+  {
+   "f": "sat-starlink-1.webp",
+   "es": "60 satélites Starlink apilados como cartas en el cohete antes de separarse (2019). Foto real tomada en órbita.",
+   "en": "60 Starlink satellites stacked like cards on the rocket before separating (2019). A real photo taken in orbit.",
+   "credito": "SpaceX · CC0"
+  },
+  {
+   "f": "sat-starlink-2.webp",
+   "es": "Recreación de un Starlink en su órbita final: un panel plano con una sola ala solar.",
+   "en": "Recreation of a Starlink in its final orbit: a flat body with a single solar wing.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:tiangong": [
+  {
+   "f": "sat-tiangong-1.webp",
+   "es": "La estación china Tiangong en órbita, con su forma de T.",
+   "en": "China's Tiangong station in orbit, with its T shape.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:bluewalker3": [
+  {
+   "f": "sat-bluewalker3-1.webp",
+   "es": "La enorme antena plana de BlueWalker 3, de 64 m².",
+   "en": "BlueWalker 3's huge 64 m² flat antenna.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:bluebird": [
+  {
+   "f": "sat-bluebird-1.webp",
+   "es": "Un BlueBird con su antena desplegada de 223 m².",
+   "en": "A BlueBird with its 223 m² antenna unfolded.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:meteosat12": [
+  {
+   "f": "sat-meteosat12-1.webp",
+   "es": "Meteosat-12 vigilando Europa y África desde 36.000 km.",
+   "en": "Meteosat-12 watching Europe and Africa from 36,000 km.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:gps3": [
+  {
+   "f": "sat-gps3-1.webp",
+   "es": "Un satélite GPS III a 20.200 km de altura.",
+   "en": "A GPS III satellite 20,200 km up.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:galileo": [
+  {
+   "f": "sat-galileo-1.webp",
+   "es": "Un satélite Galileo a 23.222 km sobre la Tierra.",
+   "en": "A Galileo satellite 23,222 km above Earth.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:landsat9": [
+  {
+   "f": "sat-landsat9-1.webp",
+   "es": "Landsat 9 sobre campos de cultivo.",
+   "en": "Landsat 9 over farmland.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:aqua": [
+  {
+   "f": "sat-aqua-1.webp",
+   "es": "Aqua sobre un huracán en el océano.",
+   "en": "Aqua above a hurricane over the ocean.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:suomi": [
+  {
+   "f": "sat-suomi-1.webp",
+   "es": "Suomi NPP sobre la Europa nocturna.",
+   "en": "Suomi NPP above Europe at night.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:tdrs13": [
+  {
+   "f": "sat-tdrs13-1.webp",
+   "es": "TDRS-13 con sus dos grandes antenas en órbita geoestacionaria.",
+   "en": "TDRS-13 with its two big antennas in geostationary orbit.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:goes19": [
+  {
+   "f": "sat-goes19-1.webp",
+   "es": "GOES-19 vigilando América desde la órbita geoestacionaria.",
+   "en": "GOES-19 watching the Americas from geostationary orbit.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "sat:chandra": [
+  {
+   "f": "sat-chandra-1.webp",
+   "es": "El observatorio Chandra en su órbita alargada, lejos de la Tierra.",
+   "en": "The Chandra observatory on its elongated orbit, far from Earth.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
  ]
 }

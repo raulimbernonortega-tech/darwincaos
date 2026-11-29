@@ -2,15 +2,15 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.1.2';
-import { createSatellites } from './satelites.js?v=2.1.2';
+import { createObjectView } from './objeto.js?v=2.1.3';
+import { createSatellites } from './satelites.js?v=2.1.3';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.1.2';
+const APP_VERSION = '2.1.3';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -1250,7 +1250,7 @@ function infoStats(entry) {
     else if (s.path?.now) stats.push([en ? 'Sets' : 'Se pone', fmtTime(s.path.end)]);
     const nv = SATS.nextVisiblePass(s, date, 36);
     if (s.info.orbita !== 'geo') stats.push([en ? 'Next naked-eye pass' : 'Próximo paso visible', nv ? `${fmtTime(nv.start)} · ${fmtNum(nv.maxAlt)}° ${azName(nv.maxAz)}` : (en ? 'None in 36 h' : 'Ninguno en 36 h')]);
-    stats.push([en ? '3D model' : 'Modelo 3D', s.info.modelo ? `NASA${s.info.modeloNota ? ` (${s.info.modeloNota})` : ''}` : (en ? 'Approximate shape' : 'Forma aproximada')]);
+    if (s.info.modelo) stats.push([en ? '3D model' : 'Modelo 3D', `NASA${s.info.modeloNota ? ` (${s.info.modeloNota})` : ''}`]);
     fact = s.info[en ? 'en_txt' : 'es_txt'];
   } else if (entry.kind === 'dso') {
     const o = entry.ref;
@@ -1279,10 +1279,10 @@ function openInfo(entry) {
   renderInfoVideos(entry);
   $('infoVideo').href = videoUrl(entry);
   paintSeenBtn(entry);
-  $('infoObject').hidden = !canObject(entry);
+  $('infoObject').hidden = !canObject(entry) && !(photoOnly(entry) && photosFor(entry).length);
   $('infoCal').hidden = !(entry.kind === 'iss' || (entry.kind === 'sat' && entry.ref.info.orbita !== 'geo'));
   $('infoCal').textContent = S.lang === 'en' ? '📅 Remind me' : '📅 Avisarme';
-  $('infoObject').textContent = OBJ_ICON[entry.id] ? `${OBJ_ICON[entry.id]} ${S.lang === 'en' ? 'Object' : 'Objeto'}` : (S.lang === 'en' ? '🛰️ View in 3D' : '🛰️ Ver en 3D');
+  $('infoObject').textContent = photoOnly(entry) ? (S.lang === 'en' ? '🖼️ View photos' : '🖼️ Ver fotos') : OBJ_ICON[entry.id] ? `${OBJ_ICON[entry.id]} ${S.lang === 'en' ? 'Object' : 'Objeto'}` : (S.lang === 'en' ? '🛰️ View in 3D' : '🛰️ Ver en 3D');
   $('infoCard').classList.add('open');
   hideNewVideo();
   $('infoCard').scrollTop = 0; // siempre desde arriba (nombre visible)
@@ -1332,7 +1332,7 @@ function addMythology(MYTH) {
 }
 // Cabecera de fotos (carrusel deslizable con pie y crédito) y modo pantalla completa
 function renderHero(entry) {
-  const list = FOTOS[entry.id] || [], card = $('infoCard');
+  const list = photosFor(entry), card = $('infoCard');
   card.classList.remove('full');
   $('infoExpand').textContent = '⤢';
   card.classList.toggle('hero', list.length > 0);
@@ -1367,7 +1367,7 @@ function renderInfoText(entry) {
   const paras = d?.texto?.length ? d.texto : (entry.shortFact ? [entry.shortFact] : []);
   const box = $('infoText');
   box.replaceChildren(...paras.map((t, i) => { const p = document.createElement('p'); p.textContent = t; if (i > 0) p.hidden = true; return p; }));
-  const cur = d?.curiosidades || [], curBox = $('infoCurio');
+  const cur = d?.curiosidades || (entry.kind === 'sat' ? entry.ref.info[`cur_${S.lang}`] : null) || [], curBox = $('infoCurio');
   const h = document.createElement('h4'); h.textContent = S.lang === 'en' ? '✨ Did you know?' : '✨ Curiosidades';
   const ul = document.createElement('ul'); ul.append(...cur.map(t => Object.assign(document.createElement('li'), { textContent: t })));
   curBox.replaceChildren(h, ul); curBox.hidden = true;
@@ -3314,7 +3314,9 @@ function paintInstall() {
 // ───────────── Modo Objeto (prototipo: la Luna) ─────────────
 const OBJECT_IDS = new Set(['moon', 'mars', 'sun', 'mercury', 'venus', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto']);
 const OBJ_ICON = { moon: '🌕', mars: '🔴', sun: '☀️', mercury: '🌑', venus: '🟡', earth: '🌍', jupiter: '🟠', saturn: '🪐', uranus: '🔵', neptune: '🔵', pluto: '⚪' };
-const canObject = e => !!e && (OBJECT_IDS.has(e.id) || e.kind === 'sat' || e.kind === 'iss');
+const photoOnly = e => e?.kind === 'sat' && !e.ref.info.modelo; // satélites sin modelo 3D fiel: en vez de una maqueta, sus fotos a pantalla completa
+const canObject = e => !!e && (OBJECT_IDS.has(e.id) || (e.kind === 'sat' && !photoOnly(e)) || e.kind === 'iss');
+const photosFor = e => FOTOS[e.id] || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || [];
 let OBJ = null, objPrev = null;
 function getObj() {
   OBJ ||= createObjectView({
@@ -3372,7 +3374,7 @@ function enterObject(entry) {
   };
   requestAnimationFrame(step);
 }
-$('infoObject').onclick = () => S.selected && enterObject(S.selected);
+$('infoObject').onclick = () => S.selected && (photoOnly(S.selected) ? setFull(true) : enterObject(S.selected));
 $('infoSeen').onclick = () => S.selected && markSeen(S.selected);
 $('meTabBirth').onclick = () => { S.meTab = 'birth'; renderMe(); };
 $('meTabPass').onclick = () => { S.meTab = 'pass'; renderMe(); };
