@@ -302,9 +302,12 @@
     .heroDots i.on { background: #fff; width: 16px; border-radius: 3px; }
     .heroBtn { position: absolute; top: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font-size: 16px; line-height: 1; }
     #infoExpand { right: 52px; } #heroClose { right: 10px; }
-    .heroMark { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; overflow: hidden; }
-    .heroMark img { width: 100%; height: 100%; object-fit: cover; }
-    .heroMark::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 2px solid rgba(56,189,248,.9); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+    .heroTile { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; overflow: hidden; background: #02040a; }
+    .heroTile .sq { position: absolute; left: 0; top: 50%; width: 100%; height: auto; aspect-ratio: 1; transform: translateY(-50%); animation: kenburns2 18s ease-in-out infinite alternate; }
+    @keyframes kenburns2 { from { transform: translateY(-50%) scale(1); } to { transform: translateY(-50%) scale(1.08); } }
+    .heroTile.loading::before { content: ''; position: absolute; left: 50%; top: 45%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid rgba(148,163,184,.25); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .heroTile .mk { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 2px solid rgba(56,189,248,.9); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
     #infoCard.hero .modal-head .close { display: none; }
     #infoCurio { background: linear-gradient(135deg, rgba(56,189,248,.10), rgba(168,85,247,.10)); border: 1px solid rgba(148,163,184,.16); border-radius: 14px; padding: 10px 12px; }
     #infoCurio[hidden] { display: none; }
@@ -375,7 +378,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.3.0" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.3.1" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -607,7 +610,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.3.0</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.3.1</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -709,9 +712,9 @@
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.3.0"></script>
-  <script src="vendor/satellite.min.js?v=2.3.0"></script>
-  <script src="vendor/geomag.min.js?v=2.3.0"></script>
-  <script type="module" src="app.js?v=2.3.0"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.3.1"></script>
+  <script src="vendor/satellite.min.js?v=2.3.1"></script>
+  <script src="vendor/geomag.min.js?v=2.3.1"></script>
+  <script type="module" src="app.js?v=2.3.1"></script>
 </body>
 </html>

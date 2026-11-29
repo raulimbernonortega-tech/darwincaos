@@ -2,15 +2,15 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.3.0';
-import { createSatellites } from './satelites.js?v=2.3.0';
+import { createObjectView } from './objeto.js?v=2.3.1';
+import { createSatellites } from './satelites.js?v=2.3.1';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.3.1';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -1341,25 +1341,42 @@ function renderHero(entry) {
   card.classList.toggle('hero', list.length > 0);
   $('infoHero').hidden = !list.length;
   if (!list.length) return;
-  const strip = $('heroTrack');
+  const strip = $('heroTrack'), token = ++heroToken;
+  const drop = el => { if (token !== heroToken) return; el.remove(); if (!strip.children.length) { $('infoHero').hidden = true; card.classList.remove('hero'); } else paint(); };
   strip.replaceChildren(...list.map((f, i) => {
-    const img = Object.assign(document.createElement('img'), { src: f.src || `img/fotos/${f.f}`, alt: f[S.lang] || '', loading: i ? 'lazy' : 'eager', decoding: 'async' });
-    img.onerror = () => { img.remove(); if (!strip.children.length) { $('infoHero').hidden = true; card.classList.remove('hero'); } }; // sin conexión con el archivo de fotos
-    if (!f.mark) return img;
-    const box = document.createElement('div'); box.className = 'heroMark'; box.append(img); return box;
+    if (f.tile) { // teselas del cielo pintadas en un lienzo, centradas en la estrella; si falla la principal, la diapositiva desaparece
+      const box = document.createElement('div'); box.className = 'heroTile loading'; box.dataset.i = i;
+      const cv = document.createElement('canvas'); cv.className = 'sq'; cv.width = cv.height = 900; box.append(cv);
+      if (f.mark) box.append(Object.assign(document.createElement('i'), { className: 'mk' }));
+      const ctx = cv.getContext('2d'), k = 900 / f.tile.L;
+      ctx.fillStyle = '#02040a'; ctx.fillRect(0, 0, 900, 900);
+      for (const tl of f.tile.tiles) {
+        const im = new Image();
+        im.onload = () => { ctx.drawImage(im, tl.x * k, tl.y * k, 512 * k, 512 * k); if (tl.main) box.classList.remove('loading'); };
+        if (tl.main) im.onerror = () => drop(box);
+        im.src = tl.url;
+      }
+      return box;
+    }
+    const img = Object.assign(document.createElement('img'), { src: `img/fotos/${f.f}`, alt: f[S.lang] || '', loading: i ? 'lazy' : 'eager', decoding: 'async' });
+    img.dataset.i = i;
+    img.onerror = () => drop(img); // sin conexión
+    return img;
   }));
   strip.scrollLeft = 0;
-  $('heroDots').replaceChildren(...list.map(() => document.createElement('i')));
-  $('heroDots').hidden = list.length < 2;
+  // Pie de foto y puntos según las diapositivas que quedan (alguna puede no cargar)
   const paint = () => {
-    const k = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
-    const f = list[Math.min(k, list.length - 1)];
+    const n = strip.children.length, k = Math.min(n - 1, Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth)));
+    if ($('heroDots').children.length !== n) $('heroDots').replaceChildren(...Array.from({ length: n }, () => document.createElement('i')));
+    $('heroDots').hidden = n < 2;
+    const f = list[+(strip.children[k]?.dataset.i || 0)];
     $('heroCap').textContent = f[S.lang] || f.es || '';
     $('heroCredit').textContent = f.ia ? (S.lang === 'en' ? "🎨 Artist's impression (AI) · DarwinCaos" : '🎨 Recreación artística (IA) · DarwinCaos') : f.credito ? `📷 ${f.credito}` : '';
     [...$('heroDots').children].forEach((d, i) => d.classList.toggle('on', i === k));
   };
   strip.onscroll = paint; paint();
 }
+let heroToken = 0;
 function setFull(on) {
   const card = $('infoCard');
   card.classList.toggle('full', on);
@@ -1612,14 +1629,57 @@ function starTexts(entry) {
   if (r.des && r.des !== label) datos.push([en ? 'Designation' : 'Designación', r.des]);
   return { texto: [p1, p2].filter(Boolean), curiosidades: cur, datos };
 }
-// Fotos reales de la zona de la estrella (DSS2): un primer plano y una vista más amplia
+// HEALPix (esquema NESTED): posición del cielo → tesela HiPS y píxel dentro de ella
+function spread(v) { let r = 0; for (let b = 0; b < 16; b++) r += ((v >> b) & 1) * 2 ** (2 * b); return r; }
+function ang2xyf(nside, raDeg, decDeg) {
+  const z = Math.sin(decDeg * Math.PI / 180), za = Math.abs(z);
+  let tt = ((raDeg % 360) + 360) % 360 / 90;
+  let face, ix, iy;
+  if (za <= 2 / 3) {
+    const t1 = nside * (0.5 + tt), t2 = nside * z * 0.75;
+    const jp = Math.floor(t1 - t2), jm = Math.floor(t1 + t2);
+    const ifp = Math.floor(jp / nside), ifm = Math.floor(jm / nside);
+    face = ifp === ifm ? (ifp | 4) : ifp < ifm ? ifp : ifm + 8;
+    ix = jm & (nside - 1); iy = nside - (jp & (nside - 1)) - 1;
+  } else {
+    const ntt = Math.min(3, Math.floor(tt)), tp = tt - ntt, tmp = nside * Math.sqrt(3 * (1 - za));
+    const jp = Math.min(nside - 1, Math.floor(tp * tmp)), jm = Math.min(nside - 1, Math.floor((1 - tp) * tmp));
+    if (z >= 0) { face = ntt; ix = nside - jm - 1; iy = nside - jp - 1; } else { face = ntt + 8; ix = jp; iy = jm; }
+  }
+  return { face, ix, iy };
+}
+// Tesela de orden «order» (512 px) que contiene el punto, y su posición (0..1) dentro de la tesela
+function hipsTile(order, raDeg, decDeg) {
+  const nside = 2 ** (order + 9), { face, ix, iy } = ang2xyf(nside, raDeg, decDeg);
+  const tx = Math.floor(ix / 512), ty = Math.floor(iy / 512), ntile = 2 ** order;
+  const npix = face * ntile * ntile + spread(tx) + 2 * spread(ty);
+  return { npix, px: ix % 512, py: iy % 512, face, tx, ty, ntile };
+}
+// Fotos reales de la zona de la estrella: teselas del Digitized Sky Survey en color (HiPS del CDS), recortadas
+// y centradas en la estrella en el propio móvil. Son archivos fijos, más fiables que un servicio de recortes.
+const TILE_DEG = o => 58.63 / 2 ** o; // lado aproximado de una tesela de orden o
+const tileUrl = (o, n) => `https://alasky.cds.unistra.fr/DSS/DSSColor/Norder${o}/Dir${Math.floor(n / 10000) * 10000}/Npix${n}.jpg`;
+// Recorte centrado en la estrella: se elige el orden con más detalle que abarque el campo con 1-4 teselas,
+// y se calculan las teselas vecinas (de la misma cara HEALPix) que hacen falta para rellenarlo.
+function starCrop(raDeg, dec, fov) {
+  let o = 7;
+  while (o > 3 && fov / TILE_DEG(o) > 1.1) o--;
+  const t = hipsTile(o, raDeg, dec), L = Math.min(fov / TILE_DEG(o), 1.1) * 512;
+  const gc = t.ty * 512 + t.py + 0.5, gr = t.tx * 512 + t.px + 0.5; // en la imagen, columnas = iy y filas = ix
+  const c0 = gc - L / 2, r0 = gr - L / 2, tiles = [];
+  for (let TY = Math.floor(c0 / 512); TY <= Math.floor((c0 + L) / 512); TY++)
+    for (let TX = Math.floor(r0 / 512); TX <= Math.floor((r0 + L) / 512); TX++) {
+      if (TX < 0 || TY < 0 || TX >= t.ntile || TY >= t.ntile) continue; // fuera de esta cara: queda en negro
+      tiles.push({ url: tileUrl(o, t.face * t.ntile * t.ntile + spread(TX) + 2 * spread(TY)), x: TY * 512 - c0, y: TX * 512 - r0, main: TX === t.tx && TY === t.ty });
+    }
+  return { L, tiles };
+}
 function starPhotos(entry) {
   const [ra, dec, mag] = DATA.stars[entry.idx];
   const fov = Math.max(0.3, 2.4 * Math.pow(0.72, mag + 1));
-  const url = f => `https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=1000&height=640&fov=${f.toFixed(2)}&projection=TAN&coordsys=icrs&ra=${(ra * 15).toFixed(4)}&dec=${dec.toFixed(4)}&format=jpg`;
-  const cred = 'DSS2 (STScI / Caltech / Palomar) · CDS Aladin';
-  return [{ src: url(fov), es: `Foto real de ${entry.name()} tomada por el telescopio (Digitized Sky Survey). Los destellos alrededor son efecto de la óptica.`, en: `A real telescope photo of ${entry.name()} (Digitized Sky Survey). The spikes and glow come from the optics.`, credito: cred },
-    { src: url(fov * 5), es: `Su vecindario: la estrella está en el centro del círculo.`, en: 'Its neighbourhood: the star is in the centre of the circle.', credito: cred, mark: true }];
+  const cred = 'DSS2 (STScI / Caltech / Palomar) · CDS';
+  return [{ tile: starCrop(ra * 15, dec, fov), es: `Foto real de ${entry.name()} tomada con telescopio (Digitized Sky Survey). Los destellos alrededor son efecto de la óptica.`, en: `A real telescope photo of ${entry.name()} (Digitized Sky Survey). The spikes and glow come from the optics.`, credito: cred },
+    { tile: starCrop(ra * 15, dec, Math.min(fov * 5, 5)), es: 'Su vecindario: la estrella está en el centro del círculo.', en: 'Its neighbourhood: the star is in the centre of the circle.', credito: cred, mark: true }];
 }
 
 // ───────────── Selección por toque ─────────────
