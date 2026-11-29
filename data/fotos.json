@@ -469,5 +469,176 @@
    "credito": "Recreación artística (IA) · DarwinCaos",
    "ia": true
   }
+ ],
+ "s:Sirius": [
+  {
+   "f": "st-sirius.webp",
+   "es": "Sirio y su diminuta compañera, la enana blanca Sirio B.",
+   "en": "Sirius and its tiny companion, the white dwarf Sirius B.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Betelgeuse": [
+  {
+   "f": "st-betelgeuse.webp",
+   "es": "Betelgeuse, una supergigante roja que expulsa nubes de gas y polvo.",
+   "en": "Betelgeuse, a red supergiant shedding clouds of gas and dust.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Antares": [
+  {
+   "f": "st-antares.webp",
+   "es": "Antares, la supergigante roja, con su pequeña compañera azul.",
+   "en": "Antares, the red supergiant, with its small blue companion.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Rigel": [
+  {
+   "f": "st-rigel.webp",
+   "es": "Rigel, una supergigante azul que ilumina el polvo cercano.",
+   "en": "Rigel, a blue supergiant lighting up nearby dust.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Vega": [
+  {
+   "f": "st-vega.webp",
+   "es": "Vega y el disco de polvo que la rodea.",
+   "en": "Vega and the dust disc around it.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Polaris": [
+  {
+   "f": "st-polaris.webp",
+   "es": "La Estrella Polar, con el cielo girando a su alrededor.",
+   "en": "Polaris, with the sky turning around it.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Rigil Kentaurus": [
+  {
+   "f": "st-alphacen.webp",
+   "es": "Las dos estrellas principales de Alfa Centauri vistas desde un planeta imaginario.",
+   "en": "The two main stars of Alpha Centauri seen from an imaginary planet.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Toliman": [
+  {
+   "f": "st-alphacen.webp",
+   "es": "Las dos estrellas principales de Alfa Centauri vistas desde un planeta imaginario.",
+   "en": "The two main stars of Alpha Centauri seen from an imaginary planet.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Arcturus": [
+  {
+   "f": "st-arcturus.webp",
+   "es": "Arturo, una gigante naranja, junto al Sol a escala.",
+   "en": "Arcturus, an orange giant, beside the Sun to scale.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Algol": [
+  {
+   "f": "st-algol.webp",
+   "es": "Algol en pleno eclipse: la compañera pasa por delante de la estrella principal.",
+   "en": "Algol mid-eclipse: the companion passes in front of the main star.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Capella": [
+  {
+   "f": "st-capella.webp",
+   "es": "Las dos gigantes amarillas que forman Capella.",
+   "en": "The two yellow giants that make up Capella.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Aldebaran": [
+  {
+   "f": "st-aldebaran.webp",
+   "es": "Aldebarán, la gigante naranja del ojo del Toro.",
+   "en": "Aldebaran, the orange giant in the Bull's eye.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Spica": [
+  {
+   "f": "st-spica.webp",
+   "es": "Las dos estrellas de Espiga, deformadas por su gravedad mutua.",
+   "en": "Spica's two stars, distorted by each other's gravity.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Deneb": [
+  {
+   "f": "st-deneb.webp",
+   "es": "Deneb, una supergigante blanca en plena Vía Láctea.",
+   "en": "Deneb, a white supergiant in the heart of the Milky Way.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Procyon": [
+  {
+   "f": "st-procyon.webp",
+   "es": "Proción y su compañera enana blanca.",
+   "en": "Procyon and its white dwarf companion.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Canopus": [
+  {
+   "f": "st-canopus.webp",
+   "es": "Canopus, la estrella que usan las sondas espaciales para orientarse.",
+   "en": "Canopus, the star spacecraft use to orient themselves.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Mizar": [
+  {
+   "f": "st-mizar.webp",
+   "es": "Mizar y Alcor, estrellas dobles dentro de estrellas dobles.",
+   "en": "Mizar and Alcor, doubles within doubles.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Albireo": [
+  {
+   "f": "st-albireo.webp",
+   "es": "El contraste de colores de Albireo: una estrella dorada y otra azul.",
+   "en": "Albireo's colour contrast: a golden star and a blue one.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
+ ],
+ "s:Fomalhaut": [
+  {
+   "f": "st-fomalhaut.webp",
+   "es": "Fomalhaut y su gran anillo de polvo helado.",
+   "en": "Fomalhaut and its great ring of icy dust.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
  ]
 }
