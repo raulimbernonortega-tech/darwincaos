@@ -1,7 +1,7 @@
 // «Ayudante» de la app instalable (service worker): guarda la app en el móvil para que abra al
 // instante y funcione sin cobertura. Lo que cambia (noticias, vídeos, órbitas) se pide primero a
 // internet y, si no hay conexión, se usa lo último guardado.
-const VERSION = '2.3.1';
+const VERSION = '2.4.0';
 const CACHE = `planetario-${VERSION}`;
 // Lo imprescindible para arrancar sin conexión
 const CORE = [
@@ -17,6 +17,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('planetario-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+const TILES = 'cielo-teselas';
+async function trimTiles(c) { const keys = await c.keys(); for (let i = 0; i < keys.length - 150; i++) await c.delete(keys[i]); }
 const DYNAMIC = /data\/(eventos|satelites)\.json|starlink\.tle|sol-hoy\.jpg|api\.open-meteo\.com\/v1\/forecast/; // (la búsqueda de ciudades va directa)
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -27,6 +29,15 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate' || DYNAMIC.test(url.href)) {
     e.respondWith(fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
+    return;
+  }
+  // Teselas del cielo (fotos de estrellas): se guardan en el móvil la primera vez y después salen al instante y sin conexión.
+  // Van en un almacén aparte que no se borra al actualizar la app; se limita a las últimas 150.
+  if (url.hostname === 'alasky.cds.unistra.fr' && url.pathname.startsWith('/DSS/')) {
+    e.respondWith(caches.open(TILES).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok || res.type === 'opaque') { c.put(req, res.clone()).then(() => trimTiles(c)); }
+      return res;
+    }))));
     return;
   }
   // Resto de archivos de la app (código, texturas, modelos 3D, ilustraciones): lo guardado y, si no está, se descarga y se guarda
