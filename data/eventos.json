@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T13:31:50.817Z",
+ "actualizado": "2026-11-30T19:17:07.627Z",
  "videos": [
   {
    "id": "3aN8sGeDNMw",
@@ -560,6 +560,19 @@
    "relevante": false
   },
   {
+   "nombre": "Falcon 9 Block 5 | OneWeb 21",
+   "fecha": "2026-12-06T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20241020164114.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Long March 12 | SatNet LEO Group TBD?",
    "fecha": "2026-12-10T07:00:00Z",
    "estado": "TBC",
@@ -621,45 +634,6 @@
    "mision": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
    "tipo": "Government/Top Secret",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241024165957.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | OneWeb 21",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20241020164114.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer D",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer E",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -781,19 +755,6 @@
    "relevante": false
   },
   {
-   "nombre": "Spectrum | 1 x Pelican satellite",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Isar Aerospace",
-   "cohete": "Spectrum",
-   "lugar": "Andøya Spaceport",
-   "mision": "Payload consists of a single Pelican high-resolution imaging satellite for Planet Labs Germany.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/spectrum_on_the_image_thumbnail_20250321072643.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Spectrum | AT-Astra and Others (Spectrum Flight 3)",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
@@ -801,19 +762,6 @@
    "cohete": "Spectrum",
    "lugar": "Andøya Spaceport",
    "mision": "Third test flight of the Isar Spectrum launch vehicle. This launch will carry various satellites including R-Space’s AT-Astra/IOD-01, which will perform in-orbit demonstrations for ENPULSION, SUNBOOSTER GmbH, and Synopsis Planet.",
-   "tipo": "Technology",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/spectrum_on_the_image_thumbnail_20250321072643.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Spectrum | ΣYNDEO-3",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Isar Aerospace",
-   "cohete": "Spectrum",
-   "lugar": "Andøya Spaceport",
-   "mision": "ΣYNDEO-3 is a satellite built by Redwire Corporation for the European Union/European Space Agency (ESA)’s In-Orbit Demonstration and In-Orbit Validation Programme (IOD/IOV), which will carry 10 different technological demonstration payload from institutions of Spain, France, Germany, Italy, Luxembourg and the European Commission. The satellite is built on Redwire's Hammerhead spacecraft platform.",
    "tipo": "Technology",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/spectrum_on_the_image_thumbnail_20250321072643.jpeg",
    "enlace": null,
@@ -859,45 +807,6 @@
    "relevante": false
   },
   {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer A",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Tracking Layer.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer B",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Tracking Layer.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer A",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | USSF-31",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
@@ -907,32 +816,6 @@
    "mision": "Classified US Space Force carrying two payloads directly to geostationary orbit.",
    "tipo": "Government/Top Secret",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | VICTUS SURGO",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "A new Tactically Responsive Space (TacRS) mission by the United States Space Force Space Systems Command to deliver responsive space delivery. The mission consists of an Impulse Space Mira orbital transfer vehicle that will operate in Geosynchronous Transfer Orbit (GTO), which would be transferred from Low Earth Orbit (LEO) on an Impulse Space Helios kick stage. A Helios rideshare payload will also be delivered to GEO.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon Heavy | USSF-75",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon Heavy",
-   "lugar": "Kennedy Space Center, FL, USA",
-   "mision": "Classified payload for the United States Space Force",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193632.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -1026,9 +909,138 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_12a__image_thumbnail_20251224005750.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Mir | Demo Flight",
+   "fecha": "2026-12-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Agency for Defense Development",
+   "cohete": "Mir",
+   "lugar": "Sea Launch",
+   "mision": "Note: Launch vehicle name is provisional.\r\n\r\nFirst orbital full version launch of the South Korean military small satellite launch vehicle, after 2 sub-orbital tests of individual stages on 30 March and 30 December 2022, and 1 orbital test flight without the 2nd stage on 4 December 2023. Details TBD.",
+   "tipo": "Test Flight",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192440.png",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Nebula-1 | Demo Flight",
+   "fecha": "2026-12-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Deep Blue Aerospace",
+   "cohete": "Nebula-1",
+   "lugar": "Haiyang Oriental Spaceport",
+   "mision": "First test launch of Deep Blue Aerospace’s Nebula-1 rocket.\r\n\r\nThe test flight profile is reported to be sub-orbital.",
+   "tipo": "Test Flight",
+   "imagen": null,
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "SSLV | AayulSAT-1A & others",
+   "fecha": "2026-12-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Indian Space Research Organization",
+   "cohete": "SSLV",
+   "lugar": "Satish Dhawan Space Centre, India",
+   "mision": "Ride-share launch of multiple satellites, including the in-orbit refueling demonstration satellite AayulSAT-1A from OrbitAID Aerospace. Other payload's identities TBD.",
+   "tipo": "Technology",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193926.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Vikram-I | NILA III & SCOPE",
+   "fecha": "2026-12-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Skyroot Aerospace",
+   "cohete": "Vikram-I",
+   "lugar": "Satish Dhawan Space Centre, India",
+   "mision": "Second launch of Skyroot Aerospace's Vikram-I launch vehicle. \r\n\r\n2 payloads will be launched on board:\r\n- HEX20 (India)'s NILA III satellite (4U cubesat), which will test OhmSpace (Italy)'s high-temperature resistojet/3D-printed electric propulsion system for high-thrust orbital manoeuvres\r\n- Skyroot's own SCOPE satellite (4U cubesat)\r\n\r\nExolaunch of Germany will provide the cubesat deployer.",
+   "tipo": "Technology",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/vikram-i_on_lau_image_thumbnail_20260717052523.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Zéphyr | Maiden Flight",
+   "fecha": "2026-12-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Latitude",
+   "cohete": "Zéphyr",
+   "lugar": "Etlaq Spaceport",
+   "mision": "Maiden flight of the Zéphyr small launch vehicle.",
+   "tipo": "Test Flight",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/z25c325a9phyr_image_thumbnail_20251116181217.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Falcon Heavy | Griffin Mission One",
+   "fecha": "2027-01-06T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon Heavy",
+   "lugar": "Kennedy Space Center, FL, USA",
+   "mision": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
+   "tipo": "Lunar Exploration",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193632.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "H3-30 | IGS Optical Diversification 1",
+   "fecha": "2027-01-10T23:00:00Z",
+   "estado": "Go",
+   "proveedor": "Mitsubishi Heavy Industries",
+   "cohete": "H3-30",
+   "lugar": "Tanegashima Space Center, Japan",
+   "mision": "The IGS Optical Diversification 1 is a Japanese optical reconnaissance satellite. The satellite is operated by the Cabinet Satellite Information Center. The satellite serves both Japan's national defense and civil natural disaster monitoring.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/h3-30_f6_liftof_image_thumbnail_20261120032630.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Atlas V N22 | Starliner-1",
+   "fecha": "2027-01-14T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "United Launch Alliance",
+   "cohete": "Atlas V N22",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "Starliner-1 is the first operational flight of a Starliner spacecraft to the International Space Station as part of NASA's Commercial Crew Program. Due to problems with the Starliner spacecraft's RCS attitude control system during the Crew Flight Test mission in 2024, this mission has been re-scoped to not carry a crew by NASA. It will instead deliver necessary cargo to the orbital laboratory and allow in-flight validation of the system upgrades implemented following the Crew Flight Test mission.",
+   "tipo": "Human Exploration",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193538.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "KAIROS | JSDF SDA Demonstration satellite",
+   "fecha": "2027-01-22T06:00:00Z",
+   "estado": "Go",
+   "proveedor": "Space One",
+   "cohete": "Kii-based Advanced & Instant ROcket System",
+   "lugar": "Spaceport Kii, Japan",
+   "mision": "Demonstration satellite for Space Domain Awareness (SDA) observations of objects in low and high Earth orbits for the Japanese Ministry of Defense.",
+   "tipo": "Space Situational Awareness",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193657.jpeg",
+   "enlace": null,
+   "relevante": false
   }
  ],
  "noticias": [
+  {
+   "titulo": "Hubble Studies Galaxy Similar to Milky Way",
+   "resumen": "A brilliant galaxy with a distinct galactic bar called NGC 4394 takes center stage in this NASA/ESA Hubble Space Telescope image released Nov. 24, 2026. With its graceful spiral arms and central bar of stars, NGC 4394 closely resembles what astronomers think our home galaxy, the ",
+   "url": "https://www.nasa.gov/image-article/hubble-studies-galaxy-similar-to-milky-way/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/11/55671962568-3431d239e2-o.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-11-30T16:16:57Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 6,
+   "mini": "data/miniaturas/9d8e1c51f1b342.jpg"
+  },
   {
    "titulo": "Pakistan’s First Astronaut Returns to Earth on Shenzhou-23",
    "resumen": "Pakistan’s first astronaut returned to Earth today after 5 days on China’s Tiangong space station. Muhammad Zeeshan Ali launched on Tuesday (EST) on Shenzhou-24 with two Chinese taikonauts and came […]",
@@ -1090,6 +1102,18 @@
    "mini": "data/miniaturas/c64ddf7d569dda.jpg"
   },
   {
+   "titulo": "Webb Reveals New Details in Supernova Remnant",
+   "resumen": "NASA’s James Webb Space Telescope reveals the hot dust that makes up Cassiopeia A (Cas A) in this high-resolution, mid-infrared image released on Nov. 23, 2026. Remnants like these are the clouds of gas and dust that remain following the explosion of a massive star and will event",
+   "url": "https://www.nasa.gov/image-article/webb-reveals-new-details-in-supernova-remnant/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/11/cas-a-webb-miri.png",
+   "fuente": "NASA",
+   "fecha": "2026-11-24T16:51:27Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 9,
+   "mini": "data/miniaturas/007c3b53047867.jpg"
+  },
+  {
    "titulo": "Tiangong Space Station to welcome first international visitor",
    "resumen": "China is preparing to launch the Shenzhou-24 crewed spacecraft to the Tiangong (“heavenly palace”) space…\r\nThe post Tiangong Space Station to welcome first international visitor appeared first on NASASpaceFlight.com.",
    "url": "https://www.nasaspaceflight.com/2026/11/shenzhou-24/",
@@ -1100,30 +1124,6 @@
    "idioma": "en",
    "puntos": 10,
    "mini": "data/miniaturas/22ec70cd45bb11.jpg"
-  },
-  {
-   "titulo": "NASA Seeks Partners to Design First Nuclear Reactor for the Moon",
-   "resumen": "NASA is seeking industry partners to develop and test the first nuclear reactor designed to provide electricity on the Moon, a major step toward establishing a sustained human presence on the lunar surface.  Lunar Reactor-1 (LR-1) will be a small fission power system that will ge",
-   "url": "https://www.nasa.gov/directorates/rtmd/nasa-seeks-partners-to-design-first-nuclear-reactor-for-the-moon/",
-   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/11/srd-fsp-isru02b.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-11-23T17:23:50Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 7,
-   "mini": "data/miniaturas/9d219078a92ba6.jpg"
-  },
-  {
-   "titulo": "NASA’s Webb Shows How Supernova Dust Chronicles Star Evolution",
-   "resumen": "NASA’s James Webb Space Telescope has painted a vibrant tapestry of the legendary supernova remnant Cassiopeia A (Cas A). Remnants like these are the clouds of gas and dust that remain following the explosion of a massive star and will eventually seed a new generation of stars an",
-   "url": "https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/",
-   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2026/11/STScI-01M6PRXJ9A7S81CH1C9SJP1MB0.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-11-23T15:00:00Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 10,
-   "mini": "data/miniaturas/49fa93e4cbf5ac.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1178,7 +1178,7 @@
    },
    {
     "titulo": "Calendario de Ciencia de la NASA 2027",
-    "resumen": "Muy pronto estará aquí el nuevo Calendario de Ciencia de la NASA. Multimedia ArtemisII Asteroides Ciencias terrestres Luna Marte Sistema solar Universo Webb",
+    "resumen": "La edad de oro de LA CIENCIA Multimedia ArtemisII Asteroides Ciencias terrestres Luna Marte Sistema solar Universo Webb",
     "url": "https://ciencia.nasa.gov/multimedia/calendario-de-ciencia-de-la-nasa-2027/",
     "imagen": null,
     "fuente": "NASA Ciencia",
@@ -1190,6 +1190,18 @@
    }
   ],
   "en": [
+   {
+    "titulo": "Hubble Studies Galaxy Similar to Milky Way",
+    "resumen": "A brilliant galaxy with a distinct galactic bar called NGC 4394 takes center stage in this NASA/ESA Hubble Space Telescope image released Nov. 24, 2026. With its graceful spiral arms and central bar of stars, NGC 4394 closely resembles what astronomers think our home galaxy, the ",
+    "url": "https://www.nasa.gov/image-article/hubble-studies-galaxy-similar-to-milky-way/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/11/55671962568-3431d239e2-o.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-11-30T16:16:57Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/9d8e1c51f1b342.jpg"
+   },
    {
     "titulo": "Pakistan’s First Astronaut Returns to Earth on Shenzhou-23",
     "resumen": "Pakistan’s first astronaut returned to Earth today after 5 days on China’s Tiangong space station. Muhammad Zeeshan Ali launched on Tuesday (EST) on Shenzhou-24 with two Chinese taikonauts and came […]",
@@ -1239,6 +1251,18 @@
     "mini": "data/miniaturas/c64ddf7d569dda.jpg"
    },
    {
+    "titulo": "Webb Reveals New Details in Supernova Remnant",
+    "resumen": "NASA’s James Webb Space Telescope reveals the hot dust that makes up Cassiopeia A (Cas A) in this high-resolution, mid-infrared image released on Nov. 23, 2026. Remnants like these are the clouds of gas and dust that remain following the explosion of a massive star and will event",
+    "url": "https://www.nasa.gov/image-article/webb-reveals-new-details-in-supernova-remnant/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/11/cas-a-webb-miri.png",
+    "fuente": "NASA",
+    "fecha": "2026-11-24T16:51:27Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 9,
+    "mini": "data/miniaturas/007c3b53047867.jpg"
+   },
+   {
     "titulo": "Tiangong Space Station to welcome first international visitor",
     "resumen": "China is preparing to launch the Shenzhou-24 crewed spacecraft to the Tiangong (“heavenly palace”) space…\r\nThe post Tiangong Space Station to welcome first international visitor appeared first on NASASpaceFlight.com.",
     "url": "https://www.nasaspaceflight.com/2026/11/shenzhou-24/",
@@ -1261,30 +1285,6 @@
     "idioma": "en",
     "puntos": 5,
     "mini": "data/miniaturas/61a5c07252b2f5.jpg"
-   },
-   {
-    "titulo": "NASA Seeks Partners to Design First Nuclear Reactor for the Moon",
-    "resumen": "NASA is seeking industry partners to develop and test the first nuclear reactor designed to provide electricity on the Moon, a major step toward establishing a sustained human presence on the lunar surface.  Lunar Reactor-1 (LR-1) will be a small fission power system that will ge",
-    "url": "https://www.nasa.gov/directorates/rtmd/nasa-seeks-partners-to-design-first-nuclear-reactor-for-the-moon/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/11/srd-fsp-isru02b.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-11-23T17:23:50Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 7,
-    "mini": "data/miniaturas/9d219078a92ba6.jpg"
-   },
-   {
-    "titulo": "NASA’s Webb Shows How Supernova Dust Chronicles Star Evolution",
-    "resumen": "NASA’s James Webb Space Telescope has painted a vibrant tapestry of the legendary supernova remnant Cassiopeia A (Cas A). Remnants like these are the clouds of gas and dust that remain following the explosion of a massive star and will eventually seed a new generation of stars an",
-    "url": "https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2026/11/STScI-01M6PRXJ9A7S81CH1C9SJP1MB0.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-11-23T15:00:00Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 10,
-    "mini": "data/miniaturas/49fa93e4cbf5ac.jpg"
    }
   ]
  },
