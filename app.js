@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.6.0';
-import { createSatellites } from './satelites.js?v=2.6.0';
-import { SkyMusic } from './musica.js?v=2.6.0';
+import { createObjectView } from './objeto.js?v=2.6.1';
+import { createSatellites } from './satelites.js?v=2.6.1';
+import { SkyMusic } from './musica.js?v=2.6.1';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.6.1';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -3102,7 +3102,7 @@ try { localStorage.removeItem('dc_ui'); } catch { }
 // al salir del modo Objeto o tras marcar algo como visto), y también desde «Acerca de». Cada opinión se envía a la
 // hoja de Google del equipo (FEEDBACK_URL) y la nota, además, a Umami. Si aún no hay hoja o no hay conexión, se guarda
 // en el móvil y se reintenta al abrir la app.
-const FEEDBACK_URL = ''; // dirección de la «aplicación web» de Google Apps Script que guarda en la hoja
+const FEEDBACK_URL = 'https://script.google.com/macros/s/AKfycby4PkQrnHXDPvCXvL5XBqamP6wlN9UdDNbhUCumE-n8l9DWjoKHH3I4Ix8PWzNCgWJM6A/exec'; // dirección de la «aplicación web» de Google Apps Script que guarda en la hoja
 const USE_KEY = 'dc_uso', RATE_KEY = 'dc_opinion';
 const USE = (() => { try { return Object.assign({ first: Date.now(), visits: 0, lastVisit: 0, objeto: 0 }, JSON.parse(localStorage.getItem(USE_KEY) || '{}')); } catch { return { first: Date.now(), visits: 0, lastVisit: 0, objeto: 0 }; } })();
 const RATE = (() => { try { return Object.assign({ sent: 0, asked: 0, queue: [], uid: null }, JSON.parse(localStorage.getItem(RATE_KEY) || '{}')); } catch { return { sent: 0, asked: 0, queue: [], uid: null }; } })();
