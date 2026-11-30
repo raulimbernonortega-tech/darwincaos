@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.6.2';
-import { createSatellites } from './satelites.js?v=2.6.2';
-import { SkyMusic } from './musica.js?v=2.6.2';
+import { createObjectView } from './objeto.js?v=2.6.3';
+import { createSatellites } from './satelites.js?v=2.6.3';
+import { SkyMusic } from './musica.js?v=2.6.3';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.6.2';
+const APP_VERSION = '2.6.3';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -3098,7 +3098,7 @@ $('tourAgain').onclick = () => { closeModals(); setTimeout(startTour, 200); };
 try { localStorage.removeItem('dc_ui'); } catch { }
 
 // ───────────── Opinión de los usuarios ─────────────
-// Tarjeta con 1-5 estrellas y comentario opcional. Sale una sola vez, en un buen momento (a partir de la 3.ª visita,
+// Tarjeta con 1-5 estrellas y comentario opcional, anónima (sin correo ni nombre). Sale una sola vez, en un buen momento (a partir de la 3.ª visita,
 // al salir del modo Objeto o tras marcar algo como visto), y también desde «Acerca de». Cada opinión se envía a la
 // hoja de Google del equipo (FEEDBACK_URL) y la nota, además, a Umami. Si aún no hay hoja o no hay conexión, se guarda
 // en el móvil y se reintenta al abrir la app.
@@ -3113,21 +3113,21 @@ if (Date.now() - USE.lastVisit > 30 * 60e3) { USE.visits++; } USE.lastVisit = Da
 let rateScore = 0;
 const RATE_TXT = {
   es: { title: '💬 ¿Qué te parece Planetarium by DarwinCaos?', lead: 'Tu opinión nos ayuda a mejorarlo. Solo te llevará un momento.', hints: ['', 'No me gusta', 'Mejorable', 'Está bien', 'Me gusta', '¡Me encanta!'],
-    ph: '¿Qué es lo que más te gusta? ¿Qué echas en falta o qué mejorarías? (opcional)', mail: 'Tu correo, para responderte (opcional)', send: 'Enviar', later: 'Ahora no',
-    legal: 'Guardamos tu valoración y tu comentario, sin datos personales salvo el correo si lo escribes, solo para mejorar la app. Se conservan como máximo 2 años.', thanks: '🙏 ¡Gracias por tu opinión!' },
+    ph: '¿Qué es lo que más te gusta? ¿Qué echas en falta o qué mejorarías? (opcional)', send: 'Enviar', later: 'Ahora no',
+    legal: 'Tu opinión es anónima: guardamos tu valoración, tu comentario y datos de uso de la app, solo para mejorarla. Se conservan como máximo 2 años.', thanks: '🙏 ¡Gracias por tu opinión!' },
   en: { title: '💬 What do you think of Planetarium by DarwinCaos?', lead: 'Your feedback helps us improve it. It only takes a moment.', hints: ['', "I don't like it", 'Could be better', "It's OK", 'I like it', 'I love it!'],
-    ph: 'What do you like most? What is missing or what would you improve? (optional)', mail: 'Your email, for a reply (optional)', send: 'Send', later: 'Not now',
-    legal: 'We store your rating and comment, with no personal data except your email if you add it, only to improve the app. Kept for up to 2 years.', thanks: '🙏 Thanks for your feedback!' } };
+    ph: 'What do you like most? What is missing or what would you improve? (optional)', send: 'Send', later: 'Not now',
+    legal: 'Your feedback is anonymous: we store your rating, your comment and app usage data, only to improve it. Kept for up to 2 years.', thanks: '🙏 Thanks for your feedback!' } };
 function paintRate() {
   const t = RATE_TXT[S.lang === 'en' ? 'en' : 'es'];
-  $('rateTitle').textContent = t.title; $('rateLead').textContent = t.lead; $('rateText').placeholder = t.ph; $('rateMail').placeholder = t.mail;
+  $('rateTitle').textContent = t.title; $('rateLead').textContent = t.lead; $('rateText').placeholder = t.ph;
   $('rateSend').textContent = t.send; $('rateLater').textContent = t.later; $('rateLegal').textContent = t.legal;
   $('rateStars').replaceChildren(...[1, 2, 3, 4, 5].map(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '★'; b.className = n <= rateScore ? 'on' : ''; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', n === rateScore); b.setAttribute('aria-label', `${n} / 5`); b.onclick = () => { rateScore = n; paintRate(); }; return b; }));
   $('rateHint').textContent = t.hints[rateScore];
   $('rateSend').disabled = !rateScore;
 }
 function openRate(origen) {
-  rateScore = 0; $('rateText').value = ''; $('rateMail').value = ''; $('rateHp').value = '';
+  rateScore = 0; $('rateText').value = ''; $('rateHp').value = '';
   paintRate();
   $('modalRate').dataset.origen = origen;
   if (!$('modalRate').classList.contains('open')) toggleModal('modalRate');
@@ -3143,7 +3143,7 @@ function maybeAskRate(motivo) {
 }
 function feedbackPayload() {
   const t = new Date();
-  return { app: 'planetario', fecha: t.toISOString(), nota: rateScore, comentario: $('rateText').value.trim().slice(0, 1000), correo: $('rateMail').value.trim().slice(0, 120),
+  return { app: 'planetario', fecha: t.toISOString(), nota: rateScore, comentario: $('rateText').value.trim().slice(0, 1000), correo: '',
     origen: $('modalRate').dataset.origen || '', version: APP_VERSION, idioma: S.lang, plataforma: isStandalone() ? 'app-instalada' : 'navegador',
     sistema: /iPhone|iPad/.test(navigator.userAgent) ? 'iOS' : /Android/.test(navigator.userAgent) ? 'Android' : /Mac/.test(navigator.userAgent) ? 'Mac' : /Windows/.test(navigator.userAgent) ? 'Windows' : 'otro',
     dias_uso: Math.floor((Date.now() - USE.first) / 864e5), visitas: USE.visits, modo_objeto: USE.objeto, vistos_pasaporte: Object.keys(ME.seen).length, usuario: RATE.uid };
