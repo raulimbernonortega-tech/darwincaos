@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.6.1';
-import { createSatellites } from './satelites.js?v=2.6.1';
-import { SkyMusic } from './musica.js?v=2.6.1';
+import { createObjectView } from './objeto.js?v=2.6.2';
+import { createSatellites } from './satelites.js?v=2.6.2';
+import { SkyMusic } from './musica.js?v=2.6.2';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.6.1';
+const APP_VERSION = '2.6.2';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -3170,6 +3170,26 @@ $('rateAgain').onclick = () => { closeModals(); setTimeout(() => openRate('acerc
 addEventListener('online', flushFeedback);
 setTimeout(flushFeedback, 5000);
 setTimeout(() => maybeAskRate('visitas'), 60e3); // en una visita normal, tras un minuto usando la app
+
+// ───────────── Teclado del móvil ─────────────
+// En iPhone, al abrirse el teclado la pantalla no se reduce: un panel anclado abajo queda detrás del teclado.
+// Mientras el teclado esté abierto, el panel abierto se coloca en la zona visible (visualViewport) y el campo
+// en el que se escribe se desplaza a la vista.
+function fitModalToKeyboard() {
+  const vv = window.visualViewport, m = document.querySelector('.modal.open');
+  document.querySelectorAll('.modal.kb').forEach(x => { if (x !== m) { x.classList.remove('kb'); x.style.top = x.style.maxHeight = ''; } });
+  if (!vv || !m) return;
+  const kb = innerHeight - vv.height - vv.offsetTop, typing = m.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if (kb > 80 && typing) {
+    m.classList.add('kb');
+    m.style.top = `${Math.round(vv.offsetTop + 8)}px`; m.style.maxHeight = `${Math.round(vv.height - 16)}px`;
+    setTimeout(() => document.activeElement?.scrollIntoView?.({ block: 'center', behavior: 'smooth' }), 60);
+  } else if (m.classList.contains('kb')) { m.classList.remove('kb'); m.style.top = m.style.maxHeight = ''; }
+}
+window.visualViewport?.addEventListener('resize', fitModalToKeyboard);
+window.visualViewport?.addEventListener('scroll', fitModalToKeyboard);
+addEventListener('focusin', () => setTimeout(fitModalToKeyboard, 350));
+addEventListener('focusout', () => setTimeout(fitModalToKeyboard, 350));
 
 // ───────────── Música del cielo ─────────────
 // Suena por defecto (se puede apagar con 🔊 bajo la brújula o en «Más»). Los navegadores solo dejan
