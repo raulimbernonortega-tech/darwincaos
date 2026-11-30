@@ -286,18 +286,45 @@ export function topicVideos(videos, manual = {}) { // el mejor vídeo de cada te
 // fija a mano el astro de un vídeo ("id": "saturn") o lo deja sin astro ("id": "").
 export const APP_URL = 'https://darwincaos.com/';
 export function slugOf(t) { return fold(t).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(w => w.length > 2 || /\d/.test(w)).slice(0, 6).join('-').slice(0, 48) || 'video'; }
+// Nombre corto (darwincaos.com/v/<nombre>): el fijado a mano, el del astro o 2-3 palabras clave del título
+const OBJ_SHORT = { sun: 'sol', moon: 'luna', mercury: 'mercurio', venus: 'venus', mars: 'marte', jupiter: 'jupiter', saturn: 'saturno', uranus: 'urano', neptune: 'neptuno', pluto: 'pluton', iss: 'iss', m31: 'andromeda', m42: 'orion', m45: 'pleyades', sgra: 'agujero-negro' };
+const SHORT_STOP = new Set('los las una uno unos unas del que por para con como este esta esto estos estas nunca nadie todo toda todos todas sus muy mas pero sin sobre entre desde hasta hay ser son fue era asi aqui ahi alli tan les nos'.split(' '));
+function shortName(v, obj, manual, used) {
+  let base = manual.cortos?.[v.id] || OBJ_SHORT[obj] || fold(v.titulo).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length > 2 && !SHORT_STOP.has(w)).slice(0, 3).join('-') || 'video';
+  let n = base, k = 2;
+  while (used.has(n)) n = `${base}-${k++}`;
+  used.add(n);
+  return n;
+}
 export function videoLinks(videos, rel, manual = {}) {
-  const best = {};
+  const best = {}, used = new Set(Object.values(manual.cortos || {}));
   for (const [obj, list] of Object.entries(rel)) for (const v of list) if (v.puntos >= 5 && (!best[v.id] || v.puntos > best[v.id].p)) best[v.id] = { obj, p: v.puntos };
   return videos.filter(v => !isShort(v)).map(v => {
     const obj = v.id in (manual.enlaces || {}) ? manual.enlaces[v.id] : best[v.id]?.obj || '';
     const q = new URLSearchParams({ utm_source: 'youtube', utm_medium: 'video', utm_campaign: slugOf(v.titulo), utm_content: 'descripcion' });
     if (obj) q.set('obj', obj);
-    return { fecha: (v.fecha || '').slice(0, 10), id: v.id, titulo: v.titulo, abre: obj || 'inicio', enlace: `${APP_URL}?${q}` };
-  });
+    if (manual.cortos?.[v.id]) used.delete(manual.cortos[v.id]);
+    const corto = shortName(v, obj, manual, used);
+    return { fecha: (v.fecha || '').slice(0, 10), id: v.id, titulo: v.titulo, abre: obj || 'inicio', enlace: `${APP_URL}?${q}`, corto: `${APP_URL}v/${corto}`, slug: corto };
+  }).sort((a, b) => b.fecha.localeCompare(a.fecha));
+}
+// Página mínima de cada enlace corto: lleva al instante al enlace completo (con sus UTM, para Umami)
+export async function writeShortPages(rows) {
+  for (const r of rows) {
+    const to = r.enlace.replace(APP_URL, '/');
+    await mkdir(`v/${r.slug}`, { recursive: true });
+    await writeFile(`v/${r.slug}/index.html`, `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planetarium by DarwinCaos</title><meta name="robots" content="noindex"><link rel="canonical" href="${APP_URL}">
+<meta http-equiv="refresh" content="0; url=${to.replace(/&/g, '&amp;')}">
+<script>location.replace(${JSON.stringify(to)} + location.hash);</script>
+<style>body{background:#030712;color:#94a3b8;font:15px system-ui;display:grid;place-items:center;height:100vh;margin:0}</style>
+</head><body><a href="${to.replace(/&/g, '&amp;')}" style="color:#38bdf8">Abriendo Planetarium by DarwinCaos…</a></body></html>
+`);
+  }
 }
 const csvCell = x => `"${String(x ?? '').replace(/"/g, '""')}"`;
-export function linksCsv(rows) { return ['fecha,titulo,abre,enlace', ...rows.map(r => [r.fecha, r.titulo, r.abre, r.enlace].map(csvCell).join(','))].join('\n') + '\n'; }
+export function linksCsv(rows) { return ['fecha,titulo,abre,enlace_corto,enlace_completo', ...rows.map(r => [r.fecha, r.titulo, r.abre, r.corto, r.enlace].map(csvCell).join(','))].join('\n') + '\n'; }
 
 const LAUNCH_TOPICS = ['starship', 'artemis', 'new-glenn', 'smile', 'bepicolombo', 'europa-clipper', 'tiangong', 'roman'];
 export function launchTopic(l, temas) { // tema de un lanzamiento si hay vídeo para él
@@ -359,7 +386,8 @@ async function main() {
     out.videosRelacionados = relatedVideos(out.videos, asignados, info);
     out.videosPorObjeto = videosByObject(out.videosRelacionados);
     out.videosTemas = topicVideos(out.videos, asignados);
-    await writeFile(LINKS, linksCsv(videoLinks(out.videos, out.videosRelacionados, asignados)));
+    const links = videoLinks(out.videos, out.videosRelacionados, asignados);
+    await writeFile(LINKS, linksCsv(links)); await writeShortPages(links);
     for (const [k, l] of Object.entries(out.videosRelacionados)) console.log(`  ${k}: ${l.map(v => `[${v.puntos}] ${v.titulo}`).join(' · ')}`);
     console.log(`  temas: ${Object.entries(out.videosTemas).map(([k, v]) => `${k} → ${v.titulo}`).join(' · ')}`);
     console.log(`Vídeos: ${nuevos.length} en el RSS, ${out.videos.length} guardados`);
