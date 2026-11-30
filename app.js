@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.6.3';
-import { createSatellites } from './satelites.js?v=2.6.3';
-import { SkyMusic } from './musica.js?v=2.6.3';
+import { createObjectView } from './objeto.js?v=2.6.4';
+import { createSatellites } from './satelites.js?v=2.6.4';
+import { SkyMusic } from './musica.js?v=2.6.4';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.6.3';
+const APP_VERSION = '2.6.4';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -3163,8 +3163,20 @@ $('rateSend').onclick = () => {
   track('valoracion', { nota: rateScore, origen: p.origen, comentario: p.comentario ? 'si' : 'no' });
   RATE.queue.push(p); RATE.sent = Date.now(); saveRate();
   flushFeedback();
-  closeModals(); toast(RATE_TXT[S.lang === 'en' ? 'en' : 'es'].thanks);
+  closeModals(); showThanks();
 };
+// Cartel de agradecimiento: se cierra con ✕ o solo a los 5 segundos
+let thanksTimer = 0;
+function showThanks() {
+  const en = S.lang === 'en', c = $('thanksCard');
+  $('thanksTitle').textContent = en ? 'Thank you for your feedback!' : '¡Gracias por tu opinión!';
+  $('thanksText').textContent = en ? 'It helps us improve Planetarium by DarwinCaos. We read every comment.' : 'Nos ayuda a mejorar Planetarium by DarwinCaos. Leemos todos los comentarios.';
+  $('thanksClose').setAttribute('aria-label', en ? 'Close' : 'Cerrar');
+  c.classList.remove('out'); c.hidden = false;
+  clearTimeout(thanksTimer); thanksTimer = setTimeout(hideThanks, 5000);
+}
+function hideThanks() { const c = $('thanksCard'); if (c.hidden) return; clearTimeout(thanksTimer); c.classList.add('out'); setTimeout(() => { c.hidden = true; c.classList.remove('out'); }, 350); }
+$('thanksClose').onclick = hideThanks;
 $('rateLater').onclick = () => { track('opinion-cerrada', { origen: $('modalRate').dataset.origen || '' }); closeModals(); };
 $('rateAgain').onclick = () => { closeModals(); setTimeout(() => openRate('acerca-de'), 150); };
 addEventListener('online', flushFeedback);
