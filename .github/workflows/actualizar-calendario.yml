@@ -7,12 +7,18 @@ on:
     - cron: '17 */6 * * *'
   workflow_dispatch:
   push:
+    branches: [main] # solo la rama principal (las ramas de trabajo no lanzan el robot)
     paths:
       - data/eventos-manuales.json
       - data/videos-asignados.json
 
 permissions:
   contents: write
+
+# Nunca dos robots a la vez: si coinciden (programado + cambio de archivo), el segundo espera a que acabe el primero
+concurrency:
+  group: actualizar-calendario
+  cancel-in-progress: false
 
 jobs:
   actualizar:
