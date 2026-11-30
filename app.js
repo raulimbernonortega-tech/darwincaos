@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.5.0';
-import { createSatellites } from './satelites.js?v=2.5.0';
-import { SkyMusic } from './musica.js?v=2.5.0';
+import { createObjectView } from './objeto.js?v=2.6.0';
+import { createSatellites } from './satelites.js?v=2.6.0';
+import { SkyMusic } from './musica.js?v=2.6.0';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -59,7 +59,7 @@ const I18N = {
     phFull: 'Luna llena', phNew: 'Luna nueva', phWax: 'Luna creciente', phWan: 'Luna menguante', dayTime: 'era de día', belowTag: '↓ Bajo el horizonte', searchTitle: '🔎 Buscar', tabNow: '🔭 Ahora',
     locHelpIOS: '📍 Tu iPhone tiene bloqueada la ubicación para las webs. Para activarla: Ajustes › Privacidad y seguridad › Localización (activada) › Sitios web de Safari › «Preguntar» o «Al usar la app». Después vuelve a pulsar «Usar mi ubicación». Mientras tanto usamos tu ubicación aproximada.',
     locHelpOther: '📍 La ubicación está bloqueada para esta web. Actívala en los ajustes del navegador (icono del candado junto a la dirección › Permisos › Ubicación) y vuelve a pulsar «Usar mi ubicación».', shotTitle: '📸 Compartir el cielo', shotShare: '📤 Compartir', shotSave: '💾 Guardar',
-    shotFormats: { square: '◻️ Cuadrado', story: '▯ Vertical', wide: '▭ Horizontal' }, shotDefault: 'El cielo de esta noche', shotText: 'Míralo en el Planetario DarwinCaos:', shotSaved: 'Imagen guardada ✔', calTitle: '📅 Calendario', tabTonight: '🌙 Esta noche', tabEvents: '📅 Eventos', cleanMode: 'Pantalla limpia (ocultar menús)', showMenus: 'Mostrar menús', readMore: 'Leer más ▾', readLess: 'Leer menos ▴',
+    shotFormats: { square: '◻️ Cuadrado', story: '▯ Vertical', wide: '▭ Horizontal' }, shotDefault: 'El cielo de esta noche', shotText: 'Míralo en Planetarium by DarwinCaos:', shotSaved: 'Imagen guardada ✔', calTitle: '📅 Calendario', tabTonight: '🌙 Esta noche', tabEvents: '📅 Eventos', cleanMode: 'Pantalla limpia (ocultar menús)', showMenus: 'Mostrar menús', readMore: 'Leer más ▾', readLess: 'Leer menos ▴',
     locating: 'Buscando tu ubicación…', approx: 'aprox.', gpsDenied: 'Permiso de ubicación denegado.', usedApprox: 'Usamos tu ubicación aproximada.',
     searchCityHint: 'Escribe tu ciudad en el buscador.', turnTo: 'Gira hacia',
     L: { planets: 'Sol, Luna y planetas', iss: 'Estación Espacial (ISS)', sats: 'Satélites destacados', starlink: 'Starlink (más de 10.000)', lines: 'Líneas de constelaciones', art: 'Ilustraciones mitológicas',
@@ -99,7 +99,7 @@ const I18N = {
     phFull: 'Full Moon', phNew: 'New Moon', phWax: 'Waxing Moon', phWan: 'Waning Moon', dayTime: 'it was daytime', belowTag: '↓ Below the horizon', searchTitle: '🔎 Search', tabNow: '🔭 Now',
     locHelpIOS: '📍 Your iPhone blocks location for websites. To enable it: Settings › Privacy & Security › Location Services (on) › Safari Websites › “Ask” or “While Using the App”. Then tap “Use my location” again. Meanwhile we use your approximate location.',
     locHelpOther: '📍 Location is blocked for this site. Enable it in your browser settings (padlock icon next to the address › Permissions › Location) and tap “Use my location” again.', shotTitle: '📸 Share the sky', shotShare: '📤 Share', shotSave: '💾 Save',
-    shotFormats: { square: '◻️ Square', story: '▯ Vertical', wide: '▭ Landscape' }, shotDefault: 'Tonight’s sky', shotText: 'See it in the DarwinCaos Planetarium:', shotSaved: 'Image saved ✔', calTitle: '📅 Calendar', tabTonight: '🌙 Tonight', tabEvents: '📅 Events', cleanMode: 'Clean screen (hide menus)', showMenus: 'Show menus', readMore: 'Read more ▾', readLess: 'Read less ▴',
+    shotFormats: { square: '◻️ Square', story: '▯ Vertical', wide: '▭ Landscape' }, shotDefault: 'Tonight’s sky', shotText: 'See it in Planetarium by DarwinCaos:', shotSaved: 'Image saved ✔', calTitle: '📅 Calendar', tabTonight: '🌙 Tonight', tabEvents: '📅 Events', cleanMode: 'Clean screen (hide menus)', showMenus: 'Show menus', readMore: 'Read more ▾', readLess: 'Read less ▴',
     locating: 'Finding your location…', approx: 'approx.', gpsDenied: 'Location permission denied.', usedApprox: 'Using your approximate location.',
     searchCityHint: 'Type your city in the search box.', turnTo: 'Turn to',
     L: { planets: 'Sun, Moon & planets', iss: 'Space Station (ISS)', sats: 'Featured satellites', starlink: 'Starlink (10,000+)', lines: 'Constellation lines', art: 'Mythological artwork',
@@ -1203,17 +1203,16 @@ const $ = id => document.getElementById(id);
 const relatedOf = entry => FEED?.videosRelacionados?.[entry.id] || [];
 function videoUrl(entry) {
   if (VIDEOS[entry.id]) return VIDEOS[entry.id];
-  const q = entry.names[0].replace(/\s*\(.*\)/, '');
-  return relatedOf(entry).length ? `${CHANNEL_URL}/search?query=${encodeURIComponent(q)}` : CHANNEL_URL; // sin vídeos sobre el tema → el canal
+  return relatedOf(entry)[0]?.url || `${CHANNEL_URL}/videos`; // el vídeo largo más relacionado o, si no hay, los vídeos largos del canal (sin shorts)
 }
-// Mini lista «▶ DarwinCaos sobre Júpiter» en la ficha: largos y shorts relacionados
+// Mini lista «▶ DarwinCaos sobre Júpiter» en la ficha: vídeos largos relacionados
 function renderInfoVideos(entry) {
   const box = $('infoVideos'), list = relatedOf(entry).slice(0, 4);
   box.replaceChildren();
   if (!list.length) return;
   box.append(section(`▶ DarwinCaos · ${entry.name()}`));
   list.forEach(v => {
-    const row = evRow({ img: v.miniatura, what: v.titulo, when: v.corto ? 'SHORT' : '', href: v.url });
+    const row = evRow({ img: v.miniatura, what: v.titulo, when: '', href: v.url });
     box.append(row);
   });
 }
@@ -1480,7 +1479,7 @@ function shareUrl(entry) {
   return u.toString();
 }
 async function share(entry) {
-  const url = shareUrl(entry), title = entry ? `${entry.name()} · Planetario DarwinCaos` : 'Planetario DarwinCaos';
+  const url = shareUrl(entry), title = entry ? `${entry.name()} · Planetarium by DarwinCaos` : 'Planetarium by DarwinCaos';
   try {
     if (navigator.share) { await navigator.share({ title, url }); return; }
     await navigator.clipboard.writeText(url); toast(T().linkCopied);
@@ -1957,7 +1956,7 @@ $('btnCamera').onclick = () => setCamera(!S.camera);
 // ───────────── Interfaz ─────────────
 let toastTimer;
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.style.opacity = 1; clearTimeout(toastTimer); toastTimer = setTimeout(() => (el.style.opacity = 0), 2600); }
-const MODALS = { modalMe: 'dockMe', modalShot: 'dockShot', modalCal: 'dockCal', modalPlace: 'placeBtn', modalTime: 'timeBtn', modalSky: null, modalLayers: 'dockLayers', modalAbout: 'dockAbout' };
+const MODALS = { modalRate: null, modalMe: 'dockMe', modalShot: 'dockShot', modalCal: 'dockCal', modalPlace: 'placeBtn', modalTime: 'timeBtn', modalSky: null, modalLayers: 'dockLayers', modalAbout: 'dockAbout' };
 function closeModals() { Object.entries(MODALS).forEach(([m, b]) => { $(m).classList.remove('open'); if (b) $(b).classList.remove('active'); }); }
 function toggleModal(id) {
   const open = $(id).classList.contains('open');
@@ -2247,8 +2246,16 @@ $('dateInput').addEventListener('change', e => { const t = Date.parse(e.target.v
 // Lo astronómico se calcula aquí mismo (siempre exacto para tu ubicación); vídeos, lanzamientos y noticias
 // llegan en data/eventos.json, que un robot de GitHub Actions actualiza cada 6 horas.
 let FEED = null;
+// Solo se promocionan los vídeos largos del canal: los shorts se quitan de todas las listas y enlaces
+const isShortVideo = v => !!v && (v.corto || /\/shorts\//.test(v.url || ''));
+function onlyLongVideos(f) {
+  f.videos = (f.videos || []).filter(v => !isShortVideo(v));
+  for (const k of Object.keys(f.videosRelacionados || {})) { f.videosRelacionados[k] = f.videosRelacionados[k].filter(v => !isShortVideo(v)); if (!f.videosRelacionados[k].length) delete f.videosRelacionados[k]; }
+  for (const key of ['videosPorObjeto', 'videosTemas']) for (const [k, v] of Object.entries(f[key] || {})) if (isShortVideo(v)) delete f[key][k];
+}
 async function loadFeed() {
   try { FEED = await (await fetch(`data/eventos.json?t=${Math.floor(Date.now() / 600e3)}`)).json(); } catch { FEED = null; }
+  if (FEED) onlyLongVideos(FEED);
 }
 const CAL_TXT = {
   es: {
@@ -2416,7 +2423,7 @@ function addToCalendar({ title, start, end, desc = '', alarm = 15, link }) {
   const esc = t => String(t).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
   const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DarwinCaos//Planetarium//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
     `UID:${+start}-${Math.random().toString(36).slice(2)}@planetario-darwincaos`, `DTSTAMP:${ics(new Date())}`, `DTSTART:${ics(start)}`, `DTEND:${ics(end || new Date(+start + 30 * 60e3))}`,
-    `SUMMARY:${esc(title)}`, `DESCRIPTION:${esc(`${desc}${desc ? '\n\n' : ''}${S.lang === 'en' ? 'See it in Planetarium by DarwinCaos' : 'Míralo en el Planetarium by DarwinCaos'}: ${link}`)}`, `URL:${link}`, `LOCATION:${esc(S.place.name)}`,
+    `SUMMARY:${esc(title)}`, `DESCRIPTION:${esc(`${desc}${desc ? '\n\n' : ''}${S.lang === 'en' ? 'See it in Planetarium by DarwinCaos' : 'Míralo en Planetarium by DarwinCaos'}: ${link}`)}`, `URL:${link}`, `LOCATION:${esc(S.place.name)}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(title)}`, `TRIGGER:-PT${alarm}M`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   if (isIOS) { location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(body); return; } // Safari abre «Añadir al calendario»
   const url = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
@@ -2860,6 +2867,7 @@ function markSeen(entry) {
   track('pasaporte', { objeto: id });
   const nk = nightKey(new Date()); if (!ME.nights.includes(nk)) ME.nights.push(nk);
   saveMe();
+  setTimeout(() => maybeAskRate('pasaporte'), 2500);
   const fresh = BADGES.filter(b => b[4](ME.seen) && !before.includes(b[0]));
   const en = S.lang === 'en';
   toast(fresh.length ? `${fresh[0][1]} ${en ? 'New badge' : 'Nueva insignia'}: ${fresh[0][en ? 3 : 2]}!` : `✅ ${en ? 'Added to your passport' : 'Añadido a tu pasaporte'}`);
@@ -3088,6 +3096,80 @@ $('tourAgain').onclick = () => { closeModals(); setTimeout(startTour, 200); };
 
 // Quien probó el diseño de pruebas (eliminado) vuelve al de siempre
 try { localStorage.removeItem('dc_ui'); } catch { }
+
+// ───────────── Opinión de los usuarios ─────────────
+// Tarjeta con 1-5 estrellas y comentario opcional. Sale una sola vez, en un buen momento (a partir de la 3.ª visita,
+// al salir del modo Objeto o tras marcar algo como visto), y también desde «Acerca de». Cada opinión se envía a la
+// hoja de Google del equipo (FEEDBACK_URL) y la nota, además, a Umami. Si aún no hay hoja o no hay conexión, se guarda
+// en el móvil y se reintenta al abrir la app.
+const FEEDBACK_URL = ''; // dirección de la «aplicación web» de Google Apps Script que guarda en la hoja
+const USE_KEY = 'dc_uso', RATE_KEY = 'dc_opinion';
+const USE = (() => { try { return Object.assign({ first: Date.now(), visits: 0, lastVisit: 0, objeto: 0 }, JSON.parse(localStorage.getItem(USE_KEY) || '{}')); } catch { return { first: Date.now(), visits: 0, lastVisit: 0, objeto: 0 }; } })();
+const RATE = (() => { try { return Object.assign({ sent: 0, asked: 0, queue: [], uid: null }, JSON.parse(localStorage.getItem(RATE_KEY) || '{}')); } catch { return { sent: 0, asked: 0, queue: [], uid: null }; } })();
+RATE.uid ||= (crypto.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now().toString(36)); // identificador anónimo de este móvil
+const saveUse = () => { try { localStorage.setItem(USE_KEY, JSON.stringify(USE)); } catch { } };
+const saveRate = () => { try { localStorage.setItem(RATE_KEY, JSON.stringify(RATE)); } catch { } };
+if (Date.now() - USE.lastVisit > 30 * 60e3) { USE.visits++; } USE.lastVisit = Date.now(); saveUse(); // una visita = abrir la app tras 30 min sin usarla
+let rateScore = 0;
+const RATE_TXT = {
+  es: { title: '💬 ¿Qué te parece Planetarium by DarwinCaos?', lead: 'Tu opinión nos ayuda a mejorarlo. Solo te llevará un momento.', hints: ['', 'No me gusta', 'Mejorable', 'Está bien', 'Me gusta', '¡Me encanta!'],
+    ph: '¿Qué es lo que más te gusta? ¿Qué echas en falta o qué mejorarías? (opcional)', mail: 'Tu correo, para responderte (opcional)', send: 'Enviar', later: 'Ahora no',
+    legal: 'Guardamos tu valoración y tu comentario, sin datos personales salvo el correo si lo escribes, solo para mejorar la app. Se conservan como máximo 2 años.', thanks: '🙏 ¡Gracias por tu opinión!' },
+  en: { title: '💬 What do you think of Planetarium by DarwinCaos?', lead: 'Your feedback helps us improve it. It only takes a moment.', hints: ['', "I don't like it", 'Could be better', "It's OK", 'I like it', 'I love it!'],
+    ph: 'What do you like most? What is missing or what would you improve? (optional)', mail: 'Your email, for a reply (optional)', send: 'Send', later: 'Not now',
+    legal: 'We store your rating and comment, with no personal data except your email if you add it, only to improve the app. Kept for up to 2 years.', thanks: '🙏 Thanks for your feedback!' } };
+function paintRate() {
+  const t = RATE_TXT[S.lang === 'en' ? 'en' : 'es'];
+  $('rateTitle').textContent = t.title; $('rateLead').textContent = t.lead; $('rateText').placeholder = t.ph; $('rateMail').placeholder = t.mail;
+  $('rateSend').textContent = t.send; $('rateLater').textContent = t.later; $('rateLegal').textContent = t.legal;
+  $('rateStars').replaceChildren(...[1, 2, 3, 4, 5].map(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '★'; b.className = n <= rateScore ? 'on' : ''; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', n === rateScore); b.setAttribute('aria-label', `${n} / 5`); b.onclick = () => { rateScore = n; paintRate(); }; return b; }));
+  $('rateHint').textContent = t.hints[rateScore];
+  $('rateSend').disabled = !rateScore;
+}
+function openRate(origen) {
+  rateScore = 0; $('rateText').value = ''; $('rateMail').value = ''; $('rateHp').value = '';
+  paintRate();
+  $('modalRate').dataset.origen = origen;
+  if (!$('modalRate').classList.contains('open')) toggleModal('modalRate');
+  RATE.asked = Date.now(); saveRate();
+  track('opinion-abierta', { origen });
+}
+// ¿Es buen momento para pedir opinión? Solo una vez (o de nuevo a los 90 días si se cerró sin contestar)
+function maybeAskRate(motivo) {
+  if (RATE.sent || USE.visits < 3 || Date.now() - USE.first < 2 * 864e5) return;
+  if (RATE.asked && Date.now() - RATE.asked < 90 * 864e5) return;
+  if (document.querySelector('.modal.open') || $('infoCard').classList.contains('open') || OBJ?.active || document.body.classList.contains('touring')) return;
+  setTimeout(() => { if (!document.querySelector('.modal.open') && !OBJ?.active) openRate(motivo); }, 1200);
+}
+function feedbackPayload() {
+  const t = new Date();
+  return { app: 'planetario', fecha: t.toISOString(), nota: rateScore, comentario: $('rateText').value.trim().slice(0, 1000), correo: $('rateMail').value.trim().slice(0, 120),
+    origen: $('modalRate').dataset.origen || '', version: APP_VERSION, idioma: S.lang, plataforma: isStandalone() ? 'app-instalada' : 'navegador',
+    sistema: /iPhone|iPad/.test(navigator.userAgent) ? 'iOS' : /Android/.test(navigator.userAgent) ? 'Android' : /Mac/.test(navigator.userAgent) ? 'Mac' : /Windows/.test(navigator.userAgent) ? 'Windows' : 'otro',
+    dias_uso: Math.floor((Date.now() - USE.first) / 864e5), visitas: USE.visits, modo_objeto: USE.objeto, vistos_pasaporte: Object.keys(ME.seen).length, usuario: RATE.uid };
+}
+// Envío a la hoja: «no-cors» con texto plano (Apps Script no responde a la comprobación previa del navegador)
+function flushFeedback() {
+  if (!FEEDBACK_URL || !RATE.queue.length || !navigator.onLine) return;
+  const item = RATE.queue[0];
+  fetch(FEEDBACK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) })
+    .then(() => { RATE.queue.shift(); saveRate(); if (RATE.queue.length) setTimeout(flushFeedback, 800); })
+    .catch(() => { });
+}
+$('rateSend').onclick = () => {
+  if (!rateScore) return;
+  if ($('rateHp').value) { closeModals(); return; } // relleno por un robot
+  const p = feedbackPayload();
+  track('valoracion', { nota: rateScore, origen: p.origen, comentario: p.comentario ? 'si' : 'no' });
+  RATE.queue.push(p); RATE.sent = Date.now(); saveRate();
+  flushFeedback();
+  closeModals(); toast(RATE_TXT[S.lang === 'en' ? 'en' : 'es'].thanks);
+};
+$('rateLater').onclick = () => { track('opinion-cerrada', { origen: $('modalRate').dataset.origen || '' }); closeModals(); };
+$('rateAgain').onclick = () => { closeModals(); setTimeout(() => openRate('acerca-de'), 150); };
+addEventListener('online', flushFeedback);
+setTimeout(flushFeedback, 5000);
+setTimeout(() => maybeAskRate('visitas'), 60e3); // en una visita normal, tras un minuto usando la app
 
 // ───────────── Música del cielo ─────────────
 // Suena por defecto (se puede apagar con 🔊 bajo la brújula o en «Más»). Los navegadores solo dejan
@@ -3506,7 +3588,7 @@ $('shotShare').onclick = async () => {
   const file = new File([shotBlob], shotName(), { type: 'image/jpeg' });
   const text = S.postal ? `${S.shotCap} · ${S.postal.place.name} · ${T().shotText} ${location.href.split('?')[0]}` : `${S.shotCap || T().shotDefault} · ${T().shotText} ${shareUrl(S.shotEntry)}`;
   try {
-    if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: 'Planetario DarwinCaos', text });
+    if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: 'Planetarium by DarwinCaos', text });
     else { saveShot(); toast(T().shotSaved); }
   } catch { /* el usuario canceló */ }
 };
@@ -3545,7 +3627,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href*="youtube.com"], a[href*="youtu.be"]');
   if (!a) return;
   const desde = a.closest('#infoCard') ? 'ficha' : a.closest('#newVideo') ? 'aviso-estreno' : a.closest('#modalAbout') ? 'acerca-de' : a.closest('#modalMe') ? 'mi-cielo' : a.closest('#calBody') ? 'calendario' : 'otro';
-  track('youtube', { tipo: /sub_confirmation/.test(a.href) ? 'suscribirse' : /\/(watch|shorts)\b/.test(a.href) ? 'video' : 'canal', desde });
+  track('youtube', { tipo: /sub_confirmation/.test(a.href) ? 'suscribirse' : /\/watch\b/.test(a.href) ? 'video' : 'canal', desde });
 }, true);
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; paintInstall(); }); // Android/Chrome: lo instalamos con nuestro botón
@@ -3595,7 +3677,7 @@ function getObj() {
       pluto: { material: () => planetMaterial(loadTex('img/planets/pluton.jpg')), tilt: [-57.5, 0] },
       sun: { map: () => loadTex('img/planets/sol.jpg') },
     },
-    onExit: () => { setTimeout(syncSkyMusic, 50); if (objPrev) { setFov(objPrev.fov); S.viewAz = objPrev.az; S.viewAlt = objPrev.alt; S.tracking = null; S.targetAz = null; } },
+    onExit: () => { setTimeout(syncSkyMusic, 50); USE.objeto++; saveUse(); maybeAskRate('modo-objeto'); if (objPrev) { setFov(objPrev.fov); S.viewAz = objPrev.az; S.viewAlt = objPrev.alt; S.tracking = null; S.targetAz = null; } },
   });
   return OBJ;
 }
