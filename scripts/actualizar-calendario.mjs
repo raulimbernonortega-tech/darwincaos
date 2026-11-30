@@ -250,11 +250,13 @@ function scoreFor(v, def, info) {
   return sc;
 }
 const pub = v => ({ id: v.id, titulo: v.titulo, url: v.url, miniatura: v.miniatura, fecha: v.fecha, corto: !!v.corto });
+// En la app solo se promocionan los vídeos largos: los shorts no se asignan a astros ni a temas
+const isShort = v => v.corto || /\/shorts\//.test(v.url || '');
 export function relatedVideos(videos, manual = {}, info = {}, max = 6) {
   const out = {};
   for (const [obj, def] of Object.entries(OBJECTS)) {
     const forced = new Set(manual.asignar?.[obj] || []), removed = new Set(manual.quitar?.[obj] || []);
-    const list = videos.filter(v => !removed.has(v.id))
+    const list = videos.filter(v => !removed.has(v.id) && !isShort(v))
       .map(v => ({ v, sc: forced.has(v.id) ? 100 : scoreFor(v, def, info[v.id]) }))
       .filter(x => x.sc >= 2)
       .sort((a, b) => b.sc - a.sc || (a.v.corto - b.v.corto) || Date.parse(b.v.fecha) - Date.parse(a.v.fecha))
@@ -270,7 +272,7 @@ export function topicVideos(videos, manual = {}) { // el mejor vídeo de cada te
   const out = {};
   for (const [topic, kws] of Object.entries(TOPICS)) {
     const forced = manual.temas?.[topic];
-    const v = (forced && videos.find(x => x.id === forced)) || videos
+    const v = (forced && videos.find(x => x.id === forced && !isShort(x))) || videos.filter(x => !isShort(x))
       .map(v => ({ v, sc: scoreFor(v, { kw: kws }) }))
       .filter(x => x.sc >= 3)
       .sort((a, b) => b.sc - a.sc || (a.v.corto - b.v.corto) || Date.parse(b.v.fecha) - Date.parse(a.v.fecha))[0]?.v;
