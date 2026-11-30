@@ -21,6 +21,7 @@ const ES_SOURCES = [
 const MANUAL = 'data/eventos-manuales.json';
 const ASSIGN = 'data/videos-asignados.json'; // asignaciones manuales de vídeos a astros y temas
 const INFO = 'data/videos-info.json'; // descripciones de los vídeos (solo para el robot)
+const LINKS = 'enlaces-videos.csv'; // enlaces con UTM para pegar en las descripciones de los vídeos largos
 
 // Palabras clave para enlazar cada astro de la app con el último vídeo del canal que habla de él
 const KEYWORDS = {
@@ -280,6 +281,24 @@ export function topicVideos(videos, manual = {}) { // el mejor vídeo de cada te
   }
   return out;
 }
+// Enlaces para las descripciones de los vídeos largos: llevan etiquetas UTM (Umami cuenta de qué vídeo llega
+// cada visita) y, si el vídeo trata de un astro de la app, abren su ficha (obj=). 'enlaces' en videos-asignados.json
+// fija a mano el astro de un vídeo ("id": "saturn") o lo deja sin astro ("id": "").
+export const APP_URL = 'https://darwincaos.com/';
+export function slugOf(t) { return fold(t).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(w => w.length > 2 || /\d/.test(w)).slice(0, 6).join('-').slice(0, 48) || 'video'; }
+export function videoLinks(videos, rel, manual = {}) {
+  const best = {};
+  for (const [obj, list] of Object.entries(rel)) for (const v of list) if (v.puntos >= 5 && (!best[v.id] || v.puntos > best[v.id].p)) best[v.id] = { obj, p: v.puntos };
+  return videos.filter(v => !isShort(v)).map(v => {
+    const obj = v.id in (manual.enlaces || {}) ? manual.enlaces[v.id] : best[v.id]?.obj || '';
+    const q = new URLSearchParams({ utm_source: 'youtube', utm_medium: 'video', utm_campaign: slugOf(v.titulo), utm_content: 'descripcion' });
+    if (obj) q.set('obj', obj);
+    return { fecha: (v.fecha || '').slice(0, 10), id: v.id, titulo: v.titulo, abre: obj || 'inicio', enlace: `${APP_URL}?${q}` };
+  });
+}
+const csvCell = x => `"${String(x ?? '').replace(/"/g, '""')}"`;
+export function linksCsv(rows) { return ['fecha,titulo,abre,enlace', ...rows.map(r => [r.fecha, r.titulo, r.abre, r.enlace].map(csvCell).join(','))].join('\n') + '\n'; }
+
 const LAUNCH_TOPICS = ['starship', 'artemis', 'new-glenn', 'smile', 'bepicolombo', 'europa-clipper', 'tiangong', 'roman'];
 export function launchTopic(l, temas) { // tema de un lanzamiento si hay vídeo para él
   const t = fold([l.nombre, l.proveedor].filter(Boolean).join(' ')); // el nombre del lanzamiento, sin la descripción larga (evita falsos positivos)
@@ -340,6 +359,7 @@ async function main() {
     out.videosRelacionados = relatedVideos(out.videos, asignados, info);
     out.videosPorObjeto = videosByObject(out.videosRelacionados);
     out.videosTemas = topicVideos(out.videos, asignados);
+    await writeFile(LINKS, linksCsv(videoLinks(out.videos, out.videosRelacionados, asignados)));
     for (const [k, l] of Object.entries(out.videosRelacionados)) console.log(`  ${k}: ${l.map(v => `[${v.puntos}] ${v.titulo}`).join(' · ')}`);
     console.log(`  temas: ${Object.entries(out.videosTemas).map(([k, v]) => `${k} → ${v.titulo}`).join(' · ')}`);
     console.log(`Vídeos: ${nuevos.length} en el RSS, ${out.videos.length} guardados`);

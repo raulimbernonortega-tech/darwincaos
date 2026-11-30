@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.6.4';
-import { createSatellites } from './satelites.js?v=2.6.4';
-import { SkyMusic } from './musica.js?v=2.6.4';
+import { createObjectView } from './objeto.js?v=2.7.0';
+import { createSatellites } from './satelites.js?v=2.7.0';
+import { SkyMusic } from './musica.js?v=2.7.0';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.6.4';
+const APP_VERSION = '2.7.0';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -3182,6 +3182,20 @@ $('rateAgain').onclick = () => { closeModals(); setTimeout(() => openRate('acerc
 addEventListener('online', flushFeedback);
 setTimeout(flushFeedback, 5000);
 setTimeout(() => maybeAskRate('visitas'), 60e3); // en una visita normal, tras un minuto usando la app
+
+// ───────────── Llegadas desde los vídeos del canal ─────────────
+// Los enlaces de las descripciones llevan utm_source/utm_medium/utm_campaign (Umami los reconoce solo, en su
+// informe UTM). Además se registra un evento «llegada» con el vídeo, y a los pocos segundos se limpian esas
+// etiquetas de la dirección (para que no se copien al compartir), una vez que Umami ya ha contado la visita.
+if (params.get('utm_source')) {
+  const origen = { origen: params.get('utm_source'), medio: params.get('utm_medium') || '', video: params.get('utm_campaign') || '', lugar: params.get('utm_content') || '', abre: params.get('obj') || 'inicio' };
+  setTimeout(() => {
+    track('llegada', origen);
+    const u = new URL(location.href);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => u.searchParams.delete(k));
+    history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash);
+  }, 5000);
+}
 
 // ───────────── Teclado del móvil ─────────────
 // En iPhone, al abrirse el teclado la pantalla no se reduce: un panel anclado abajo queda detrás del teclado.

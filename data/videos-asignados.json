@@ -1,7 +1,27 @@
 {
-  "_ayuda": "Ajustes manuales de los vídeos relacionados. El robot los aplica en su siguiente pasada (cada 6 horas o al guardar este archivo). 'asignar': vídeos que deben salir (los primeros) en la ficha de un astro. 'quitar': vídeos que NO deben salir en un astro. 'temas': el vídeo que se enlaza a un tipo de evento del calendario. El identificador de un vídeo es lo que va tras 'v=' o tras '/shorts/' en su enlace. Astros: sun, moon, mercury, venus, mars, jupiter, saturn, uranus, neptune, pluto, iss, m31, m42, m45, sgra, cygx1, s:Betelgeuse, c:Ori... Temas: starship, artemis, new-glenn, smile, bepicolombo, europa-clipper, tiangong, roman, webb, hubble, eclipse-solar, eclipse-lunar, superluna, conjuncion, liridas, perseidas, geminidas, leonidas, cuadrantidas, orionidas, eta-acuaridas, paso-iss.",
-  "_ejemplo": { "asignar": { "jupiter": ["cHJgvqE7ZVg"] }, "quitar": { "mars": ["XXXXXXXXXXX"] }, "temas": { "conjuncion": "cHJgvqE7ZVg" } },
-  "asignar": {},
-  "quitar": {},
-  "temas": {}
+ "_ayuda": "Ajustes manuales de los vídeos relacionados. El robot los aplica en su siguiente pasada (cada 6 horas o al guardar este archivo). 'asignar': vídeos que deben salir (los primeros) en la ficha de un astro. 'quitar': vídeos que NO deben salir en un astro. 'temas': el vídeo que se enlaza a un tipo de evento del calendario. El identificador de un vídeo es lo que va tras 'v=' o tras '/shorts/' en su enlace. Astros: sun, moon, mercury, venus, mars, jupiter, saturn, uranus, neptune, pluto, iss, m31, m42, m45, sgra, cygx1, s:Betelgeuse, c:Ori... Temas: starship, artemis, new-glenn, smile, bepicolombo, europa-clipper, tiangong, roman, webb, hubble, eclipse-solar, eclipse-lunar, superluna, conjuncion, liridas, perseidas, geminidas, leonidas, cuadrantidas, orionidas, eta-acuaridas, paso-iss. 'enlaces': astro que abre el enlace de la descripción de un vídeo largo (\"\" = pantalla de inicio).",
+ "_ejemplo": {
+  "asignar": {
+   "jupiter": [
+    "cHJgvqE7ZVg"
+   ]
+  },
+  "quitar": {
+   "mars": [
+    "XXXXXXXXXXX"
+   ]
+  },
+  "temas": {
+   "conjuncion": "cHJgvqE7ZVg"
+  }
+ },
+ "asignar": {},
+ "quitar": {},
+ "temas": {},
+ "enlaces": {
+  "X7ts9-SSPjA": "s:Rigil Kentaurus",
+  "3aN8sGeDNMw": "",
+  "7JCss9DTygw": "",
+  "omNP9sNFgEI": ""
+ }
 }
