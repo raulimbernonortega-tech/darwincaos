@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T19:03:54.074Z",
+ "actualizado": "2026-11-30T01:29:30.735Z",
  "videos": [
   {
    "id": "3aN8sGeDNMw",
@@ -1090,6 +1090,18 @@
    "mini": "data/miniaturas/22ec70cd45bb11.jpg"
   },
   {
+   "titulo": "Progress MS-36 set to launch to ISS from Baikonur",
+   "resumen": "The fourth and final Progress cargo ship resupply mission to the International Space Station of…\r\nThe post Progress MS-36 set to launch to ISS from Baikonur appeared first on NASASpaceFlight.com.",
+   "url": "https://www.nasaspaceflight.com/2026/11/progress-ms-36/",
+   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/04/IMG_9490.png",
+   "fuente": "NASASpaceflight",
+   "fecha": "2026-11-23T21:32:11Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 5,
+   "mini": "data/miniaturas/61a5c07252b2f5.jpg"
+  },
+  {
    "titulo": "NASA Seeks Partners to Design First Nuclear Reactor for the Moon",
    "resumen": "NASA is seeking industry partners to develop and test the first nuclear reactor designed to provide electricity on the Moon, a major step toward establishing a sustained human presence on the lunar surface.  Lunar Reactor-1 (LR-1) will be a small fission power system that will ge",
    "url": "https://www.nasa.gov/directorates/rtmd/nasa-seeks-partners-to-design-first-nuclear-reactor-for-the-moon/",
@@ -1112,18 +1124,6 @@
    "idioma": "en",
    "puntos": 10,
    "mini": "data/miniaturas/49fa93e4cbf5ac.jpg"
-  },
-  {
-   "titulo": "China details its path to a crewed Moon landing before 2030",
-   "resumen": "China has set out its most detailed roadmap yet for landing astronauts on the Moon…\r\nThe post China details its path to a crewed Moon landing before 2030 appeared first on NASASpaceFlight.com.",
-   "url": "https://www.nasaspaceflight.com/2026/11/china-roundup-2026-11/",
-   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/11/Mengzhou-and-Lanyue-docking-in-orbit-render-3-Hero-CCTV.png",
-   "fuente": "NASASpaceflight",
-   "fecha": "2026-11-22T22:31:24Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 7,
-   "mini": "data/miniaturas/527ae1519e78c7.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1190,6 +1190,18 @@
    }
   ],
   "en": [
+   {
+    "titulo": "Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission",
+    "resumen": "On Nov. 29, a SpaceX Falcon 9 rocket will loft Northrop Grumman’s Cygnus XL cargo…\nThe post Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission appeared first on NASASpaceFlight.com.",
+    "url": "https://www.nasaspaceflight.com/2026/11/crs-ng-25-launch/",
+    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/11/49434950-EE62-4A33-9000-F8EB7398F185.jpeg",
+    "fuente": "NASASpaceflight",
+    "fecha": "2026-11-28T21:44:33Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 4,
+    "mini": "data/miniaturas/1881f558425eeb.jpg"
+   },
    {
     "titulo": "Artemis III Astronaut Andre Douglas Visits VAB",
     "resumen": "NASA astronaut Andre Douglas, Artemis III mission specialist, stands inside an RS-25 engine test article during a visit to the Vehicle Assembly Building at NASA’s Kennedy Space Center in Florida on Tuesday, Nov. 17, 2026. During Artemis III, four RS-25 engines will power the SLS ",
@@ -1273,18 +1285,6 @@
     "idioma": "en",
     "puntos": 10,
     "mini": "data/miniaturas/49fa93e4cbf5ac.jpg"
-   },
-   {
-    "titulo": "China details its path to a crewed Moon landing before 2030",
-    "resumen": "China has set out its most detailed roadmap yet for landing astronauts on the Moon…\r\nThe post China details its path to a crewed Moon landing before 2030 appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/11/china-roundup-2026-11/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/11/Mengzhou-and-Lanyue-docking-in-orbit-render-3-Hero-CCTV.png",
-    "fuente": "NASASpaceflight",
-    "fecha": "2026-11-22T22:31:24Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 7,
-    "mini": "data/miniaturas/527ae1519e78c7.jpg"
    }
   ]
  },
