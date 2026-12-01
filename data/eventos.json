@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T19:17:07.627Z",
+ "actualizado": "2026-12-01T01:58:13.040Z",
  "videos": [
   {
    "id": "3aN8sGeDNMw",
@@ -508,19 +508,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Kinetica 1 | Unknown Payload",
-   "fecha": "2026-12-01T01:45:00Z",
-   "estado": "Go",
-   "proveedor": "CAS Space",
-   "cohete": "Kinetica 1",
-   "lugar": "Haiyang Oriental Spaceport",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193659.png",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Kuaizhou 11 | Unknown Payload",
    "fecha": "2026-12-02T11:55:00Z",
    "estado": "Go",
@@ -535,8 +522,8 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | NROL-132",
-   "fecha": "2026-12-02T20:30:00Z",
-   "estado": "TBC",
+   "fecha": "2026-12-03T20:16:00Z",
+   "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
    "lugar": "Vandenberg SFB, CA, USA",
@@ -561,8 +548,8 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | OneWeb 21",
-   "fecha": "2026-12-06T00:00:00Z",
-   "estado": "TBD",
+   "fecha": "2026-12-06T15:44:00Z",
+   "estado": "TBC",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
    "lugar": "Vandenberg SFB, CA, USA",
@@ -1026,6 +1013,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193657.jpeg",
    "enlace": null,
    "relevante": false
+  },
+  {
+   "nombre": "Electron | Aspera",
+   "fecha": "2027-01-29T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "Aspera houses an ultraviolet telescope and will examine hot gas in the  intergalactic medium, thought to be contributing to the birth of stars and planets. Aspera will be the first NASA astrophysics mission to gather and map these ultraviolet light signatures, potentially unlocking a deeper understanding of the origins of stars, planets, and life in the universe.",
+   "tipo": "Astrophysics",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
@@ -1203,6 +1203,18 @@
     "mini": "data/miniaturas/9d8e1c51f1b342.jpg"
    },
    {
+    "titulo": "APOD: 2026 November 30 – Supermoon Before Star Cluster",
+    "resumen": "APOD Science APOD APOD: 2026 November 30 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a b",
+    "url": "https://science.nasa.gov/image-article/apod-2026-november-30-supermoon-before-star-cluster/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/BeaverMoon_Keolin_3200.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-11-30T05:05:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 4,
+    "mini": "data/miniaturas/e375522183ebe9.jpg"
+   },
+   {
     "titulo": "Pakistan’s First Astronaut Returns to Earth on Shenzhou-23",
     "resumen": "Pakistan’s first astronaut returned to Earth today after 5 days on China’s Tiangong space station. Muhammad Zeeshan Ali launched on Tuesday (EST) on Shenzhou-24 with two Chinese taikonauts and came […]",
     "url": "https://spacepolicyonline.com/news/pakistans-first-astronaut-returns-to-earth-on-shenzhou-23/",
@@ -1273,18 +1285,6 @@
     "idioma": "en",
     "puntos": 10,
     "mini": "data/miniaturas/22ec70cd45bb11.jpg"
-   },
-   {
-    "titulo": "Progress MS-36 set to launch to ISS from Baikonur",
-    "resumen": "The fourth and final Progress cargo ship resupply mission to the International Space Station of…\r\nThe post Progress MS-36 set to launch to ISS from Baikonur appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/11/progress-ms-36/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/04/IMG_9490.png",
-    "fuente": "NASASpaceflight",
-    "fecha": "2026-11-23T21:32:11Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/61a5c07252b2f5.jpg"
    }
   ]
  },
