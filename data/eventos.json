@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T14:16:54.279Z",
+ "actualizado": "2026-12-01T20:12:32.518Z",
  "videos": [
   {
    "id": "3aN8sGeDNMw",
@@ -1030,6 +1030,18 @@
  ],
  "noticias": [
   {
+   "titulo": "Swedish MPs Want to Send Astronaut to the Moon by 2036",
+   "resumen": "Six members of Sweden’s Liberal Party have submitted a motion to the country’s parliament calling for the adoption of a national objective to send a Swedish astronaut to the Moon by 2036. The motion, submitted on 27 November, is part of a broader proposal that includes six motion",
+   "url": "https://europeanspaceflight.com/swedish-mps-want-to-send-astronaut-to-the-moon-by-2036/",
+   "imagen": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Swedish-MPs-Want-to-Send-Astronaut-to-the-Moon-by-2036.webp",
+   "fuente": "European Spaceflight",
+   "fecha": "2026-12-01T13:22:30Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 4,
+   "mini": "data/miniaturas/de99845c701728.jpg"
+  },
+  {
    "titulo": "Hubble Studies Galaxy Similar to Milky Way",
    "resumen": "A brilliant galaxy with a distinct galactic bar called NGC 4394 takes center stage in this NASA/ESA Hubble Space Telescope image released Nov. 24, 2026. With its graceful spiral arms and central bar of stars, NGC 4394 closely resembles what astronomers think our home galaxy, the ",
    "url": "https://www.nasa.gov/image-article/hubble-studies-galaxy-similar-to-milky-way/",
@@ -1090,6 +1102,18 @@
    "mini": "data/miniaturas/41b29496791c4a.jpg"
   },
   {
+   "titulo": "First Pakistani Astronaut Enroute to Tiangong",
+   "resumen": "China launched a new crew to the Tiangong space station this evening EST. Joining two Chinese taikonauts is Pakistan’s first astronaut, Muhammad Zeeshan Ali. This is the first time China […]",
+   "url": "https://spacepolicyonline.com/news/first-pakistani-astronaut-enroute-to-tiangong/",
+   "imagen": "https://spacepolicyonline.com/wp-content/uploads/2026/11/shenzhou-24-liftoff-300x135.jpg",
+   "fuente": "SpacePolicyOnline.com",
+   "fecha": "2026-11-25T00:58:29Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 8,
+   "mini": "data/miniaturas/c551f639e35f8e.jpg"
+  },
+  {
    "titulo": "BepiColombo successfully enters orbit of Mercury, suffers orbit-altering software glitch",
    "resumen": "At 18:24 UTC on Saturday, Nov. 21, the European Space Agency (ESA) and the Japanese…\r\nThe post BepiColombo successfully enters orbit of Mercury, suffers orbit-altering software glitch appeared first on NASASpaceFlight.com.",
    "url": "https://www.nasaspaceflight.com/2026/11/bepicolombo-moi/",
@@ -1100,30 +1124,6 @@
    "idioma": "en",
    "puntos": 6,
    "mini": "data/miniaturas/c64ddf7d569dda.jpg"
-  },
-  {
-   "titulo": "Webb Reveals New Details in Supernova Remnant",
-   "resumen": "NASA’s James Webb Space Telescope reveals the hot dust that makes up Cassiopeia A (Cas A) in this high-resolution, mid-infrared image released on Nov. 23, 2026. Remnants like these are the clouds of gas and dust that remain following the explosion of a massive star and will event",
-   "url": "https://www.nasa.gov/image-article/webb-reveals-new-details-in-supernova-remnant/",
-   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/11/cas-a-webb-miri.png",
-   "fuente": "NASA",
-   "fecha": "2026-11-24T16:51:27Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 9,
-   "mini": "data/miniaturas/007c3b53047867.jpg"
-  },
-  {
-   "titulo": "Tiangong Space Station to welcome first international visitor",
-   "resumen": "China is preparing to launch the Shenzhou-24 crewed spacecraft to the Tiangong (“heavenly palace”) space…\r\nThe post Tiangong Space Station to welcome first international visitor appeared first on NASASpaceFlight.com.",
-   "url": "https://www.nasaspaceflight.com/2026/11/shenzhou-24/",
-   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/11/Chang-Zheng-2FG-Y24-carrying-Shenzhou-24-spacecraft-arrives-at-the-launch-site-on-November-17-CMSA.webp",
-   "fuente": "NASASpaceflight",
-   "fecha": "2026-11-24T16:26:52Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 10,
-   "mini": "data/miniaturas/22ec70cd45bb11.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1203,6 +1203,18 @@
     "mini": "data/miniaturas/de99845c701728.jpg"
    },
    {
+    "titulo": "APOD: 2026 December 1 – Asteroids Didymos and Dimorphos After Impact",
+    "resumen": "APOD Science APOD APOD: 2026 December 1 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a br",
+    "url": "https://science.nasa.gov/image-article/apod-2026-december-1-asteroids-didymos-and-dimorphos-after-impact/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/DimorphosDidymos_Hera_960.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-01T05:05:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 4,
+    "mini": "data/miniaturas/1722690339c409.jpg"
+   },
+   {
     "titulo": "Hubble Studies Galaxy Similar to Milky Way",
     "resumen": "A brilliant galaxy with a distinct galactic bar called NGC 4394 takes center stage in this NASA/ESA Hubble Space Telescope image released Nov. 24, 2026. With its graceful spiral arms and central bar of stars, NGC 4394 closely resembles what astronomers think our home galaxy, the ",
     "url": "https://www.nasa.gov/image-article/hubble-studies-galaxy-similar-to-milky-way/",
@@ -1251,6 +1263,18 @@
     "mini": "data/miniaturas/41b29496791c4a.jpg"
    },
    {
+    "titulo": "First Pakistani Astronaut Enroute to Tiangong",
+    "resumen": "China launched a new crew to the Tiangong space station this evening EST. Joining two Chinese taikonauts is Pakistan’s first astronaut, Muhammad Zeeshan Ali. This is the first time China […]",
+    "url": "https://spacepolicyonline.com/news/first-pakistani-astronaut-enroute-to-tiangong/",
+    "imagen": "https://spacepolicyonline.com/wp-content/uploads/2026/11/shenzhou-24-liftoff-300x135.jpg",
+    "fuente": "SpacePolicyOnline.com",
+    "fecha": "2026-11-25T00:58:29Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 8,
+    "mini": "data/miniaturas/c551f639e35f8e.jpg"
+   },
+   {
     "titulo": "BepiColombo successfully enters orbit of Mercury, suffers orbit-altering software glitch",
     "resumen": "At 18:24 UTC on Saturday, Nov. 21, the European Space Agency (ESA) and the Japanese…\r\nThe post BepiColombo successfully enters orbit of Mercury, suffers orbit-altering software glitch appeared first on NASASpaceFlight.com.",
     "url": "https://www.nasaspaceflight.com/2026/11/bepicolombo-moi/",
@@ -1261,30 +1285,6 @@
     "idioma": "en",
     "puntos": 6,
     "mini": "data/miniaturas/c64ddf7d569dda.jpg"
-   },
-   {
-    "titulo": "Webb Reveals New Details in Supernova Remnant",
-    "resumen": "NASA’s James Webb Space Telescope reveals the hot dust that makes up Cassiopeia A (Cas A) in this high-resolution, mid-infrared image released on Nov. 23, 2026. Remnants like these are the clouds of gas and dust that remain following the explosion of a massive star and will event",
-    "url": "https://www.nasa.gov/image-article/webb-reveals-new-details-in-supernova-remnant/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/11/cas-a-webb-miri.png",
-    "fuente": "NASA",
-    "fecha": "2026-11-24T16:51:27Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 9,
-    "mini": "data/miniaturas/007c3b53047867.jpg"
-   },
-   {
-    "titulo": "Tiangong Space Station to welcome first international visitor",
-    "resumen": "China is preparing to launch the Shenzhou-24 crewed spacecraft to the Tiangong (“heavenly palace”) space…\r\nThe post Tiangong Space Station to welcome first international visitor appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/11/shenzhou-24/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/11/Chang-Zheng-2FG-Y24-carrying-Shenzhou-24-spacecraft-arrives-at-the-launch-site-on-November-17-CMSA.webp",
-    "fuente": "NASASpaceflight",
-    "fecha": "2026-11-24T16:26:52Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 10,
-    "mini": "data/miniaturas/22ec70cd45bb11.jpg"
    }
   ]
  },
