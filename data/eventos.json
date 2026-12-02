@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T02:22:19.041Z",
+ "actualizado": "2026-12-02T08:37:11.792Z",
  "videos": [
   {
    "id": "3aN8sGeDNMw",
@@ -742,19 +742,6 @@
    "relevante": false
   },
   {
-   "nombre": "Spectrum | AT-Astra and Others (Spectrum Flight 3)",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Isar Aerospace",
-   "cohete": "Spectrum",
-   "lugar": "Andøya Spaceport",
-   "mision": "Third test flight of the Isar Spectrum launch vehicle. This launch will carry various satellites including R-Space’s AT-Astra/IOD-01, which will perform in-orbit demonstrations for ENPULSION, SUNBOOSTER GmbH, and Synopsis Planet.",
-   "tipo": "Technology",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/spectrum_on_the_image_thumbnail_20250321072643.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Themis Demonstrator | T1H-1",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
@@ -1026,6 +1013,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
   }
  ],
  "noticias": [
