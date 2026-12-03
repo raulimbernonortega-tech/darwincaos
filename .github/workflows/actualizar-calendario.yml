@@ -1,10 +1,10 @@
-# Actualiza el calendario del planetario (vídeos del canal, lanzamientos y eventos manuales) cada 6 horas.
+# Actualiza el calendario del planetario (vídeos del canal, lanzamientos y eventos manuales) cada 3 horas.
 # También se puede lanzar a mano: pestaña Actions → «Actualizar calendario» → Run workflow.
 name: Actualizar calendario
 
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */3 * * *' # cada 3 horas (si GitHub se salta una, la siguiente llega pronto)
   workflow_dispatch:
   push:
     branches: [main] # solo la rama principal (las ramas de trabajo no lanzan el robot)

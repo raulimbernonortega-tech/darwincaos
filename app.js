@@ -3902,4 +3902,4 @@ async function init() {
 init();
 
 // Exponer para depuración
-window.__planetario = { SATS, scene, setSensor: (...a) => setSensor(...a), sensorState: () => ({ sensorReady, usingQuatSensor, sensorBound, compassOffset }), S, CATALOG: () => CATALOG, BODIES, setOffset, setFov, openInfo, pick, camera, skyGroup, ISS, issAt, A };
+window.__planetario = { pointTo: (...a) => pointTo(...a), SATS, scene, setSensor: (...a) => setSensor(...a), sensorState: () => ({ sensorReady, usingQuatSensor, sensorBound, compassOffset }), S, CATALOG: () => CATALOG, BODIES, setOffset, setFov, openInfo, pick, camera, skyGroup, ISS, issAt, A };
