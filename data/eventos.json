@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03T08:41:20.198Z",
+ "actualizado": "2026-12-03T08:42:57.070Z",
  "videos": [
   {
    "id": "stWerdU9OH8",
@@ -1339,6 +1339,21 @@
    "id": "OlS6aP6FC54",
    "titulo": "Los Anillos de Saturno Están Muriendo (Nadie te Dijo Por Qué)",
    "url": "https://www.youtube.com/watch?v=OlS6aP6FC54"
+  },
+  "voyager1": {
+   "id": "X7ts9-SSPjA",
+   "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
+   "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA"
+  },
+  "voyager2": {
+   "id": "X7ts9-SSPjA",
+   "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
+   "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA"
+  },
+  "parker": {
+   "id": "CUFfrBolg38",
+   "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
+   "url": "https://www.youtube.com/watch?v=CUFfrBolg38"
   }
  },
  "videosRelacionados": {
@@ -1424,6 +1439,39 @@
     "fecha": "2026-08-26T17:19:08Z",
     "corto": false,
     "puntos": 7
+   }
+  ],
+  "voyager1": [
+   {
+    "id": "X7ts9-SSPjA",
+    "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
+    "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA",
+    "miniatura": "https://i1.ytimg.com/vi/X7ts9-SSPjA/hqdefault.jpg",
+    "fecha": "2026-10-29T07:33:37+00:00",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
+  "voyager2": [
+   {
+    "id": "X7ts9-SSPjA",
+    "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
+    "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA",
+    "miniatura": "https://i1.ytimg.com/vi/X7ts9-SSPjA/hqdefault.jpg",
+    "fecha": "2026-10-29T07:33:37+00:00",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
+  "parker": [
+   {
+    "id": "CUFfrBolg38",
+    "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
+    "url": "https://www.youtube.com/watch?v=CUFfrBolg38",
+    "miniatura": "https://i.ytimg.com/vi/CUFfrBolg38/mqdefault.jpg",
+    "fecha": "2026-09-25T16:38:17Z",
+    "corto": false,
+    "puntos": 100
    }
   ]
  },
