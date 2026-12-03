@@ -219,6 +219,7 @@ export const OBJECTS = {
   iss: { kw: ['estacion espacial', ' iss '], not: [/estacion espacial (china|tiangong)/g, /tiangong/g] },
   m31: { kw: ['andromeda'], not: [/constelacion de andromeda/g] }, m42: { kw: ['nebulosa de orion'] }, m45: { kw: ['pleyades'] },
   ton618: { kw: ['ton 618', 'ton618', 'ton-618'] },
+  voyager1: { kw: ['voyager 1', 'voyager'], not: [/voyager 2/g] }, voyager2: { kw: ['voyager 2'] }, parker: { kw: ['parker solar probe', 'sonda parker', 'parker'] },
   sgra: { kw: ['sagitario a', 'agujero negro de la via lactea', 'centro de la galaxia', 'centro de la via lactea'] }, cygx1: { kw: ['cygnus x-1'] },
   's:Betelgeuse': { kw: ['betelgeuse'] }, 's:Sirius': { kw: ['sirio'] }, 's:Polaris': { kw: ['estrella polar'] }, 's:Vega': { kw: ['vega'] }, 's:Antares': { kw: ['antares'] },
   'c:Ori': { kw: ['constelacion de orion', 'cinturon de orion'] }, 'c:UMa': { kw: ['osa mayor', 'el carro'] }, 'c:Cas': { kw: ['casiopea'] }, 'c:Sco': { kw: ['escorpio', 'escorpion'] },
@@ -288,7 +289,7 @@ export function topicVideos(videos, manual = {}) { // el mejor vídeo de cada te
 export const APP_URL = 'https://darwincaos.com/';
 export function slugOf(t) { return fold(t).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(w => w.length > 2 || /\d/.test(w)).slice(0, 6).join('-').slice(0, 48) || 'video'; }
 // Nombre corto (darwincaos.com/v/<nombre>): el fijado a mano, el del astro o 2-3 palabras clave del título
-const OBJ_SHORT = { sun: 'sol', moon: 'luna', mercury: 'mercurio', venus: 'venus', mars: 'marte', jupiter: 'jupiter', saturn: 'saturno', uranus: 'urano', neptune: 'neptuno', pluto: 'pluton', iss: 'iss', m31: 'andromeda', m42: 'orion', m45: 'pleyades', sgra: 'agujero-negro', ton618: 'ton-618' };
+const OBJ_SHORT = { sun: 'sol', moon: 'luna', mercury: 'mercurio', venus: 'venus', mars: 'marte', jupiter: 'jupiter', saturn: 'saturno', uranus: 'urano', neptune: 'neptuno', pluto: 'pluton', iss: 'iss', m31: 'andromeda', m42: 'orion', m45: 'pleyades', sgra: 'agujero-negro', ton618: 'ton-618', voyager1: 'voyager', voyager2: 'voyager-2', parker: 'parker' };
 const SHORT_STOP = new Set('los las una uno unos unas del que por para con como este esta esto estos estas nunca nadie todo toda todos todas sus muy mas pero sin sobre entre desde hasta hay ser son fue era asi aqui ahi alli tan les nos'.split(' '));
 function shortName(v, obj, manual, used) {
   let base = manual.cortos?.[v.id] || OBJ_SHORT[obj] || fold(v.titulo).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length > 2 && !SHORT_STOP.has(w)).slice(0, 3).join('-') || 'video';

@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.8.0';
-import { createSatellites } from './satelites.js?v=2.8.0';
-import { SkyMusic } from './musica.js?v=2.8.0';
+import { createObjectView } from './objeto.js?v=2.9.0';
+import { createSatellites } from './satelites.js?v=2.9.0';
+import { SkyMusic } from './musica.js?v=2.9.0';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.8.0';
+const APP_VERSION = '2.9.0';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -159,6 +159,34 @@ const DSO = [
   { id: 'ton618', es: 'TON 618', en: 'TON 618', ra: 12.47360, dec: 31.47714, kind: ['Cuásar · agujero negro ultramasivo', 'Quasar · ultramassive black hole'], eye: false, ly: 10.8e9, dss: 0.12,
     fact: ['Uno de los agujeros negros más grandes que se conocen: unas 66.000 millones de veces la masa del Sol. Su horizonte de sucesos mide unas 2.600 UA de diámetro: la sonda Voyager 1 tardaría unos 730 años en cruzarlo.', 'One of the largest black holes known: about 66 billion times the mass of the Sun. Its event horizon is about 2,600 AU across: the Voyager 1 probe would need some 730 years to cross it.'] },
 ];
+
+// Sondas espaciales: posición diaria desde la Tierra (NASA JPL Horizons, data/sondas.json, la actualiza el robot)
+const PROBES = [
+  { id: 'voyager1', es: 'Voyager 1', en: 'Voyager 1', launch: '1977-09-05', kind: ['Sonda espacial · el objeto humano más lejano', 'Space probe · the most distant human-made object'] },
+  { id: 'voyager2', es: 'Voyager 2', en: 'Voyager 2', launch: '1977-08-20', kind: ['Sonda espacial interestelar', 'Interstellar space probe'] },
+  { id: 'parker', es: 'Parker Solar Probe', en: 'Parker Solar Probe', launch: '2018-08-12', kind: ['Sonda solar · lo más rápido jamás construido', 'Solar probe · the fastest object ever built'] },
+];
+let PROBE_DATA = null;
+// Posición interpolada para una fecha: AR y Dec (grados), distancia (km) y velocidad de alejamiento (km/s); null si no hay datos
+function probeAt(p, date) {
+  const pts = PROBE_DATA?.[p.id], t = +date;
+  if (!pts || t < pts[0][0] || t > pts[pts.length - 1][0]) return null;
+  let i = 0; while (i < pts.length - 2 && pts[i + 1][0] < t) i++;
+  const [t0, ra0, de0, d0, v0] = pts[i], [t1, ra1, de1, d1, v1] = pts[i + 1], f = (t - t0) / (t1 - t0);
+  let dra = ra1 - ra0; if (dra > 180) dra -= 360; else if (dra < -180) dra += 360;
+  return { ra: (ra0 + dra * f + 360) % 360, dec: de0 + (de1 - de0) * f, dist: d0 + (d1 - d0) * f, v: v0 + (v1 - v0) * f };
+}
+function buildProbes() {
+  PROBES.forEach(p => {
+    const holder = new THREE.Group();
+    const mark = screenSprite(new THREE.SpriteMaterial({ map: ringTex, color: 0xfbbf24, transparent: true, opacity: 0.9, depthTest: false, sizeAttenuation: false }), 18);
+    mark.renderOrder = 12; holder.add(mark); holder.visible = false;
+    dsoGroup.add(holder); p.holder = holder;
+  });
+}
+function updateProbes(date) {
+  for (const p of PROBES) { if (!p.holder) continue; const pos = probeAt(p, date); p.holder.visible = !!pos; if (pos) p.holder.position.copy(eqVec(pos.ra / 15, pos.dec)).multiplyScalar(R.dso); }
+}
 
 // Lluvias principales (IMO). before/after: días de actividad; b: caída de actividad (dex/día).
 const SHOWERS = [
@@ -1112,6 +1140,7 @@ function buildLabels() {
   disposeLabels();
   BODIES.forEach(b => { b.label = makeLabel(bodyName(b), { color: b.id === 'sun' || b.id === 'moon' ? '#fef3c7' : '#fde68a', px: 18, weight: 700 }); b.holder.add(b.label); });
   DSO.forEach(o => o.holder.add(makeLabel(S.lang === 'en' ? o.en : o.es, { color: o.eye ? '#f5d0fe' : '#c4b5fd', px: 14, weight: 500 })));
+  PROBES.forEach(p => p.holder?.add(makeLabel(`${S.lang === 'en' ? p.en : p.es}`, { color: '#fcd34d', px: 14, weight: 600 })));
   ISS.label = makeLabel('ISS', { color: '#ffffff', px: 17, weight: 700 });
   ISS.group.add(ISS.label);
   DATA.cons.forEach(con => {
@@ -1145,6 +1174,8 @@ function buildCatalog() {
   CATALOG.push({ id: 'earth', kind: 'earth', names: ['Tierra', 'Earth', 'Planeta Tierra'], name: () => (S.lang === 'en' ? 'Earth' : 'Tierra'), sub: () => (S.lang === 'en' ? 'Our planet' : 'Nuestro planeta'), world: () => null });
   CATALOG.push({ id: 'iss', kind: 'iss', names: ['ISS', 'Estación Espacial Internacional', 'International Space Station'], name: () => 'ISS', sub: () => T().station,
     world: () => (issNow ? altAzVec(issNow.az, issNow.alt, R.iss) : null), layer: 'iss' });
+  PROBES.forEach(p => CATALOG.push({ id: p.id, kind: 'probe', ref: p, names: [p.es, p.en, p.id.replace(/(\d)$/, ' $1'), p.id === 'parker' ? 'sonda solar Parker' : 'sonda Voyager'], name: () => (S.lang === 'en' ? p.en : p.es),
+    sub: () => p.kind[S.lang === 'en' ? 1 : 0], world: () => (p.holder?.visible ? p.holder.getWorldPosition(new THREE.Vector3()) : null), layer: 'deep' }));
   DSO.forEach(o => CATALOG.push({ id: o.id, kind: 'dso', ref: o, names: [o.es, o.en, o.id], name: () => (S.lang === 'en' ? o.en : o.es),
     sub: () => o.kind[S.lang === 'en' ? 1 : 0] + (o.eye ? '' : ` · ${T().notNaked}`), world: () => o.holder.getWorldPosition(new THREE.Vector3()), layer: 'deep' }));
   DATA.names.forEach(([idx, es, en]) => {
@@ -1267,6 +1298,19 @@ function infoStats(entry) {
     if (s.info.orbita !== 'geo' && SATS.service(s, date) === 'ok') stats.push([en ? 'Next naked-eye pass' : 'Próximo paso visible', nv ? `${fmtTime(nv.start)} · ${fmtNum(nv.maxAlt)}° ${azName(nv.maxAz)}` : (en ? 'None in 36 h' : 'Ninguno en 36 h')]);
     if (s.info.modelo) stats.push([en ? '3D model' : 'Modelo 3D', `NASA${s.info.modeloNota ? ` (${s.info.modeloNota})` : ''}`]);
     fact = s.info[en ? 'en_txt' : 'es_txt'];
+  } else if (entry.kind === 'probe') {
+    const en = S.lang === 'en', pr = probeAt(entry.ref, date), launch = new Date(entry.ref.launch + 'T12:00:00Z');
+    fact = DESC[entry.id]?.[S.lang]?.texto?.[0] || '';
+    if (!pr) stats.push([en ? 'On this date' : 'En esta fecha', en ? 'No position data for this date' : 'Sin datos de su posición para esta fecha']);
+    else {
+      const lt = pr.dist / 299792.458, h = Math.floor(lt / 3600), m = Math.round((lt % 3600) / 60);
+      stats.push([t.dist, `${fmtNum(Math.round(pr.dist))} km`], // en directo: cambia en cada actualización de la ficha
+        [en ? 'In AU' : 'En UA', `${fmtNum(pr.dist / 149597870.7, pr.dist > 1e10 ? 1 : 2)} UA`],
+        [en ? 'Its signal takes' : 'Su señal tarda', h ? `${h} h ${m} min` : `${Math.round(lt / 60)} min`],
+        [pr.v >= 0 ? (en ? 'Moving away from Earth' : 'Se aleja de la Tierra a') : (en ? 'Approaching Earth' : 'Se acerca a la Tierra a'), `${fmtNum(Math.abs(pr.v) * 3600)} km/h`],
+        ...riseSetStats(riseSet(defineStar(pr.ra / 15, pr.dec)), aa ? aa.alt : -1));
+    }
+    stats.push([en ? 'Launched' : 'Lanzamiento', launch.toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric' })], [en ? 'Travelling for' : 'De viaje', `${fmtNum((+date - launch) / (365.25 * 864e5), 1)} ${en ? 'years' : 'años'}`]);
   } else if (entry.kind === 'dso') {
     const o = entry.ref;
     fact = o.fact[S.lang === 'en' ? 1 : 0];
@@ -3299,6 +3343,7 @@ function frame(now) {
   updateBodies(date);
   if (S.layers.iss) updateISS(date); else ISS.group.visible = false;
   SATS.update(date, S.fov, S.layers.sats, S.selected?.kind === 'sat' ? S.selected.ref.id : null, S.layers.starlink);
+  updateProbes(date);
   // Viaje en el tiempo con la capa Starlink activa: aviso de por qué desaparecen (solo al cambiar de situación)
   const slr = S.layers.starlink ? SATS.starlinkRange(date) : 'ok';
   if (slr !== S.slRange) {
@@ -3410,7 +3455,7 @@ function frame(now) {
     updateHomeBtn();
     timeLabel.textContent = date.toLocaleString(S.lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', ...tzOpt() });
     $('timeBtn').classList.toggle('shifted', Math.abs(S.offset) > 60e3);
-    if (S.selected && now % 2000 < 260) refreshInfo();
+    if (S.selected && (now % 2000 < 260 || (S.selected.kind === 'probe' && now % 1000 < 140))) refreshInfo();
     const { active } = showerStatus(date), sb = $('showerBanner');
     if (active && active.zhrNow >= 10 && S.layers.meteors) {
       const rad = eqVec(active.sh.ra, active.sh.dec).applyMatrix4(skyGroup.matrix);
@@ -3842,12 +3887,14 @@ async function init() {
     fetch(`data/mitologia.json?v=${APP_VERSION}`).then(r => r.json()).catch(() => ({}))]);
   fetch(`data/fotos.json?v=${APP_VERSION}`).then(r => r.json()).then(j => { FOTOS = j; }).catch(() => {});
   loadStarDb();
+  fetch(`data/sondas.json?t=${Math.floor(Date.now() / 3600e3)}`).then(r => r.json()).then(j => { PROBE_DATA = j.sondas; updateProbes(simDate()); }).catch(() => {});
   fetch(`data/estrellas-fotos.json?v=${APP_VERSION}`).then(r => r.json()).then(j => { STAR_SAVED = new Set(j.i); }).catch(() => {});
   buildStars();
   buildConstellations();
   addMythology(MYTH);
   buildBodies();
   buildDSO();
+  buildProbes();
   buildLabels();
   buildCatalog();
   applyLayers();

@@ -34,11 +34,13 @@ jobs:
         run: node scripts/actualizar-calendario.mjs
       - name: Descargar órbitas de satélites (CelesTrak)
         run: node scripts/actualizar-satelites.mjs
+      - name: Posición de las sondas Voyager y Parker (NASA JPL Horizons)
+        run: node scripts/actualizar-sondas.mjs || echo "Sondas - se conserva lo anterior"
       - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/eventos.json data/miniaturas data/videos-info.json data/satelites.json enlaces-videos.csv v
+          git add -A data/eventos.json data/miniaturas data/videos-info.json data/satelites.json data/sondas.json enlaces-videos.csv v
           # Si alguien ha publicado mientras tanto, se incorporan sus cambios (los datos del robot mandan) y se reintenta
           git diff --cached --quiet || { git commit -m "Calendario: actualización automática"; for i in 1 2 3 4; do git push && break; git pull --rebase -X theirs origin "$GITHUB_REF_NAME"; sleep $((i * 5)); done; }
       # Los >10.000 Starlink (1,7 MB) cambian del todo en cada pasada: se guardan en la rama «datos»,

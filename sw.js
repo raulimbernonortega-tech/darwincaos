@@ -1,7 +1,7 @@
 // «Ayudante» de la app instalable (service worker): guarda la app en el móvil para que abra al
 // instante y funcione sin cobertura. Lo que cambia (noticias, vídeos, órbitas) se pide primero a
 // internet y, si no hay conexión, se usa lo último guardado.
-const VERSION = '2.8.0';
+const VERSION = '2.9.0';
 const CACHE = `planetario-${VERSION}`;
 // Lo imprescindible para arrancar sin conexión
 const CORE = [
@@ -19,7 +19,7 @@ self.addEventListener('activate', e => {
 });
 const TILES = 'cielo-teselas';
 async function trimTiles(c) { const keys = await c.keys(); for (let i = 0; i < keys.length - 150; i++) await c.delete(keys[i]); }
-const DYNAMIC = /data\/(eventos|satelites)\.json|starlink\.tle|sol-hoy\.jpg|api\.open-meteo\.com\/v1\/forecast/; // (la búsqueda de ciudades va directa)
+const DYNAMIC = /data\/(eventos|satelites|sondas)\.json|starlink\.tle|sol-hoy\.jpg|api\.open-meteo\.com\/v1\/forecast/; // (la búsqueda de ciudades va directa)
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;

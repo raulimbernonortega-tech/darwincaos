@@ -649,5 +649,74 @@
    "credito": "Recreación artística (IA) · DarwinCaos",
    "ia": true
   }
+ ],
+ "voyager1": [
+  {
+   "f": "voyager-ia.webp",
+   "es": "La Voyager 1 en el espacio interestelar. El Sol, detrás, ya es solo una estrella más.",
+   "en": "Voyager 1 in interstellar space. The Sun, behind it, is now just another star.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  },
+  {
+   "f": "voyager-disco.webp",
+   "es": "El Disco de Oro que lleva a bordo: saludos en 55 idiomas, música y sonidos de la Tierra para quien lo encuentre.",
+   "en": "The Golden Record on board: greetings in 55 languages, music and sounds of Earth for whoever finds it.",
+   "credito": "NASA / JPL-Caltech"
+  },
+  {
+   "f": "earth-4.webp",
+   "es": "«Un punto azul pálido»: la Tierra fotografiada por la propia Voyager 1 en 1990, desde 6.000 millones de km.",
+   "en": "'Pale Blue Dot': Earth photographed by Voyager 1 itself in 1990, from 6 billion km.",
+   "credito": "NASA / JPL-Caltech"
+  },
+  {
+   "f": "voyager1-lanzamiento.webp",
+   "es": "Despegue de la Voyager 1 el 5 de septiembre de 1977, en un cohete Titan IIIE-Centaur.",
+   "en": "Voyager 1 lifting off on 5 September 1977 aboard a Titan IIIE-Centaur rocket.",
+   "credito": "NASA"
+  }
+ ],
+ "voyager2": [
+  {
+   "f": "voyager-ia.webp",
+   "es": "La Voyager 2, gemela de la Voyager 1, viaja hacia el sur del cielo, lejos del plano de los planetas.",
+   "en": "Voyager 2, Voyager 1's twin, heads toward the southern sky, away from the plane of the planets.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  },
+  {
+   "f": "neptune-3.webp",
+   "es": "Neptuno y su luna Tritón, fotografiados por la Voyager 2 en 1989: la única nave que ha visitado Urano y Neptuno.",
+   "en": "Neptune and its moon Triton, photographed by Voyager 2 in 1989: the only spacecraft to have visited Uranus and Neptune.",
+   "credito": "NASA / JPL"
+  },
+  {
+   "f": "uranus-2.webp",
+   "es": "Urano visto por la Voyager 2 en 1986.",
+   "en": "Uranus seen by Voyager 2 in 1986.",
+   "credito": "NASA / JPL-Caltech"
+  },
+  {
+   "f": "voyager2-lanzamiento.webp",
+   "es": "Despegue de la Voyager 2 el 20 de agosto de 1977, dos semanas antes que su gemela.",
+   "en": "Voyager 2 lifting off on 20 August 1977, two weeks before its twin.",
+   "credito": "NASA"
+  }
+ ],
+ "parker": [
+  {
+   "f": "parker-ia.webp",
+   "es": "La Parker Solar Probe atravesando la corona del Sol, protegida por su escudo térmico de carbono.",
+   "en": "Parker Solar Probe flying through the Sun's corona, protected by its carbon heat shield.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  },
+  {
+   "f": "parker-lanzamiento.webp",
+   "es": "El cohete Delta IV Heavy con la Parker, listo para despegar en agosto de 2018.",
+   "en": "The Delta IV Heavy rocket carrying Parker, ready for launch in August 2018.",
+   "credito": "NASA"
+  }
  ]
 }
