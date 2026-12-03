@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-02T08:37:11.792Z",
+ "actualizado": "2026-12-03T06:03:54.294Z",
  "videos": [
+  {
+   "id": "stWerdU9OH8",
+   "titulo": "NASA: La Trampa Mortal de su Próxima BASE en la LUNA",
+   "fecha": "2026-12-02T17:58:59+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=stWerdU9OH8",
+   "miniatura": "https://i4.ytimg.com/vi/stWerdU9OH8/hqdefault.jpg"
+  },
   {
    "id": "3aN8sGeDNMw",
    "titulo": "Webb Halla una Estrella de Agujero Negro (¿Es una Cuasi-Estrella?)",
@@ -508,26 +516,13 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Kuaizhou 11 | Unknown Payload",
-   "fecha": "2026-12-02T11:55:00Z",
-   "estado": "Go",
-   "proveedor": "ExPace",
-   "cohete": "Kuaizhou 11",
-   "lugar": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | CHORUS",
    "fecha": "2026-12-04T12:55:00Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
    "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivalled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
+   "mision": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
    "tipo": "Earth Science",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
    "enlace": null,
@@ -569,6 +564,32 @@
    "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
    "tipo": "Communications",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_thumbnail_20241128132937.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | NROL-53",
+   "fecha": "2026-12-10T13:50:00Z",
+   "estado": "TBC",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
+   "fecha": "2026-12-13T00:20:00Z",
+   "estado": "TBC",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -1013,22 +1034,21 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": true
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
-   "fecha": "2027-01-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
   }
  ],
  "noticias": [
+  {
+   "titulo": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
+   "resumen": "On Nov. 17, astronauts, cosmonauts, their families, and members of the NASA workforce gathered at Space Center Houston to celebrate the Expedition 74 crew’s return from a science expedition aboard the International Space Station. The event also recognized teams on Earth for helpi",
+   "url": "https://www.nasa.gov/centers-and-facilities/johnson/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-02T20:22:56Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 5,
+   "mini": "data/miniaturas/6a08193581aed3.jpg"
+  },
   {
    "titulo": "Consejos de la NASA para observar el cielo en diciembre de 2026",
    "resumen": "Una nave espacial con destino a Júpiter pasa cerca de la Tierra, una de las mejores lluvias de meteoros del año ilumina la noche y una superluna concluye el 2026 con broche de oro. Eventos descatados: Europa Clipper sobrevuela la Tierra En su ruta hacia Europa, la luna helada de ",
@@ -1090,6 +1110,18 @@
    "mini": "data/miniaturas/6acc7909901c9c.jpg"
   },
   {
+   "titulo": "Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission",
+   "resumen": "On Nov. 29, a SpaceX Falcon 9 rocket will loft Northrop Grumman’s Cygnus XL cargo…\r\nThe post Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission appeared first on NASASpaceFlight.com.",
+   "url": "https://www.nasaspaceflight.com/2026/11/crs-ng-25-launch/",
+   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/11/49434950-EE62-4A33-9000-F8EB7398F185.jpeg",
+   "fuente": "NASASpaceflight",
+   "fecha": "2026-11-28T21:44:33Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 4,
+   "mini": "data/miniaturas/1881f558425eeb.jpg"
+  },
+  {
    "titulo": "Artemis III Astronaut Andre Douglas Visits VAB",
    "resumen": "NASA astronaut Andre Douglas, Artemis III mission specialist, stands inside an RS-25 engine test article during a visit to the Vehicle Assembly Building at NASA’s Kennedy Space Center in Florida on Tuesday, Nov. 17, 2026. During Artemis III, four RS-25 engines will power the SLS ",
    "url": "https://www.nasa.gov/image-article/artemis-iii-astronaut-andre-douglas-visits-vab/",
@@ -1100,30 +1132,6 @@
    "idioma": "en",
    "puntos": 5,
    "mini": "data/miniaturas/74abae3397dc3b.jpg"
-  },
-  {
-   "titulo": "Europa Clipper de la NASA pasará cerca de la Tierra en su camino hacia una luna helada de Júpiter",
-   "resumen": "La nave espacial de la misión Europa Clipper de la NASA pasará pronto cerca de la Tierra antes de emprender un viaje directo de varios años de duración hacia Júpiter, donde este orbitador investigará si el océano que se encuentra debajo de la corteza de hielo de la luna […] Siste",
-   "url": "https://ciencia.nasa.gov/sistema-solar/europa-clipper-nasa-asistencia-gravitatoria-tierra/",
-   "imagen": "https://www.youtube.com/embed/0si_IMH7JmU",
-   "fuente": "NASA Ciencia",
-   "fecha": "2026-11-25T16:06:25.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 12
-  },
-  {
-   "titulo": "NASA’s Hubble Views Ocean of Stars in Groundwork for Roman",
-   "resumen": "These Hubble observations are part of a survey that will help researchers better interpret upcoming Nancy Grace Roman Space Telescope observations as they seek to characterize the stars and search for exoplanets in this busy region of our galaxy.",
-   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-views-ocean-of-stars-in-groundwork-for-roman/",
-   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/galaxies/milky-way/Hubble_GalacticBulge_HD70_1_FINAL.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-11-25T14:56:54Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 6,
-   "mini": "data/miniaturas/41b29496791c4a.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1203,6 +1211,18 @@
   ],
   "en": [
    {
+    "titulo": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
+    "resumen": "On Nov. 17, astronauts, cosmonauts, their families, and members of the NASA workforce gathered at Space Center Houston to celebrate the Expedition 74 crew’s return from a science expedition aboard the International Space Station. The event also recognized teams on Earth for helpi",
+    "url": "https://www.nasa.gov/centers-and-facilities/johnson/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-02T20:22:56Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5,
+    "mini": "data/miniaturas/6a08193581aed3.jpg"
+   },
+   {
     "titulo": "Swedish MPs Want to Send Astronaut to the Moon by 2036",
     "resumen": "Six members of Sweden’s Liberal Party have submitted a motion to the country’s parliament calling for the adoption of a national objective to send a Swedish astronaut to the Moon by 2036. The motion, submitted on 27 November, is part of a broader proposal that includes six motion",
     "url": "https://europeanspaceflight.com/swedish-mps-want-to-send-astronaut-to-the-moon-by-2036/",
@@ -1252,7 +1272,7 @@
    },
    {
     "titulo": "Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission",
-    "resumen": "On Nov. 29, a SpaceX Falcon 9 rocket will loft Northrop Grumman’s Cygnus XL cargo…\nThe post Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission appeared first on NASASpaceFlight.com.",
+    "resumen": "On Nov. 29, a SpaceX Falcon 9 rocket will loft Northrop Grumman’s Cygnus XL cargo…\r\nThe post Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission appeared first on NASASpaceFlight.com.",
     "url": "https://www.nasaspaceflight.com/2026/11/crs-ng-25-launch/",
     "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/11/49434950-EE62-4A33-9000-F8EB7398F185.jpeg",
     "fuente": "NASASpaceflight",
@@ -1264,7 +1284,7 @@
    },
    {
     "titulo": "Live coverage: NASA, SpaceX to launch Northrop Grumman Cygnus spacecraft to the International Space Station",
-    "resumen": "The NG-25 mission is the 25th flight of a Cygnus spacecraft to the space station as part of NASA’s Commercial Resupply Services contract. Liftoff from pad 40 at Cape Canaveral Space Force Station is scheduled for Sunday, Nov. 29, at 10:47 a.m. EST (1547 UTC). ",
+    "resumen": "The NG-25 mission is the 25th flight of a Cygnus spacecraft to the space station as part of NASA’s Commercial Resupply Services contract. Liftoff from pad 40 at Cape Canaveral Space Force Station is scheduled for Sunday, Nov. 29, at 10:47 a.m. EST (1547 UTC).",
     "url": "https://spaceflightnow.com/2026/11/28/live-coverage-nasa-spacex-to-launch-northrop-grumman-cygnus-spacecraft-to-the-international-space-station/",
     "imagen": "https://spaceflightnow.com/wp-content/uploads/2026/11/20261127_Cygnus_NG-25.jpeg",
     "fuente": "Spaceflight Now",
@@ -1285,18 +1305,6 @@
     "idioma": "en",
     "puntos": 5,
     "mini": "data/miniaturas/74abae3397dc3b.jpg"
-   },
-   {
-    "titulo": "NASA’s Hubble Views Ocean of Stars in Groundwork for Roman",
-    "resumen": "These Hubble observations are part of a survey that will help researchers better interpret upcoming Nancy Grace Roman Space Telescope observations as they seek to characterize the stars and search for exoplanets in this busy region of our galaxy.",
-    "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-views-ocean-of-stars-in-groundwork-for-roman/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/galaxies/milky-way/Hubble_GalacticBulge_HD70_1_FINAL.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-11-25T14:56:54Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/41b29496791c4a.jpg"
    }
   ]
  },
@@ -1308,9 +1316,9 @@
    "url": "https://www.youtube.com/watch?v=CUFfrBolg38"
   },
   "moon": {
-   "id": "6Krvh2sH7yE",
-   "titulo": "¿Qué Esconde Este Agujero De La Luna? (Todos Quieren Ir)",
-   "url": "https://www.youtube.com/watch?v=6Krvh2sH7yE"
+   "id": "stWerdU9OH8",
+   "titulo": "NASA: La Trampa Mortal de su Próxima BASE en la LUNA",
+   "url": "https://www.youtube.com/watch?v=stWerdU9OH8"
   },
   "mercury": {
    "id": "4I85ucuy_OA",
@@ -1346,6 +1354,15 @@
    }
   ],
   "moon": [
+   {
+    "id": "stWerdU9OH8",
+    "titulo": "NASA: La Trampa Mortal de su Próxima BASE en la LUNA",
+    "url": "https://www.youtube.com/watch?v=stWerdU9OH8",
+    "miniatura": "https://i4.ytimg.com/vi/stWerdU9OH8/hqdefault.jpg",
+    "fecha": "2026-12-02T17:58:59+00:00",
+    "corto": false,
+    "puntos": 5
+   },
    {
     "id": "6Krvh2sH7yE",
     "titulo": "¿Qué Esconde Este Agujero De La Luna? (Todos Quieren Ir)",
