@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.7.0';
-import { createSatellites } from './satelites.js?v=2.7.0';
-import { SkyMusic } from './musica.js?v=2.7.0';
+import { createObjectView } from './objeto.js?v=2.7.1';
+import { createSatellites } from './satelites.js?v=2.7.1';
+import { SkyMusic } from './musica.js?v=2.7.1';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.7.1';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -3800,8 +3800,8 @@ function objCardFor(entry) {
 }
 
 // ───────────── Aviso de vídeo largo nuevo ─────────────
-// Tras la bienvenida, si hay un vídeo LARGO publicado en los últimos 7 días que no has cerrado ni abierto.
-// Se oculta solo a los 25 s; si no lo tocas, vuelve a salir (como mucho 3 veces por vídeo).
+// Nada más entrar: el vídeo LARGO más reciente del último mes, si no lo has cerrado (✕) ni abierto.
+// Se queda hasta que lo cierras; ese ya no vuelve, pero cada vídeo nuevo que se publique sí aparece.
 const NV_KEY = 'dc_nuevo_video';
 let nvSplash = false, nvFeed = false, nvTimer = 0, nvDone = false;
 const nvSeen = () => { try { return JSON.parse(localStorage.getItem(NV_KEY) || '{}'); } catch { return {}; } };
@@ -3811,11 +3811,8 @@ function showNewVideo() {
   if (nvDone || !nvSplash || !nvFeed || !FEED?.videos) return;
   if (document.body.classList.contains('touring')) { setTimeout(showNewVideo, 2000); return; } // primero la guía de bienvenida
   nvDone = true; // una vez por apertura
-  const v = FEED.videos.filter(x => !x.corto && Date.now() - Date.parse(x.fecha) < 7 * 864e5).sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha))[0];
-  if (!v) return;
-  const seen = nvSeen()[v.id];
-  if (seen === 'x' || (+seen || 0) >= 3) return;
-  nvMark(v.id, (+seen || 0) + 1);
+  const v = FEED.videos.filter(x => !x.corto && Date.now() - Date.parse(x.fecha) < 31 * 864e5).sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha))[0];
+  if (!v || nvSeen()[v.id] === 'x') return;
   $('nvHead').textContent = S.lang === 'en' ? '🎬 New on DarwinCaos' : '🎬 Nuevo en DarwinCaos';
   $('nvTitle').textContent = v.titulo;
   const img = $('nvImg'); img.hidden = false; img.onerror = () => { img.hidden = true; }; img.src = ytSmall(v.miniatura);
@@ -3823,10 +3820,10 @@ function showNewVideo() {
   $('nvLink').onclick = () => { nvMark(v.id, 'x'); hideNewVideo(); };
   $('nvClose').onclick = () => { nvMark(v.id, 'x'); hideNewVideo(); };
   $('newVideo').hidden = false;
-  nvTimer = setTimeout(hideNewVideo, 25000);
+  track('aviso-video', { video: v.id });
 }
-function splashGone() { nvSplash = true; setTimeout(showNewVideo, 2500); }
-function feedReady() { nvFeed = true; setTimeout(showNewVideo, 2500); }
+function splashGone() { nvSplash = true; setTimeout(showNewVideo, 700); }
+function feedReady() { nvFeed = true; setTimeout(showNewVideo, 300); }
 
 // ───────────── Arranque ─────────────
 async function init() {

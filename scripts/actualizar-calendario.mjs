@@ -309,6 +309,7 @@ export function videoLinks(videos, rel, manual = {}) {
   }).sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 // Página mínima de cada enlace corto: lleva al instante al enlace completo (con sus UTM, para Umami)
+// Con «?c» al final (darwincaos.com/v/luna?c) cuenta como «comentario fijado» en vez de «descripción»
 export async function writeShortPages(rows) {
   for (const r of rows) {
     const to = r.enlace.replace(APP_URL, '/');
@@ -317,7 +318,7 @@ export async function writeShortPages(rows) {
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planetarium by DarwinCaos</title><meta name="robots" content="noindex"><link rel="canonical" href="${APP_URL}">
 <meta http-equiv="refresh" content="0; url=${to.replace(/&/g, '&amp;')}">
-<script>location.replace(${JSON.stringify(to)} + location.hash);</script>
+<script>var to = ${JSON.stringify(to)}; if (/[?&](c|comentario)(=|&|$)/.test(location.search)) to = to.replace('utm_content=descripcion', 'utm_content=comentario'); location.replace(to + location.hash);</script>
 <style>body{background:#030712;color:#94a3b8;font:15px system-ui;display:grid;place-items:center;height:100vh;margin:0}</style>
 </head><body><a href="${to.replace(/&/g, '&amp;')}" style="color:#38bdf8">Abriendo Planetarium by DarwinCaos…</a></body></html>
 `);
