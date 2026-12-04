@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03T08:44:26.428Z",
+ "actualizado": "2026-12-04T06:42:49.922Z",
  "videos": [
   {
    "id": "stWerdU9OH8",
@@ -543,8 +543,8 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | OneWeb 21",
-   "fecha": "2026-12-06T15:44:00Z",
-   "estado": "TBC",
+   "fecha": "2026-12-06T15:54:00Z",
+   "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
    "lugar": "Vandenberg SFB, CA, USA",
@@ -569,8 +569,8 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | NROL-53",
-   "fecha": "2026-12-10T13:50:00Z",
-   "estado": "TBC",
+   "fecha": "2026-12-10T14:01:00Z",
+   "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
    "lugar": "Vandenberg SFB, CA, USA",
@@ -657,6 +657,20 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
    "enlace": null,
    "relevante": false
+  },
+  {
+   "nombre": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "fecha": "2026-12-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Starship V3",
+   "lugar": "SpaceX Starbase, TX, USA",
+   "mision": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
+   "enlace": null,
+   "relevante": false,
+   "tema": "starship"
   },
   {
    "nombre": "Vega-C | IRIDE 1",
@@ -1021,26 +1035,49 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193657.jpeg",
    "enlace": null,
    "relevante": false
-  },
-  {
-   "nombre": "Electron | Aspera",
-   "fecha": "2027-01-29T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "Aspera houses an ultraviolet telescope and will examine hot gas in the  intergalactic medium, thought to be contributing to the birth of stars and planets. Aspera will be the first NASA astrophysics mission to gather and map these ultraviolet light signatures, potentially unlocking a deeper understanding of the origins of stars, planets, and life in the universe.",
-   "tipo": "Astrophysics",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": true
   }
  ],
  "noticias": [
   {
+   "titulo": "APOD: 2026 December 4 – Northern Mercury from BepiColombo",
+   "resumen": "APOD Science APOD APOD: 2026 December 4 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a br",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
+   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Mercury_north_pole_bepicolomboM-CAM_1.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-04T05:05:00Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 6,
+   "mini": "data/miniaturas/02a8a19c22d7aa.jpg"
+  },
+  {
+   "titulo": "Europa Clipper completes flyby of Earth on way to Jupiter system",
+   "resumen": "NASA’s Europa Clipper planetary mission, launched in October 2024 from Florida, flew past Earth on…\nThe post Europa Clipper completes flyby of Earth on way to Jupiter system appeared first on NASASpaceFlight.com.",
+   "url": "https://www.nasaspaceflight.com/2026/12/europa-clipper-earth-flyby/",
+   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/IMG_1326.jpeg",
+   "fuente": "NASASpaceflight",
+   "fecha": "2026-12-03T21:01:59Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 8,
+   "mini": "data/miniaturas/200a1d1c8382f0.jpg"
+  },
+  {
+   "titulo": "Astronaut Installs IROSA",
+   "resumen": "NASA astronaut Anil Menon installs an undeployed International Space Station Roll-Out Solar Array (IROSA) panel on the station’s exterior in this Nov. 5. 2026, photo. This final IROSA, in conjunction with seven others, increases the orbital lab’s available power for research and ",
+   "url": "https://www.nasa.gov/image-article/astronaut-installs-irosa/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0262466-1orig.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-03T15:40:36Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 5,
+   "mini": "data/miniaturas/fa0fc324698a29.jpg"
+  },
+  {
    "titulo": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
    "resumen": "On Nov. 17, astronauts, cosmonauts, their families, and members of the NASA workforce gathered at Space Center Houston to celebrate the Expedition 74 crew’s return from a science expedition aboard the International Space Station. The event also recognized teams on Earth for helpi",
-   "url": "https://www.nasa.gov/centers-and-facilities/johnson/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
+   "url": "https://www.nasa.gov/general/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg",
    "fuente": "NASA",
    "fecha": "2026-12-02T20:22:56Z",
@@ -1060,30 +1097,6 @@
    "idioma": "es",
    "espacio": true,
    "puntos": 9
-  },
-  {
-   "titulo": "Swedish MPs Want to Send Astronaut to the Moon by 2036",
-   "resumen": "Six members of Sweden’s Liberal Party have submitted a motion to the country’s parliament calling for the adoption of a national objective to send a Swedish astronaut to the Moon by 2036. The motion, submitted on 27 November, is part of a broader proposal that includes six motion",
-   "url": "https://europeanspaceflight.com/swedish-mps-want-to-send-astronaut-to-the-moon-by-2036/",
-   "imagen": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Swedish-MPs-Want-to-Send-Astronaut-to-the-Moon-by-2036.webp",
-   "fuente": "European Spaceflight",
-   "fecha": "2026-12-01T13:22:30Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 4,
-   "mini": "data/miniaturas/de99845c701728.jpg"
-  },
-  {
-   "titulo": "APOD: 2026 December 1 – Asteroids Didymos and Dimorphos After Impact",
-   "resumen": "APOD Science APOD APOD: 2026 December 1 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a br",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-1-asteroids-didymos-and-dimorphos-after-impact/",
-   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/DimorphosDidymos_Hera_960.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-12-01T05:05:00Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 4,
-   "mini": "data/miniaturas/1722690339c409.jpg"
   },
   {
    "titulo": "Hubble Studies Galaxy Similar to Milky Way",
@@ -1108,18 +1121,6 @@
    "idioma": "en",
    "puntos": 8,
    "mini": "data/miniaturas/6acc7909901c9c.jpg"
-  },
-  {
-   "titulo": "Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission",
-   "resumen": "On Nov. 29, a SpaceX Falcon 9 rocket will loft Northrop Grumman’s Cygnus XL cargo…\r\nThe post Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission appeared first on NASASpaceFlight.com.",
-   "url": "https://www.nasaspaceflight.com/2026/11/crs-ng-25-launch/",
-   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/11/49434950-EE62-4A33-9000-F8EB7398F185.jpeg",
-   "fuente": "NASASpaceflight",
-   "fecha": "2026-11-28T21:44:33Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 4,
-   "mini": "data/miniaturas/1881f558425eeb.jpg"
   },
   {
    "titulo": "Artemis III Astronaut Andre Douglas Visits VAB",
@@ -1211,9 +1212,57 @@
   ],
   "en": [
    {
+    "titulo": "APOD: 2026 December 4 – Northern Mercury from BepiColombo",
+    "resumen": "APOD Science APOD APOD: 2026 December 4 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a br",
+    "url": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Mercury_north_pole_bepicolomboM-CAM_1.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-04T05:05:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/02a8a19c22d7aa.jpg"
+   },
+   {
+    "titulo": "Europa Clipper completes flyby of Earth on way to Jupiter system",
+    "resumen": "NASA’s Europa Clipper planetary mission, launched in October 2024 from Florida, flew past Earth on…\nThe post Europa Clipper completes flyby of Earth on way to Jupiter system appeared first on NASASpaceFlight.com.",
+    "url": "https://www.nasaspaceflight.com/2026/12/europa-clipper-earth-flyby/",
+    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/IMG_1326.jpeg",
+    "fuente": "NASASpaceflight",
+    "fecha": "2026-12-03T21:01:59Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 8,
+    "mini": "data/miniaturas/200a1d1c8382f0.jpg"
+   },
+   {
+    "titulo": "I Am Artemis: Patricia Ortiz",
+    "resumen": "When the Orion capsule reentered Earth’s atmosphere during the historic Artemis II test flight, Patricia Ortiz was focused on the heat shield. Her team designed a system to collect shock-layer radiation data during atmospheric entry, helping improve astronaut safety for future mi",
+    "url": "https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/afrc2026-207-05-copy.jpeg",
+    "fuente": "NASA",
+    "fecha": "2026-12-03T17:00:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 4,
+    "mini": "data/miniaturas/b4d25b4f063f46.jpg"
+   },
+   {
+    "titulo": "Astronaut Installs IROSA",
+    "resumen": "NASA astronaut Anil Menon installs an undeployed International Space Station Roll-Out Solar Array (IROSA) panel on the station’s exterior in this Nov. 5. 2026, photo. This final IROSA, in conjunction with seven others, increases the orbital lab’s available power for research and ",
+    "url": "https://www.nasa.gov/image-article/astronaut-installs-irosa/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0262466-1orig.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-03T15:40:36Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5,
+    "mini": "data/miniaturas/fa0fc324698a29.jpg"
+   },
+   {
     "titulo": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
     "resumen": "On Nov. 17, astronauts, cosmonauts, their families, and members of the NASA workforce gathered at Space Center Houston to celebrate the Expedition 74 crew’s return from a science expedition aboard the International Space Station. The event also recognized teams on Earth for helpi",
-    "url": "https://www.nasa.gov/centers-and-facilities/johnson/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
+    "url": "https://www.nasa.gov/general/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
     "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg",
     "fuente": "NASA",
     "fecha": "2026-12-02T20:22:56Z",
@@ -1221,30 +1270,6 @@
     "idioma": "en",
     "puntos": 5,
     "mini": "data/miniaturas/6a08193581aed3.jpg"
-   },
-   {
-    "titulo": "Swedish MPs Want to Send Astronaut to the Moon by 2036",
-    "resumen": "Six members of Sweden’s Liberal Party have submitted a motion to the country’s parliament calling for the adoption of a national objective to send a Swedish astronaut to the Moon by 2036. The motion, submitted on 27 November, is part of a broader proposal that includes six motion",
-    "url": "https://europeanspaceflight.com/swedish-mps-want-to-send-astronaut-to-the-moon-by-2036/",
-    "imagen": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Swedish-MPs-Want-to-Send-Astronaut-to-the-Moon-by-2036.webp",
-    "fuente": "European Spaceflight",
-    "fecha": "2026-12-01T13:22:30Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 4,
-    "mini": "data/miniaturas/de99845c701728.jpg"
-   },
-   {
-    "titulo": "APOD: 2026 December 1 – Asteroids Didymos and Dimorphos After Impact",
-    "resumen": "APOD Science APOD APOD: 2026 December 1 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a br",
-    "url": "https://science.nasa.gov/image-article/apod-2026-december-1-asteroids-didymos-and-dimorphos-after-impact/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/DimorphosDidymos_Hera_960.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-01T05:05:00Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 4,
-    "mini": "data/miniaturas/1722690339c409.jpg"
    },
    {
     "titulo": "Hubble Studies Galaxy Similar to Milky Way",
@@ -1269,30 +1294,6 @@
     "idioma": "en",
     "puntos": 8,
     "mini": "data/miniaturas/6acc7909901c9c.jpg"
-   },
-   {
-    "titulo": "Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission",
-    "resumen": "On Nov. 29, a SpaceX Falcon 9 rocket will loft Northrop Grumman’s Cygnus XL cargo…\r\nThe post Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/11/crs-ng-25-launch/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/11/49434950-EE62-4A33-9000-F8EB7398F185.jpeg",
-    "fuente": "NASASpaceflight",
-    "fecha": "2026-11-28T21:44:33Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 4,
-    "mini": "data/miniaturas/1881f558425eeb.jpg"
-   },
-   {
-    "titulo": "Live coverage: NASA, SpaceX to launch Northrop Grumman Cygnus spacecraft to the International Space Station",
-    "resumen": "The NG-25 mission is the 25th flight of a Cygnus spacecraft to the space station as part of NASA’s Commercial Resupply Services contract. Liftoff from pad 40 at Cape Canaveral Space Force Station is scheduled for Sunday, Nov. 29, at 10:47 a.m. EST (1547 UTC).",
-    "url": "https://spaceflightnow.com/2026/11/28/live-coverage-nasa-spacex-to-launch-northrop-grumman-cygnus-spacecraft-to-the-international-space-station/",
-    "imagen": "https://spaceflightnow.com/wp-content/uploads/2026/11/20261127_Cygnus_NG-25.jpeg",
-    "fuente": "Spaceflight Now",
-    "fecha": "2026-11-28T19:17:04Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 4,
-    "mini": "data/miniaturas/0fa3f6c3e233d2.jpg"
    },
    {
     "titulo": "Artemis III Astronaut Andre Douglas Visits VAB",
