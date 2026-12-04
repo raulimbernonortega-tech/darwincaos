@@ -1,14 +1,10 @@
 name: prueba-cds
 on: { push: { branches: [prueba-cds] } }
-permissions: { contents: write }
 jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: node scripts/actualizar-sondas.mjs && head -c 300 data/sondas.json
       - run: |
-          git config user.name robot; git config user.email robot@users.noreply.github.com
-          git add data/sondas.json && git commit -qm "sondas (prueba)" && git push
+          for u in https://planetarium.darwincaos.com/v/ton-618 https://darwincaos.com/v/ton-618; do
+            echo "TON $u → $(curl -s -L -o /tmp/p -w '%{http_code}' -m 20 $u) $(grep -o 'var to = "[^"]*' /tmp/p | cut -c11-90)"
+          done
