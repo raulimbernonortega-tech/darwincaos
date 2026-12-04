@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.0';
-import { createSatellites } from './satelites.js?v=2.9.0';
-import { SkyMusic } from './musica.js?v=2.9.0';
+import { createObjectView } from './objeto.js?v=2.9.1';
+import { createSatellites } from './satelites.js?v=2.9.1';
+import { SkyMusic } from './musica.js?v=2.9.1';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.0';
+const APP_VERSION = '2.9.1';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -157,7 +157,7 @@ const DSO = [
   { id: '3c273', es: 'Cuásar 3C 273', en: 'Quasar 3C 273', ra: 12.485, dec: 2.05, kind: ['Cuásar', 'Quasar'], eye: false, ly: 2.4e9,
     fact: ['El primer cuásar identificado (1963). Está a ~2.400 millones de años luz y aun así se ve con telescopios de aficionado.', 'The first quasar identified (1963). It lies ~2.4 billion light-years away yet amateur telescopes can see it.'] },
   { id: 'ton618', es: 'TON 618', en: 'TON 618', ra: 12.47360, dec: 31.47714, kind: ['Cuásar · agujero negro ultramasivo', 'Quasar · ultramassive black hole'], eye: false, ly: 10.8e9, dss: 0.12,
-    fact: ['Uno de los agujeros negros más grandes que se conocen: unas 66.000 millones de veces la masa del Sol. Su horizonte de sucesos mide unas 2.600 UA de diámetro: la sonda Voyager 1 tardaría unos 730 años en cruzarlo.', 'One of the largest black holes known: about 66 billion times the mass of the Sun. Its event horizon is about 2,600 AU across: the Voyager 1 probe would need some 730 years to cross it.'] },
+    fact: ['Uno de los agujeros negros más grandes que se conocen: unas 40.000 millones de veces la masa del Sol. Su horizonte de sucesos mide unas 1.580 UA de diámetro: la sonda Voyager 1 tardaría unos 450 años en cruzarlo.', 'One of the largest black holes known: about 40 billion times the mass of the Sun. Its event horizon is about 1,580 AU across: the Voyager 1 probe would need some 450 years to cross it.'] },
 ];
 
 // Sondas espaciales: posición diaria desde la Tierra (NASA JPL Horizons, data/sondas.json, la actualiza el robot)

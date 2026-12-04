@@ -25,6 +25,7 @@ export function parseHorizons(text) {
 
 async function main() {
   const prev = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
+  if (prev.actualizado && Date.now() - Date.parse(prev.actualizado) < 12 * 3600e3) { console.log('Sondas: actualizadas hace menos de 12 h'); return; } // un punto por día basta
   const out = { actualizado: new Date().toISOString(), fuente: 'NASA JPL Horizons (ssd.jpl.nasa.gov)', sondas: prev.sondas || {} };
   const now = new Date(), from = new Date(+now - 3 * 864e5), to = new Date(+now + 60 * 864e5);
   for (const s of SONDAS) {

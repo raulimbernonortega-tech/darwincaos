@@ -2,7 +2,7 @@
 // satélites destacados y de Starlink, desde CelesTrak, y los guarda para la app.
 //  · data/satelites.json  → satélites destacados (pocos, con ficha)
 //  · data/starlink.tle    → todos los Starlink (solo se descarga si se activa su capa en la app)
-// CelesTrak pide no descargar los mismos datos más de una vez cada 2 horas: el robot va cada 6.
+// CelesTrak pide no descargar los mismos datos más de una vez cada 2 horas: el robot pasa cada hora y se salta la descarga si no han pasado 2.
 import { readFile, writeFile } from 'node:fs/promises';
 
 const OUT = 'data/satelites.json', STARLINK = 'data/starlink.tle';
@@ -38,6 +38,8 @@ const qs = q => Object.entries(q).map(([k, v]) => `${k}=${encodeURIComponent(v)}
 
 async function main() {
   const prev = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
+  // El robot pasa cada hora, pero CelesTrak pide no descargar lo mismo más de una vez cada 2 horas
+  if (prev.actualizado && Date.now() - Date.parse(prev.actualizado) < 115 * 60e3) { console.log('Satélites: actualizados hace menos de 2 h, no se descargan'); return; }
   const prevById = Object.fromEntries((prev.sats || []).map(s => [s.id, s]));
   const sats = [], groups = {};
   for (const s of SATS) {
