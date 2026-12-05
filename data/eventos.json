@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T03:41:30.090Z",
+ "actualizado": "2026-12-05T13:31:08.669Z",
  "videos": [
   {
    "id": "KOuJwiETSY0",
@@ -1047,6 +1047,18 @@
  ],
  "noticias": [
   {
+   "titulo": "Blue Origin fires up first New Glenn GS2 on historic B-2 stand",
+   "resumen": "Blue Origin has completed the first hotfire of a New Glenn second stage (GS2) at…\nThe post Blue Origin fires up first New Glenn GS2 on historic B-2 stand appeared first on NASASpaceFlight.com.",
+   "url": "https://www.nasaspaceflight.com/2026/12/blue-origin-new-glenn-gs2-historic-b-2-stand/",
+   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-05-03-48-11-175.jpg",
+   "fuente": "NASASpaceflight",
+   "fecha": "2026-12-05T04:50:41Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 5,
+   "mini": "data/miniaturas/e066550e942b51.jpg"
+  },
+  {
    "titulo": "Artemis III Crew Inspects Orion",
    "resumen": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion spacecraft window panel. During the Arte",
    "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
@@ -1069,18 +1081,6 @@
    "idioma": "es",
    "espacio": true,
    "puntos": 6
-  },
-  {
-   "titulo": "NASA, Italy to Provide Update on Moon Base Plans",
-   "resumen": "NASA will participate in Italian Space Day, hosted by the Embassy of Italy in Washington on Tuesday, Dec. 8, to share progress toward a sustained presence on the lunar surface with international and commercial partners. The agency’s delegation, led by NASA Administrator Jared Isa",
-   "url": "https://www.nasa.gov/news-release/nasa-italy-to-provide-update-on-moon-base-plans/",
-   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/09/cropped-nasa-meatball-1.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-12-04T15:22:27Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 5,
-   "mini": "data/miniaturas/c37900c81a8f7e.jpg"
   },
   {
    "titulo": "APOD: 2026 December 4 – Northern Mercury from BepiColombo",
@@ -1220,6 +1220,18 @@
   ],
   "en": [
    {
+    "titulo": "Blue Origin fires up first New Glenn GS2 on historic B-2 stand",
+    "resumen": "Blue Origin has completed the first hotfire of a New Glenn second stage (GS2) at…\nThe post Blue Origin fires up first New Glenn GS2 on historic B-2 stand appeared first on NASASpaceFlight.com.",
+    "url": "https://www.nasaspaceflight.com/2026/12/blue-origin-new-glenn-gs2-historic-b-2-stand/",
+    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-05-03-48-11-175.jpg",
+    "fuente": "NASASpaceflight",
+    "fecha": "2026-12-05T04:50:41Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5,
+    "mini": "data/miniaturas/e066550e942b51.jpg"
+   },
+   {
     "titulo": "Artemis III Crew Inspects Orion",
     "resumen": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion spacecraft window panel. During the Arte",
     "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
@@ -1278,18 +1290,6 @@
     "idioma": "en",
     "puntos": 5,
     "mini": "data/miniaturas/fa0fc324698a29.jpg"
-   },
-   {
-    "titulo": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
-    "resumen": "On Nov. 17, astronauts, cosmonauts, their families, and members of the NASA workforce gathered at Space Center Houston to celebrate the Expedition 74 crew’s return from a science expedition aboard the International Space Station. The event also recognized teams on Earth for helpi",
-    "url": "https://www.nasa.gov/general/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-02T20:22:56Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/6a08193581aed3.jpg"
    },
    {
     "titulo": "Hubble Studies Galaxy Similar to Milky Way",
