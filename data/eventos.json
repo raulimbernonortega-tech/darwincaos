@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T18:19:35.414Z",
+ "actualizado": "2026-12-05T18:21:29.282Z",
  "videos": [
   {
    "id": "Za9rPLxooWc",
@@ -533,7 +533,7 @@
  "lanzamientos": [
   {
    "nombre": "Falcon 9 Block 5 | NROL-132",
-   "fecha": "2026-12-05T19:48:00Z",
+   "fecha": "2026-12-05T21:01:00Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -1063,7 +1063,8 @@
    "fecha": "2026-12-05T04:50:41Z",
    "destacado": false,
    "idioma": "en",
-   "puntos": 5
+   "puntos": 5,
+   "mini": "data/miniaturas/e066550e942b51.jpg"
   },
   {
    "titulo": "Artemis III Crew Inspects Orion",
@@ -1235,7 +1236,8 @@
     "fecha": "2026-12-05T04:50:41Z",
     "destacado": false,
     "idioma": "en",
-    "puntos": 5
+    "puntos": 5,
+    "mini": "data/miniaturas/e066550e942b51.jpg"
    },
    {
     "titulo": "Artemis III Crew Inspects Orion",
