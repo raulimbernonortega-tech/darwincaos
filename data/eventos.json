@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-05T13:31:08.669Z",
+ "actualizado": "2026-12-05T18:19:35.414Z",
  "videos": [
+  {
+   "id": "Za9rPLxooWc",
+   "titulo": "Venus Podría Tener Vida Ahora Mismo (Y Habría Salido de la Tierra)",
+   "fecha": "2026-12-05T18:00:37+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=Za9rPLxooWc",
+   "miniatura": "https://i3.ytimg.com/vi/Za9rPLxooWc/hqdefault.jpg"
+  },
   {
    "id": "KOuJwiETSY0",
    "titulo": "TON 618: el agujero negro que la Voyager tardaría 450 años en cruzar",
@@ -1055,8 +1063,7 @@
    "fecha": "2026-12-05T04:50:41Z",
    "destacado": false,
    "idioma": "en",
-   "puntos": 5,
-   "mini": "data/miniaturas/e066550e942b51.jpg"
+   "puntos": 5
   },
   {
    "titulo": "Artemis III Crew Inspects Orion",
@@ -1228,8 +1235,7 @@
     "fecha": "2026-12-05T04:50:41Z",
     "destacado": false,
     "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/e066550e942b51.jpg"
+    "puntos": 5
    },
    {
     "titulo": "Artemis III Crew Inspects Orion",
@@ -1334,6 +1340,11 @@
    "titulo": "Mercurio NO Perdona (La Sonda BepiColombo Solo Tiene UNA Oportunidad)",
    "url": "https://www.youtube.com/watch?v=4I85ucuy_OA"
   },
+  "venus": {
+   "id": "Za9rPLxooWc",
+   "titulo": "Venus Podría Tener Vida Ahora Mismo (Y Habría Salido de la Tierra)",
+   "url": "https://www.youtube.com/watch?v=Za9rPLxooWc"
+  },
   "mars": {
    "id": "R36JBJPbJT8",
    "titulo": "Marte Tuvo Océanos y los Perdió (La Tierra Podría Ser la Siguiente)",
@@ -1409,6 +1420,17 @@
     "url": "https://www.youtube.com/watch?v=4I85ucuy_OA",
     "miniatura": "https://i.ytimg.com/vi/4I85ucuy_OA/mqdefault.jpg",
     "fecha": "2026-10-09T16:41:24Z",
+    "corto": false,
+    "puntos": 7
+   }
+  ],
+  "venus": [
+   {
+    "id": "Za9rPLxooWc",
+    "titulo": "Venus Podría Tener Vida Ahora Mismo (Y Habría Salido de la Tierra)",
+    "url": "https://www.youtube.com/watch?v=Za9rPLxooWc",
+    "miniatura": "https://i3.ytimg.com/vi/Za9rPLxooWc/hqdefault.jpg",
+    "fecha": "2026-12-05T18:00:37+00:00",
     "corto": false,
     "puntos": 7
    }
