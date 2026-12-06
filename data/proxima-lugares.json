@@ -1,0 +1,83 @@
+{
+ "_fuente": "Rasgos reales de Próxima Centauri en posiciones ilustrativas (no existe un mapa de su superficie).",
+ "lugares": [
+  {
+   "id": "mancha_polar",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 70,
+   "lon": 10,
+   "es": "Mancha polar",
+   "en": "Polar spot",
+   "txt_es": "Las enanas rojas como Próxima suelen tener manchas enormes cerca de los polos, al contrario que el Sol, que las tiene cerca del ecuador. Son zonas más frías, donde el campo magnético frena la salida del calor.",
+   "txt_en": "Red dwarfs like Proxima often have huge spots near their poles, unlike the Sun, whose spots sit near the equator. They are cooler areas where the magnetic field holds back the heat.",
+   "meta_es": "Rasgo real · posición ilustrativa (nadie ha podido fotografiar su superficie)",
+   "meta_en": "Real feature · illustrative position (nobody has been able to photograph its surface)"
+  },
+  {
+   "id": "mancha_gigante",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": 22,
+   "lon": -28,
+   "es": "Mancha gigante",
+   "en": "Giant starspot",
+   "txt_es": "Las manchas de Próxima son mucho mayores, en proporción, que las del Sol: por cómo cambia su brillo se calcula que pueden cubrir una parte importante de la estrella. Su centro está unos cientos de grados más frío que el resto.",
+   "txt_en": "Proxima's spots are far larger, in proportion, than the Sun's: from the way its brightness changes they may cover a sizeable part of the star. Their centres are a few hundred degrees cooler than the rest.",
+   "meta_es": "Rasgo real · posición ilustrativa (nadie ha podido fotografiar su superficie)",
+   "meta_en": "Real feature · illustrative position (nobody has been able to photograph its surface)"
+  },
+  {
+   "id": "grupo_manchas",
+   "tipo": "crater",
+   "nivel": 3,
+   "lat": -30,
+   "lon": 35,
+   "es": "Grupo de manchas",
+   "en": "Spot group",
+   "txt_es": "Las manchas aparecen y desaparecen siguiendo un ciclo de actividad de unos 7 años, como el ciclo de 11 años del Sol. Lo descubrieron midiendo sus rayos X durante más de una década.",
+   "txt_en": "Spots come and go over an activity cycle of about 7 years, like the Sun's 11-year cycle. It was found by measuring its X-rays for more than a decade.",
+   "meta_es": "Rasgo real · posición ilustrativa (nadie ha podido fotografiar su superficie)",
+   "meta_en": "Real feature · illustrative position (nobody has been able to photograph its surface)"
+  },
+  {
+   "id": "region_activa",
+   "tipo": "tormenta",
+   "nivel": 2,
+   "lat": 8,
+   "lon": 22,
+   "es": "Región activa · llamaradas",
+   "en": "Active region · flares",
+   "txt_es": "Zonas donde el campo magnético se retuerce y se rompe: de aquí salen las llamaradas. En 2016 una superllamarada la hizo tan brillante que durante unos minutos se habría visto a simple vista, y en 2019 otra multiplicó por 14.000 su brillo en ultravioleta en pocos segundos.",
+   "txt_en": "Areas where the magnetic field twists and snaps: this is where flares come from. In 2016 a superflare made it bright enough to see with the naked eye for a few minutes, and in 2019 another made its ultraviolet brightness jump 14,000 times in seconds.",
+   "meta_es": "Rasgo real · posición ilustrativa (nadie ha podido fotografiar su superficie)",
+   "meta_en": "Real feature · illustrative position (nobody has been able to photograph its surface)"
+  },
+  {
+   "id": "ecuador",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": 0,
+   "lon": -95,
+   "es": "Ecuador · una vuelta cada 83 días",
+   "en": "Equator · one turn every 83 days",
+   "txt_es": "Próxima gira muy despacio: tarda unos 83 días en dar una vuelta sobre sí misma, más de tres veces lo que tarda el Sol (unos 25 días).",
+   "txt_en": "Proxima spins very slowly: it takes about 83 days to turn once, more than three times as long as the Sun (about 25 days).",
+   "meta_es": "Rasgo real · posición ilustrativa (nadie ha podido fotografiar su superficie)",
+   "meta_en": "Real feature · illustrative position (nobody has been able to photograph its surface)"
+  },
+  {
+   "id": "conveccion",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": -58,
+   "lon": -60,
+   "es": "Hierve entera",
+   "en": "It boils all the way through",
+   "txt_es": "En el Sol el calor sube a borbotones solo en la capa exterior. Próxima es tan pequeña que hierve entera: el gas sube y baja desde el núcleo hasta la superficie. Por eso gasta su combustible tan despacio que vivirá unos 4 billones de años.",
+   "txt_en": "In the Sun, heat bubbles up only in the outer layer. Proxima is so small that it boils all the way through: gas rises and sinks from the core to the surface. That is why it burns its fuel so slowly that it will live about 4 trillion years.",
+   "meta_es": "Rasgo real · posición ilustrativa (nadie ha podido fotografiar su superficie)",
+   "meta_en": "Real feature · illustrative position (nobody has been able to photograph its surface)"
+  }
+ ]
+}

@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.2';
-import { createSatellites } from './satelites.js?v=2.9.2';
-import { SkyMusic } from './musica.js?v=2.9.2';
+import { createObjectView } from './objeto.js?v=2.9.3';
+import { createSatellites } from './satelites.js?v=2.9.3';
+import { SkyMusic } from './musica.js?v=2.9.3';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.2';
+const APP_VERSION = '2.9.3';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -3776,7 +3776,19 @@ function getObj() {
       neptune: { material: () => planetMaterial(loadTex('img/planets/2k/2k_neptune.jpg')), tilt: [-28.3, 0] },
       pluto: { material: () => planetMaterial(loadTex('img/planets/pluton.jpg')), tilt: [-57.5, 0] },
       sun: { map: () => loadTex('img/planets/sol.jpg') },
-      proxima: { star: true, red: 1, map: () => loadTex('img/planets/sol.jpg') }, // enana roja: el mismo plasma del Sol, más frío, rojo y con manchas
+      proxima: { star: true, red: 1, map: () => loadTex('img/planets/sol.jpg'), places: 'data/proxima-lugares.json', extent: 2.25, // enana roja: el mismo plasma del Sol, más frío, rojo y con manchas
+        spots: [[70, 10, 16], [22, -28, 13], [-30, 35, 9], [-14, 150, 12]], plage: [8, 22, 9], // las manchas con nombre (data/proxima-lugares.json): latitud, longitud, tamaño
+        // Sus dos planetas confirmados: tamaño real respecto a la estrella; distancias acortadas (de verdad están a 40 y 68 radios); 4 s = 1 día
+        orbiters: [
+          { id: 'proxd', a: 1.45, r: 0.048, period: 20.5, phase: 2.2, color: 0xa39388, label: { id: 'proxd', es: 'Próxima d', en: 'Proxima d',
+            meta_es: 'Planeta · descubierto en 2022 · un año = 5 días', meta_en: 'Planet · found in 2022 · one year = 5 days',
+            txt_es: 'El planeta más cercano a la estrella: tiene solo una cuarta parte de la masa de la Tierra y da una vuelta en 5 días. Está demasiado cerca para tener agua líquida. Se descubrió en 2022 con el instrumento ESPRESSO del telescopio VLT, en Chile.',
+            txt_en: "The planet closest to the star: only a quarter of Earth's mass, it orbits in 5 days. It is too close to hold liquid water. It was found in 2022 with the ESPRESSO instrument on the VLT telescope in Chile." } },
+          { id: 'proxb', a: 2.15, r: 0.065, period: 44.8, phase: 0.6, color: 0x9a6b55, label: { id: 'proxb', es: 'Próxima b', en: 'Proxima b',
+            meta_es: 'Planeta en la zona habitable · descubierto en 2016 · un año = 11 días', meta_en: 'Habitable-zone planet · found in 2016 · one year = 11 days',
+            txt_es: 'Un planeta algo más grande que la Tierra (al menos 1,07 veces su masa) en la zona habitable, donde podría haber agua líquida. Seguramente muestra siempre la misma cara a su estrella, así que tendría un lado de día eterno y otro de noche eterna. El gran problema: las llamaradas de Próxima lo bañan en rayos X cientos de veces más que el Sol a la Tierra.',
+            txt_en: "A planet a little bigger than Earth (at least 1.07 times its mass) in the habitable zone, where liquid water could exist. It probably always shows the same face to its star, with one side in endless day and the other in endless night. The big problem: Proxima's flares bathe it in hundreds of times more X-rays than the Sun gives Earth." } },
+        ] },
     },
     onExit: () => { setTimeout(syncSkyMusic, 50); USE.objeto++; saveUse(); maybeAskRate('modo-objeto'); if (objPrev) { setFov(objPrev.fov); S.viewAz = objPrev.az; S.viewAlt = objPrev.alt; S.tracking = null; S.targetAz = null; } },
   });
