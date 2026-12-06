@@ -718,5 +718,32 @@
    "en": "The Delta IV Heavy rocket carrying Parker, ready for launch in August 2018.",
    "credito": "NASA"
   }
+ ],
+ "proxima": [
+  {
+   "f": "proxima-1.webp",
+   "es": "Próxima Centauri fotografiada por el telescopio espacial Hubble. Es tan débil que a simple vista no se ve, pero es la estrella más cercana al Sol. Las cruces de luz las crea el propio telescopio.",
+   "en": "Proxima Centauri photographed by the Hubble Space Telescope. Too faint to see with the naked eye, yet it is the closest star to the Sun. The light spikes are made by the telescope itself.",
+   "credito": "ESA/Hubble & NASA · CC BY 4.0"
+  },
+  {
+   "f": "proxima-3.webp",
+   "es": "Dónde está Próxima en el cielo del sur: cerca de la brillante Alfa Centauri, junto a la Cruz del Sur. Abajo, Alfa Centauri A y B y Próxima vistas por el Hubble.",
+   "en": "Where Proxima sits in the southern sky: near bright Alpha Centauri, next to the Southern Cross. Below, Alpha Centauri A and B and Proxima seen by Hubble.",
+   "credito": "Y. Beletsky (LCO)/ESO/ESA/NASA/M. Zamani · CC BY 4.0"
+  },
+  {
+   "f": "proxima-2.webp",
+   "es": "Así podría verse la superficie de Próxima b, el planeta en su zona habitable. En el cielo, Próxima Centauri y, a lo lejos, Alfa Centauri A y B.",
+   "en": "How the surface of Proxima b, the planet in its habitable zone, might look. In the sky, Proxima Centauri and, far away, Alpha Centauri A and B.",
+   "credito": "Ilustración: ESO/M. Kornmesser · CC BY 4.0"
+  },
+  {
+   "f": "proxima-ia.webp",
+   "es": "Próxima Centauri lanzando una llamarada junto a su planeta Próxima b. Al fondo, las dos estrellas de Alfa Centauri.",
+   "en": "Proxima Centauri unleashing a flare next to its planet Proxima b. In the background, the two stars of Alpha Centauri.",
+   "credito": "Recreación artística (IA) · DarwinCaos",
+   "ia": true
+  }
  ]
 }

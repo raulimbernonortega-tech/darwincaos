@@ -77,12 +77,12 @@ const SUN_NOISE = `
         return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
                    mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
       float fbm(vec3 p){ float v = 0.0, a = 0.5; for (int k = 0; k < 5; k++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }`;
-function sunMaterial(THREE, map) {
+function sunMaterial(THREE, map, red = 0) { // red = 1: enana roja (Próxima Centauri), más fría, roja y con manchas
   return new THREE.ShaderMaterial({
-    uniforms: { map: { value: map }, uTime: { value: 0 } },
+    uniforms: { map: { value: map }, uTime: { value: 0 }, uRed: { value: red } },
     vertexShader: `varying vec2 vUv; varying vec3 vP; varying vec3 vN; varying vec3 vW;
       void main(){ vUv = uv; vP = position; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: `uniform sampler2D map; uniform float uTime; varying vec2 vUv; varying vec3 vP; varying vec3 vN; varying vec3 vW;
+    fragmentShader: `uniform sampler2D map; uniform float uTime; uniform float uRed; varying vec2 vUv; varying vec3 vP; varying vec3 vN; varying vec3 vW;
       ${SUN_NOISE}
       void main(){
         float t = uTime * 0.06;
@@ -95,8 +95,13 @@ function sunMaterial(THREE, map) {
         vec3 hot = vec3(1.0, 0.97, 0.82), mid = vec3(1.0, 0.72, 0.22), cool = vec3(0.85, 0.28, 0.05);
         vec3 col = mix(cool, mid, smoothstep(0.25, 0.55, heat));
         col = mix(col, hot, smoothstep(0.55, 0.85, heat));
+        vec3 rcol = mix(vec3(0.22, 0.01, 0.005), vec3(0.72, 0.07, 0.02), smoothstep(0.2, 0.6, heat));
+        rcol = mix(rcol, vec3(1.0, 0.36, 0.14), smoothstep(0.66, 0.92, heat));
+        float spots = smoothstep(0.52, 0.66, fbm(vP * 2.2 + vec3(7.0, 0.0, t * 0.3)));   // manchas estelares grandes
+        rcol *= 1.0 - 0.7 * spots;
+        col = mix(col, rcol, uRed);
         col *= 0.55 + 0.6 * pow(mu, 0.45);                       // borde más oscuro y rojizo
-        col += vec3(1.0, 0.6, 0.2) * pow(1.0 - mu, 3.0) * 0.35;  // brillo del borde
+        col += mix(vec3(1.0, 0.6, 0.2), vec3(0.9, 0.12, 0.04), uRed) * pow(1.0 - mu, 3.0) * 0.35;  // brillo del borde
         gl_FragColor = vec4(col * 1.15, 1.0);
         #include <colorspace_fragment>
       }`,
@@ -106,9 +111,9 @@ function sunMaterial(THREE, map) {
 function coronaMesh(THREE) {
   const size = 5.2;
   const m = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uRed: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `uniform float uTime; varying vec2 vP;
+    fragmentShader: `uniform float uTime; uniform float uRed; varying vec2 vP;
       ${SUN_NOISE}
       void main(){
         float d = length(vP), a = atan(vP.y, vP.x);
@@ -122,7 +127,7 @@ function coronaMesh(THREE) {
         float glow = exp(-(d - 1.0) * 3.2) * 0.55;                                 // halo suave
         float rim = exp(-(d - 1.0) * 22.0) * 0.9;                                  // anillo brillante pegado al disco
         float v = edge * (0.45 + 0.9 * fl) + glow + rim;
-        vec3 col = mix(vec3(1.0, 0.45, 0.08), vec3(1.0, 0.85, 0.45), clamp(rim + edge * 0.6, 0.0, 1.0));
+        vec3 col = mix(mix(vec3(1.0, 0.45, 0.08), vec3(0.75, 0.05, 0.02), uRed), mix(vec3(1.0, 0.85, 0.45), vec3(1.0, 0.3, 0.15), uRed), clamp(rim + edge * 0.6, 0.0, 1.0));
         gl_FragColor = vec4(col * v, clamp(v, 0.0, 1.0));
       }`,
   });
@@ -153,12 +158,13 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
   const keyLight = new THREE.DirectionalLight(0xffffff, 2.8); keyLight.position.set(-3, 2, 5);
   scene.add(keyLight, new THREE.HemisphereLight(0xdbe7ff, 0x334466, 1.4));
   let mode = 'moon', model = null, body = 'moon';
+  const isStar = b => b === 'sun' || !!bodies[b]?.star; // estrellas con su superficie viva y corona (el Sol, Próxima Centauri)
   const moonMat = makeMaterial();
   let mat = moonMat;
   const mats = { moon: moonMat }; // materiales de cada astro, creados la primera vez que se abren
   const matFor = b => {
     if (mats[b]) return mats[b];
-    mats[b] = b === 'sun' ? sunMaterial(THREE, bodies.sun.map()) : bodies[b].material();
+    mats[b] = isStar(b) ? sunMaterial(THREE, bodies[b].map(), bodies[b].red || 0) : bodies[b].material();
     return mats[b];
   };
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 192, 96), mat);
@@ -304,7 +310,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     alt = false;
     if (!m) { mat = matFor(body); mesh.material = mat; loadPlaces(body); setExtras(body); } else setExtras(null);
     mesh.visible = mode === 'moon';
-    corona.visible = body === 'sun';
+    corona.visible = isStar(body); corona.material.uniforms.uRed.value = bodies[body]?.red || 0;
     labelBox.hidden = mode !== 'moon';
     const tg = bodies[body]?.toggle; // Venus: nubes/superficie · Tierra: nubes sí/no · Luna: luz
     $('objLight').hidden = !(body === 'moon' || tg);
@@ -323,7 +329,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     if (mode === 'moon' && places.length) buildLabels();
     $('objCard').hidden = true;
     if (card && mode !== 'model') { $('objCardTitle').textContent = card.title; $('objCardMeta').textContent = card.meta || ''; $('objCardText').textContent = card.text || ''; $('objCard').hidden = false; }
-    if (body === 'sun') $('objHint').textContent = lang() === 'en' ? 'Rotate with one finger · zoom with two' : 'Gira con un dedo · acerca con dos';
+    if (isStar(body)) $('objHint').textContent = lang() === 'en' ? 'Rotate with one finger · zoom with two' : 'Gira con un dedo · acerca con dos';
     if (mode === 'model') {
       $('objHint').textContent = lang() === 'en' ? 'Rotate with one finger · zoom with two' : 'Gira con un dedo · acerca con dos';
       if (card) { $('objCardTitle').textContent = card.title; $('objCardMeta').textContent = card.meta || ''; $('objCardText').textContent = card.text || ''; $('objCard').hidden = false; }
@@ -364,7 +370,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     if (mat.uniforms.uLight) mat.uniforms.uLight.value.copy(fullLight || body !== 'moon' ? fullDir : phaseLight);
     if (mat.uniforms.uEarth) mat.uniforms.uEarth.value = fullLight ? 0 : 0.03;
     if (clouds) clouds.rotation.y += dt * 0.004; // las nubes de la Tierra se mueven un poco
-    if (body === 'sun') { const tt = performance.now() / 1000; mat.uniforms.uTime.value = tt; corona.material.uniforms.uTime.value = tt; corona.quaternion.copy(camera.quaternion); pivot.rotateY(dt * 0.01); } // el Sol vive y gira despacio
+    if (isStar(body)) { const tt = performance.now() / 1000; mat.uniforms.uTime.value = tt; corona.material.uniforms.uTime.value = tt; corona.quaternion.copy(camera.quaternion); pivot.rotateY(dt * 0.01); } // el Sol vive y gira despacio
     renderer.render(scene, camera);
     // Etiquetas: solo en la cara que mira a la cámara y según lo cerca que estés
     const r = (dist - 1) / (fitDist() - 1), lvl = r < 0.4 ? 3 : r < 0.75 ? 2 : 1;
