@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.1';
-import { createSatellites } from './satelites.js?v=2.9.1';
-import { SkyMusic } from './musica.js?v=2.9.1';
+import { createObjectView } from './objeto.js?v=2.9.2';
+import { createSatellites } from './satelites.js?v=2.9.2';
+import { SkyMusic } from './musica.js?v=2.9.2';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.1';
+const APP_VERSION = '2.9.2';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -156,6 +156,9 @@ const DSO = [
     fact: ['Uno de los primeros objetos aceptados como agujero negro. Devora material de una estrella supergigante azul compañera.', 'One of the first objects accepted as a black hole. It feeds on a blue supergiant companion.'] },
   { id: '3c273', es: 'Cuásar 3C 273', en: 'Quasar 3C 273', ra: 12.485, dec: 2.05, kind: ['Cuásar', 'Quasar'], eye: false, ly: 2.4e9,
     fact: ['El primer cuásar identificado (1963). Está a ~2.400 millones de años luz y aun así se ve con telescopios de aficionado.', 'The first quasar identified (1963). It lies ~2.4 billion light-years away yet amateur telescopes can see it.'] },
+  { id: 'proxima', es: 'Próxima Centauri', en: 'Proxima Centauri', alt: ['Proxima', 'Próxima', 'Alfa Centauri C', 'Alpha Centauri C', 'Proxima b', 'Próxima b', 'GJ 551', 'HIP 70890'],
+    ra: 14.49526, dec: -62.67949, kind: ['Enana roja · la estrella más cercana al Sol', 'Red dwarf · the closest star to the Sun'], eye: false, ly: 4.2465, dss: 0.1, dssAt: [14.49755, -62.68269], // foto DSS: posición hacia 1985 (se mueve 3,9″ al año, la que más del cielo)
+    fact: ['La estrella más cercana al Sol, a 4,25 años luz: su luz tarda 4 años y 3 meses en llegarnos. Es una enana roja tan débil que no se ve a simple vista, y tiene un planeta, Próxima b, en su zona habitable.', 'The closest star to the Sun, 4.25 light-years away: its light takes 4 years and 3 months to reach us. It is a red dwarf too faint to see with the naked eye, and it has a planet, Proxima b, in its habitable zone.'] },
   { id: 'ton618', es: 'TON 618', en: 'TON 618', ra: 12.47360, dec: 31.47714, kind: ['Cuásar · agujero negro ultramasivo', 'Quasar · ultramassive black hole'], eye: false, ly: 10.8e9, dss: 0.12,
     fact: ['Uno de los agujeros negros más grandes que se conocen: unas 40.000 millones de veces la masa del Sol. Su horizonte de sucesos mide unas 1.580 UA de diámetro: la sonda Voyager 1 tardaría unos 450 años en cruzarlo.', 'One of the largest black holes known: about 40 billion times the mass of the Sun. Its event horizon is about 1,580 AU across: the Voyager 1 probe would need some 450 years to cross it.'] },
 ];
@@ -1176,7 +1179,7 @@ function buildCatalog() {
     world: () => (issNow ? altAzVec(issNow.az, issNow.alt, R.iss) : null), layer: 'iss' });
   PROBES.forEach(p => CATALOG.push({ id: p.id, kind: 'probe', ref: p, names: [p.es, p.en, p.id.replace(/(\d)$/, ' $1'), p.id === 'parker' ? 'sonda solar Parker' : 'sonda Voyager'], name: () => (S.lang === 'en' ? p.en : p.es),
     sub: () => p.kind[S.lang === 'en' ? 1 : 0], world: () => (p.holder?.visible ? p.holder.getWorldPosition(new THREE.Vector3()) : null), layer: 'deep' }));
-  DSO.forEach(o => CATALOG.push({ id: o.id, kind: 'dso', ref: o, names: [o.es, o.en, o.id], name: () => (S.lang === 'en' ? o.en : o.es),
+  DSO.forEach(o => CATALOG.push({ id: o.id, kind: 'dso', ref: o, names: [o.es, o.en, o.id, ...(o.alt || [])], name: () => (S.lang === 'en' ? o.en : o.es),
     sub: () => o.kind[S.lang === 'en' ? 1 : 0] + (o.eye ? '' : ` · ${T().notNaked}`), world: () => o.holder.getWorldPosition(new THREE.Vector3()), layer: 'deep' }));
   DATA.names.forEach(([idx, es, en]) => {
     const con = DATA.cons.find(c => c.l.some(p => p.includes(idx)));
@@ -1209,7 +1212,7 @@ function fmtDist(au) {
   if (km < 1e9) return `${fmtNum(km / 1e6, 1)} M km`;
   return `${fmtNum(au, 2)} UA`;
 }
-const fmtLy = ly => ly >= 1e9 ? (S.lang === 'en' ? `${fmtNum(ly / 1e9, 1)} billion ly` : `${fmtNum(Math.round(ly / 1e8) * 100)} M a.l.`) : ly >= 1e6 ? `${fmtNum(ly / 1e6, 1)} M ${S.lang === 'en' ? 'ly' : 'a.l.'}` : `${fmtNum(ly)} ${S.lang === 'en' ? 'ly' : 'a.l.'}`;
+const fmtLy = ly => ly >= 1e9 ? (S.lang === 'en' ? `${fmtNum(ly / 1e9, 1)} billion ly` : `${fmtNum(Math.round(ly / 1e8) * 100)} M a.l.`) : ly >= 1e6 ? `${fmtNum(ly / 1e6, 1)} M ${S.lang === 'en' ? 'ly' : 'a.l.'}` : ly < 10 ? `${fmtNum(ly, 2)} ${S.lang === 'en' ? 'ly' : 'a.l.'}` : `${fmtNum(ly)} ${S.lang === 'en' ? 'ly' : 'a.l.'}`;
 
 function riseSet(bodyOrStar) {
   const start = new Date(+simDate() - 12 * 3600e3);
@@ -3745,12 +3748,12 @@ function paintInstall() {
 }
 
 // ───────────── Modo Objeto (prototipo: la Luna) ─────────────
-const OBJECT_IDS = new Set(['moon', 'mars', 'sun', 'mercury', 'venus', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto']);
-const OBJ_ICON = { moon: '🌕', mars: '🔴', sun: '☀️', mercury: '🌑', venus: '🟡', earth: '🌍', jupiter: '🟠', saturn: '🪐', uranus: '🔵', neptune: '🔵', pluto: '⚪' };
+const OBJECT_IDS = new Set(['proxima', 'moon', 'mars', 'sun', 'mercury', 'venus', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto']);
+const OBJ_ICON = { proxima: '🔴', moon: '🌕', mars: '🔴', sun: '☀️', mercury: '🌑', venus: '🟡', earth: '🌍', jupiter: '🟠', saturn: '🪐', uranus: '🔵', neptune: '🔵', pluto: '⚪' };
 const photoOnly = e => e?.kind === 'sat' && !e.ref.info.modelo; // satélites sin modelo 3D fiel: en vez de una maqueta, sus fotos a pantalla completa
 const canObject = e => !!e && (OBJECT_IDS.has(e.id) || (e.kind === 'sat' && !photoOnly(e)) || e.kind === 'iss');
 const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), ...(e.kind === 'star' && STARDB ? starPhotos(e) : []),
-  ...(e.kind === 'dso' && e.ref.dss ? [{ tile: starCrop(e.ref.ra * 15, e.ref.dec, e.ref.dss), mark: true, credito: 'DSS2 (STScI / Caltech / Palomar) · CDS',
+  ...(e.kind === 'dso' && e.ref.dss ? [{ tile: starCrop((e.ref.dssAt?.[0] ?? e.ref.ra) * 15, e.ref.dssAt?.[1] ?? e.ref.dec, e.ref.dss), mark: true, credito: 'DSS2 (STScI / Caltech / Palomar) · CDS',
     es: `Foto real de telescopio: ${e.name()} es el puntito del centro del círculo. A esta distancia, hasta lo más brillante del universo se ve diminuto.`, en: `A real telescope photo: ${e.name()} is the dot in the centre of the circle. At this distance, even the brightest thing in the universe looks tiny.` }] : [])];
 let OBJ = null, objPrev = null;
 function getObj() {
@@ -3773,6 +3776,7 @@ function getObj() {
       neptune: { material: () => planetMaterial(loadTex('img/planets/2k/2k_neptune.jpg')), tilt: [-28.3, 0] },
       pluto: { material: () => planetMaterial(loadTex('img/planets/pluton.jpg')), tilt: [-57.5, 0] },
       sun: { map: () => loadTex('img/planets/sol.jpg') },
+      proxima: { star: true, red: 1, map: () => loadTex('img/planets/sol.jpg') }, // enana roja: el mismo plasma del Sol, más frío, rojo y con manchas
     },
     onExit: () => { setTimeout(syncSkyMusic, 50); USE.objeto++; saveUse(); maybeAskRate('modo-objeto'); if (objPrev) { setFov(objPrev.fov); S.viewAz = objPrev.az; S.viewAlt = objPrev.alt; S.tracking = null; S.targetAz = null; } },
   });
@@ -3806,7 +3810,7 @@ function enterObject(entry) {
   const step = () => {
     const k = Math.min(1, (performance.now() - t0) / D), e = k * k * (3 - 2 * k);
     setFov(f0 * Math.pow(1.2 / f0, e));
-    if (k < 1) requestAnimationFrame(step); else o.enter({ body: entry.id, phaseDir: entry.id === 'moon' ? moonPhaseView() : null, name: `${OBJ_ICON[entry.id]} ${entry.name()}`, card: entry.id === 'sun' ? sunCard() : entry.id === 'moon' ? null : planetCard(entry) });
+    if (k < 1) requestAnimationFrame(step); else o.enter({ body: entry.id, phaseDir: entry.id === 'moon' ? moonPhaseView() : null, name: `${OBJ_ICON[entry.id]} ${entry.name()}`, card: entry.id === 'proxima' ? proximaCard() : entry.id === 'sun' ? sunCard() : entry.id === 'moon' ? null : planetCard(entry) });
   };
   requestAnimationFrame(step);
 }
@@ -3839,6 +3843,12 @@ function sunCard() {
     text: (en ? '109 times wider than Earth: about 1.3 million Earths would fit inside. Its surface is at about 5,500 °C and its light takes 8 minutes 20 seconds to reach us.'
       : 'Es 109 veces más ancho que la Tierra: dentro cabrían 1,3 millones de Tierras. Su superficie está a unos 5.500 °C y su luz tarda 8 minutos y 20 segundos en llegarnos.')
  };
+}
+function proximaCard() {
+  const en = S.lang === 'en';
+  return { title: en ? 'Proxima Centauri' : 'Próxima Centauri', meta: en ? 'Red dwarf (M5.5) · 4.25 light-years' : 'Enana roja (M5,5) · 4,25 años luz',
+    text: en ? 'Only 1.5 times wider than Jupiter and about 2,800 °C at the surface, half as hot as the Sun. It is covered in huge starspots and often erupts in violent flares.'
+      : 'Solo 1,5 veces más ancha que Júpiter y a unos 2.800 °C en la superficie, la mitad que el Sol. Está cubierta de enormes manchas y a menudo estalla en violentas llamaradas.' };
 }
 // Ficha corta que acompaña al modelo 3D en el modo Objeto
 function objCardFor(entry) {
@@ -3885,7 +3895,7 @@ async function init() {
   let MYTH;
   [DATA, DESC, MYTH] = await Promise.all([fetch(`data/cielo.json?v=${APP_VERSION}`).then(r => r.json()), fetch(`data/descripciones.json?v=${APP_VERSION}`).then(r => r.json()).catch(() => ({})),
     fetch(`data/mitologia.json?v=${APP_VERSION}`).then(r => r.json()).catch(() => ({}))]);
-  fetch(`data/fotos.json?v=${APP_VERSION}`).then(r => r.json()).then(j => { FOTOS = j; }).catch(() => {});
+  fetch(`data/fotos.json?v=${APP_VERSION}`).then(r => r.json()).then(j => { FOTOS = j; if (S.selected && $('infoCard').classList.contains('open')) renderHero(S.selected); }).catch(() => {}); // enlace directo: la ficha se abre antes de que lleguen las fotos
   loadStarDb();
   fetch(`data/sondas.json?t=${Math.floor(Date.now() / 3600e3)}`).then(r => r.json()).then(j => { PROBE_DATA = j.sondas; updateProbes(simDate()); }).catch(() => {});
   fetch(`data/estrellas-fotos.json?v=${APP_VERSION}`).then(r => r.json()).then(j => { STAR_SAVED = new Set(j.i); }).catch(() => {});
