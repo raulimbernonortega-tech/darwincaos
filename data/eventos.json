@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T02:41:55.835Z",
+ "actualizado": "2026-12-07T13:52:28.041Z",
  "videos": [
   {
    "id": "Za9rPLxooWc",
@@ -558,19 +558,6 @@
    "relevante": false
   },
   {
-   "nombre": "Long March 12 | SatNet LEO Group TBD?",
-   "fecha": "2026-12-10T07:00:00Z",
-   "estado": "TBC",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 12",
-   "lugar": "Wenchang Space Launch Site, People's Republic of China",
-   "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_thumbnail_20241128132937.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | NROL-53",
    "fecha": "2026-12-10T14:01:00Z",
    "estado": "Go",
@@ -584,6 +571,19 @@
    "relevante": false
   },
   {
+   "nombre": "Long March 4B | Unknown Payload",
+   "fecha": "2026-12-11T03:10:00Z",
+   "estado": "Go",
+   "proveedor": "China Aerospace Science and Technology Corporation",
+   "cohete": "Long March 4B",
+   "lugar": "Taiyuan Satellite Launch Center, People's Republic of China",
+   "mision": "Details TBD.",
+   "tipo": "Unknown",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_thumbnail_20251209044052.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
    "fecha": "2026-12-13T00:20:00Z",
    "estado": "TBC",
@@ -593,6 +593,19 @@
    "mision": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
    "tipo": "Government/Top Secret",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Long March 12 | SatNet LEO Group TBD?",
+   "fecha": "2026-12-14T07:25:00Z",
+   "estado": "Go",
+   "proveedor": "China Aerospace Science and Technology Corporation",
+   "cohete": "Long March 12",
+   "lugar": "Wenchang Space Launch Site, People's Republic of China",
+   "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_thumbnail_20241128132937.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -975,32 +988,6 @@
    "relevante": false
   },
   {
-   "nombre": "Zéphyr | Maiden Flight",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Latitude",
-   "cohete": "Zéphyr",
-   "lugar": "Etlaq Spaceport",
-   "mision": "Maiden flight of the Zéphyr small launch vehicle.",
-   "tipo": "Test Flight",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/z25c325a9phyr_image_thumbnail_20251116181217.jpeg",
-   "enlace": null,
-   "relevante": true
-  },
-  {
-   "nombre": "Falcon Heavy | Griffin Mission One",
-   "fecha": "2027-01-06T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon Heavy",
-   "lugar": "Kennedy Space Center, FL, USA",
-   "mision": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
-   "tipo": "Lunar Exploration",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193632.jpeg",
-   "enlace": null,
-   "relevante": true
-  },
-  {
    "nombre": "H3-30 | IGS Optical Diversification 1",
    "fecha": "2027-01-10T23:00:00Z",
    "estado": "Go",
@@ -1051,6 +1038,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
   }
  ],
  "noticias": [
@@ -1302,7 +1302,7 @@
    {
     "titulo": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
     "resumen": "On Nov. 17, astronauts, cosmonauts, their families, and members of the NASA workforce gathered at Space Center Houston to celebrate the Expedition 74 crew’s return from a science expedition aboard the International Space Station. The event also recognized teams on Earth for helpi",
-    "url": "https://www.nasa.gov/centers-and-facilities/johnson/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
+    "url": "https://www.nasa.gov/general/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
     "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg",
     "fuente": "NASA",
     "fecha": "2026-12-02T20:22:56Z",
