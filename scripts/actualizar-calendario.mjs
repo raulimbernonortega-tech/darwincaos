@@ -217,8 +217,9 @@ export const OBJECTS = {
   saturn: { kw: ['saturno', 'titan', 'encelado'] },
   uranus: { kw: ['urano'] }, neptune: { kw: ['neptuno'] }, pluto: { kw: ['pluton'] },
   iss: { kw: ['estacion espacial', ' iss '], not: [/estacion espacial (china|tiangong)/g, /tiangong/g] },
-  m31: { kw: ['andromeda'], not: [/constelacion de andromeda/g] }, m42: { kw: ['nebulosa de orion'] }, m45: { kw: ['pleyades'] },
+  m31: { kw: ['andromeda'], not: [/constelacion de andromeda/g, /upsilon andromeda/g] }, m42: { kw: ['nebulosa de orion'] }, m45: { kw: ['pleyades'] },
   ton618: { kw: ['ton 618', 'ton618', 'ton-618'] },
+  's:Copernicus': { kw: ['55 cancri', 'lipperhey'] }, 's:Titawin': { kw: ['upsilon andromeda', 'upsilon andromedae'] }, lmc: { kw: ['nube de magallanes', 'nubes de magallanes'] },
   proxima: { kw: ['proxima centauri', 'proxima b ', 'proxima b,', 'proxima b.', 'proxima b:', 'estrella mas cercana'] }, // «próxima» a secas es una palabra corriente («su próxima base…»)
   voyager1: { kw: ['voyager 1', 'voyager'], not: [/voyager 2/g] }, voyager2: { kw: ['voyager 2'] }, parker: { kw: ['parker solar probe', 'sonda parker', 'parker'] },
   sgra: { kw: ['sagitario a', 'agujero negro de la via lactea', 'centro de la galaxia', 'centro de la via lactea'] }, cygx1: { kw: ['cygnus x-1'] },
@@ -258,7 +259,8 @@ const pub = v => ({ id: v.id, titulo: v.titulo, url: v.url, miniatura: v.miniatu
 const isShort = v => v.corto || /\/shorts\//.test(v.url || '');
 export function relatedVideos(videos, manual = {}, info = {}, max = 6) {
   const out = {};
-  for (const [obj, def] of Object.entries(OBJECTS)) {
+  const objs = { ...Object.fromEntries(Object.keys(manual.asignar || {}).map(k => [k, { kw: [] }])), ...OBJECTS }; // también astros asignados a mano que no tienen palabras clave
+  for (const [obj, def] of Object.entries(objs)) {
     const forced = new Set(manual.asignar?.[obj] || []), removed = new Set(manual.quitar?.[obj] || []);
     const list = videos.filter(v => !removed.has(v.id) && !isShort(v))
       .map(v => ({ v, sc: forced.has(v.id) ? 100 : scoreFor(v, def, info[v.id]) }))
