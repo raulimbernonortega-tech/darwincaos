@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.5';
-import { createSatellites } from './satelites.js?v=2.9.5';
-import { SkyMusic } from './musica.js?v=2.9.5';
+import { createObjectView } from './objeto.js?v=2.9.6';
+import { createSatellites } from './satelites.js?v=2.9.6';
+import { SkyMusic } from './musica.js?v=2.9.6';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.5';
+const APP_VERSION = '2.9.6';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -159,6 +159,14 @@ const DSO = [
   { id: 'proxima', es: 'Próxima Centauri', en: 'Proxima Centauri', alt: ['Proxima', 'Próxima', 'Alfa Centauri C', 'Alpha Centauri C', 'Proxima b', 'Próxima b', 'GJ 551', 'HIP 70890'],
     ra: 14.49526, dec: -62.67949, kind: ['Enana roja · la estrella más cercana al Sol', 'Red dwarf · the closest star to the Sun'], eye: false, ly: 4.2465, dss: 0.1, dssAt: [14.49755, -62.68269], // foto DSS: posición hacia 1985 (se mueve 3,9″ al año, la que más del cielo)
     fact: ['La estrella más cercana al Sol, a 4,25 años luz: su luz tarda 4 años y 3 meses en llegarnos. Es una enana roja tan débil que no se ve a simple vista, y tiene un planeta, Próxima b, en su zona habitable.', 'The closest star to the Sun, 4.25 light-years away: its light takes 4 years and 3 months to reach us. It is a red dwarf too faint to see with the naked eye, and it has a planet, Proxima b, in its habitable zone.'] },
+  { id: 'smc', es: 'Pequeña Nube de Magallanes', en: 'Small Magellanic Cloud', alt: ['SMC', 'NGC 292', 'Nube de Magallanes', 'Magellanic Cloud'], ra: 0.87722, dec: -72.80028, kind: ['Galaxia satélite', 'Satellite galaxy'], eye: true, ly: 200000,
+    fact: ['Galaxia enana vecina de la Vía Láctea, a unos 200.000 años luz. Se ve a simple vista desde el hemisferio sur, como una nubecilla separada de la Vía Láctea.', 'A dwarf galaxy next to the Milky Way, about 200,000 light-years away. Visible to the naked eye from the southern hemisphere as a small detached cloud.'] },
+  { id: 'kepler64', es: 'Kepler-64', en: 'Kepler-64', alt: ['PH1', 'Planet Hunters 1', 'Kepler-64 b', 'PH1 b', 'KIC 4862625'], ra: 19.88100, dec: 39.95510, kind: ['Sistema de cuatro estrellas con un planeta', 'Four-star system with a planet'], eye: false, ly: 6200, dss: 0.05,
+    fact: ['Un sistema de cuatro estrellas con un planeta del tamaño de Neptuno que gira alrededor de dos de ellas. Lo descubrieron voluntarios del proyecto Planet Hunters en 2012.', 'A four-star system with a Neptune-sized planet orbiting two of them. It was found by Planet Hunters volunteers in 2012.'] },
+  { id: 'cpd433058', es: 'CPD-43 3058', en: 'CPD-43 3058', alt: ['CPD -43 3058', 'CPD-43 3058 b', 'Sequoia'], ra: 8.85477, dec: -44.24732, kind: ['Estrella de otra galaxia (Sequoia) con planeta', 'Star from another galaxy (Sequoia) with a planet'], eye: false, ly: 484, dss: 0.06,
+    fact: ['Una estrella que nació en Sequoia, una pequeña galaxia que chocó con la Vía Láctea y quedó destrozada. Hoy está a unos 484 años luz y tiene un planeta gigante.', 'A star born in Sequoia, a small galaxy that crashed into the Milky Way and was torn apart. Today it lies about 484 light-years away and has a giant planet.'] },
+  { id: 'gaiabh1', es: 'Gaia BH1', en: 'Gaia BH1', alt: ['Gaia BH 1', 'Gaia DR3 4373465352415301632', 'agujero negro mas cercano'], ra: 17.47808, dec: -0.58098, kind: ['Agujero negro dormido', 'Dormant black hole'], eye: false, ly: 1560, dss: 0.05,
+    fact: ['Un agujero negro de unas 10 masas solares a unos 1.560 años luz, en Ofiuco. No se ve: se descubrió en 2022 porque hace bailar a una estrella parecida al Sol que gira a su alrededor.', 'A black hole of about 10 solar masses some 1,560 light-years away, in Ophiuchus. It cannot be seen: it was found in 2022 because it makes a Sun-like star orbiting it wobble.'] },
   { id: 'pds70', es: 'PDS 70', en: 'PDS 70', alt: ['PDS 70 b', 'PDS 70 c', 'PDS70', 'V1032 Centauri'], ra: 14.13615, dec: -41.39794, kind: ['Estrella joven · planetas naciendo', 'Young star · planets being born'], eye: false, ly: 370, dss: 0.06,
     fact: ['Una estrella de solo 5 millones de años en la que se han fotografiado dos planetas gigantes mientras se forman, uno con un disco donde podrían nacer lunas.', 'A star only 5 million years old where two giant planets have been photographed as they form, one with a disc where moons may be born.'] },
   { id: 'ton618', es: 'TON 618', en: 'TON 618', ra: 12.47360, dec: 31.47714, kind: ['Cuásar · agujero negro ultramasivo', 'Quasar · ultramassive black hole'], eye: false, ly: 10.8e9, dss: 0.12,
@@ -262,6 +270,7 @@ function vecToAltAz(v) {
 }
 const astroToThreeEq = v => new THREE.Vector3(v.y, v.z, v.x);
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const loose = s => fold(s).replace(/[\s\-‐–_.]+/g, ''); // para buscar: «Kepler 64» = «Kepler-64», «Gaia BH 1» = «Gaia BH1»
 
 // ───────────── Escena ─────────────
 const canvas = document.getElementById('sky');
@@ -1248,9 +1257,10 @@ function renderInfoVideos(entry) {
   const box = $('infoVideos'), list = relatedOf(entry).slice(0, 4);
   box.replaceChildren();
   if (!list.length) return;
-  box.append(section(`▶ DarwinCaos · ${entry.name()}`));
+  box.append(section(list.some(v => v.t) ? (S.lang === 'en' ? `▶ ${entry.name()} appears in` : `▶ ${entry.name()} sale en el vídeo`) : `▶ DarwinCaos · ${entry.name()}`));
+  const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
   list.forEach(v => {
-    const row = evRow({ img: v.miniatura, what: v.titulo, when: '', href: v.url });
+    const row = evRow({ img: v.miniatura, what: v.titulo, when: v.t ? (S.lang === 'en' ? `▶ From minute ${mmss(v.t)}` : `▶ Desde el minuto ${mmss(v.t)}`) : '', href: v.url });
     box.append(row);
   });
 }
@@ -1567,6 +1577,7 @@ const STAR_ALIASES = {
   4816: ['55 Cancri', '55 Cnc', 'Rho1 Cancri', 'Lipperhey', 'Janssen', 'Galileo (planeta)', 'Brahe', 'Harriot'],
   574: ['Upsilon Andromedae', 'Úpsilon Andrómeda', 'Ípsilon Andrómeda', 'Upsilon Andromeda', 'Ups And', 'Saffar', 'Samh', 'Majriti'],
   4890: ['HD 218396', 'V342 Pegasi', 'HR 8799 e'],
+  2118: ['σ CrB', 'Sigma CrB', 'Sigma Corona Boreal', 'HD 146361', 'Sigma 1'],
 };
 const GREEK_NAMES = { ipsilon: 'υ', ypsilon: 'υ', ro: 'ρ', fi: 'φ', ji: 'χ', alfa: 'α', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', omicron: 'ο', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω' };
 function starSearch(text) {
@@ -2125,7 +2136,8 @@ function renderSkyList(filter = '', list = $('skyList')) {
   const t = T(), q = fold(filter.trim());
   list.replaceChildren();
   if (q) {
-    const hits = CATALOG.filter(e => e.names.some(n => fold(n).includes(q))).slice(0, 30);
+    const lq = loose(filter);
+    const hits = CATALOG.filter(e => e.names.some(n => fold(n).includes(q) || (lq.length > 2 && loose(n).includes(lq)))).slice(0, 30);
     for (const i of starSearch(filter)) { const e = anyStarEntry(i); if (!hits.includes(e)) hits.push(e); } // HD 1234, HIP 567, ζ Cet…
     hits.forEach(e => list.append(rowFor(e, `${e.sub()} · ${posText(entryAltAz(e))}`)));
     if (!hits.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = t.noResults; list.append(p); }
@@ -2182,7 +2194,7 @@ $('search').addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   const q = fold(e.target.value.trim());
   if (!q) return;
-  const hit = CATALOG.find(x => x.names.some(n => fold(n) === q)) || CATALOG.find(x => x.names.some(n => fold(n).includes(q))) || (starSearch(e.target.value).length ? anyStarEntry(starSearch(e.target.value)[0]) : null);
+  const lq = loose(e.target.value), hit = CATALOG.find(x => x.names.some(n => fold(n) === q || loose(n) === lq)) || CATALOG.find(x => x.names.some(n => fold(n).includes(q) || (lq.length > 2 && loose(n).includes(lq)))) || (starSearch(e.target.value).length ? anyStarEntry(starSearch(e.target.value)[0]) : null);
   if (hit) { clearSearch(); openInfo(hit); pointTo(hit); }
   else { toggleModal('modalPlace'); $('cityInput').value = e.target.value.trim(); searchCity(e.target.value.trim()); }
 });
@@ -3755,7 +3767,7 @@ addEventListener('load', () => setTimeout(() => { if (isStandalone()) track('abi
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href*="youtube.com"], a[href*="youtu.be"]');
   if (!a) return;
-  const desde = a.closest('#infoCard') ? 'ficha' : a.closest('#newVideo') ? 'aviso-estreno' : a.closest('#modalAbout') ? 'acerca-de' : a.closest('#modalMe') ? 'mi-cielo' : a.closest('#calBody') ? 'calendario' : 'otro';
+  const desde = a.closest('#infoCard') ? 'ficha' : a.closest('#newVideo') ? 'aviso-estreno' : a.closest('#splash') ? 'pantalla-inicio' : a.closest('#modalAbout') ? 'acerca-de' : a.closest('#modalMe') ? 'mi-cielo' : a.closest('#calBody') ? 'calendario' : 'otro';
   track('youtube', { tipo: /sub_confirmation/.test(a.href) ? 'suscribirse' : /\/watch\b/.test(a.href) ? 'video' : 'canal', desde });
 }, true);
 let installEvt = null;
@@ -3927,7 +3939,14 @@ function showNewVideo() {
   track('aviso-video', { video: v.id });
 }
 function splashGone() { nvSplash = true; setTimeout(showNewVideo, 700); }
-function feedReady() { nvFeed = true; setTimeout(showNewVideo, 300); }
+function feedReady() { nvFeed = true; setTimeout(showNewVideo, 300); paintSplashVideo(); }
+// Pantalla de bienvenida («Empezar»): enlace al último vídeo largo del canal
+function paintSplashVideo() {
+  const a = $('splashVideo'), v = (FEED?.videos || []).filter(x => !x.corto).sort((x, y) => Date.parse(y.fecha) - Date.parse(x.fecha))[0];
+  if (!a || !v || !document.getElementById('splash')) return;
+  if (S.lang === 'en') a.querySelector('.sv-head').textContent = '🎬 Latest DarwinCaos video';
+  $('svTitle').textContent = v.titulo; a.href = v.url; a.hidden = false;
+}
 
 // ───────────── Arranque ─────────────
 async function init() {

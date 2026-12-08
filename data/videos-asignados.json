@@ -1,5 +1,5 @@
 {
- "_ayuda": "Ajustes manuales de los vídeos relacionados. El robot los aplica en su siguiente pasada (cada 6 horas o al guardar este archivo). 'asignar': vídeos que deben salir (los primeros) en la ficha de un astro. 'quitar': vídeos que NO deben salir en un astro. 'temas': el vídeo que se enlaza a un tipo de evento del calendario. El identificador de un vídeo es lo que va tras 'v=' o tras '/shorts/' en su enlace. Astros: sun, moon, mercury, venus, mars, jupiter, saturn, uranus, neptune, pluto, iss, m31, m42, m45, sgra, cygx1, s:Betelgeuse, c:Ori... Temas: starship, artemis, new-glenn, smile, bepicolombo, europa-clipper, tiangong, roman, webb, hubble, eclipse-solar, eclipse-lunar, superluna, conjuncion, liridas, perseidas, geminidas, leonidas, cuadrantidas, orionidas, eta-acuaridas, paso-iss. 'enlaces': astro del que trata un vídeo largo, solo para nombrar su enlace corto (los enlaces de los vídeos abren SIEMPRE la pantalla de inicio de la app; Umami sabe de qué vídeo vienen). 'cortos': nombre del enlace corto de un vídeo (darwincaos.com/v/<nombre>); si no se pone, el robot lo inventa con el astro o el título.",
+ "_ayuda": "Ajustes manuales de los vídeos relacionados. El robot los aplica en su siguiente pasada (cada 6 horas o al guardar este archivo). 'asignar': vídeos que deben salir (los primeros) en la ficha de un astro. 'quitar': vídeos que NO deben salir en un astro. 'temas': el vídeo que se enlaza a un tipo de evento del calendario. El identificador de un vídeo es lo que va tras 'v=' o tras '/shorts/' en su enlace. Astros: sun, moon, mercury, venus, mars, jupiter, saturn, uranus, neptune, pluto, iss, m31, m42, m45, sgra, cygx1, s:Betelgeuse, c:Ori... Temas: starship, artemis, new-glenn, smile, bepicolombo, europa-clipper, tiangong, roman, webb, hubble, eclipse-solar, eclipse-lunar, superluna, conjuncion, liridas, perseidas, geminidas, leonidas, cuadrantidas, orionidas, eta-acuaridas, paso-iss. 'enlaces': astro del que trata un vídeo largo, solo para nombrar su enlace corto (los enlaces de los vídeos abren SIEMPRE la pantalla de inicio de la app; Umami sabe de qué vídeo vienen). 'cortos': nombre del enlace corto de un vídeo (darwincaos.com/v/<nombre>); si no se pone, el robot lo inventa con el astro o el título. 'minutos': para cada vídeo, el segundo en que aparece cada astro (la ficha enlaza el vídeo justo en ese momento).",
  "_ejemplo": {
   "asignar": {
    "jupiter": [
@@ -42,6 +42,21 @@
   ],
   "pds70": [
    "r-MgtOW4ugI"
+  ],
+  "s:Sigma Coronae Borealis": [
+   "r-MgtOW4ugI"
+  ],
+  "kepler64": [
+   "r-MgtOW4ugI"
+  ],
+  "cpd433058": [
+   "r-MgtOW4ugI"
+  ],
+  "smc": [
+   "r-MgtOW4ugI"
+  ],
+  "gaiabh1": [
+   "r-MgtOW4ugI"
   ]
  },
  "quitar": {},
@@ -69,5 +84,20 @@
   "7JCss9DTygw": "roman",
   "OlS6aP6FC54": "saturno",
   "r-MgtOW4ugI": "gaia"
+ },
+ "minutos": {
+  "r-MgtOW4ugI": {
+   "proxima": 106,
+   "s:Copernicus": 215,
+   "s:Titawin": 286,
+   "pds70": 365,
+   "s:HR 8799": 455,
+   "s:Sigma Coronae Borealis": 575,
+   "kepler64": 575,
+   "cpd433058": 643,
+   "lmc": 753,
+   "smc": 753,
+   "gaiabh1": 807
+  }
  }
 }

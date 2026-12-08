@@ -1,7 +1,7 @@
 // «Ayudante» de la app instalable (service worker): guarda la app en el móvil para que abra al
 // instante y funcione sin cobertura. Lo que cambia (noticias, vídeos, órbitas) se pide primero a
 // internet y, si no hay conexión, se usa lo último guardado.
-const VERSION = '2.9.5';
+const VERSION = '2.9.6';
 const CACHE = `planetario-${VERSION}`;
 // Lo imprescindible para arrancar sin conexión
 const CORE = [
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
   const same = url.origin === location.origin;
   // Datos que cambian y la propia página: primero internet; sin conexión, lo guardado
   if (req.mode === 'navigate' || DYNAMIC.test(url.href)) {
-    e.respondWith(fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => { // no-cache: siempre pregunta si hay versión nueva (si no la hay, no se descarga de nuevo) if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
     return;
   }

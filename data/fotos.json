@@ -781,5 +781,13 @@
    "en": "A real image from the ALMA radio telescope: PDS 70's dust ring and, zoomed in, planet PDS 70 c with its moon-forming disc.",
    "credito": "ALMA (ESO/NAOJ/NRAO)/Benisty et al. · CC BY 4.0"
   }
+ ],
+ "smc": [
+  {
+   "f": "smc-1.webp",
+   "es": "La Pequeña Nube de Magallanes, una galaxia vecina. A la derecha, el cúmulo 47 Tucanae, que en realidad está mucho más cerca, dentro de nuestra galaxia.",
+   "en": "The Small Magellanic Cloud, a neighbouring galaxy. On the right, the 47 Tucanae cluster, which is actually much closer, inside our own galaxy.",
+   "credito": "ESO/VISTA VMC · CC BY 4.0"
+  }
  ]
 }

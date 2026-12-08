@@ -357,6 +357,11 @@
     .splash-start { display: none; padding: 12px 34px; border-radius: 999px; border: 1px solid rgba(125,211,252,.7); background: rgba(14,165,233,.18); color: #fff;
       font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; backdrop-filter: blur(6px); animation: splashIn .8s ease forwards; }
     .splash-start:hover { background: rgba(14,165,233,.35); }
+    .splash-video { display: flex; flex-direction: column; gap: 3px; max-width: min(360px, 86vw); margin: 22px auto 0; padding: 10px 16px; border-radius: 14px; text-decoration: none;
+      border: 1px solid rgba(248,113,113,.45); background: rgba(127,29,29,.28); color: #fff; backdrop-filter: blur(6px); animation: splashIn .8s ease forwards; opacity: 0; }
+    .splash-video[hidden] { display: none; }
+    .sv-head { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #fca5a5; }
+    .sv-title { font-size: 14px; line-height: 1.35; font-weight: 600; }
     #splash.ready .splash-bar { display: none; }
     #splash.ready.first .splash-start { display: inline-block; }
     @keyframes splashIn { to { opacity: 1; } }
@@ -378,7 +383,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.5" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.6" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -387,6 +392,7 @@
         <div id="splashBar" class="splash-bar"><span></span></div>
         <button id="splashStart" class="splash-start" type="button">Empezar</button>
       </div>
+      <a id="splashVideo" class="splash-video" hidden target="_blank" rel="noopener"><span class="sv-head">🎬 Último vídeo de DarwinCaos</span><span id="svTitle" class="sv-title"></span></a>
     </div>
   </div>
   <script>
@@ -631,7 +637,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.5</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.6</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -719,9 +725,9 @@
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.5"></script>
-  <script src="vendor/satellite.min.js?v=2.9.5"></script>
-  <script src="vendor/geomag.min.js?v=2.9.5"></script>
-  <script type="module" src="app.js?v=2.9.5"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.6"></script>
+  <script src="vendor/satellite.min.js?v=2.9.6"></script>
+  <script src="vendor/geomag.min.js?v=2.9.6"></script>
+  <script type="module" src="app.js?v=2.9.6"></script>
 </body>
 </html>
