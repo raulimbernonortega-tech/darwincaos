@@ -5,8 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for id in "sig CrB" "sig01 CrB" "Kepler-64" "CPD-43 3058" "Gaia BH1" "Gaia BH21" "SMC" "PDS 70"; do
-            q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$id")
-            r=$(curl -s -m 30 "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=$q&output.format=ASCII&obj.coo1=on&obj.coo2=off&obj.coo3=off&obj.coo4=off&obj.pmsel=off&obj.plxsel=on&obj.flux=on&list.idsel=off&obj.bibsel=off&obj.messel=off&obj.notesel=off&obj.mtsel=off&obj.sizesel=off&obj.vrsel=off&obj.spsel=on")
-            echo "=== $id"; echo "$r" | grep -E "^Object|Coordinates\(ICRS|Parallax|Spectral|^Flux V|Flux G|error|not found" | head -8
+          for id in "sig CrB" "sig01 CrB" "Kepler-64" "CPD-43 3058" "Gaia BH1" "Gaia BH21" "SMC" "Gaia BH2" "Gaia BH3"; do
+            sql="SELECT main_id, ra, dec, plx_value, sp_type, otype FROM basic JOIN ident ON oid=oidref WHERE id='$id'"
+            echo "=== $id"; curl -s -m 40 -G "https://simbad.cds.unistra.fr/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=$sql" | tail -n +2 | head -3
+            echo "--- sesame:"; curl -s -m 30 "https://cds.unistra.fr/cgi-bin/nph-sesame/-oI/SNV?$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$id")" | grep -E "^%J |^%I.0|^#!" | head -2
           done
