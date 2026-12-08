@@ -257,8 +257,15 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
       labelBox.append(el); p.el = el;
     }
   }
+  // Enlace «Sale en el vídeo» en la ficha de un lugar (p.video = {id, t?, es, en})
+  function placeVideo(p) {
+    const a = $('objCardVideo'), v = p && p.video; a.hidden = !v; if (!v) return;
+    const en = lang() === 'en', mm = v.t ? `${Math.floor(v.t / 60)}:${String(v.t % 60).padStart(2, '0')}` : '';
+    a.href = `https://www.youtube.com/watch?v=${v.id}${v.t ? `&t=${v.t}s` : ''}`;
+    a.textContent = `▶ ${en ? 'In the video' : 'Sale en el vídeo'}${mm ? ` · ${en ? 'from' : 'desde el minuto'} ${mm}` : ''}: ${en ? v.en || v.es : v.es}`;
+  }
   function showPlace(p) {
-    const en = lang() === 'en';
+    const en = lang() === 'en'; placeVideo(p);
     $('objCardTitle').textContent = (LANDING.has(p.tipo) ? '🚩 ' : '') + (en ? p.en : p.es);
     const kind = { mar: en ? 'Lunar sea (mare)' : 'Mar lunar', crater: en ? 'Crater' : 'Cráter', alunizaje: en ? 'Landing site' : 'Lugar de alunizaje',
       aterrizaje: en ? 'Landing site' : 'Lugar de aterrizaje', monte: en ? 'Volcano / mountain' : 'Volcán / monte', valle: en ? 'Canyon / valley' : 'Cañón / valle',
@@ -359,7 +366,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     $('objTitle').textContent = name;
     $('objHint').textContent = lang() === 'en' ? 'Rotate with one finger · zoom with two · tap a name' : 'Gira con un dedo · acerca con dos · toca un nombre';
     if (mode === 'moon' && places.length) buildLabels();
-    $('objCard').hidden = true;
+    $('objCard').hidden = true; placeVideo(null);
     if (card && mode !== 'model') { $('objCardTitle').textContent = card.title; $('objCardMeta').textContent = card.meta || ''; $('objCardText').textContent = card.text || ''; $('objCard').hidden = false; }
     if (isStar(body) && !bodies[body]?.places) $('objHint').textContent = lang() === 'en' ? 'Rotate with one finger · zoom with two' : 'Gira con un dedo · acerca con dos';
     if (mode === 'model') {

@@ -143,6 +143,8 @@
     #objCard[hidden] { display: none !important; }
     #objCardTitle { font-size: 16px; font-weight: 800; }
     #objCardMeta { font-size: 11.5px; color: #93c5fd; margin-top: 2px; }
+    #objCardVideo { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: #fca5a5; text-decoration: none; line-height: 1.4; }
+    #objCardVideo[hidden] { display: none; }
     #objCardText { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin: 6px 0 0; }
     #newVideo a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
     #newVideo img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; }
@@ -380,7 +382,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.8" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.9" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -633,7 +635,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.8</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.9</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -704,7 +706,7 @@
       <div class="objBtns"><button id="objLight" class="pill objBtn" type="button">☀️ Iluminada</button><button id="objMusic" class="pill objBtn" type="button" aria-label="Música">🔊</button><button id="objClose" class="pill objBtn" type="button" aria-label="Cerrar">✕</button></div>
     </header>
     <div id="objHint"></div>
-    <div id="objCard" class="pill" hidden><div id="objCardTitle"></div><div id="objCardMeta"></div><p id="objCardText"></p></div>
+    <div id="objCard" class="pill" hidden><div id="objCardTitle"></div><div id="objCardMeta"></div><p id="objCardText"></p><a id="objCardVideo" hidden target="_blank" rel="noopener"></a></div>
   </section>
   <div id="tour" hidden>
     <div id="tourRing"></div>
@@ -721,9 +723,9 @@
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.8"></script>
-  <script src="vendor/satellite.min.js?v=2.9.8"></script>
-  <script src="vendor/geomag.min.js?v=2.9.8"></script>
-  <script type="module" src="app.js?v=2.9.8"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.9"></script>
+  <script src="vendor/satellite.min.js?v=2.9.9"></script>
+  <script src="vendor/geomag.min.js?v=2.9.9"></script>
+  <script type="module" src="app.js?v=2.9.9"></script>
 </body>
 </html>

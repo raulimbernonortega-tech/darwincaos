@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.8';
-import { createSatellites } from './satelites.js?v=2.9.8';
-import { SkyMusic } from './musica.js?v=2.9.8';
+import { createObjectView } from './objeto.js?v=2.9.9';
+import { createSatellites } from './satelites.js?v=2.9.9';
+import { SkyMusic } from './musica.js?v=2.9.9';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.8';
+const APP_VERSION = '2.9.9';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -1179,8 +1179,9 @@ let CATALOG = [];
 function buildCatalog() {
   const t = T();
   CATALOG = [];
+  const BODY_ALT = { moon: ['Apolo', 'Apollo', 'Apolo 11', 'Apollo 11', 'Apolo 16', 'Apollo 16', 'Charles Duke', 'Neil Armstrong', 'Selene'] }; // buscar «Apolo 16» lleva a la Luna
   BODIES.forEach(b => CATALOG.push({
-    id: b.id, kind: 'body', ref: b, names: [b.es, b.en, b.id],
+    id: b.id, kind: 'body', ref: b, names: [b.es, b.en, b.id, ...(BODY_ALT[b.id] || [])],
     name: () => bodyName(b), sub: () => b.id === 'sun' ? T().ourStar : b.id === 'moon' ? T().satellite : b.dwarf ? T().dwarf : T().planet,
     world: () => b.holder.getWorldPosition(new THREE.Vector3()), layer: 'planets',
   }));
@@ -3769,7 +3770,7 @@ addEventListener('load', () => setTimeout(() => { if (isStandalone()) track('abi
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href*="youtube.com"], a[href*="youtu.be"]');
   if (!a) return;
-  const desde = a.closest('#infoCard') ? 'ficha' : a.closest('#newVideo') ? 'aviso-estreno' : a.closest('#modalAbout') ? 'acerca-de' : a.closest('#modalMe') ? 'mi-cielo' : a.closest('#calBody') ? 'calendario' : 'otro';
+  const desde = a.closest('#infoCard') ? 'ficha' : a.closest('#newVideo') ? 'aviso-estreno' : a.closest('#objCard') ? 'lugar-3d' : a.closest('#modalAbout') ? 'acerca-de' : a.closest('#modalMe') ? 'mi-cielo' : a.closest('#calBody') ? 'calendario' : 'otro';
   track('youtube', { tipo: /sub_confirmation/.test(a.href) ? 'suscribirse' : /\/watch\b/.test(a.href) ? 'video' : 'canal', desde });
 }, true);
 let installEvt = null;
