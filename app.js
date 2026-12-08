@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.6';
-import { createSatellites } from './satelites.js?v=2.9.6';
-import { SkyMusic } from './musica.js?v=2.9.6';
+import { createObjectView } from './objeto.js?v=2.9.7';
+import { createSatellites } from './satelites.js?v=2.9.7';
+import { SkyMusic } from './musica.js?v=2.9.7';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.6';
+const APP_VERSION = '2.9.7';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -1574,7 +1574,7 @@ let CON_WORDS = null; // nombre (latino, español, inglés o abreviatura) → ab
 const conWords = () => CON_WORDS ||= new Map([...Object.entries(CON_GEN).map(([k, v]) => [v, k]), ...DATA.cons.flatMap(c => [[fold(c.es).replace(/\s*\(.*\)/, ''), c.id], [fold(c.en), c.id], [c.id.toLowerCase(), c.id]])]);
 // Otros nombres de algunas estrellas con nombre propio (los que usan los vídeos y las noticias)
 const STAR_ALIASES = {
-  4816: ['55 Cancri', '55 Cnc', 'Rho1 Cancri', 'Lipperhey', 'Janssen', 'Galileo (planeta)', 'Brahe', 'Harriot'],
+  4816: ['55 Cancri', '55 Cnc', '55 Cáncer', 'Rho1 Cancri', 'Lipperhey', 'Janssen', 'Galileo (planeta)', 'Brahe', 'Harriot'],
   574: ['Upsilon Andromedae', 'Úpsilon Andrómeda', 'Ípsilon Andrómeda', 'Upsilon Andromeda', 'Ups And', 'Saffar', 'Samh', 'Majriti'],
   4890: ['HD 218396', 'V342 Pegasi', 'HR 8799 e'],
   2118: ['σ CrB', 'Sigma CrB', 'Sigma Corona Boreal', 'HD 146361', 'Sigma 1'],
@@ -1882,7 +1882,10 @@ $('homeBtn').onclick = () => { S.tracking = null; S.targetAz = S.home.az; S.targ
 function updateHomeBtn() {
   if (!S.home) return;
   const moved = Math.abs(((S.viewAz - S.home.az + 540) % 360) - 180) > 6 || Math.abs(S.viewAlt - S.home.alt) > 6 || Math.abs(S.fov - 62) > 1;
-  $('homeBtn').classList.toggle('show', moved && !S.sensor && !S.selected && S.targetAz == null);
+  const b = $('homeBtn'), show = moved && !S.sensor && !S.selected && S.targetAz == null;
+  b.classList.toggle('show', show);
+  if (show) { const nv = $('newVideo'); // si está el aviso de vídeo nuevo, el botón va encima y no tapa el título
+    b.style.bottom = nv.hidden ? '' : `${Math.round(innerHeight - nv.getBoundingClientRect().top + 8)}px`; }
 }
 $('zoomIn').onclick = () => setFov(S.fov / 1.8);
 $('zoomOut').onclick = () => setFov(S.fov * 1.8);
@@ -2139,7 +2142,9 @@ function renderSkyList(filter = '', list = $('skyList')) {
     const lq = loose(filter);
     const hits = CATALOG.filter(e => e.names.some(n => fold(n).includes(q) || (lq.length > 2 && loose(n).includes(lq)))).slice(0, 30);
     for (const i of starSearch(filter)) { const e = anyStarEntry(i); if (!hits.includes(e)) hits.push(e); } // HD 1234, HIP 567, ζ Cet…
-    hits.forEach(e => list.append(rowFor(e, `${e.sub()} · ${posText(entryAltAz(e))}`)));
+    const asWritten = e => { const main = fold(e.name()); if (fold(e.name()).includes(q)) return ''; // dice con qué otro nombre lo has encontrado
+      const n = (e.names || []).find(n => fold(n) !== main && (fold(n).includes(q) || (lq.length > 2 && loose(n).includes(lq)))); return n ? `${n} · ` : ''; };
+    hits.forEach(e => list.append(rowFor(e, `${asWritten(e)}${e.sub()} · ${posText(entryAltAz(e))}`)));
     if (!hits.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = t.noResults; list.append(p); }
     const city = document.createElement('button'); city.type = 'button'; city.className = 'btn ghost';
     city.textContent = `📍 ${t.searchCity}: “${filter.trim()}”`;
@@ -3767,7 +3772,7 @@ addEventListener('load', () => setTimeout(() => { if (isStandalone()) track('abi
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href*="youtube.com"], a[href*="youtu.be"]');
   if (!a) return;
-  const desde = a.closest('#infoCard') ? 'ficha' : a.closest('#newVideo') ? 'aviso-estreno' : a.closest('#splash') ? 'pantalla-inicio' : a.closest('#modalAbout') ? 'acerca-de' : a.closest('#modalMe') ? 'mi-cielo' : a.closest('#calBody') ? 'calendario' : 'otro';
+  const desde = a.closest('#infoCard') ? 'ficha' : a.closest('#newVideo') ? 'aviso-estreno' : a.closest('#modalAbout') ? 'acerca-de' : a.closest('#modalMe') ? 'mi-cielo' : a.closest('#calBody') ? 'calendario' : 'otro';
   track('youtube', { tipo: /sub_confirmation/.test(a.href) ? 'suscribirse' : /\/watch\b/.test(a.href) ? 'video' : 'canal', desde });
 }, true);
 let installEvt = null;
@@ -3939,14 +3944,7 @@ function showNewVideo() {
   track('aviso-video', { video: v.id });
 }
 function splashGone() { nvSplash = true; setTimeout(showNewVideo, 700); }
-function feedReady() { nvFeed = true; setTimeout(showNewVideo, 300); paintSplashVideo(); }
-// Pantalla de bienvenida («Empezar»): enlace al último vídeo largo del canal
-function paintSplashVideo() {
-  const a = $('splashVideo'), v = (FEED?.videos || []).filter(x => !x.corto).sort((x, y) => Date.parse(y.fecha) - Date.parse(x.fecha))[0];
-  if (!a || !v || !document.getElementById('splash')) return;
-  if (S.lang === 'en') a.querySelector('.sv-head').textContent = '🎬 Latest DarwinCaos video';
-  $('svTitle').textContent = v.titulo; a.href = v.url; a.hidden = false;
-}
+function feedReady() { nvFeed = true; setTimeout(showNewVideo, 300); }
 
 // ───────────── Arranque ─────────────
 async function init() {
