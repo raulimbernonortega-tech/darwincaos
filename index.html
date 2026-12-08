@@ -325,8 +325,11 @@
     @keyframes thanksIn { from { opacity: 0; transform: translate(-50%, -44%) scale(.92); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
     /* Barra inferior */
     .bottom { position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 15; width: min(540px, calc(100vw - 24px)); }
+    body.searching .bottom { z-index: 32; } /* la barra del buscador por encima de su lista de resultados */
+    @media (max-width: 560px) { body.searching #modalSky { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 64px); max-height: calc(70vh - 64px); } }
     .search { width: 100%; display: flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 8px 6px 14px; }
-    .search input { flex: 1; background: transparent; border: none; padding: 4px 0; min-width: 0; -webkit-appearance: none; }
+    .search input { flex: 1; background: transparent; border: none; padding: 4px 0; min-width: 0; -webkit-appearance: none; appearance: none; border-radius: 0; outline: none; box-shadow: none; font: inherit; font-size: 16px; color: inherit; } /* 16 px: con menos, el iPhone amplía toda la página al escribir */
+    .search input::placeholder { color: #94a3b8; opacity: 1; }
     .search input::-webkit-search-cancel-button { display: none; }
     .zoom { font-size: 11px; font-weight: 750; color: var(--accent); background: rgba(14,165,233,.14); border: 1px solid rgba(56,189,248,.35); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
     .modes { display: flex; gap: 5px; border-radius: 999px; padding: 5px; }
@@ -375,7 +378,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.4" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.5" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -628,7 +631,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.4</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.5</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -716,9 +719,9 @@
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.4"></script>
-  <script src="vendor/satellite.min.js?v=2.9.4"></script>
-  <script src="vendor/geomag.min.js?v=2.9.4"></script>
-  <script type="module" src="app.js?v=2.9.4"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.5"></script>
+  <script src="vendor/satellite.min.js?v=2.9.5"></script>
+  <script src="vendor/geomag.min.js?v=2.9.5"></script>
+  <script type="module" src="app.js?v=2.9.5"></script>
 </body>
 </html>

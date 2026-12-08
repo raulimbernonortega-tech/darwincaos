@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.4';
-import { createSatellites } from './satelites.js?v=2.9.4';
-import { SkyMusic } from './musica.js?v=2.9.4';
+import { createObjectView } from './objeto.js?v=2.9.5';
+import { createSatellites } from './satelites.js?v=2.9.5';
+import { SkyMusic } from './musica.js?v=2.9.5';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.4';
+const APP_VERSION = '2.9.5';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -2022,14 +2022,14 @@ $('btnCamera').onclick = () => setCamera(!S.camera);
 let toastTimer;
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.style.opacity = 1; clearTimeout(toastTimer); toastTimer = setTimeout(() => (el.style.opacity = 0), 2600); }
 const MODALS = { modalRate: null, modalMe: 'dockMe', modalShot: 'dockShot', modalCal: 'dockCal', modalPlace: 'placeBtn', modalTime: 'timeBtn', modalSky: null, modalLayers: 'dockLayers', modalAbout: 'dockAbout' };
-function closeModals() { Object.entries(MODALS).forEach(([m, b]) => { $(m).classList.remove('open'); if (b) $(b).classList.remove('active'); }); }
+function closeModals() { Object.entries(MODALS).forEach(([m, b]) => { $(m).classList.remove('open'); if (b) $(b).classList.remove('active'); }); document.body.classList.remove('searching'); fitSearchToKeyboard(); }
 function toggleModal(id) {
   const open = $(id).classList.contains('open');
   closeModals();
   if (open) return;
   closeInfo();
   $(id).classList.add('open'); if (MODALS[id]) $(MODALS[id]).classList.add('active');
-  if (id === 'modalSky') renderSkyList($('search').value);
+  if (id === 'modalSky') { renderSkyList($('search').value); document.body.classList.add('searching'); fitSearchToKeyboard(); } // la lista sale encima del buscador, sin taparlo
   if (id === 'modalLayers') renderLayers();
   if (id === 'modalPlace') renderCities();
   if (id === 'modalCal') renderCal();
@@ -3279,6 +3279,21 @@ function fitModalToKeyboard() {
     setTimeout(() => document.activeElement?.scrollIntoView?.({ block: 'center', behavior: 'smooth' }), 60);
   } else if (m.classList.contains('kb')) { m.classList.remove('kb'); m.style.top = m.style.maxHeight = ''; }
 }
+// Buscador en el móvil: con el teclado abierto, la barra se queda justo encima del teclado y los resultados encima de ella
+function fitSearchToKeyboard() {
+  const vv = window.visualViewport, bar = document.querySelector('.bottom'), list = $('modalSky');
+  if (!bar || !list) return;
+  const kb = vv ? innerHeight - vv.height - vv.offsetTop : 0, typing = document.activeElement === $('search');
+  if (vv && kb > 80 && typing) {
+    const h = bar.offsetHeight, top = vv.offsetTop + vv.height - h - 8;
+    bar.style.top = `${Math.round(top)}px`; bar.style.bottom = 'auto';
+    list.style.top = `${Math.round(vv.offsetTop + 8)}px`; list.style.bottom = 'auto'; list.style.maxHeight = `${Math.max(120, Math.round(top - vv.offsetTop - 16))}px`;
+  } else { bar.style.top = bar.style.bottom = ''; list.style.top = list.style.bottom = list.style.maxHeight = ''; }
+}
+window.visualViewport?.addEventListener('resize', fitSearchToKeyboard);
+window.visualViewport?.addEventListener('scroll', fitSearchToKeyboard);
+$('search').addEventListener('focus', () => { fitSearchToKeyboard(); setTimeout(fitSearchToKeyboard, 350); });
+$('search').addEventListener('blur', () => setTimeout(fitSearchToKeyboard, 350));
 window.visualViewport?.addEventListener('resize', fitModalToKeyboard);
 window.visualViewport?.addEventListener('scroll', fitModalToKeyboard);
 addEventListener('focusin', () => setTimeout(fitModalToKeyboard, 350));
