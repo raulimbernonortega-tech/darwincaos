@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.3';
-import { createSatellites } from './satelites.js?v=2.9.3';
-import { SkyMusic } from './musica.js?v=2.9.3';
+import { createObjectView } from './objeto.js?v=2.9.4';
+import { createSatellites } from './satelites.js?v=2.9.4';
+import { SkyMusic } from './musica.js?v=2.9.4';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.3';
+const APP_VERSION = '2.9.4';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -159,6 +159,8 @@ const DSO = [
   { id: 'proxima', es: 'Próxima Centauri', en: 'Proxima Centauri', alt: ['Proxima', 'Próxima', 'Alfa Centauri C', 'Alpha Centauri C', 'Proxima b', 'Próxima b', 'GJ 551', 'HIP 70890'],
     ra: 14.49526, dec: -62.67949, kind: ['Enana roja · la estrella más cercana al Sol', 'Red dwarf · the closest star to the Sun'], eye: false, ly: 4.2465, dss: 0.1, dssAt: [14.49755, -62.68269], // foto DSS: posición hacia 1985 (se mueve 3,9″ al año, la que más del cielo)
     fact: ['La estrella más cercana al Sol, a 4,25 años luz: su luz tarda 4 años y 3 meses en llegarnos. Es una enana roja tan débil que no se ve a simple vista, y tiene un planeta, Próxima b, en su zona habitable.', 'The closest star to the Sun, 4.25 light-years away: its light takes 4 years and 3 months to reach us. It is a red dwarf too faint to see with the naked eye, and it has a planet, Proxima b, in its habitable zone.'] },
+  { id: 'pds70', es: 'PDS 70', en: 'PDS 70', alt: ['PDS 70 b', 'PDS 70 c', 'PDS70', 'V1032 Centauri'], ra: 14.13615, dec: -41.39794, kind: ['Estrella joven · planetas naciendo', 'Young star · planets being born'], eye: false, ly: 370, dss: 0.06,
+    fact: ['Una estrella de solo 5 millones de años en la que se han fotografiado dos planetas gigantes mientras se forman, uno con un disco donde podrían nacer lunas.', 'A star only 5 million years old where two giant planets have been photographed as they form, one with a disc where moons may be born.'] },
   { id: 'ton618', es: 'TON 618', en: 'TON 618', ra: 12.47360, dec: 31.47714, kind: ['Cuásar · agujero negro ultramasivo', 'Quasar · ultramassive black hole'], eye: false, ly: 10.8e9, dss: 0.12,
     fact: ['Uno de los agujeros negros más grandes que se conocen: unas 40.000 millones de veces la masa del Sol. Su horizonte de sucesos mide unas 1.580 UA de diámetro: la sonda Voyager 1 tardaría unos 450 años en cruzarlo.', 'One of the largest black holes known: about 40 billion times the mass of the Sun. Its event horizon is about 1,580 AU across: the Voyager 1 probe would need some 450 years to cross it.'] },
 ];
@@ -1184,7 +1186,7 @@ function buildCatalog() {
   DATA.names.forEach(([idx, es, en]) => {
     const con = DATA.cons.find(c => c.l.some(p => p.includes(idx)));
     const sid = CATALOG.some(e => e.id === 's:' + en) ? `s:${en}#${idx}` : 's:' + en; // dos estrellas distintas con el mismo nombre (Alnair)
-    CATALOG.push({ id: sid, kind: 'star', idx, names: [es, en], name: () => (S.lang === 'en' ? en : es),
+    CATALOG.push({ id: sid, kind: 'star', idx, names: [es, en, ...(STAR_ALIASES[idx] || [])], name: () => (S.lang === 'en' ? en : es),
       sub: () => `${T().star}${con ? ` · ${T().inConst} ${S.lang === 'en' ? con.en : con.es}` : ''}`,
       world: () => DATA.starVec[idx].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix) });
   });
@@ -1556,16 +1558,30 @@ function anyStarEntry(idx) {
     world: () => DATA.starVec[idx].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix) };
 }
 // Búsqueda por catálogo: «HD 11353», «HIP 8645», «ζ Cet» o «zeta cet»
-const GREEK_NAMES = { alfa: 'α', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', omicron: 'ο', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω' };
+// Genitivo latino de cada constelación (como se nombran las estrellas: «Úpsilon Andromedae», «Beta Pictoris»)
+const CON_GEN = {"And": "andromedae", "Ant": "antliae", "Aps": "apodis", "Aql": "aquilae", "Aqr": "aquarii", "Ara": "arae", "Ari": "arietis", "Aur": "aurigae", "Boo": "bootis", "CMa": "canis majoris", "CMi": "canis minoris", "CVn": "canum venaticorum", "Cae": "caeli", "Cam": "camelopardalis", "Cap": "capricorni", "Car": "carinae", "Cas": "cassiopeiae", "Cen": "centauri", "Cep": "cephei", "Cet": "ceti", "Cha": "chamaeleontis", "Cir": "circini", "Cnc": "cancri", "Col": "columbae", "Com": "comae berenices", "CrA": "coronae australis", "CrB": "coronae borealis", "Crt": "crateris", "Cru": "crucis", "Crv": "corvi", "Cyg": "cygni", "Del": "delphini", "Dor": "doradus", "Dra": "draconis", "Equ": "equulei", "Eri": "eridani", "For": "fornacis", "Gem": "geminorum", "Gru": "gruis", "Her": "herculis", "Hor": "horologii", "Hya": "hydrae", "Hyi": "hydri", "Ind": "indi", "LMi": "leonis minoris", "Lac": "lacertae", "Leo": "leonis", "Lep": "leporis", "Lib": "librae", "Lup": "lupi", "Lyn": "lyncis", "Lyr": "lyrae", "Men": "mensae", "Mic": "microscopii", "Mon": "monocerotis", "Mus": "muscae", "Nor": "normae", "Oct": "octantis", "Oph": "ophiuchi", "Ori": "orionis", "Pav": "pavonis", "Peg": "pegasi", "Per": "persei", "Phe": "phoenicis", "Pic": "pictoris", "PsA": "piscis austrini", "Psc": "piscium", "Pup": "puppis", "Pyx": "pyxidis", "Ret": "reticuli", "Scl": "sculptoris", "Sco": "scorpii", "Sct": "scuti", "Ser": "serpentis", "Sex": "sextantis", "Sge": "sagittae", "Sgr": "sagittarii", "Tau": "tauri", "Tel": "telescopii", "TrA": "trianguli australis", "Tri": "trianguli", "Tuc": "tucanae", "UMa": "ursae majoris", "UMi": "ursae minoris", "Vel": "velorum", "Vir": "virginis", "Vol": "volantis", "Vul": "vulpeculae"};
+let CON_WORDS = null; // nombre (latino, español, inglés o abreviatura) → abreviatura, sin acentos
+const conWords = () => CON_WORDS ||= new Map([...Object.entries(CON_GEN).map(([k, v]) => [v, k]), ...DATA.cons.flatMap(c => [[fold(c.es).replace(/\s*\(.*\)/, ''), c.id], [fold(c.en), c.id], [c.id.toLowerCase(), c.id]])]);
+// Otros nombres de algunas estrellas con nombre propio (los que usan los vídeos y las noticias)
+const STAR_ALIASES = {
+  4816: ['55 Cancri', '55 Cnc', 'Rho1 Cancri', 'Lipperhey', 'Janssen', 'Galileo (planeta)', 'Brahe', 'Harriot'],
+  574: ['Upsilon Andromedae', 'Úpsilon Andrómeda', 'Ípsilon Andrómeda', 'Upsilon Andromeda', 'Ups And', 'Saffar', 'Samh', 'Majriti'],
+  4890: ['HD 218396', 'V342 Pegasi', 'HR 8799 e'],
+};
+const GREEK_NAMES = { ipsilon: 'υ', ypsilon: 'υ', ro: 'ρ', fi: 'φ', ji: 'χ', alfa: 'α', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', omicron: 'ο', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω' };
 function starSearch(text) {
   if (!STARDB) return [];
   const q = text.trim().toLowerCase().replace(/\s+/g, ' ');
   const m = q.match(/^(hd|hip)\s*(\d+)$/);
   if (m) { const k = m[1] === 'hd' ? 1 : 0, n = +m[2]; const i = STARDB.findIndex(r => r && r[k] === n); return i >= 0 ? [i] : []; }
-  const g = q.replace(/^([a-z]+)(?=\s|\d)/, w => GREEK_NAMES[w] || w);
+  let g = fold(q).replace(/^([a-z]+)(?=\s|\d)/, w => GREEK_NAMES[w] || w);
+  const cm = g.match(/^(\S+?)(\d?) (.+)$/); // «υ andromedae», «alfa1 centauri» → «υ and», «α1 cen»
+  if (cm) { const ab = conWords().get(cm[3].trim()); if (ab) g = `${cm[1]}${cm[2]} ${ab.toLowerCase()}`; }
   if (g.length < 3) return [];
+  const sup = { '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+  const plain = d => d.toLowerCase().replace(/[¹²³⁴⁵⁶⁷⁸⁹]/g, c => sup[c]);
   const out = [];
-  for (let i = 0; i < STARDB.length && out.length < 10; i++) { const d = STARDB[i]?.[2]; if (d && d.toLowerCase().startsWith(g)) out.push(i); }
+  for (let i = 0; i < STARDB.length && out.length < 10; i++) { const d = STARDB[i]?.[2]; if (d && (plain(d).startsWith(g) || plain(d).replace(/\d(?= )/, '').startsWith(g))) out.push(i); }
   return out;
 }
 // La estrella visible más cercana al dedo (las más brillantes ganan si hay varias juntas)

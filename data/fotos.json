@@ -745,5 +745,41 @@
    "credito": "Recreación artística (IA) · DarwinCaos",
    "ia": true
   }
+ ],
+ "s:Copernicus": [
+  {
+   "f": "55cnc-1.webp",
+   "es": "Así podría ser Janssen (55 Cancri e), el planeta de lava de 55 Cancri: ilustración hecha con los datos del telescopio Webb.",
+   "en": "What Janssen (55 Cancri e), the lava planet of 55 Cancri, might look like: an illustration based on Webb telescope data.",
+   "credito": "Ilustración: NASA, ESA, CSA, R. Crawford (STScI)"
+  },
+  {
+   "f": "55cnc-2.webp",
+   "es": "Janssen pasando por delante de su estrella, tan cerca que da una vuelta en 18 horas.",
+   "en": "Janssen passing in front of its star, so close that it orbits in 18 hours.",
+   "credito": "Ilustración: ESA/Hubble, M. Kornmesser · CC BY 4.0"
+  }
+ ],
+ "s:HR 8799": [
+  {
+   "f": "hr8799-1.webp",
+   "es": "Foto real del telescopio Webb (2025): los cuatro planetas gigantes de HR 8799. La estrella, marcada con ★, está tapada con una máscara para que se vean.",
+   "en": "A real Webb telescope image (2025): the four giant planets of HR 8799. The star, marked ★, is blocked by a mask so they can be seen.",
+   "credito": "NASA, ESA, CSA, STScI, W. Balmer, L. Pueyo, M. Perrin"
+  }
+ ],
+ "pds70": [
+  {
+   "f": "pds70-1.webp",
+   "es": "Foto real del VLT de ESO: el puntito brillante a la derecha del centro es PDS 70 b, un planeta en pleno nacimiento. La estrella está tapada por una máscara (el círculo negro).",
+   "en": "A real image from ESO's VLT: the bright dot right of centre is PDS 70 b, a planet being born. The star is hidden by a mask (the black circle).",
+   "credito": "ESO/A. Müller et al. · CC BY 4.0"
+  },
+  {
+   "f": "pds70-2.webp",
+   "es": "Foto real del radiotelescopio ALMA: el anillo de polvo de PDS 70 y, ampliado, el planeta PDS 70 c con el disco donde se forman sus lunas.",
+   "en": "A real image from the ALMA radio telescope: PDS 70's dust ring and, zoomed in, planet PDS 70 c with its moon-forming disc.",
+   "credito": "ALMA (ESO/NAOJ/NRAO)/Benisty et al. · CC BY 4.0"
+  }
  ]
 }

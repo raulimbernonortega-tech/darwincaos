@@ -219,6 +219,7 @@ export const OBJECTS = {
   iss: { kw: ['estacion espacial', ' iss '], not: [/estacion espacial (china|tiangong)/g, /tiangong/g] },
   m31: { kw: ['andromeda'], not: [/constelacion de andromeda/g, /upsilon andromeda/g] }, m42: { kw: ['nebulosa de orion'] }, m45: { kw: ['pleyades'] },
   ton618: { kw: ['ton 618', 'ton618', 'ton-618'] },
+  's:HR 8799': { kw: ['hr 8799', 'hr8799'] }, pds70: { kw: ['pds 70', 'pds70'] },
   's:Copernicus': { kw: ['55 cancri', 'lipperhey'] }, 's:Titawin': { kw: ['upsilon andromeda', 'upsilon andromedae'] }, lmc: { kw: ['nube de magallanes', 'nubes de magallanes'] },
   proxima: { kw: ['proxima centauri', 'proxima b ', 'proxima b,', 'proxima b.', 'proxima b:', 'estrella mas cercana'] }, // «próxima» a secas es una palabra corriente («su próxima base…»)
   voyager1: { kw: ['voyager 1', 'voyager'], not: [/voyager 2/g] }, voyager2: { kw: ['voyager 2'] }, parker: { kw: ['parker solar probe', 'sonda parker', 'parker'] },
