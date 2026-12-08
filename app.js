@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.7';
-import { createSatellites } from './satelites.js?v=2.9.7';
-import { SkyMusic } from './musica.js?v=2.9.7';
+import { createObjectView } from './objeto.js?v=2.9.8';
+import { createSatellites } from './satelites.js?v=2.9.8';
+import { SkyMusic } from './musica.js?v=2.9.8';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.7';
+const APP_VERSION = '2.9.8';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -1882,10 +1882,7 @@ $('homeBtn').onclick = () => { S.tracking = null; S.targetAz = S.home.az; S.targ
 function updateHomeBtn() {
   if (!S.home) return;
   const moved = Math.abs(((S.viewAz - S.home.az + 540) % 360) - 180) > 6 || Math.abs(S.viewAlt - S.home.alt) > 6 || Math.abs(S.fov - 62) > 1;
-  const b = $('homeBtn'), show = moved && !S.sensor && !S.selected && S.targetAz == null;
-  b.classList.toggle('show', show);
-  if (show) { const nv = $('newVideo'); // si está el aviso de vídeo nuevo, el botón va encima y no tapa el título
-    b.style.bottom = nv.hidden ? '' : `${Math.round(innerHeight - nv.getBoundingClientRect().top + 8)}px`; }
+  $('homeBtn').classList.toggle('show', moved && !S.sensor && !S.selected && S.targetAz == null);
 }
 $('zoomIn').onclick = () => setFov(S.fov / 1.8);
 $('zoomOut').onclick = () => setFov(S.fov * 1.8);
@@ -3927,7 +3924,11 @@ const NV_KEY = 'dc_nuevo_video';
 let nvSplash = false, nvFeed = false, nvTimer = 0, nvDone = false;
 const nvSeen = () => { try { return JSON.parse(localStorage.getItem(NV_KEY) || '{}'); } catch { return {}; } };
 const nvMark = (id, v) => { try { const m = nvSeen(); m[id] = v; localStorage.setItem(NV_KEY, JSON.stringify(m)); } catch { } };
-function hideNewVideo() { $('newVideo').hidden = true; clearTimeout(nvTimer); }
+// Mientras se ve el aviso, «Vista inicial» y «Bajo el horizonte» suben por encima para que no se tapen
+function nvSpace() { const nv = $('newVideo'), on = !nv.hidden; document.body.classList.toggle('nv-on', on);
+  if (on) document.body.style.setProperty('--nvH', `${nv.offsetHeight + 8}px`); }
+addEventListener('resize', nvSpace);
+function hideNewVideo() { $('newVideo').hidden = true; clearTimeout(nvTimer); nvSpace(); }
 function showNewVideo() {
   if (nvDone || !nvSplash || !nvFeed || !FEED?.videos) return;
   if (document.body.classList.contains('touring')) { setTimeout(showNewVideo, 2000); return; } // primero la guía de bienvenida
@@ -3940,7 +3941,7 @@ function showNewVideo() {
   $('nvLink').href = v.url;
   $('nvLink').onclick = () => { nvMark(v.id, 'x'); hideNewVideo(); };
   $('nvClose').onclick = () => { nvMark(v.id, 'x'); hideNewVideo(); };
-  $('newVideo').hidden = false;
+  $('newVideo').hidden = false; nvSpace();
   track('aviso-video', { video: v.id });
 }
 function splashGone() { nvSplash = true; setTimeout(showNewVideo, 700); }
