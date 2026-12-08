@@ -24,6 +24,18 @@
   ],
   "voyager2": [
    "X7ts9-SSPjA"
+  ],
+  "proxima": [
+   "r-MgtOW4ugI"
+  ],
+  "s:Copernicus": [
+   "r-MgtOW4ugI"
+  ],
+  "s:Titawin": [
+   "r-MgtOW4ugI"
+  ],
+  "lmc": [
+   "r-MgtOW4ugI"
   ]
  },
  "quitar": {},
@@ -33,7 +45,8 @@
   "3aN8sGeDNMw": "",
   "7JCss9DTygw": "",
   "omNP9sNFgEI": "",
-  "CUFfrBolg38": "sun"
+  "CUFfrBolg38": "sun",
+  "r-MgtOW4ugI": "proxima"
  },
  "cortos": {
   "3aN8sGeDNMw": "cuasi-estrella",
@@ -48,6 +61,7 @@
   "4I85ucuy_OA": "mercurio",
   "CUFfrBolg38": "sol",
   "7JCss9DTygw": "roman",
-  "OlS6aP6FC54": "saturno"
+  "OlS6aP6FC54": "saturno",
+  "r-MgtOW4ugI": "gaia"
  }
 }
