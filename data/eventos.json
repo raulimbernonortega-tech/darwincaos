@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-08T15:42:40.818Z",
+ "actualizado": "2026-12-08T17:39:19.307Z",
  "videos": [
+  {
+   "id": "1BzYvOnM-N4",
+   "titulo": "Saltó en la LUNA para divertirse y CASI MUERE (Charles Duke, Apolo 16)",
+   "fecha": "2026-12-08T16:13:05+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=1BzYvOnM-N4",
+   "miniatura": "https://i2.ytimg.com/vi/1BzYvOnM-N4/hqdefault.jpg"
+  },
   {
    "id": "r-MgtOW4ugI",
    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
@@ -1063,6 +1071,18 @@
  ],
  "noticias": [
   {
+   "titulo": "NASA’s Mars Rovers Close Out Year of Records, New Science",
+   "resumen": "NASA’s two Mars rovers are closing out a year of records and new science. Perseverance became the farthest-traveled vehicle on another world, while Curiosity surpassed a vertical kilometer in its ascent of Mount Sharp and is set to break a longevity record before the new year. Al",
+   "url": "https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26807-curiositys-panorama-of-mishe-mokwa-butte.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-08T16:58:13Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 7,
+   "mini": "data/miniaturas/5b1dccf24c8e86.jpg"
+  },
+  {
    "titulo": "APOD: 2026 December 8 – Carina Nebula Complex from Roman Space Telescope",
    "resumen": "APOD Science APOD APOD: 2026 December 8 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a br",
    "url": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
@@ -1097,18 +1117,6 @@
    "idioma": "en",
    "puntos": 5,
    "mini": "data/miniaturas/3fa9bf20de9ea2.jpg"
-  },
-  {
-   "titulo": "ESA Astronaut Sophie Adenot Awarded French Gold Medal for National Defence",
-   "resumen": "French Minister of the Armed Forces Catherine Vautrin has awarded European Space Agency (ESA) astronaut Sophie Adenot the Gold Medal for National Defence in recognition of her record-breaking Epsilon mission aboard the International Space Station (ISS). In a 7 December social med",
-   "url": "https://europeanspaceflight.com/esa-astronaut-sophie-adenot-awarded-french-gold-medal-for-national-defence/",
-   "imagen": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-Astronaut-Sophie-Adenot-Awarded-French-Gold-Medal-for-National-Defence.webp",
-   "fuente": "European Spaceflight",
-   "fecha": "2026-12-07T14:52:28Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 5,
-   "mini": "data/miniaturas/e79b1ba7992c21.jpg"
   },
   {
    "titulo": "Artemis III Crew Inspects Orion",
@@ -1248,6 +1256,18 @@
   ],
   "en": [
    {
+    "titulo": "NASA’s Mars Rovers Close Out Year of Records, New Science",
+    "resumen": "NASA’s two Mars rovers are closing out a year of records and new science. Perseverance became the farthest-traveled vehicle on another world, while Curiosity surpassed a vertical kilometer in its ascent of Mount Sharp and is set to break a longevity record before the new year. Al",
+    "url": "https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26807-curiositys-panorama-of-mishe-mokwa-butte.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-08T16:58:13Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 7,
+    "mini": "data/miniaturas/5b1dccf24c8e86.jpg"
+   },
+   {
     "titulo": "APOD: 2026 December 8 – Carina Nebula Complex from Roman Space Telescope",
     "resumen": "APOD Science APOD APOD: 2026 December 8 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a br",
     "url": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
@@ -1318,18 +1338,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/8099ffdd93a4f2.jpg"
-   },
-   {
-    "titulo": "NASA, Italy to Provide Update on Moon Base Plans",
-    "resumen": "NASA will participate in Italian Space Day, hosted by the Embassy of Italy in Washington on Tuesday, Dec. 8, to share progress toward a sustained presence on the lunar surface with international and commercial partners. The agency’s delegation, led by NASA Administrator Jared Isa",
-    "url": "https://www.nasa.gov/news-release/nasa-italy-to-provide-update-on-moon-base-plans/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/09/cropped-nasa-meatball-1.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-04T15:22:27Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/c37900c81a8f7e.jpg"
    },
    {
     "titulo": "Europa Clipper completes flyby of Earth on way to Jupiter system",
@@ -1417,15 +1425,15 @@
    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=807s"
   },
+  "moon": {
+   "id": "1BzYvOnM-N4",
+   "titulo": "Saltó en la LUNA para divertirse y CASI MUERE (Charles Duke, Apolo 16)",
+   "url": "https://www.youtube.com/watch?v=1BzYvOnM-N4"
+  },
   "sun": {
    "id": "CUFfrBolg38",
    "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
    "url": "https://www.youtube.com/watch?v=CUFfrBolg38"
-  },
-  "moon": {
-   "id": "stWerdU9OH8",
-   "titulo": "NASA: La Trampa Mortal de su Próxima BASE en la LUNA",
-   "url": "https://www.youtube.com/watch?v=stWerdU9OH8"
   },
   "mercury": {
    "id": "4I85ucuy_OA",
@@ -1633,18 +1641,16 @@
     "t": 807
    }
   ],
-  "sun": [
-   {
-    "id": "CUFfrBolg38",
-    "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
-    "url": "https://www.youtube.com/watch?v=CUFfrBolg38",
-    "miniatura": "https://i.ytimg.com/vi/CUFfrBolg38/mqdefault.jpg",
-    "fecha": "2026-09-25T16:38:17Z",
-    "corto": false,
-    "puntos": 7
-   }
-  ],
   "moon": [
+   {
+    "id": "1BzYvOnM-N4",
+    "titulo": "Saltó en la LUNA para divertirse y CASI MUERE (Charles Duke, Apolo 16)",
+    "url": "https://www.youtube.com/watch?v=1BzYvOnM-N4",
+    "miniatura": "https://i2.ytimg.com/vi/1BzYvOnM-N4/hqdefault.jpg",
+    "fecha": "2026-12-08T16:13:05+00:00",
+    "corto": false,
+    "puntos": 100
+   },
    {
     "id": "stWerdU9OH8",
     "titulo": "NASA: La Trampa Mortal de su Próxima BASE en la LUNA",
@@ -1662,6 +1668,17 @@
     "fecha": "2026-11-01T16:36:23+00:00",
     "corto": false,
     "puntos": 5
+   }
+  ],
+  "sun": [
+   {
+    "id": "CUFfrBolg38",
+    "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
+    "url": "https://www.youtube.com/watch?v=CUFfrBolg38",
+    "miniatura": "https://i.ytimg.com/vi/CUFfrBolg38/mqdefault.jpg",
+    "fecha": "2026-09-25T16:38:17Z",
+    "corto": false,
+    "puntos": 7
    }
   ],
   "mercury": [
