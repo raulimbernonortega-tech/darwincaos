@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for id in "sig CrB" "sig01 CrB" "Kepler-64" "PH1" "CPD-43 3058" "Gaia BH1" "Gaia BH21" "SMC" "NAME SMC"; do
+          for id in "Gaia DR3 4373465352415301632" "BH1" "Gaia BH 1" "Gaia-BH21" "Gaia BH 21"; do
             q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$id")
             echo "=== $id"; curl -s -L -m 40 "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oI/SNV?$q" | grep -E "^%J |^%I.0|^%X|^%V|^%S|^%T|^#!" | head -6
           done
