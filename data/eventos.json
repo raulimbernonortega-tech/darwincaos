@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T10:57:12.349Z",
+ "actualizado": "2026-12-08T10:58:43.193Z",
  "videos": [
   {
    "id": "r-MgtOW4ugI",
@@ -1347,6 +1347,41 @@
  },
  "manuales": [],
  "videosPorObjeto": {
+  "parker": {
+   "id": "CUFfrBolg38",
+   "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
+   "url": "https://www.youtube.com/watch?v=CUFfrBolg38"
+  },
+  "voyager1": {
+   "id": "X7ts9-SSPjA",
+   "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
+   "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA"
+  },
+  "voyager2": {
+   "id": "X7ts9-SSPjA",
+   "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
+   "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA"
+  },
+  "proxima": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+  },
+  "s:Copernicus": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+  },
+  "s:Titawin": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+  },
+  "lmc": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+  },
   "sun": {
    "id": "CUFfrBolg38",
    "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
@@ -1386,29 +1421,95 @@
    "id": "KOuJwiETSY0",
    "titulo": "TON 618: el agujero negro que la Voyager tardaría 450 años en cruzar",
    "url": "https://www.youtube.com/watch?v=KOuJwiETSY0"
-  },
-  "proxima": {
-   "id": "r-MgtOW4ugI",
-   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
-  },
-  "voyager1": {
-   "id": "X7ts9-SSPjA",
-   "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
-   "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA"
-  },
-  "voyager2": {
-   "id": "X7ts9-SSPjA",
-   "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
-   "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA"
-  },
-  "parker": {
-   "id": "CUFfrBolg38",
-   "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
-   "url": "https://www.youtube.com/watch?v=CUFfrBolg38"
   }
  },
  "videosRelacionados": {
+  "parker": [
+   {
+    "id": "CUFfrBolg38",
+    "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
+    "url": "https://www.youtube.com/watch?v=CUFfrBolg38",
+    "miniatura": "https://i.ytimg.com/vi/CUFfrBolg38/mqdefault.jpg",
+    "fecha": "2026-09-25T16:38:17Z",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
+  "voyager1": [
+   {
+    "id": "X7ts9-SSPjA",
+    "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
+    "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA",
+    "miniatura": "https://i1.ytimg.com/vi/X7ts9-SSPjA/hqdefault.jpg",
+    "fecha": "2026-10-29T07:33:37+00:00",
+    "corto": false,
+    "puntos": 100
+   },
+   {
+    "id": "KOuJwiETSY0",
+    "titulo": "TON 618: el agujero negro que la Voyager tardaría 450 años en cruzar",
+    "url": "https://www.youtube.com/watch?v=KOuJwiETSY0",
+    "miniatura": "https://i4.ytimg.com/vi/KOuJwiETSY0/hqdefault.jpg",
+    "fecha": "2026-12-04T18:00:30+00:00",
+    "corto": false,
+    "puntos": 5
+   }
+  ],
+  "voyager2": [
+   {
+    "id": "X7ts9-SSPjA",
+    "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
+    "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA",
+    "miniatura": "https://i1.ytimg.com/vi/X7ts9-SSPjA/hqdefault.jpg",
+    "fecha": "2026-10-29T07:33:37+00:00",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
+  "proxima": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
+  "s:Copernicus": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
+  "s:Titawin": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
+  "lmc": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
   "sun": [
    {
     "id": "CUFfrBolg38",
@@ -1513,59 +1614,6 @@
     "fecha": "2026-12-04T18:00:30+00:00",
     "corto": false,
     "puntos": 7
-   }
-  ],
-  "proxima": [
-   {
-    "id": "r-MgtOW4ugI",
-    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
-    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
-    "fecha": "2026-12-07T16:07:21+00:00",
-    "corto": false,
-    "puntos": 100
-   }
-  ],
-  "voyager1": [
-   {
-    "id": "X7ts9-SSPjA",
-    "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
-    "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA",
-    "miniatura": "https://i1.ytimg.com/vi/X7ts9-SSPjA/hqdefault.jpg",
-    "fecha": "2026-10-29T07:33:37+00:00",
-    "corto": false,
-    "puntos": 100
-   },
-   {
-    "id": "KOuJwiETSY0",
-    "titulo": "TON 618: el agujero negro que la Voyager tardaría 450 años en cruzar",
-    "url": "https://www.youtube.com/watch?v=KOuJwiETSY0",
-    "miniatura": "https://i4.ytimg.com/vi/KOuJwiETSY0/hqdefault.jpg",
-    "fecha": "2026-12-04T18:00:30+00:00",
-    "corto": false,
-    "puntos": 5
-   }
-  ],
-  "voyager2": [
-   {
-    "id": "X7ts9-SSPjA",
-    "titulo": "¿Por qué NUNCA llegaremos a 1 AÑO LUZ de aquí? (Estamos ATRAPADOS)",
-    "url": "https://www.youtube.com/watch?v=X7ts9-SSPjA",
-    "miniatura": "https://i1.ytimg.com/vi/X7ts9-SSPjA/hqdefault.jpg",
-    "fecha": "2026-10-29T07:33:37+00:00",
-    "corto": false,
-    "puntos": 100
-   }
-  ],
-  "parker": [
-   {
-    "id": "CUFfrBolg38",
-    "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
-    "url": "https://www.youtube.com/watch?v=CUFfrBolg38",
-    "miniatura": "https://i.ytimg.com/vi/CUFfrBolg38/mqdefault.jpg",
-    "fecha": "2026-09-25T16:38:17Z",
-    "corto": false,
-    "puntos": 100
    }
   ]
  },
