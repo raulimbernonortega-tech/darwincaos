@@ -4,7 +4,9 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-      - run: node prueba-sub.js
-      - run: curl -s -m 20 https://planetarium.darwincaos.com/v/gaia | head -c 1200
+      - run: |
+          for id in "sig CrB" "sig01 CrB" "Kepler-64" "CPD-43 3058" "Gaia BH1" "Gaia BH21" "SMC" "PDS 70"; do
+            q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$id")
+            r=$(curl -s -m 30 "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=$q&output.format=ASCII&obj.coo1=on&obj.coo2=off&obj.coo3=off&obj.coo4=off&obj.pmsel=off&obj.plxsel=on&obj.flux=on&list.idsel=off&obj.bibsel=off&obj.messel=off&obj.notesel=off&obj.mtsel=off&obj.sizesel=off&obj.vrsel=off&obj.spsel=on")
+            echo "=== $id"; echo "$r" | grep -E "^Object|Coordinates\(ICRS|Parallax|Spectral|^Flux V|Flux G|error|not found" | head -8
+          done
