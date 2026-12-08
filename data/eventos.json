@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T11:18:52.300Z",
+ "actualizado": "2026-12-08T11:37:20.065Z",
  "videos": [
   {
    "id": "r-MgtOW4ugI",
@@ -1382,6 +1382,16 @@
    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
   },
+  "s:HR 8799": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+  },
+  "pds70": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+  },
   "sun": {
    "id": "CUFfrBolg38",
    "titulo": "El Sol NO DEBERÍA Quemar Así (Últimos datos de NASA)",
@@ -1500,6 +1510,28 @@
    }
   ],
   "lmc": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
+  "s:HR 8799": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100
+   }
+  ],
+  "pds70": [
    {
     "id": "r-MgtOW4ugI",
     "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
