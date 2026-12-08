@@ -305,12 +305,13 @@ export function videoLinks(videos, rel, manual = {}) {
   const best = {}, used = new Set(Object.values(manual.cortos || {}));
   for (const [obj, list] of Object.entries(rel)) for (const v of list) if (v.puntos >= 5 && (!best[v.id] || v.puntos > best[v.id].p)) best[v.id] = { obj, p: v.puntos };
   return videos.filter(v => !isShort(v)).map(v => {
+    // Norma del canal: quien llega desde un vídeo entra siempre por el INICIO de la app (nunca directo a un astro);
+    // las UTM dicen a Umami de qué vídeo viene. El astro del vídeo solo sirve para poner nombre al enlace corto.
     const obj = v.id in (manual.enlaces || {}) ? manual.enlaces[v.id] : best[v.id]?.obj || '';
     const q = new URLSearchParams({ utm_source: 'youtube', utm_medium: 'video', utm_campaign: slugOf(v.titulo), utm_content: 'descripcion' });
-    if (obj) q.set('obj', obj);
     if (manual.cortos?.[v.id]) used.delete(manual.cortos[v.id]);
     const corto = shortName(v, obj, manual, used);
-    return { fecha: (v.fecha || '').slice(0, 10), id: v.id, titulo: v.titulo, abre: obj || 'inicio', enlace: `${APP_URL}?${q}`, corto: `${APP_URL}v/${corto}`, slug: corto };
+    return { fecha: (v.fecha || '').slice(0, 10), id: v.id, titulo: v.titulo, abre: 'inicio', enlace: `${APP_URL}?${q}`, corto: `${APP_URL}v/${corto}`, slug: corto };
   }).sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 // Página mínima de cada enlace corto: lleva al instante al enlace completo (con sus UTM, para Umami)

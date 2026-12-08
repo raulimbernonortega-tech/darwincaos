@@ -1,0 +1,24 @@
+# Planetarium by DarwinCaos
+
+App web de planetario (three.js) del canal de YouTube DarwinCaos. Publicada en https://darwincaos.com (GitHub Pages).
+
+## Forma de trabajar
+- El dueño escribe en español y prueba en iPhone. Respuestas y textos de la app en español (la app también tiene inglés).
+- Se trabaja en la rama `wip/fotos`; al terminar se fusiona en `main` y se sube (GitHub Pages publica solo).
+- Al cambiar app.js, objeto.js, satelites.js, musica.js o index.html, subir la versión (`APP_VERSION` en app.js, `VERSION` en sw.js y los `?v=` de index.html y app.js).
+- Datos reales siempre. Las imágenes hechas con IA llevan `"ia": true` y el crédito «Recreación artística (IA) · DarwinCaos».
+- Nombre de la app en todas partes: «Planetarium by DarwinCaos».
+
+## Enlaces de los vídeos (norma del dueño)
+- **Quien llega desde un vídeo entra SIEMPRE por la pantalla de inicio de la app**, nunca directo a un astro o una estrella.
+  Las UTM (`utm_source=youtube&utm_medium=video&utm_campaign=<vídeo>&utm_content=descripcion|comentario`) son las que
+  dicen a Umami de qué vídeo viene. No añadir `obj=` a esos enlaces.
+- Enlace corto por vídeo: `https://planetarium.darwincaos.com/v/<nombre>` (descripción) y `…/v/<nombre>?c` (comentario fijado).
+  Los genera el robot (`scripts/actualizar-calendario.mjs` → carpeta `v/` y `enlaces-videos.csv`).
+  El nombre se fija a mano en `data/videos-asignados.json` → `cortos`.
+- Solo se promocionan vídeos largos; los shorts no salen en la app.
+- Los vídeos sí aparecen dentro de las fichas de los astros de los que hablan (`asignar` en `data/videos-asignados.json`).
+
+## Robot
+- `.github/workflows/actualizar-calendario.yml`: programado cada hora (GitHub se salta muchas ejecuciones), y también al guardar
+  `data/videos-asignados.json` o `data/eventos-manuales.json` en `main`, o a mano.
