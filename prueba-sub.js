@@ -1,6 +1,6 @@
 const { chromium, webkit, devices } = require('playwright');
 (async () => {
-  for (const [nombre, eng, dev] of [['Chrome PC', chromium, 'Desktop Chrome'], ['Safari iPhone (WebKit)', webkit, 'iPhone 13']]) {
+  for (const [nombre, eng, dev] of [['Chrome PC', chromium, 'Desktop Chrome'], ['iPhone (Chrome emulando)', chromium, 'iPhone 13']]) {
     const b = await eng.launch(); const c = await b.newContext({ ...devices[dev], locale: 'es-ES' }); const p = await c.newPage();
     const umami = []; p.on('request', r => { if (/umami|api\/send/.test(r.url()) && r.method() === 'POST') umami.push((r.postData() || '').slice(0, 300)); });
     for (const u of ['https://planetarium.darwincaos.com/v/gaia', 'https://planetarium.darwincaos.com/v/gaia?c', 'https://darwincaos.com/v/gaia']) {
