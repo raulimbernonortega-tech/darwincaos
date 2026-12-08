@@ -4,11 +4,7 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          for u in https://planetarium.darwincaos.com/ https://planetarium.darwincaos.com/v/gaia https://planetarium.darwincaos.com/v/gaia?c https://planetariumby.darwincaos.com/v/gaia https://darwincaos.com/v/gaia https://www.darwincaos.com/v/gaia; do
-            echo "== $u"; curl -s -L -m 20 -o /tmp/p -w 'final=%{url_effective} code=%{http_code} redirs=%{num_redirects}\n' "$u"
-            curl -s -I -m 20 "$u" | grep -i '^HTTP\|^location' | tr -d '\r'
-            grep -o 'location[^;]*replace[^;]*\|var to = "[^"]*\|url=[^"]*' /tmp/p | head -3
-          done
-          echo "== 404 del subdominio:"; curl -s -m 20 https://planetarium.darwincaos.com/no-existe | head -c 900
-          echo; echo "== portada del subdominio:"; curl -s -m 20 https://planetarium.darwincaos.com/ | head -c 900
+      - uses: actions/checkout@v4
+      - run: npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium webkit >/dev/null 2>&1
+      - run: node prueba-sub.js
+      - run: curl -s -m 20 https://planetarium.darwincaos.com/v/gaia | head -c 1200
