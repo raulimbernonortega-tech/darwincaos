@@ -4,11 +4,11 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
       - run: |
-          for u in https://darwincaos.com/ https://darwincaos.com/app.js https://darwincaos.com/data/cielo.json?v=2.9.5; do
-            curl -s -D - -o /tmp/b -m 20 "$u" | grep -i "^HTTP\|^age\|^cache-control\|^last-modified" | tr '\n' ' '; echo " $u $(wc -c </tmp/b)"; done
-          echo "index pide: $(curl -s https://darwincaos.com/ | grep -o 'app.js?v=[0-9.]*')"
-          echo "app.js en la web contiene 55 Cancri: $(curl -s 'https://darwincaos.com/app.js?v=2.9.5' | grep -c '55 Cancri')"
-      - run: node prueba-busca.js
+          for u in https://planetarium.darwincaos.com/ https://planetarium.darwincaos.com/v/gaia https://planetarium.darwincaos.com/v/gaia?c https://planetariumby.darwincaos.com/v/gaia https://darwincaos.com/v/gaia https://www.darwincaos.com/v/gaia; do
+            echo "== $u"; curl -s -L -m 20 -o /tmp/p -w 'final=%{url_effective} code=%{http_code} redirs=%{num_redirects}\n' "$u"
+            curl -s -I -m 20 "$u" | grep -i '^HTTP\|^location' | tr -d '\r'
+            grep -o 'location[^;]*replace[^;]*\|var to = "[^"]*\|url=[^"]*' /tmp/p | head -3
+          done
+          echo "== 404 del subdominio:"; curl -s -m 20 https://planetarium.darwincaos.com/no-existe | head -c 900
+          echo; echo "== portada del subdominio:"; curl -s -m 20 https://planetarium.darwincaos.com/ | head -c 900
