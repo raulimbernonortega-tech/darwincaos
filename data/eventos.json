@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T11:37:20.065Z",
+ "actualizado": "2026-12-08T12:53:18.950Z",
  "videos": [
   {
    "id": "r-MgtOW4ugI",
@@ -1365,32 +1365,57 @@
   "proxima": {
    "id": "r-MgtOW4ugI",
    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=106s"
   },
   "s:Copernicus": {
    "id": "r-MgtOW4ugI",
    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=215s"
   },
   "s:Titawin": {
    "id": "r-MgtOW4ugI",
    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=286s"
   },
   "lmc": {
    "id": "r-MgtOW4ugI",
    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=753s"
   },
   "s:HR 8799": {
    "id": "r-MgtOW4ugI",
    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=455s"
   },
   "pds70": {
    "id": "r-MgtOW4ugI",
    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI"
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=365s"
+  },
+  "s:Sigma Coronae Borealis": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=575s"
+  },
+  "kepler64": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=575s"
+  },
+  "cpd433058": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=643s"
+  },
+  "smc": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=753s"
+  },
+  "gaiabh1": {
+   "id": "r-MgtOW4ugI",
+   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=807s"
   },
   "sun": {
    "id": "CUFfrBolg38",
@@ -1480,66 +1505,132 @@
    {
     "id": "r-MgtOW4ugI",
     "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=106s",
     "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
     "fecha": "2026-12-07T16:07:21+00:00",
     "corto": false,
-    "puntos": 100
+    "puntos": 100,
+    "t": 106
    }
   ],
   "s:Copernicus": [
    {
     "id": "r-MgtOW4ugI",
     "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=215s",
     "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
     "fecha": "2026-12-07T16:07:21+00:00",
     "corto": false,
-    "puntos": 100
+    "puntos": 100,
+    "t": 215
    }
   ],
   "s:Titawin": [
    {
     "id": "r-MgtOW4ugI",
     "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=286s",
     "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
     "fecha": "2026-12-07T16:07:21+00:00",
     "corto": false,
-    "puntos": 100
+    "puntos": 100,
+    "t": 286
    }
   ],
   "lmc": [
    {
     "id": "r-MgtOW4ugI",
     "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=753s",
     "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
     "fecha": "2026-12-07T16:07:21+00:00",
     "corto": false,
-    "puntos": 100
+    "puntos": 100,
+    "t": 753
    }
   ],
   "s:HR 8799": [
    {
     "id": "r-MgtOW4ugI",
     "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=455s",
     "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
     "fecha": "2026-12-07T16:07:21+00:00",
     "corto": false,
-    "puntos": 100
+    "puntos": 100,
+    "t": 455
    }
   ],
   "pds70": [
    {
     "id": "r-MgtOW4ugI",
     "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=365s",
     "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
     "fecha": "2026-12-07T16:07:21+00:00",
     "corto": false,
-    "puntos": 100
+    "puntos": 100,
+    "t": 365
+   }
+  ],
+  "s:Sigma Coronae Borealis": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=575s",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 575
+   }
+  ],
+  "kepler64": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=575s",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 575
+   }
+  ],
+  "cpd433058": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=643s",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 643
+   }
+  ],
+  "smc": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=753s",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 753
+   }
+  ],
+  "gaiabh1": [
+   {
+    "id": "r-MgtOW4ugI",
+    "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
+    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=807s",
+    "miniatura": "https://i3.ytimg.com/vi/r-MgtOW4ugI/hqdefault.jpg",
+    "fecha": "2026-12-07T16:07:21+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 807
    }
   ],
   "sun": [
