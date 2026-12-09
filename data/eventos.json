@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T01:57:08.113Z",
+ "actualizado": "2026-12-09T15:06:51.867Z",
  "videos": [
   {
    "id": "1BzYvOnM-N4",
@@ -1256,6 +1256,18 @@
   ],
   "en": [
    {
+    "titulo": "California nonprofit, BioAstra, reserves astronaut seat onboard Starlab’s space station",
+    "resumen": "The position is the first seat to be reserved for a future, long-duration flight onboard the commercial space station. ",
+    "url": "https://spaceflightnow.com/2026/12/09/california-nonprofit-bioastra-reserves-astronaut-seat-onboard-starlabs-space-station/",
+    "imagen": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261209_Starlab-External-Config-06.jpeg",
+    "fuente": "Spaceflight Now",
+    "fecha": "2026-12-09T14:03:21Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5,
+    "mini": "data/miniaturas/1819ad06e2583b.jpg"
+   },
+   {
     "titulo": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
     "resumen": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special C",
     "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
@@ -1278,18 +1290,6 @@
     "idioma": "en",
     "puntos": 6,
     "mini": "data/miniaturas/4dac46a0440221.jpg"
-   },
-   {
-    "titulo": "Perseverance Captures a Record-Breaking Drive",
-    "resumen": "Description NASA’s Perseverance Mars rover captured this movie showing the landscape where it set the record for greatest distance ever driven on another world. The rover reached a distance of 28.10 miles (45.22 kilometers) on Oct. 11, 2026, eclipsing the record of 28.06 miles (4",
-    "url": "https://science.nasa.gov/photojournal/perseverance-captures-a-record-breaking-drive/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26810/PIA26810.png",
-    "fuente": "NASA",
-    "fecha": "2026-12-08T17:47:41Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/691b2adc8398a8.jpg"
    },
    {
     "titulo": "NASA’s Mars Rovers Close Out Year of Records, New Science",
