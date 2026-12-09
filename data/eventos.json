@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-09T15:32:21.552Z",
+ "actualizado": "2026-12-09T15:46:49.997Z",
  "videos": [
+  {
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "fecha": "2026-12-09T15:39:44+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8",
+   "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg"
+  },
   {
    "id": "1BzYvOnM-N4",
    "titulo": "Saltó en la LUNA para divertirse y CASI MUERE (Charles Duke, Apolo 16)",
@@ -626,6 +634,19 @@
    "relevante": false
   },
   {
+   "nombre": "HASTE | Blizzard",
+   "fecha": "2026-12-14T17:30:00Z",
+   "estado": "Go",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Wallops Flight Facility, Virginia, USA",
+   "mision": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")",
    "fecha": "2026-12-16T02:35:00Z",
    "estado": "TBC",
@@ -885,19 +906,6 @@
    "imagen": null,
    "enlace": null,
    "relevante": true
-  },
-  {
-   "nombre": "HASTE | Leidos-3",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Wallops Flight Facility, Virginia, USA",
-   "mision": "",
-   "tipo": "",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
   },
   {
    "nombre": "HASTE | Leidos-4",
@@ -1386,14 +1394,14 @@
    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=286s"
   },
   "lmc": {
-   "id": "r-MgtOW4ugI",
-   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=753s"
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=466s"
   },
   "s:HR 8799": {
-   "id": "r-MgtOW4ugI",
-   "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
-   "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=455s"
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=838s"
   },
   "pds70": {
    "id": "r-MgtOW4ugI",
@@ -1429,6 +1437,36 @@
    "id": "1BzYvOnM-N4",
    "titulo": "Saltó en la LUNA para divertirse y CASI MUERE (Charles Duke, Apolo 16)",
    "url": "https://www.youtube.com/watch?v=1BzYvOnM-N4"
+  },
+  "carina": {
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=83s"
+  },
+  "m42": {
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=202s"
+  },
+  "sgra": {
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=301s"
+  },
+  "fornaxa": {
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=590s"
+  },
+  "abell3128": {
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=696s"
+  },
+  "s:Miaplacidus": {
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=838s"
   },
   "sun": {
    "id": "CUFfrBolg38",
@@ -1547,6 +1585,16 @@
   ],
   "lmc": [
    {
+    "id": "2qhO5yR7dL8",
+    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=466s",
+    "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
+    "fecha": "2026-12-09T15:39:44+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 466
+   },
+   {
     "id": "r-MgtOW4ugI",
     "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
     "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=753s",
@@ -1558,6 +1606,16 @@
    }
   ],
   "s:HR 8799": [
+   {
+    "id": "2qhO5yR7dL8",
+    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=838s",
+    "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
+    "fecha": "2026-12-09T15:39:44+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 838
+   },
    {
     "id": "r-MgtOW4ugI",
     "titulo": "GAIA desvela el NUEVO MAPA de la VÍA LÁCTEA (No estamos SOLOS)",
@@ -1670,6 +1728,78 @@
     "puntos": 5
    }
   ],
+  "carina": [
+   {
+    "id": "2qhO5yR7dL8",
+    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=83s",
+    "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
+    "fecha": "2026-12-09T15:39:44+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 83
+   }
+  ],
+  "m42": [
+   {
+    "id": "2qhO5yR7dL8",
+    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=202s",
+    "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
+    "fecha": "2026-12-09T15:39:44+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 202
+   }
+  ],
+  "sgra": [
+   {
+    "id": "2qhO5yR7dL8",
+    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=301s",
+    "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
+    "fecha": "2026-12-09T15:39:44+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 301
+   }
+  ],
+  "fornaxa": [
+   {
+    "id": "2qhO5yR7dL8",
+    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=590s",
+    "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
+    "fecha": "2026-12-09T15:39:44+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 590
+   }
+  ],
+  "abell3128": [
+   {
+    "id": "2qhO5yR7dL8",
+    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=696s",
+    "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
+    "fecha": "2026-12-09T15:39:44+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 696
+   }
+  ],
+  "s:Miaplacidus": [
+   {
+    "id": "2qhO5yR7dL8",
+    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=838s",
+    "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
+    "fecha": "2026-12-09T15:39:44+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 838
+   }
+  ],
   "sun": [
    {
     "id": "CUFfrBolg38",
@@ -1775,11 +1905,11 @@
    "corto": false
   },
   "roman": {
-   "id": "7JCss9DTygw",
-   "titulo": "El 99% del Universo Nunca ha sido \"Visto\" (Sin Roman, Seguiríamos Ciegos)",
-   "url": "https://www.youtube.com/watch?v=7JCss9DTygw",
-   "miniatura": "https://i.ytimg.com/vi/7JCss9DTygw/mqdefault.jpg",
-   "fecha": "2026-09-11T16:52:21Z",
+   "id": "2qhO5yR7dL8",
+   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8",
+   "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
+   "fecha": "2026-12-09T15:39:44+00:00",
    "corto": false
   },
   "webb": {
