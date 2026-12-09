@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.9';
-import { createSatellites } from './satelites.js?v=2.9.9';
-import { SkyMusic } from './musica.js?v=2.9.9';
+import { createObjectView } from './objeto.js?v=2.9.10';
+import { createSatellites } from './satelites.js?v=2.9.10';
+import { SkyMusic } from './musica.js?v=2.9.10';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.9';
+const APP_VERSION = '2.9.10';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -159,6 +159,12 @@ const DSO = [
   { id: 'proxima', es: 'Próxima Centauri', en: 'Proxima Centauri', alt: ['Proxima', 'Próxima', 'Alfa Centauri C', 'Alpha Centauri C', 'Proxima b', 'Próxima b', 'GJ 551', 'HIP 70890'],
     ra: 14.49526, dec: -62.67949, kind: ['Enana roja · la estrella más cercana al Sol', 'Red dwarf · the closest star to the Sun'], eye: false, ly: 4.2465, dss: 0.1, dssAt: [14.49755, -62.68269], // foto DSS: posición hacia 1985 (se mueve 3,9″ al año, la que más del cielo)
     fact: ['La estrella más cercana al Sol, a 4,25 años luz: su luz tarda 4 años y 3 meses en llegarnos. Es una enana roja tan débil que no se ve a simple vista, y tiene un planeta, Próxima b, en su zona habitable.', 'The closest star to the Sun, 4.25 light-years away: its light takes 4 years and 3 months to reach us. It is a red dwarf too faint to see with the naked eye, and it has a planet, Proxima b, in its habitable zone.'] },
+  { id: 'carina', es: 'Nebulosa de Carina', en: 'Carina Nebula', alt: ['NGC 3372', 'Nebulosa de la Quilla', 'Gran Nebulosa de Carina', 'Eta Carinae', 'Nebulosa Eta Carinae', 'Carina'], ra: 10.75062, dec: -59.69994, kind: ['Nebulosa', 'Nebula'], eye: true, ly: 7500,
+    fact: ['Una de las nebulosas más grandes y brillantes del cielo, a unos 7.500 años luz. Dentro está Eta Carinae, una estrella gigantesca que en 1843 estalló y se convirtió en la segunda más brillante del cielo.', 'One of the largest and brightest nebulae in the sky, about 7,500 light-years away. Inside it is Eta Carinae, a huge star that erupted in 1843 and became the second brightest star in the sky.'] },
+  { id: 'fornaxa', es: 'Fórnax A', en: 'Fornax A', alt: ['Fornax A', 'NGC 1316', 'Galaxia de Fórnax A'], ra: 3.37828, dec: -37.20820, kind: ['Galaxia (radiogalaxia)', 'Galaxy (radio galaxy)'], eye: false, ly: 62000000, dss: 0.3,
+    fact: ['Galaxia gigante a unos 62 millones de años luz que se ha tragado a otras más pequeñas. Es una de las fuentes de radio más potentes del cielo y en ella han estallado cuatro supernovas desde 1980.', 'A giant galaxy about 62 million light-years away that has swallowed smaller ones. It is one of the strongest radio sources in the sky, and four supernovae have exploded in it since 1980.'] },
+  { id: 'abell3128', es: 'Abell 3128', en: 'Abell 3128', alt: ['ACO 3128', 'Cúmulo Abell 3128', 'A3128', 'agujero negro impostor'], ra: 3.49739, dec: -52.57990, kind: ['Cúmulo de galaxias', 'Galaxy cluster'], eye: false, ly: 800000000, dss: 0.5,
+    fact: ['Cúmulo de cientos de galaxias a unos 800 millones de años luz, en la constelación del Reloj. En sus primeras imágenes, el telescopio Roman de la NASA encontró aquí un «impostor»: un punto que parecía una estrella y es un agujero negro supermasivo devorando gas.', 'A cluster of hundreds of galaxies about 800 million light-years away, in the constellation Horologium. In its first images, NASA\'s Roman telescope found an “impostor” here: a dot that looked like a star but is a supermassive black hole devouring gas.'] },
   { id: 'smc', es: 'Pequeña Nube de Magallanes', en: 'Small Magellanic Cloud', alt: ['SMC', 'NGC 292', 'Nube de Magallanes', 'Magellanic Cloud'], ra: 0.87722, dec: -72.80028, kind: ['Galaxia satélite', 'Satellite galaxy'], eye: true, ly: 200000,
     fact: ['Galaxia enana vecina de la Vía Láctea, a unos 200.000 años luz. Se ve a simple vista desde el hemisferio sur, como una nubecilla separada de la Vía Láctea.', 'A dwarf galaxy next to the Milky Way, about 200,000 light-years away. Visible to the naked eye from the southern hemisphere as a small detached cloud.'] },
   { id: 'kepler64', es: 'Kepler-64', en: 'Kepler-64', alt: ['PH1', 'Planet Hunters 1', 'Kepler-64 b', 'PH1 b', 'KIC 4862625'], ra: 19.88100, dec: 39.95510, kind: ['Sistema de cuatro estrellas con un planeta', 'Four-star system with a planet'], eye: false, ly: 6200, dss: 0.05,
@@ -1578,6 +1584,7 @@ const STAR_ALIASES = {
   4816: ['55 Cancri', '55 Cnc', '55 Cáncer', 'Rho1 Cancri', 'Lipperhey', 'Janssen', 'Galileo (planeta)', 'Brahe', 'Harriot'],
   574: ['Upsilon Andromedae', 'Úpsilon Andrómeda', 'Ípsilon Andrómeda', 'Upsilon Andromeda', 'Ups And', 'Saffar', 'Samh', 'Majriti'],
   4890: ['HD 218396', 'V342 Pegasi', 'HR 8799 e'],
+  28: ['Beta Carinae', 'β Carinae', 'Beta Car', 'β Car'],
   2118: ['σ CrB', 'Sigma CrB', 'Sigma Corona Boreal', 'HD 146361', 'Sigma 1'],
 };
 const GREEK_NAMES = { ipsilon: 'υ', ypsilon: 'υ', ro: 'ρ', fi: 'φ', ji: 'χ', alfa: 'α', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', omicron: 'ο', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω' };
