@@ -5,7 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for id in "Gaia DR3 4373465352415301632" "BH1" "Gaia BH 1" "Gaia-BH21" "Gaia BH 21"; do
+          for id in "NGC 3372" "NGC 1316" "ACO 3128" "Abell 3128" "bet Car" "eta Car"; do
             q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$id")
-            echo "=== $id"; curl -s -L -m 40 "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oI/SNV?$q" | grep -E "^%J |^%I.0|^%X|^%V|^%S|^%T|^#!" | head -6
+            echo "=== $id"; curl -s -L -m 40 "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oI/SNV?$q" | grep -E "^%J |^%I.0|^%X|^%V|^%Z|^%S|^%T|^#!" | head -6
           done
+          for u in "https://darwincaos.com/v/roman-imagenes/" "https://planetarium.darwincaos.com/v/roman-imagenes" ; do echo "=== $u"; curl -s -o /tmp/p -w "%{http_code} %{url_effective}\n" -L -m 30 "$u"; grep -o 'utm_campaign=[^&"]*' /tmp/p | head -1; done
+          for id in eso1208a eso1250a eso0024a eso1820a eso0710a; do echo "=== $id $(curl -s -m 30 https://www.eso.org/public/images/$id/ | grep -o '<title>[^<]*' | head -1)"; done
