@@ -789,5 +789,27 @@
    "en": "The Small Magellanic Cloud, a neighbouring galaxy. On the right, the 47 Tucanae cluster, which is actually much closer, inside our own galaxy.",
    "credito": "ESO/VISTA VMC · CC BY 4.0"
   }
+ ],
+ "carina": [
+  {
+   "f": "carina-1.webp",
+   "es": "La Nebulosa de Carina vista por el telescopio VST de ESO. La zona más brillante rodea a la estrella Eta Carinae.",
+   "en": "The Carina Nebula seen by ESO's VLT Survey Telescope. The brightest area surrounds the star Eta Carinae.",
+   "credito": "ESO · CC BY 4.0"
+  },
+  {
+   "f": "carina-2.webp",
+   "es": "El corazón de la Nebulosa de Carina en luz infrarroja (VLT de ESO): el polvo se vuelve transparente y aparecen miles de estrellas ocultas.",
+   "en": "The heart of the Carina Nebula in infrared light (ESO's VLT): the dust becomes transparent and thousands of hidden stars appear.",
+   "credito": "ESO/T. Preibisch · CC BY 4.0"
+  }
+ ],
+ "fornaxa": [
+  {
+   "f": "fornaxa-1.webp",
+   "es": "Fórnax A (NGC 1316) vista por el VLT de ESO. Las franjas oscuras de polvo son restos de galaxias que se ha tragado.",
+   "en": "Fornax A (NGC 1316) seen by ESO's VLT. The dark dust lanes are remains of galaxies it has swallowed.",
+   "credito": "ESO · CC BY 4.0"
+  }
  ]
 }

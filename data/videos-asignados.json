@@ -35,9 +35,11 @@
    "r-MgtOW4ugI"
   ],
   "lmc": [
+   "2qhO5yR7dL8",
    "r-MgtOW4ugI"
   ],
   "s:HR 8799": [
+   "2qhO5yR7dL8",
    "r-MgtOW4ugI"
   ],
   "pds70": [
@@ -60,6 +62,24 @@
   ],
   "moon": [
    "1BzYvOnM-N4"
+  ],
+  "carina": [
+   "2qhO5yR7dL8"
+  ],
+  "m42": [
+   "2qhO5yR7dL8"
+  ],
+  "sgra": [
+   "2qhO5yR7dL8"
+  ],
+  "fornaxa": [
+   "2qhO5yR7dL8"
+  ],
+  "abell3128": [
+   "2qhO5yR7dL8"
+  ],
+  "s:Miaplacidus": [
+   "2qhO5yR7dL8"
   ]
  },
  "quitar": {},
@@ -71,7 +91,8 @@
   "omNP9sNFgEI": "",
   "CUFfrBolg38": "sun",
   "r-MgtOW4ugI": "proxima",
-  "1BzYvOnM-N4": "moon"
+  "1BzYvOnM-N4": "moon",
+  "2qhO5yR7dL8": "carina"
  },
  "cortos": {
   "3aN8sGeDNMw": "cuasi-estrella",
@@ -104,6 +125,16 @@
    "lmc": 753,
    "smc": 753,
    "gaiabh1": 807
+  },
+  "2qhO5yR7dL8": {
+   "carina": 83,
+   "m42": 202,
+   "sgra": 301,
+   "lmc": 466,
+   "fornaxa": 590,
+   "abell3128": 696,
+   "s:Miaplacidus": 838,
+   "s:HR 8799": 838
   }
  }
 }
