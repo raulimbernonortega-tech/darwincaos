@@ -238,6 +238,12 @@
  ],
  "m42": [
   {
+   "f": "roman-orion.webp",
+   "es": "La Nebulosa de Orión vista por el telescopio Roman de la NASA en luz infrarroja, una de sus siete primeras imágenes (diciembre de 2026).",
+   "en": "The Orion Nebula seen by NASA's Roman telescope in infrared light, one of its first seven images (December 2026).",
+   "credito": "NASA/STScI (telescopio Roman) · dominio público"
+  },
+  {
    "f": "m42-1.webp",
    "es": "La Nebulosa de Orión por el Hubble, una de las imágenes más detalladas jamás tomadas de una región de formación estelar.",
    "en": "The Orion Nebula by Hubble, one of the most detailed images ever taken of a star-forming region.",
@@ -282,6 +288,12 @@
  ],
  "lmc": [
   {
+   "f": "roman-lmc.webp",
+   "es": "Una parte del núcleo de la Gran Nube de Magallanes en una de las siete primeras imágenes del telescopio Roman de la NASA (diciembre de 2026).",
+   "en": "Part of the core of the Large Magellanic Cloud in one of the first seven images from NASA's Roman telescope (December 2026).",
+   "credito": "NASA/STScI (telescopio Roman) · dominio público"
+  },
+  {
    "f": "lmc-1.webp",
    "es": "Las Nubes de Magallanes sobre la Tierra, fotografiadas desde la Estación Espacial Internacional.",
    "en": "The Magellanic Clouds above Earth, photographed from the International Space Station.",
@@ -301,6 +313,12 @@
   }
  ],
  "sgra": [
+  {
+   "f": "roman-centro.webp",
+   "es": "El centro de la Vía Láctea, donde se esconde Sagitario A*, visto por el telescopio Roman de la NASA. El polvo oscuro tapa el agujero negro; en infrarrojo se ven millones de estrellas.",
+   "en": "The centre of the Milky Way, where Sagittarius A* hides, seen by NASA's Roman telescope. Dark dust hides the black hole; in infrared, millions of stars appear.",
+   "credito": "NASA/STScI (telescopio Roman) · dominio público"
+  },
   {
    "f": "sgra-1.webp",
    "es": "La primera imagen de Sagitario A*, el agujero negro del centro de la Vía Láctea (2022). El anillo es gas brillante; el centro oscuro, la «sombra» del agujero.",
@@ -792,6 +810,12 @@
  ],
  "carina": [
   {
+   "f": "roman-carina.webp",
+   "es": "Parte de la Nebulosa de Carina en la imagen de mil millones de píxeles del telescopio Roman, una de sus siete primeras imágenes (diciembre de 2026).",
+   "en": "Part of the Carina Nebula in the billion-pixel image from the Roman telescope, one of its first seven images (December 2026).",
+   "credito": "NASA/STScI (telescopio Roman) · dominio público"
+  },
+  {
    "f": "carina-1.webp",
    "es": "La Nebulosa de Carina vista por el telescopio VST de ESO. La zona más brillante rodea a la estrella Eta Carinae.",
    "en": "The Carina Nebula seen by ESO's VLT Survey Telescope. The brightest area surrounds the star Eta Carinae.",
@@ -806,10 +830,30 @@
  ],
  "fornaxa": [
   {
+   "f": "roman-fornaxa.webp",
+   "es": "Fórnax A (centro) y su vecina NGC 1317 en la primera vista panorámica de alta resolución de esta galaxia, hecha por el telescopio Roman en unas 9 horas.",
+   "en": "Fornax A (centre) and its neighbour NGC 1317 in the first high-resolution panoramic view of this galaxy, taken by the Roman telescope in about 9 hours.",
+   "credito": "NASA/STScI (telescopio Roman) · dominio público"
+  },
+  {
    "f": "fornaxa-1.webp",
    "es": "Fórnax A (NGC 1316) vista por el VLT de ESO. Las franjas oscuras de polvo son restos de galaxias que se ha tragado.",
    "en": "Fornax A (NGC 1316) seen by ESO's VLT. The dark dust lanes are remains of galaxies it has swallowed.",
    "credito": "ESO · CC BY 4.0"
+  }
+ ],
+ "abell3128": [
+  {
+   "f": "roman-abell3128.webp",
+   "es": "Detalle del cúmulo de galaxias Abell 3128 en una de las siete primeras imágenes del telescopio Roman de la NASA. Casi cada punto es una galaxia.",
+   "en": "Detail of the galaxy cluster Abell 3128 in one of the first seven images from NASA's Roman telescope. Almost every dot is a galaxy.",
+   "credito": "NASA/STScI (telescopio Roman) · dominio público"
+  },
+  {
+   "f": "roman-abell3128-2.webp",
+   "es": "El cúmulo Abell 3128 completo, a unos 800 millones de años luz, con miles de galaxias más lejanas detrás, visto por el telescopio Roman.",
+   "en": "The whole Abell 3128 cluster, about 800 million light-years away, with thousands of more distant galaxies behind it, seen by the Roman telescope.",
+   "credito": "NASA/STScI (telescopio Roman) · dominio público"
   }
  ]
 }
