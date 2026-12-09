@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T17:39:19.307Z",
+ "actualizado": "2026-12-09T01:57:08.113Z",
  "videos": [
   {
    "id": "1BzYvOnM-N4",
@@ -562,7 +562,7 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | NROL-53",
-   "fecha": "2026-12-10T14:01:00Z",
+   "fecha": "2026-12-10T14:00:00Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -654,6 +654,19 @@
   {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
    "fecha": "2026-12-18T21:14:00Z",
+   "estado": "Go",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "fecha": "2026-12-21T20:30:00Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -1054,22 +1067,33 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": true
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
-   "fecha": "2027-01-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
   }
  ],
  "noticias": [
+  {
+   "titulo": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
+   "resumen": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special C",
+   "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nasa-italy-moon-base-signing-dec-8.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-08T22:09:10Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 6,
+   "mini": "data/miniaturas/13b016b8b3dc73.jpg"
+  },
+  {
+   "titulo": "NASA’s IMAP Reveals New Structures at Solar System’s Edge",
+   "resumen": "Summary Results from the first six months of NASA’s IMAP (Interstellar Mapping and Acceleration Probe) mission reveal new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from DNA-damag",
+   "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
+   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/imap/IMAP_Ribbon_Still.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-08T18:00:51Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 6,
+   "mini": "data/miniaturas/4dac46a0440221.jpg"
+  },
   {
    "titulo": "NASA’s Mars Rovers Close Out Year of Records, New Science",
    "resumen": "NASA’s two Mars rovers are closing out a year of records and new science. Perseverance became the farthest-traveled vehicle on another world, while Curiosity surpassed a vertical kilometer in its ascent of Mount Sharp and is set to break a longevity record before the new year. Al",
@@ -1107,18 +1131,6 @@
    "puntos": 11
   },
   {
-   "titulo": "The Ionosphere and Thermosphere Respond to May 2024 Solar Storm",
-   "resumen": "Visualizations by: AJ Christensen Produced by: Lacey Young and Joy Ng Scientific consulting by: Slava Merkin, Wenbin Wang, Nikhil Rao, Michael Wiltberger, and Katherine Garcia-Sage From May 7-11, 2024, multiple strong solar flares and at least seven coronal mass ejections (CMEs) ",
-   "url": "https://science.nasa.gov/svs/the-ionosphere-and-thermosphere-respond-to-may-2024-solar-storm/",
-   "imagen": "https://www.nasa.gov/wp-content/plugins/nasa-blocks/assets/images/spacex-orbit.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-12-07T17:00:00Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 5,
-   "mini": "data/miniaturas/3fa9bf20de9ea2.jpg"
-  },
-  {
    "titulo": "Artemis III Crew Inspects Orion",
    "resumen": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion spacecraft window panel. During the Arte",
    "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
@@ -1153,18 +1165,6 @@
    "idioma": "en",
    "puntos": 8,
    "mini": "data/miniaturas/200a1d1c8382f0.jpg"
-  },
-  {
-   "titulo": "Consejos de la NASA para observar el cielo en diciembre de 2026",
-   "resumen": "Una nave espacial con destino a Júpiter pasa cerca de la Tierra, una de las mejores lluvias de meteoros del año ilumina la noche y una superluna concluye el 2026 con broche de oro. Eventos descatados: Europa Clipper sobrevuela la Tierra En su ruta hacia Europa, la luna helada de ",
-   "url": "https://ciencia.nasa.gov/ciencias-terrestres/consejos-de-la-nasa-para-observar-el-cielo-en-diciembre-de-2026/",
-   "imagen": "https://www.youtube.com/embed/snQpf4hln5g",
-   "fuente": "NASA Ciencia",
-   "fecha": "2026-12-01T22:00:01.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 9
   }
  ],
  "noticiasPorIdioma": {
@@ -1256,6 +1256,42 @@
   ],
   "en": [
    {
+    "titulo": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
+    "resumen": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special C",
+    "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nasa-italy-moon-base-signing-dec-8.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-08T22:09:10Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/13b016b8b3dc73.jpg"
+   },
+   {
+    "titulo": "NASA’s IMAP Reveals New Structures at Solar System’s Edge",
+    "resumen": "Summary Results from the first six months of NASA’s IMAP (Interstellar Mapping and Acceleration Probe) mission reveal new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from DNA-damag",
+    "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/imap/IMAP_Ribbon_Still.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-08T18:00:51Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/4dac46a0440221.jpg"
+   },
+   {
+    "titulo": "Perseverance Captures a Record-Breaking Drive",
+    "resumen": "Description NASA’s Perseverance Mars rover captured this movie showing the landscape where it set the record for greatest distance ever driven on another world. The rover reached a distance of 28.10 miles (45.22 kilometers) on Oct. 11, 2026, eclipsing the record of 28.06 miles (4",
+    "url": "https://science.nasa.gov/photojournal/perseverance-captures-a-record-breaking-drive/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26810/PIA26810.png",
+    "fuente": "NASA",
+    "fecha": "2026-12-08T17:47:41Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5,
+    "mini": "data/miniaturas/691b2adc8398a8.jpg"
+   },
+   {
     "titulo": "NASA’s Mars Rovers Close Out Year of Records, New Science",
     "resumen": "NASA’s two Mars rovers are closing out a year of records and new science. Perseverance became the farthest-traveled vehicle on another world, while Curiosity surpassed a vertical kilometer in its ascent of Mount Sharp and is set to break a longevity record before the new year. Al",
     "url": "https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/",
@@ -1290,42 +1326,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/7a1db22be22135.jpg"
-   },
-   {
-    "titulo": "The Ionosphere and Thermosphere Respond to May 2024 Solar Storm",
-    "resumen": "Visualizations by: AJ Christensen Produced by: Lacey Young and Joy Ng Scientific consulting by: Slava Merkin, Wenbin Wang, Nikhil Rao, Michael Wiltberger, and Katherine Garcia-Sage From May 7-11, 2024, multiple strong solar flares and at least seven coronal mass ejections (CMEs) ",
-    "url": "https://science.nasa.gov/svs/the-ionosphere-and-thermosphere-respond-to-may-2024-solar-storm/",
-    "imagen": "https://www.nasa.gov/wp-content/plugins/nasa-blocks/assets/images/spacex-orbit.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-07T17:00:00Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/3fa9bf20de9ea2.jpg"
-   },
-   {
-    "titulo": "ESA Astronaut Sophie Adenot Awarded French Gold Medal for National Defence",
-    "resumen": "French Minister of the Armed Forces Catherine Vautrin has awarded European Space Agency (ESA) astronaut Sophie Adenot the Gold Medal for National Defence in recognition of her record-breaking Epsilon mission aboard the International Space Station (ISS). In a 7 December social med",
-    "url": "https://europeanspaceflight.com/esa-astronaut-sophie-adenot-awarded-french-gold-medal-for-national-defence/",
-    "imagen": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-Astronaut-Sophie-Adenot-Awarded-French-Gold-Medal-for-National-Defence.webp",
-    "fuente": "European Spaceflight",
-    "fecha": "2026-12-07T14:52:28Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/e79b1ba7992c21.jpg"
-   },
-   {
-    "titulo": "Blue Origin fires up first New Glenn GS2 on historic B-2 stand",
-    "resumen": "Blue Origin has completed the first hotfire of a New Glenn second stage (GS2) at…\nThe post Blue Origin fires up first New Glenn GS2 on historic B-2 stand appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/12/blue-origin-new-glenn-gs2-historic-b-2-stand/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-05-03-48-11-175.jpg",
-    "fuente": "NASASpaceflight",
-    "fecha": "2026-12-05T04:50:41Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/e066550e942b51.jpg"
    },
    {
     "titulo": "Artemis III Crew Inspects Orion",
