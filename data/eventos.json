@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T15:46:49.997Z",
+ "actualizado": "2026-12-10T05:50:05.241Z",
  "videos": [
   {
    "id": "2qhO5yR7dL8",
@@ -556,19 +556,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Long March 4B | Unknown Payload",
-   "fecha": "2026-12-09T23:25:00Z",
-   "estado": "Go",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 4B",
-   "lugar": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_thumbnail_20251209044052.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | NROL-53",
    "fecha": "2026-12-10T14:00:00Z",
    "estado": "Go",
@@ -596,8 +583,8 @@
   },
   {
    "nombre": "Electron | BlackSky Gen-3 6",
-   "fecha": "2026-12-11T06:00:00Z",
-   "estado": "TBC",
+   "fecha": "2026-12-11T13:15:00Z",
+   "estado": "Go",
    "proveedor": "Rocket Lab",
    "cohete": "Electron",
    "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
@@ -660,6 +647,19 @@
    "relevante": false
   },
   {
+   "nombre": "Smart Dragon 3 | Unknown Payload",
+   "fecha": "2026-12-17T02:00:00Z",
+   "estado": "TBC",
+   "proveedor": "China Rocket Co. Ltd.",
+   "cohete": "Smart Dragon 3",
+   "lugar": "Haiyang Oriental Spaceport",
+   "mision": "Details TBD.",
+   "tipo": "Unknown",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_thumbnail_20240925074607.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Ariane 62 | Metop-SG B1",
    "fecha": "2026-12-18T00:36:00Z",
    "estado": "Go",
@@ -686,6 +686,32 @@
    "relevante": false
   },
   {
+   "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
+   "fecha": "2026-12-19T08:53:00Z",
+   "estado": "Go",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Long March 8A | SatNet LEO Group TBD?",
+   "fecha": "2026-12-20T23:00:00Z",
+   "estado": "TBC",
+   "proveedor": "China Aerospace Science and Technology Corporation",
+   "cohete": "Long March 8A",
+   "lugar": "Wenchang Space Launch Site, People's Republic of China",
+   "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-8a_launch_2_image_thumbnail_20251206093108.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
    "fecha": "2026-12-21T20:30:00Z",
    "estado": "Go",
@@ -699,17 +725,17 @@
    "relevante": false
   },
   {
-   "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
-   "fecha": "2026-12-31T00:00:00Z",
+   "nombre": "Vega-C | IRIDE 1",
+   "fecha": "2026-12-23T00:00:00Z",
    "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "proveedor": "Avio S.p.A",
+   "cohete": "Vega-C",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
    "enlace": null,
-   "relevante": false
+   "relevante": true
   },
   {
    "nombre": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
@@ -750,19 +776,6 @@
    "enlace": null,
    "relevante": false,
    "tema": "starship"
-  },
-  {
-   "nombre": "Vega-C | IRIDE 1",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Avio S.p.A",
-   "cohete": "Vega-C",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
-   "enlace": null,
-   "relevante": true
   },
   {
    "nombre": "Electron | BlackSky Gen-3 7",
@@ -1062,22 +1075,33 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193657.jpeg",
    "enlace": null,
    "relevante": false
-  },
-  {
-   "nombre": "Electron | Aspera",
-   "fecha": "2027-01-29T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "Aspera houses an ultraviolet telescope and will examine hot gas in the  intergalactic medium, thought to be contributing to the birth of stars and planets. Aspera will be the first NASA astrophysics mission to gather and map these ultraviolet light signatures, potentially unlocking a deeper understanding of the origins of stars, planets, and life in the universe.",
-   "tipo": "Astrophysics",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": true
   }
  ],
  "noticias": [
+  {
+   "titulo": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
+   "resumen": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory, according to new research published Wednesday. These cosmic giants appear to be only 570 light-years apart, which is the smal",
+   "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/chandra/2026/doubleagn.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-09T19:46:11Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 6,
+   "mini": "data/miniaturas/cb2f25d8d59216.jpg"
+  },
+  {
+   "titulo": "NASA’s Europa Clipper Snaps Earth Images on Way to Jupiter’s Icy Moon",
+   "resumen": "NASA’s Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3, using our home planet’s gravity for a boost on its way to the Jupiter system. The spacecraft will conduct dozens of flybys of Jupiter’s moon Europa after entering orbit around the giant planet i",
+   "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26821-clipper-ethemis-16x9-1.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-09T17:33:54Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 9,
+   "mini": "data/miniaturas/1d969127c6f89a.jpg"
+  },
   {
    "titulo": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
    "resumen": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special C",
@@ -1139,18 +1163,6 @@
    "puntos": 11
   },
   {
-   "titulo": "Artemis III Crew Inspects Orion",
-   "resumen": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion spacecraft window panel. During the Arte",
-   "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
-   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261117-ph-kls01-0048orig.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-12-04T17:19:39Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 7,
-   "mini": "data/miniaturas/8099ffdd93a4f2.jpg"
-  },
-  {
    "titulo": "Lentes Visión de Roman",
    "resumen": "Visión de Roman son unos lentes diseñados para ofrecer una idea de lo distinta que será la vista del universo que captará el telescopio espacial Nancy Grace Roman de la NASA. Con ellos tendrás una idea tangible de la gran extensión del cielo que Roman podrá abarcar en una sola im",
    "url": "https://ciencia.nasa.gov/universo/lentes-vision-de-roman/",
@@ -1161,18 +1173,6 @@
    "idioma": "es",
    "espacio": true,
    "puntos": 6
-  },
-  {
-   "titulo": "Europa Clipper completes flyby of Earth on way to Jupiter system",
-   "resumen": "NASA’s Europa Clipper planetary mission, launched in October 2024 from Florida, flew past Earth on…\nThe post Europa Clipper completes flyby of Earth on way to Jupiter system appeared first on NASASpaceFlight.com.",
-   "url": "https://www.nasaspaceflight.com/2026/12/europa-clipper-earth-flyby/",
-   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/IMG_1326.jpeg",
-   "fuente": "NASASpaceflight",
-   "fecha": "2026-12-03T21:01:59Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 8,
-   "mini": "data/miniaturas/200a1d1c8382f0.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1236,33 +1236,33 @@
     "idioma": "es",
     "espacio": false,
     "puntos": 8
-   },
-   {
-    "titulo": "Voyager 1: Un día luz",
-    "resumen": "Descarga, imprime y comparte el póster conmemorativo del récord de distancia de Voyager 1. La NASA espera una señal de confirmación de Voyager 1 después de que la sonda alcanzara una distancia de un día luz de la Tierra el 18 de noviembre. Sistema solar Universo",
-    "url": "https://ciencia.nasa.gov/multimedia/voyager-1-un-dia-luz/",
-    "imagen": null,
-    "fuente": "NASA Ciencia",
-    "fecha": "2026-11-18T20:42:39.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 10
-   },
-   {
-    "titulo": "Observan por primera vez cómo una estrella gigante engulle a su compañera en Andrómeda",
-    "resumen": "El seguimiento durante años del evento AT 2025abao revela la física oculta de la evolución de envoltura común, una fase crítica para explicar la formación de sistemas binarios compactos y futuras fuentes de ondas gravitacionales. Tierra",
-    "url": "https://www.agenciasinc.es/Noticias/observan-por-primera-vez-como-una-estrella-gigante-engulle-a-su-companera-en-andromeda",
-    "imagen": null,
-    "fuente": "Agencia SINC",
-    "fecha": "2026-11-18T16:00:04.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": false,
-    "puntos": 7
    }
   ],
   "en": [
+   {
+    "titulo": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
+    "resumen": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory, according to new research published Wednesday. These cosmic giants appear to be only 570 light-years apart, which is the smal",
+    "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/chandra/2026/doubleagn.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-09T19:46:11Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/cb2f25d8d59216.jpg"
+   },
+   {
+    "titulo": "NASA’s Europa Clipper Snaps Earth Images on Way to Jupiter’s Icy Moon",
+    "resumen": "NASA’s Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3, using our home planet’s gravity for a boost on its way to the Jupiter system. The spacecraft will conduct dozens of flybys of Jupiter’s moon Europa after entering orbit around the giant planet i",
+    "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26821-clipper-ethemis-16x9-1.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-09T17:33:54Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 9,
+    "mini": "data/miniaturas/1d969127c6f89a.jpg"
+   },
    {
     "titulo": "California nonprofit, BioAstra, reserves astronaut seat onboard Starlab’s space station",
     "resumen": "The position is the first seat to be reserved for a future, long-duration flight onboard the commercial space station. ",
@@ -1334,30 +1334,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/7a1db22be22135.jpg"
-   },
-   {
-    "titulo": "Artemis III Crew Inspects Orion",
-    "resumen": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion spacecraft window panel. During the Arte",
-    "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261117-ph-kls01-0048orig.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-04T17:19:39Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 7,
-    "mini": "data/miniaturas/8099ffdd93a4f2.jpg"
-   },
-   {
-    "titulo": "Europa Clipper completes flyby of Earth on way to Jupiter system",
-    "resumen": "NASA’s Europa Clipper planetary mission, launched in October 2024 from Florida, flew past Earth on…\nThe post Europa Clipper completes flyby of Earth on way to Jupiter system appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/12/europa-clipper-earth-flyby/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/IMG_1326.jpeg",
-    "fuente": "NASASpaceflight",
-    "fecha": "2026-12-03T21:01:59Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 8,
-    "mini": "data/miniaturas/200a1d1c8382f0.jpg"
    }
   ]
  },
