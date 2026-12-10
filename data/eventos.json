@@ -1,9 +1,9 @@
 {
- "actualizado": "2026-12-10T05:50:05.241Z",
+ "actualizado": "2026-12-10T23:10:51.836Z",
  "videos": [
   {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "fecha": "2026-12-09T15:39:44+00:00",
    "corto": false,
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8",
@@ -556,19 +556,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Falcon 9 Block 5 | NROL-53",
-   "fecha": "2026-12-10T14:00:00Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Long March 4B | Unknown Payload",
    "fecha": "2026-12-11T03:10:00Z",
    "estado": "Go",
@@ -582,8 +569,34 @@
    "relevante": false
   },
   {
+   "nombre": "Angara 1.2 | Kosmos (Unknown Payload)",
+   "fecha": "2026-12-11T06:00:00Z",
+   "estado": "Go",
+   "proveedor": "Russian Space Forces",
+   "cohete": "Angara 1.2",
+   "lugar": "Plesetsk Cosmodrome, Russian Federation",
+   "mision": "Classified satellite(s) for the Russian military.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193449.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | NROL-53",
+   "fecha": "2026-12-11T14:00:00Z",
+   "estado": "Go",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Electron | BlackSky Gen-3 6",
-   "fecha": "2026-12-11T13:15:00Z",
+   "fecha": "2026-12-12T12:45:00Z",
    "estado": "Go",
    "proveedor": "Rocket Lab",
    "cohete": "Electron",
@@ -596,7 +609,7 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | USSF-321",
-   "fecha": "2026-12-13T00:20:00Z",
+   "fecha": "2026-12-14T00:11:00Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -634,8 +647,21 @@
    "relevante": false
   },
   {
+   "nombre": "Kinetica 1 | Unknown Payload",
+   "fecha": "2026-12-15T03:15:00Z",
+   "estado": "Go",
+   "proveedor": "CAS Space",
+   "cohete": "Kinetica 1",
+   "lugar": "Haiyang Oriental Spaceport",
+   "mision": "Details TBD.",
+   "tipo": "Unknown",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193659.png",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")",
-   "fecha": "2026-12-16T02:35:00Z",
+   "fecha": "2026-12-17T02:21:00Z",
    "estado": "TBC",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -643,19 +669,6 @@
    "mision": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
    "tipo": "Government/Top Secret",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Smart Dragon 3 | Unknown Payload",
-   "fecha": "2026-12-17T02:00:00Z",
-   "estado": "TBC",
-   "proveedor": "China Rocket Co. Ltd.",
-   "cohete": "Smart Dragon 3",
-   "lugar": "Haiyang Oriental Spaceport",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_thumbnail_20240925074607.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -673,19 +686,6 @@
    "relevante": true
   },
   {
-   "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fecha": "2026-12-18T21:14:00Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
    "fecha": "2026-12-19T08:53:00Z",
    "estado": "Go",
@@ -695,6 +695,19 @@
    "mision": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
    "tipo": "Communications",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "fecha": "2026-12-19T16:35:00Z",
+   "estado": "Go",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
    "enlace": null,
    "relevante": false
   },
@@ -713,8 +726,8 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
-   "fecha": "2026-12-21T20:30:00Z",
-   "estado": "Go",
+   "fecha": "2026-12-22T00:00:00Z",
+   "estado": "TBD",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
    "lugar": "Vandenberg SFB, CA, USA",
@@ -1062,22 +1075,33 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193538.jpeg",
    "enlace": null,
    "relevante": true
-  },
-  {
-   "nombre": "KAIROS | JSDF SDA Demonstration satellite",
-   "fecha": "2027-01-22T06:00:00Z",
-   "estado": "Go",
-   "proveedor": "Space One",
-   "cohete": "Kii-based Advanced & Instant ROcket System",
-   "lugar": "Spaceport Kii, Japan",
-   "mision": "Demonstration satellite for Space Domain Awareness (SDA) observations of objects in low and high Earth orbits for the Japanese Ministry of Defense.",
-   "tipo": "Space Situational Awareness",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193657.jpeg",
-   "enlace": null,
-   "relevante": false
   }
  ],
  "noticias": [
+  {
+   "titulo": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
+   "resumen": "Getting humans to the Moon and Mars is one challenge. Staying there is another, requiring new ways to build habitats, manufacture materials, and repair equipment far from Earth. The International Space Station provides a unique environment to test technology outside of Earth’s gr",
+   "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/iss066e078282medium.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-10T16:30:00Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 7,
+   "mini": "data/miniaturas/54282dc09c368e.jpg"
+  },
+  {
+   "titulo": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+   "resumen": "From the ESA Blogs.",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+   "imagen": "https://media.esa.int/global/public/common/misc/2026/12/403033/image-thumb__403033__fit_large/bepicolombo-mpo-simbio-sys-first-mercury-image-2026-10-18.ded0b972.webp",
+   "fuente": "ESA",
+   "fecha": "2026-12-10T09:40:00Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 9,
+   "mini": "data/miniaturas/3c79b0ffed5bae.jpg"
+  },
   {
    "titulo": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
    "resumen": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory, according to new research published Wednesday. These cosmic giants appear to be only 570 light-years apart, which is the smal",
@@ -1139,18 +1163,6 @@
    "mini": "data/miniaturas/5b1dccf24c8e86.jpg"
   },
   {
-   "titulo": "APOD: 2026 December 8 – Carina Nebula Complex from Roman Space Telescope",
-   "resumen": "APOD Science APOD APOD: 2026 December 8 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a br",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
-   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-12-08T08:16:43Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 6,
-   "mini": "data/miniaturas/67eaf36c584a3c.jpg"
-  },
-  {
    "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
    "resumen": "Siete nuevas vistas captadas por el telescopio espacial Nancy Grace Roman de la NASA demuestran su capacidad de hacer rápidos sondeos del universo en alta resolución, y validan nuevas tecnologías que, más adelante, serán utilizadas para obtener imágenes directas de planetas fuera",
    "url": "https://ciencia.nasa.gov/universo/primeras-imagenes-telescopio-roman-nasa/",
@@ -1161,18 +1173,6 @@
    "idioma": "es",
    "espacio": true,
    "puntos": 11
-  },
-  {
-   "titulo": "Lentes Visión de Roman",
-   "resumen": "Visión de Roman son unos lentes diseñados para ofrecer una idea de lo distinta que será la vista del universo que captará el telescopio espacial Nancy Grace Roman de la NASA. Con ellos tendrás una idea tangible de la gran extensión del cielo que Roman podrá abarcar en una sola im",
-   "url": "https://ciencia.nasa.gov/universo/lentes-vision-de-roman/",
-   "imagen": null,
-   "fuente": "NASA Ciencia",
-   "fecha": "2026-12-04T17:00:00.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 6
   }
  ],
  "noticiasPorIdioma": {
@@ -1224,21 +1224,33 @@
     "idioma": "es",
     "espacio": true,
     "puntos": 12
-   },
-   {
-    "titulo": "Las patatas cultivadas en suelo lunar simulado alcanzan el mismo rendimiento que en la Tierra",
-    "resumen": "Un estudio demuestra que añadir un 30 % de humus de lombriz al regolito permite completar el ciclo de vida del tubérculo con plena seguridad alimentaria, un paso clave para las futuras misiones del programa Artemis a nuestro satélite. Tecnología",
-    "url": "https://www.agenciasinc.es/Noticias/las-patatas-cultivadas-en-suelo-lunar-simulado-alcanzan-el-mismo-rendimiento-que-en-la-tierra",
-    "imagen": null,
-    "fuente": "Agencia SINC",
-    "fecha": "2026-11-19T10:00:04.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": false,
-    "puntos": 8
    }
   ],
   "en": [
+   {
+    "titulo": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
+    "resumen": "Getting humans to the Moon and Mars is one challenge. Staying there is another, requiring new ways to build habitats, manufacture materials, and repair equipment far from Earth. The International Space Station provides a unique environment to test technology outside of Earth’s gr",
+    "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/iss066e078282medium.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-10T16:30:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 7,
+    "mini": "data/miniaturas/54282dc09c368e.jpg"
+   },
+   {
+    "titulo": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+    "resumen": "From the ESA Blogs.",
+    "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+    "imagen": "https://media.esa.int/global/public/common/misc/2026/12/403033/image-thumb__403033__fit_large/bepicolombo-mpo-simbio-sys-first-mercury-image-2026-10-18.ded0b972.webp",
+    "fuente": "ESA",
+    "fecha": "2026-12-10T09:40:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 9,
+    "mini": "data/miniaturas/3c79b0ffed5bae.jpg"
+   },
    {
     "titulo": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
     "resumen": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory, according to new research published Wednesday. These cosmic giants appear to be only 570 light-years apart, which is the smal",
@@ -1262,18 +1274,6 @@
     "idioma": "en",
     "puntos": 9,
     "mini": "data/miniaturas/1d969127c6f89a.jpg"
-   },
-   {
-    "titulo": "California nonprofit, BioAstra, reserves astronaut seat onboard Starlab’s space station",
-    "resumen": "The position is the first seat to be reserved for a future, long-duration flight onboard the commercial space station. ",
-    "url": "https://spaceflightnow.com/2026/12/09/california-nonprofit-bioastra-reserves-astronaut-seat-onboard-starlabs-space-station/",
-    "imagen": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261209_Starlab-External-Config-06.jpeg",
-    "fuente": "Spaceflight Now",
-    "fecha": "2026-12-09T14:03:21Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/1819ad06e2583b.jpg"
    },
    {
     "titulo": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
@@ -1310,18 +1310,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/5b1dccf24c8e86.jpg"
-   },
-   {
-    "titulo": "APOD: 2026 December 8 – Carina Nebula Complex from Roman Space Telescope",
-    "resumen": "APOD Science APOD APOD: 2026 December 8 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a br",
-    "url": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-08T08:16:43Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/67eaf36c584a3c.jpg"
    },
    {
     "titulo": "NASA Releases First Images From Nancy Grace Roman Space Telescope",
@@ -1371,12 +1359,12 @@
   },
   "lmc": {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=466s"
   },
   "s:HR 8799": {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=838s"
   },
   "pds70": {
@@ -1416,32 +1404,32 @@
   },
   "carina": {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=83s"
   },
   "m42": {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=202s"
   },
   "sgra": {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=301s"
   },
   "fornaxa": {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=590s"
   },
   "abell3128": {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=696s"
   },
   "s:Miaplacidus": {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=838s"
   },
   "sun": {
@@ -1562,7 +1550,7 @@
   "lmc": [
    {
     "id": "2qhO5yR7dL8",
-    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
     "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=466s",
     "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
     "fecha": "2026-12-09T15:39:44+00:00",
@@ -1584,7 +1572,7 @@
   "s:HR 8799": [
    {
     "id": "2qhO5yR7dL8",
-    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
     "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=838s",
     "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
     "fecha": "2026-12-09T15:39:44+00:00",
@@ -1707,7 +1695,7 @@
   "carina": [
    {
     "id": "2qhO5yR7dL8",
-    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
     "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=83s",
     "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
     "fecha": "2026-12-09T15:39:44+00:00",
@@ -1719,7 +1707,7 @@
   "m42": [
    {
     "id": "2qhO5yR7dL8",
-    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
     "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=202s",
     "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
     "fecha": "2026-12-09T15:39:44+00:00",
@@ -1731,7 +1719,7 @@
   "sgra": [
    {
     "id": "2qhO5yR7dL8",
-    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
     "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=301s",
     "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
     "fecha": "2026-12-09T15:39:44+00:00",
@@ -1743,7 +1731,7 @@
   "fornaxa": [
    {
     "id": "2qhO5yR7dL8",
-    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
     "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=590s",
     "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
     "fecha": "2026-12-09T15:39:44+00:00",
@@ -1755,7 +1743,7 @@
   "abell3128": [
    {
     "id": "2qhO5yR7dL8",
-    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
     "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=696s",
     "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
     "fecha": "2026-12-09T15:39:44+00:00",
@@ -1767,7 +1755,7 @@
   "s:Miaplacidus": [
    {
     "id": "2qhO5yR7dL8",
-    "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+    "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
     "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=838s",
     "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
     "fecha": "2026-12-09T15:39:44+00:00",
@@ -1882,7 +1870,7 @@
   },
   "roman": {
    "id": "2qhO5yR7dL8",
-   "titulo": "ROMAN: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
+   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8",
    "miniatura": "https://i3.ytimg.com/vi/2qhO5yR7dL8/hqdefault.jpg",
    "fecha": "2026-12-09T15:39:44+00:00",
