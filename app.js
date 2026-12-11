@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.11';
-import { createSatellites } from './satelites.js?v=2.9.11';
-import { SkyMusic } from './musica.js?v=2.9.11';
+import { createObjectView } from './objeto.js?v=2.9.12';
+import { createSatellites } from './satelites.js?v=2.9.12';
+import { SkyMusic } from './musica.js?v=2.9.12';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.11';
+const APP_VERSION = '2.9.12';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -274,6 +274,65 @@ function vecToAltAz(v) {
   const n = v.clone().normalize();
   return { alt: Math.asin(THREE.MathUtils.clamp(n.y, -1, 1)) * R2D, az: (Math.atan2(n.x, -n.z) * R2D + 360) % 360 };
 }
+// ───────────── Refracción atmosférica ─────────────
+// La atmósfera curva la luz y levanta los astros cerca del horizonte (≈0,5° al salir y ponerse,
+// casi nada por encima de 45°). Misma fórmula que astronomy-engine (Bennett, «normal»): todo lo
+// del cielo se dibuja a su altura APARENTE, la que ve el ojo. El suelo y la ISS no se tocan.
+function refractionDeg(alt) {
+  if (alt < -90 || alt > 90) return 0;
+  const hd = Math.max(alt, -1);
+  let r = 1.02 / Math.tan((hd + 10.3 / (hd + 5.11)) * D2R) / 60;
+  if (alt < -1) r *= (alt + 90) / 89;
+  return r;
+}
+function refractVec(v) {
+  if (!v) return v;
+  const L = v.length(), h = Math.hypot(v.x, v.z);
+  if (L < 1e-9 || h < 1e-9) return v;
+  const alt = Math.asin(THREE.MathUtils.clamp(v.y / L, -1, 1)) * R2D;
+  if (alt > 89.9) return v;
+  const na = (alt + refractionDeg(alt)) * D2R, k = L * Math.cos(na) / h;
+  return new THREE.Vector3(v.x * k, L * Math.sin(na), v.z * k);
+}
+const skyW = fn => () => refractVec(fn());
+const REFRACT_GLSL = `
+vec3 skyRefract(vec3 w) {
+  float L = length(w), hl = length(w.xz);
+  if (L < 1e-6 || hl < 1e-6) return w;
+  float alt = degrees(asin(clamp(w.y / L, -1.0, 1.0)));
+  if (alt > 89.9 || alt < -90.0) return w;
+  float hd = max(alt, -1.0);
+  float r = 1.02 / tan(radians(hd + 10.3 / (hd + 5.11))) / 60.0;
+  if (alt < -1.0) r *= (alt + 90.0) / 89.0;
+  float na = radians(alt + r);
+  return vec3(w.x * L * cos(na) / hl, L * sin(na), w.z * L * cos(na) / hl);
+}
+`;
+// Para los shaders propios del cielo (estrellas, planetas, Luna): posición en vista, refractada si toca.
+const SKY_MV_GLSL = REFRACT_GLSL + `
+vec4 skyMV(vec3 p) {
+#ifdef SKY_REFRACT
+  return viewMatrix * vec4(skyRefract((modelMatrix * vec4(p, 1.0)).xyz), 1.0);
+#else
+  return modelViewMatrix * vec4(p, 1.0);
+#endif
+}
+`;
+// Materiales normales de three: se parchea el último paso (posición → vista) solo si llevan SKY_REFRACT.
+THREE.ShaderChunk.common += REFRACT_GLSL;
+THREE.ShaderChunk.project_vertex = THREE.ShaderChunk.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;',
+  '#ifdef SKY_REFRACT\n\tmvPosition = viewMatrix * vec4( skyRefract( ( modelMatrix * mvPosition ).xyz ), 1.0 );\n#else\n\tmvPosition = modelViewMatrix * mvPosition;\n#endif');
+THREE.ShaderLib.sprite.vertexShader = THREE.ShaderLib.sprite.vertexShader.replace('vec4 mvPosition = modelViewMatrix * vec4( 0.0, 0.0, 0.0, 1.0 );',
+  '#ifdef SKY_REFRACT\n\tvec4 mvPosition = viewMatrix * vec4( skyRefract( modelMatrix[ 3 ].xyz ), 1.0 );\n#else\n\tvec4 mvPosition = modelViewMatrix * vec4( 0.0, 0.0, 0.0, 1.0 );\n#endif');
+// Marca con SKY_REFRACT todo material que cuelgue del cielo (también los que se cargan más tarde).
+let refractCount = -1;
+function tagRefract(group) {
+  let n = 0;
+  group.traverse(o => { n++; const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+    for (const m of ms) if (!m.userData.refr) { m.userData.refr = 1; m.defines = { ...(m.defines || {}), SKY_REFRACT: '' }; m.needsUpdate = true; } });
+  return n;
+}
+
 const astroToThreeEq = v => new THREE.Vector3(v.y, v.z, v.x);
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const loose = s => fold(s).replace(/[\s\-‐–_.]+/g, ''); // para buscar: «Kepler 64» = «Kepler-64», «Gaia BH 1» = «Gaia BH1»
@@ -306,6 +365,7 @@ let skyMatrixTime = 0;
 function updateSkyMatrix(date, force = false) {
   if (!force && Math.abs(date - skyMatrixTime) < 1000) return;
   skyMatrixTime = +date;
+  tagRefract(skyGroup);
   const time = A.MakeTime(date);
   const rot = A.Rotation_EQJ_HOR(time, observer);
   const toThreeHor = (x, y, z) => { const h = A.RotateVector(rot, new A.Vector(x, y, z, time)); return new THREE.Vector3(-h.y, h.z, -h.x); };
@@ -736,8 +796,8 @@ function buildStars() {
   geo.setAttribute('mag', new THREE.BufferAttribute(mag, 1));
   const mat = new THREE.ShaderMaterial({
     uniforms: starUniforms, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
-    vertexShader: `attribute float mag; attribute vec3 color; uniform float uScale, uLimit, uFade, uPx; varying vec3 vColor; varying float vAlpha;
-      void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vertexShader: SKY_MV_GLSL + `attribute float mag; attribute vec3 color; uniform float uScale, uLimit, uFade, uPx; varying vec3 vColor; varying float vAlpha;
+      void main(){ gl_Position = projectionMatrix * skyMV(position);
         float s = (3.4 + 11.0 * pow(0.66, mag + 1.5)) * uScale;
         vAlpha = clamp((uLimit - mag) / 1.2, 0.0, 1.0) * clamp(1.4 - (mag - 1.0) * 0.1, 0.65, 1.0) * uFade;
         gl_PointSize = s * uPx; vColor = color; }`,
@@ -846,8 +906,8 @@ function orientToObserver(obj, posDir, poleRa, poleDec) {
 function planetMaterial(map) {
   return new THREE.ShaderMaterial({
     uniforms: { map: { value: map }, uLight: { value: new THREE.Vector3(1, 0, 0) } },
-    vertexShader: `varying vec2 vUv; varying vec3 vN;
-      void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    vertexShader: SKY_MV_GLSL + `varying vec2 vUv; varying vec3 vN;
+      void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * skyMV(position); }`,
     fragmentShader: `uniform sampler2D map; uniform vec3 uLight; varying vec2 vUv; varying vec3 vN;
       void main(){ vec3 t = texture2D(map, vUv).rgb; float d = dot(normalize(vN), uLight);
         float l = smoothstep(-0.04, 0.3, d) * 0.9 + max(d, 0.0) * 0.2 + 0.015;
@@ -863,11 +923,11 @@ function moonMaterial(map) {
   const bump = loadTex('img/planets/luna_relieve.jpg', false); // datos de altura, no color
   return new THREE.ShaderMaterial({
     uniforms: { map: { value: map }, bump: { value: bump }, uLight: { value: new THREE.Vector3(1, 0, 0) }, uTexel: { value: new THREE.Vector2(1 / 2048, 1 / 1024) }, uRelief: { value: 3.2 }, uEarth: { value: 0.03 } },
-    vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vE; varying vec3 vNo; varying vec3 vW;
+    vertexShader: SKY_MV_GLSL + `varying vec2 vUv; varying vec3 vN; varying vec3 vE; varying vec3 vNo; varying vec3 vW;
       void main(){ vUv = uv; vec3 n = normalize(normal);
         vec3 e = normalize(cross(vec3(0.0, 1.0, 0.0), n) + vec3(1e-6, 0.0, 0.0)); vec3 no = cross(n, e);
         mat3 m = mat3(modelMatrix); vN = normalize(m * n); vE = normalize(m * e); vNo = normalize(m * no);
-        vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+        vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * skyMV(position); }`,
     fragmentShader: `uniform sampler2D map; uniform sampler2D bump; uniform vec3 uLight; uniform vec2 uTexel; uniform float uRelief; uniform float uEarth;
       varying vec2 vUv; varying vec3 vN; varying vec3 vE; varying vec3 vNo; varying vec3 vW;
       void main(){
@@ -1189,25 +1249,25 @@ function buildCatalog() {
   BODIES.forEach(b => CATALOG.push({
     id: b.id, kind: 'body', ref: b, names: [b.es, b.en, b.id, ...(BODY_ALT[b.id] || [])],
     name: () => bodyName(b), sub: () => b.id === 'sun' ? T().ourStar : b.id === 'moon' ? T().satellite : b.dwarf ? T().dwarf : T().planet,
-    world: () => b.holder.getWorldPosition(new THREE.Vector3()), layer: 'planets',
+    world: skyW(() => b.holder.getWorldPosition(new THREE.Vector3())), layer: 'planets',
   }));
   // La Tierra: no está en el cielo (estamos sobre ella), pero se puede buscar y ver en el modo Objeto
   CATALOG.push({ id: 'earth', kind: 'earth', names: ['Tierra', 'Earth', 'Planeta Tierra'], name: () => (S.lang === 'en' ? 'Earth' : 'Tierra'), sub: () => (S.lang === 'en' ? 'Our planet' : 'Nuestro planeta'), world: () => null });
   CATALOG.push({ id: 'iss', kind: 'iss', names: ['ISS', 'Estación Espacial Internacional', 'International Space Station'], name: () => 'ISS', sub: () => T().station,
     world: () => (issNow ? altAzVec(issNow.az, issNow.alt, R.iss) : null), layer: 'iss' });
   PROBES.forEach(p => CATALOG.push({ id: p.id, kind: 'probe', ref: p, names: [p.es, p.en, p.id.replace(/(\d)$/, ' $1'), p.id === 'parker' ? 'sonda solar Parker' : 'sonda Voyager'], name: () => (S.lang === 'en' ? p.en : p.es),
-    sub: () => p.kind[S.lang === 'en' ? 1 : 0], world: () => (p.holder?.visible ? p.holder.getWorldPosition(new THREE.Vector3()) : null), layer: 'deep' }));
+    sub: () => p.kind[S.lang === 'en' ? 1 : 0], world: skyW(() => (p.holder?.visible ? p.holder.getWorldPosition(new THREE.Vector3()) : null)), layer: 'deep' }));
   DSO.forEach(o => CATALOG.push({ id: o.id, kind: 'dso', ref: o, names: [o.es, o.en, o.id, ...(o.alt || [])], name: () => (S.lang === 'en' ? o.en : o.es),
-    sub: () => o.kind[S.lang === 'en' ? 1 : 0] + (o.eye ? '' : ` · ${T().notNaked}`), world: () => o.holder.getWorldPosition(new THREE.Vector3()), layer: 'deep' }));
+    sub: () => o.kind[S.lang === 'en' ? 1 : 0] + (o.eye ? '' : ` · ${T().notNaked}`), world: skyW(() => o.holder.getWorldPosition(new THREE.Vector3())), layer: 'deep' }));
   DATA.names.forEach(([idx, es, en]) => {
     const con = DATA.cons.find(c => c.l.some(p => p.includes(idx)));
     const sid = CATALOG.some(e => e.id === 's:' + en) ? `s:${en}#${idx}` : 's:' + en; // dos estrellas distintas con el mismo nombre (Alnair)
     CATALOG.push({ id: sid, kind: 'star', idx, names: [es, en, ...(STAR_ALIASES[idx] || [])], name: () => (S.lang === 'en' ? en : es),
       sub: () => `${T().star}${con ? ` · ${T().inConst} ${S.lang === 'en' ? con.en : con.es}` : ''}`,
-      world: () => DATA.starVec[idx].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix) });
+      world: skyW(() => DATA.starVec[idx].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix)) });
   });
   DATA.cons.forEach(con => CATALOG.push({ id: 'c:' + con.id, kind: 'con', ref: con, names: [con.es, con.en, con.id], name: () => (S.lang === 'en' ? con.en : con.es),
-    sub: () => T().constellation, world: () => con.center.clone().multiplyScalar(R.lines).applyMatrix4(skyGroup.matrix) }));
+    sub: () => T().constellation, world: skyW(() => con.center.clone().multiplyScalar(R.lines).applyMatrix4(skyGroup.matrix)) }));
 }
 const entryAltAz = e => { const w = e.world(); return w ? vecToAltAz(w) : null; };
 
@@ -1572,7 +1632,7 @@ function anyStarEntry(idx) {
   if (NAMED_BY_IDX.has(idx)) return NAMED_BY_IDX.get(idx);
   return { id: 'st:' + idx, kind: 'star', idx, generic: true, get names() { return [starLabel(idx)]; }, name: () => starLabel(idx),
     sub: () => { const r = starRow(idx); return `${T().star}${r?.con ? ` · ${T().inConst} ${conLabel(r.con)}` : ''}`; },
-    world: () => DATA.starVec[idx].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix) };
+    world: skyW(() => DATA.starVec[idx].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix)) };
 }
 // Búsqueda por catálogo: «HD 11353», «HIP 8645», «ζ Cet» o «zeta cet»
 // Genitivo latino de cada constelación (como se nombran las estrellas: «Úpsilon Andromedae», «Beta Pictoris»)
@@ -1610,7 +1670,7 @@ function pickStar(x, y) {
   for (let i = 0; i < DATA.stars.length; i++) {
     const m = DATA.stars[i][2];
     if (m > lim) continue;
-    v.copy(DATA.starVec[i]).multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix).project(camera);
+    v.copy(refractVec(v.copy(DATA.starVec[i]).multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix))).project(camera);
     if (v.z > 1) continue;
     const d = Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y);
     if (d > 26) continue;
@@ -2887,7 +2947,7 @@ function birthdayStar(ageYears) {
   return best;
 }
 // Entrada provisional del catálogo para poder apuntar a cualquier estrella por sus coordenadas
-const starEntry = (st, label) => ({ id: 'near:' + st.ra, kind: 'near', names: [label], name: () => label, sub: () => '⭐', world: () => eqVec(st.ra, st.de, R.stars).applyMatrix4(skyGroup.matrixWorld) });
+const starEntry = (st, label) => ({ id: 'near:' + st.ra, kind: 'near', names: [label], name: () => label, sub: () => '⭐', world: skyW(() => eqVec(st.ra, st.de, R.stars).applyMatrix4(skyGroup.matrixWorld)) });
 
 function cosmicAge(now = simDate()) {
   const b = birthDate(); if (!b) return null;
