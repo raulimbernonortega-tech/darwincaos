@@ -2,16 +2,16 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.12';
-import { createSatellites } from './satelites.js?v=2.9.12';
-import { SkyMusic } from './musica.js?v=2.9.12';
+import { createObjectView } from './objeto.js?v=2.9.13';
+import { createSatellites } from './satelites.js?v=2.9.13';
+import { SkyMusic } from './musica.js?v=2.9.13';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.12';
+const APP_VERSION = '2.9.13';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
@@ -1957,7 +1957,7 @@ $('zoomOut').onclick = () => setFov(S.fov * 1.8);
 
 // Orientación del dispositivo → cuaternión (brújula absoluta en Android, webkitCompassHeading en iOS)
 const sensorQ = new THREE.Quaternion();
-let sensorReady = false, compassOffset = null;
+let sensorReady = false, compassOffset = null, compassOffsetAcc = 99;
 const qBack = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
 const zee = new THREE.Vector3(0, 0, 1), euler = new THREE.Euler(), qScreen = new THREE.Quaternion();
 // Android/Chrome: «AbsoluteOrientationSensor» da directamente un cuaternión a 60 Hz respecto al Norte.
@@ -2008,14 +2008,20 @@ function onOrientation(e) {
     compassRef = hF >= hT ? 'cámara' : 'parte de arriba';
     const h = e.webkitCompassHeading, acc = e.webkitCompassAccuracy;
     // Descartamos: brújula sin calibrar (−1), poca precisión y la zona ambigua (móvil inclinado ~45°)
-    if (h >= 0 && !(acc < 0) && !(acc > 45) && Math.max(hF, hT) > 0.8) {
+    // Solo usamos la brújula con el móvil claramente de pie (cámara a <25° del horizonte) o claramente tumbado:
+    // entre medias iOS cambia de referencia (cámara ↔ parte de arriba) y sus lecturas pueden ir desviadas varios grados.
+    const accN = acc >= 0 ? acc : 20;
+    if (h >= 0 && !(acc < 0) && !(acc > 45) && Math.max(hF, hT) > 0.9) {
       const azRel = Math.atan2(ref.x, -ref.z) * R2D;
       const off = (((h - azRel) % 360) + 360) % 360;
-      if (compassOffset == null) compassOffset = off;
+      // Si la corrección salió de una brújula poco precisa y ahora llega una mucho mejor, empezamos de nuevo con la buena.
+      if (compassOffset == null || accN < compassOffsetAcc / 2) { compassOffset = off; compassOffsetAcc = accN; compassOutliers = 0; }
+      else if (accN > compassOffsetAcc * 2 && accN > 15) { /* lectura bastante peor que la que tenemos: la ignoramos */ }
       else {
+        compassOffsetAcc = Math.min(compassOffsetAcc * 1.002 + 0.01, Math.max(accN, compassOffsetAcc)); // la confianza se relaja despacio
         const diff = ((off - compassOffset + 540) % 360) - 180;
         if (Math.abs(diff) > 25) { // lectura suelta muy distinta: la ignoramos salvo que persista (recalibración real)
-          if (++compassOutliers > 45) { compassOffset = off; compassOutliers = 0; }
+          if (++compassOutliers > 45) { compassOffset = off; compassOffsetAcc = accN; compassOutliers = 0; }
         } else {
           compassOutliers = 0;
           compassOffset += diff * (compassSamples++ < 30 ? 0.15 : 0.03); // rápido al principio, luego muy suave
@@ -3429,26 +3435,9 @@ function adaptQuality(now) {
     starUniforms.uPx.value = pixelRatio;
   }
 }
-// Diagnóstico de sensores: añade ?debug=1 a la dirección
-const debugEl = params.has('debug') ? Object.assign(document.body.appendChild(document.createElement('pre')), { id: 'debugBox' }) : null;
-let debugFps = 0, debugT = 0, debugN = 0;
-function updateDebug(now) {
-  debugN++;
-  if (now - debugT < 500) return;
-  debugFps = Math.round(debugN * 1000 / (now - debugT)); debugN = 0; debugT = now;
-  const e = lastOrient, f = v => (v == null ? '—' : (+v).toFixed(1));
-  debugEl.textContent = [
-    `modo: ${usingQuatSensor ? 'cuaternión (AbsoluteOrientationSensor)' : e ? 'deviceorientation' : 'sin datos'} · sensor ${S.sensor ? 'ON' : 'OFF'}`,
-    e ? `alpha ${f(e.alpha)}  beta ${f(e.beta)}  gamma ${f(e.gamma)}  absoluto ${e.absolute}` : '',
-    e && e.webkitCompassHeading !== undefined ? `brújula iOS ${f(e.webkitCompassHeading)}° (precisión ${f(e.webkitCompassAccuracy)}) · ref. ${compassRef} · corrección ${f(compassOffset)}° · rechazos ${compassOutliers}` : '',
-    `declinación magnética ${f(magDecl)}° · cámara apunta a acimut ${f(vecToAltAz(camera.getWorldDirection(new THREE.Vector3())).az)}°`,
-    `pantalla ${screen.orientation?.angle ?? window.orientation ?? 0}° · ${debugFps} fps · resolución x${pixelRatio}`,
-  ].filter(Boolean).join('\n');
-}
 const calOpenEl = $('modalCal'); let calSkip = 0;
 function frame(now) {
   requestAnimationFrame(frame);
-  if (debugEl) updateDebug(now);
   if (!document.hidden) adaptQuality(now);
   if (OBJ?.active) { OBJ.render(Math.min(0.1, (now - last) / 1000)); last = now; return; } // modo Objeto: solo el modelo 3D
   if (calOpenEl.classList.contains('open') && (++calSkip % 30)) return; // con el calendario abierto (tapa el cielo) casi no pintamos: el iPhone queda libre para la lista
