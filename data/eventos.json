@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T22:30:18.069Z",
+ "actualizado": "2026-12-13T10:04:52.517Z",
  "videos": [
   {
    "id": "mscY0ZERn88",
@@ -565,7 +565,7 @@
  "lanzamientos": [
   {
    "nombre": "Electron | BlackSky Gen-3 6",
-   "fecha": "2026-12-13T12:15:00Z",
+   "fecha": "2026-12-13T12:45:00Z",
    "estado": "Go",
    "proveedor": "Rocket Lab",
    "cohete": "Electron",
@@ -1087,6 +1087,18 @@
  ],
  "noticias": [
   {
+   "titulo": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
+   "resumen": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a b",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-13T05:05:00Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 6,
+   "mini": "data/miniaturas/f07a1bd4cc909e.jpg"
+  },
+  {
    "titulo": "Rise of “Rise”: NASA’s Artemis II Mission’s Beloved ZGI, Moon Mascot",
    "resumen": "NASA’s historic Artemis II mission, which took place in April 2026, flew astronauts around the Moon for the first time since NASA’s Apollo program ended more than fifty years ago. These crew members included NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA ",
    "url": "https://www.nasa.gov/general/rise-of-rise-nasas-artemis-ii-missions-beloved-zgi-moon-mascot/",
@@ -1187,6 +1199,18 @@
    }
   ],
   "en": [
+   {
+    "titulo": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
+    "resumen": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a b",
+    "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-13T05:05:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/f07a1bd4cc909e.jpg"
+   },
    {
     "titulo": "Rise of “Rise”: NASA’s Artemis II Mission’s Beloved ZGI, Moon Mascot",
     "resumen": "NASA’s historic Artemis II mission, which took place in April 2026, flew astronauts around the Moon for the first time since NASA’s Apollo program ended more than fifty years ago. These crew members included NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA ",
