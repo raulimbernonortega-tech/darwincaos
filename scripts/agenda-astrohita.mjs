@@ -1,10 +1,28 @@
 // Lee la agenda de la Fundación AstroHita (https://fundacionastrohita.org/agenda/, WordPress + EventON)
 // y la guarda en data/socios/astrohita-agenda.json para la pestaña «🔭 AstroHita» del calendario.
+// También trae los vídeos nuevos de su canal (youtube.com/@Astrohita) → data/socios/astrohita-videos.json,
+// y los asigna a los astros de los que hablan (por palabras del título) para que salgan en sus fichas.
 // Si la web falla o cambia de formato, se conserva el archivo anterior (no se borra la agenda).
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 
 const URL_AGENDA = 'https://fundacionastrohita.org/agenda/';
 const OUT = 'data/socios/astrohita-agenda.json';
+const OUT_VIDEOS = 'data/socios/astrohita-videos.json';
+const CANAL = 'UCvzwAB7hWBr-H2peKrmGUeQ'; // Fundacion AstroHita (@Astrohita)
+
+// Palabras del título → astro de la app (ids del catálogo)
+const TEMAS = [
+  [/\b(sol|solar|h-?alfa|celostato)\b/i, 'sun'],
+  [/\b(luna|lunar|moon)\b/i, 'moon'],
+  [/\bmercurio\b/i, 'mercury'],
+  [/\bvenus\b/i, 'venus'],
+  [/\bmarte\b/i, 'mars'],
+  [/\bj[uú]piter\b/i, 'jupiter'],
+  [/\bsaturno\b/i, 'saturn'],
+  [/\b(neptuno|trit[oó]n)\b/i, 'neptune'],
+  [/\burano\b/i, 'uranus'],
+];
+export const temasDe = titulo => [...new Set(TEMAS.filter(([re]) => re.test(titulo.replace(/_/g, ' '))).map(([, id]) => id))];
 
 const ent = s => String(s || '')
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
@@ -68,4 +86,25 @@ async function main() {
   console.log(`Agenda AstroHita: ${eventos.length} eventos guardados`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+async function videos() {
+  let xml;
+  try {
+    const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${CANAL}`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    xml = await r.text();
+  } catch (e) { console.log(`Vídeos AstroHita: no se pudo leer el canal (${e.message}); se conservan los anteriores`); return; }
+  const tag = (e, t) => ent((e.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`)) || [])[1]);
+  const nuevos = xml.split('<entry>').slice(1).map(e => {
+    const id = tag(e, 'yt:videoId'), corto = /youtube\.com\/shorts\//.test(e), titulo = tag(e, 'title');
+    return { id, titulo, fecha: tag(e, 'published').slice(0, 10), corto, temas: temasDe(titulo) };
+  }).filter(v => v.id && !v.corto).map(({ corto, ...v }) => v); // solo vídeos largos, como en el canal de DarwinCaos
+  const prev = existsSync(OUT_VIDEOS) ? JSON.parse(readFileSync(OUT_VIDEOS, 'utf8')).videos || [] : [];
+  const porId = new Map(prev.map(v => [v.id, v]));
+  for (const v of nuevos) porId.set(v.id, { ...porId.get(v.id), ...v, temas: porId.get(v.id)?.manual ? porId.get(v.id).temas : v.temas });
+  const lista = [...porId.values()].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  if (JSON.stringify(lista) === JSON.stringify(prev)) { console.log(`Vídeos AstroHita: sin cambios (${lista.length})`); return; }
+  writeFileSync(OUT_VIDEOS, JSON.stringify({ canal: 'https://www.youtube.com/@Astrohita', actualizado: new Date().toISOString(), videos: lista }, null, 1) + '\n');
+  console.log(`Vídeos AstroHita: ${lista.length} vídeos guardados`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) { await main(); await videos(); }
