@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.15';
-import { createPhotoId } from './foto.js?v=2.9.15';
-import { createSatellites } from './satelites.js?v=2.9.15';
-import { SkyMusic } from './musica.js?v=2.9.15';
+import { createObjectView } from './objeto.js?v=2.9.16';
+import { createPhotoId } from './foto.js?v=2.9.16';
+import { createSatellites } from './satelites.js?v=2.9.16';
+import { SkyMusic } from './musica.js?v=2.9.16';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.15';
+const APP_VERSION = '2.9.16';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -63,7 +63,7 @@ const I18N = {
     shotFormats: { square: '◻️ Cuadrado', story: '▯ Vertical', wide: '▭ Horizontal' }, shotDefault: 'El cielo de esta noche', shotText: 'Míralo en Planetarium by DarwinCaos:', shotSaved: 'Imagen guardada ✔', calTitle: '📅 Calendario', tabTonight: '🌙 Esta noche', tabEvents: '📅 Eventos', cleanMode: 'Pantalla limpia (ocultar menús)', showMenus: 'Mostrar menús', readMore: 'Leer más ▾', readLess: 'Leer menos ▴',
     locating: 'Buscando tu ubicación…', approx: 'aprox.', gpsDenied: 'Permiso de ubicación denegado.', usedApprox: 'Usamos tu ubicación aproximada.',
     searchCityHint: 'Escribe tu ciudad en el buscador.', turnTo: 'Gira hacia',
-    L: { planets: 'Sol, Luna y planetas', iss: 'Estación Espacial (ISS)', sats: 'Satélites destacados', starlink: 'Starlink (más de 10.000)', lines: 'Líneas de constelaciones', art: 'Ilustraciones mitológicas',
+    L: { planets: 'Sol, Luna y planetas', iss: 'Estación Espacial (ISS)', sats: 'Satélites destacados', starlink: 'Starlink (más de 10.000)', debris: 'Basura espacial (trozos rastreados)', lines: 'Líneas de constelaciones', art: 'Ilustraciones mitológicas',
       conNames: 'Nombres de constelaciones', starNames: 'Nombres de estrellas', deep: 'Galaxias, nebulosas y agujeros negros',
       ecliptic: 'Eclíptica', grid: 'Cuadrícula altura/acimut', meteors: 'Estrellas fugaces (lluvias reales)', atmosphere: 'Luz del día y crepúsculo',
       skyline: 'Silueta de ciudad en el horizonte', cardinals: 'Puntos cardinales en el horizonte', rose: 'Rosa de los vientos (en lo alto del cielo)', realDay: 'Día realista (oculta las estrellas con luz solar)' },
@@ -103,7 +103,7 @@ const I18N = {
     shotFormats: { square: '◻️ Square', story: '▯ Vertical', wide: '▭ Landscape' }, shotDefault: 'Tonight’s sky', shotText: 'See it in Planetarium by DarwinCaos:', shotSaved: 'Image saved ✔', calTitle: '📅 Calendar', tabTonight: '🌙 Tonight', tabEvents: '📅 Events', cleanMode: 'Clean screen (hide menus)', showMenus: 'Show menus', readMore: 'Read more ▾', readLess: 'Read less ▴',
     locating: 'Finding your location…', approx: 'approx.', gpsDenied: 'Location permission denied.', usedApprox: 'Using your approximate location.',
     searchCityHint: 'Type your city in the search box.', turnTo: 'Turn to',
-    L: { planets: 'Sun, Moon & planets', iss: 'Space Station (ISS)', sats: 'Featured satellites', starlink: 'Starlink (10,000+)', lines: 'Constellation lines', art: 'Mythological artwork',
+    L: { planets: 'Sun, Moon & planets', iss: 'Space Station (ISS)', sats: 'Featured satellites', starlink: 'Starlink (10,000+)', debris: 'Space debris (tracked pieces)', lines: 'Constellation lines', art: 'Mythological artwork',
       conNames: 'Constellation names', starNames: 'Star names', deep: 'Galaxies, nebulae & black holes',
       ecliptic: 'Ecliptic', grid: 'Alt/Az grid', meteors: 'Shooting stars (real showers)', atmosphere: 'Daylight & twilight',
       skyline: 'City skyline on the horizon', cardinals: 'Cardinal points on the horizon', rose: 'Compass rose (at the zenith)', realDay: 'Realistic daytime (hide stars in sunlight)' },
@@ -266,7 +266,7 @@ const urlPlace = params.has('lat') && params.has('lon')
 const S = {
   lang: params.get('lang') || saved.lang || ((navigator.language || 'es').startsWith('es') ? 'es' : 'en'),
   place: urlPlace || saved.place || PRESET_CITIES[0],
-  layers: Object.assign({ planets: true, iss: true, sats: true, starlink: false, lines: true, art: true, conNames: true, starNames: true, deep: true, ecliptic: false, grid: false, meteors: true, atmosphere: true, skyline: true, rose: true, cardinals: true, realDay: false }, saved.layers),
+  layers: Object.assign({ planets: true, iss: true, sats: true, starlink: false, debris: false, lines: true, art: true, conNames: true, starNames: true, deep: true, ecliptic: false, grid: false, meteors: true, atmosphere: true, skyline: true, rose: true, cardinals: true, realDay: false }, saved.layers),
   envMode: saved.envMode || 'auto', // auto | city | town | country
   red: !!saved.red,
   nightBright: typeof saved.nightBright === 'number' ? saved.nightBright : 0.5, // brillo del cielo nocturno (0 realista … 1 muy visible)
@@ -1116,8 +1116,8 @@ Promise.all([import('./vendor/addons/GLTFLoader.js'), import('./vendor/addons/li
     const holder = new THREE.Group(); holder.add(obj); holder.scale.setScalar(1 / Math.max(size.x, size.y, size.z));
     ISS.scaled.remove(ISS.model); ISS.model = holder; ISS.scaled.add(holder);
   }, undefined, () => { /* nos quedamos con el modelo dibujado */ }));
-const satEntry = s => ({ id: 'sat:' + s.id, kind: 'sat', ref: s, layer: s.tipo === 'starlink' ? 'starlink' : 'sats',
-  names: [s.info.es, s.info.en, s.nombre].filter(Boolean), name: () => SATS.nameOf(s), sub: () => `🛰️ ${s.info.agencia || ''}`,
+const satEntry = s => ({ id: 'sat:' + s.id, kind: 'sat', ref: s, layer: s.tipo === 'starlink' ? 'starlink' : s.tipo === 'basura' ? 'debris' : 'sats',
+  names: [s.info.es, s.info.en, s.nombre].filter(Boolean), name: () => SATS.nameOf(s), sub: () => (s.tipo === 'basura' ? `🧩 ${s.info[S.lang === 'en' ? 'en' : 'es']}` : `🛰️ ${s.info.agencia || ''}`),
   world: () => (s.now ? altAzVec(s.now.az, s.now.alt, R.iss - 10) : null) });
 function satEntries() {
   for (const s of SATS.list) {
@@ -1341,15 +1341,23 @@ function infoStats(entry) {
       stats.push([en ? 'Orbit height' : 'Altura de vuelo', `${fmtNum(n.height)} km`], [t.speed, `${fmtNum(n.speed)} km/h`], [en ? 'One orbit' : 'Una vuelta', n.period > 1200 ? (en ? '1 day (geostationary)' : '1 día (geoestacionario)') : `${fmtNum(n.period)} min`]);
     }
     if (s.lanzamiento) stats.push([en ? 'Launched' : 'Lanzamiento', new Date(s.lanzamiento + 'T12:00:00Z').toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric' })]);
+    else if (s.anio && s.tipo === 'basura') stats.push([en ? 'Original satellite launched' : 'Satélite original lanzado en', `${s.anio}`]);
     else if (s.anio) stats.push([en ? 'Launched' : 'Lanzamiento', en ? `${s.anio} (launch #${s.lanzNo} of the year)` : `${s.anio} (lanzamiento nº ${s.lanzNo} del año)`]);
+    if (s.tipo === 'basura') { // de qué suceso viene y cuántos trozos suyos siguen en órbita
+      const o = SATS.debrisOrigin(s.nombre), ori = s.info.origenes?.[o], cnt = SATS.debrisCount()[o];
+      if (ori) stats.push([en ? 'Origin' : 'Origen', `${o.replace(/(\S)(\S*)/g, (m, a, b) => a + b.toLowerCase())} · ${new Date(ori.fecha + 'T12:00:00Z').toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric' })}`]);
+      if (cnt) stats.push([en ? 'Pieces still in orbit' : 'Trozos aún en órbita', fmtNum(cnt)]);
+      stats.push([en ? 'Size' : 'Tamaño', en ? 'Over ~10 cm (tracked)' : 'Más de ~10 cm (rastreado)']);
+    }
     if (s.tipo === 'starlink') stats.push([en ? 'Constellation' : 'Constelación', en ? `${fmtNum(SATS.starlinkCount())} Starlink in orbit` : `${fmtNum(SATS.starlinkCount())} Starlink en órbita`]);
     if (s.info.orbita === 'geo') stats.push([en ? 'In the sky' : 'En el cielo', en ? 'Always at the same spot' : 'Siempre en el mismo punto']);
     else if (s.path?.start && !s.path.now) stats.push([en ? 'Next pass' : 'Próximo paso', `${fmtTime(s.path.start)} · ${fmtNum(s.path.maxAlt)}°`]);
     else if (s.path?.now) stats.push([en ? 'Sets' : 'Se pone', fmtTime(s.path.end)]);
     const nv = SATS.nextVisiblePass(s, date, 36);
-    if (s.info.orbita !== 'geo' && SATS.service(s, date) === 'ok') stats.push([en ? 'Next naked-eye pass' : 'Próximo paso visible', nv ? `${fmtTime(nv.start)} · ${fmtNum(nv.maxAlt)}° ${azName(nv.maxAz)}` : (en ? 'None in 36 h' : 'Ninguno en 36 h')]);
+    if (s.info.orbita !== 'geo' && s.tipo !== 'basura' && SATS.service(s, date) === 'ok') stats.push([en ? 'Next naked-eye pass' : 'Próximo paso visible', nv ? `${fmtTime(nv.start)} · ${fmtNum(nv.maxAlt)}° ${azName(nv.maxAz)}` : (en ? 'None in 36 h' : 'Ninguno en 36 h')]);
     if (s.info.modelo) stats.push([en ? '3D model' : 'Modelo 3D', `NASA${s.info.modeloNota ? ` (${s.info.modeloNota})` : ''}`]);
     fact = s.info[en ? 'en_txt' : 'es_txt'];
+    if (s.tipo === 'basura') { const ori = s.info.origenes?.[SATS.debrisOrigin(s.nombre)]; if (ori) fact = `${ori[en ? 'en' : 'es']} ${fact}`; }
   } else if (entry.kind === 'probe') {
     const en = S.lang === 'en', pr = probeAt(entry.ref, date), launch = new Date(entry.ref.launch + 'T12:00:00Z');
     fact = DESC[entry.id]?.[S.lang]?.texto?.[0] || '';
@@ -1379,7 +1387,7 @@ function infoStats(entry) {
   return { stats, fact };
 }
 function openInfo(entry) {
-  track('ficha', { objeto: entry.kind === 'sat' && entry.ref?.tipo === 'starlink' ? 'starlink' : entry.id });
+  track('ficha', { objeto: entry.kind === 'sat' && ['starlink', 'basura'].includes(entry.ref?.tipo) ? entry.ref.tipo : entry.id });
   SATS.hidePath();
   S.selected = entry;
   if (entry.kind === 'sat') { entry.ref.now = SATS.lookAt(entry.ref, simDate()); entry.ref.path = SATS.showPath(entry.ref, simDate()); } // posición ya y su recorrido por el cielo
@@ -1839,6 +1847,7 @@ function pick(x, y) {
   }
   // Doble toque sobre la Luna → modo Objeto
   // (se compara con el sitio del primer toque: al abrirse la ficha el cielo se desplaza y la Luna ya no está bajo el dedo)
+  if ((!best || best.kind === 'con') && S.layers.debris) { const s = SATS.pickDebris(x, y, camera); if (s) best = satEntry(s); } // un trozo de basura espacial
   if ((!best || best.kind === 'con') && S.layers.starlink) { const s = SATS.pickStarlink(x, y, camera); if (s) best = satEntry(s); } // un Starlink suelto (antes que la constelación de fondo)
   if ((!best || best.kind === 'con') && STARDB) { const i = pickStar(x, y); if (i >= 0) best = anyStarEntry(i); } // cualquiera de las 8.878 estrellas
   lastPick = { id: best?.id || null, entry: best, t: performance.now(), x, y };
@@ -3529,7 +3538,7 @@ function frame(now) {
   updateSkyMatrix(date);
   updateBodies(date);
   if (S.layers.iss) updateISS(date); else ISS.group.visible = false;
-  SATS.update(date, S.fov, S.layers.sats, S.selected?.kind === 'sat' ? S.selected.ref.id : null, S.layers.starlink);
+  SATS.update(date, S.fov, S.layers.sats, S.selected?.kind === 'sat' ? S.selected.ref.id : null, S.layers.starlink, S.layers.debris);
   updateProbes(date);
   // Viaje en el tiempo con la capa Starlink activa: aviso de por qué desaparecen (solo al cambiar de situación)
   const slr = S.layers.starlink ? SATS.starlinkRange(date) : 'ok';
@@ -3914,7 +3923,7 @@ const PHOTO = createPhotoId({
   openEntry: e => { if (e) openInfo(e); },
   shareText: () => `${S.lang === 'en' ? 'Identified with' : 'Identificado con'} Planetarium by DarwinCaos: https://darwincaos.com/?utm_source=foto&utm_medium=compartir&utm_campaign=que-estoy-viendo`,
 });
-if (params.has('fotoprueba')) Object.assign(window, { PHOTO, __app: { S, setFov, camera, renderer } }); // pruebas automáticas
+if (params.has('fotoprueba')) Object.assign(window, { PHOTO, __app: { S, setFov, camera, renderer, SATS, pick, scene } }); // pruebas automáticas
 
 // Ajuste del lienzo al tamaño real de la pantalla. En iPhone, al abrir y cerrar el teclado del buscador
 // la página se encoge, se desplaza o se amplía y a veces NO avisa al volver: el cielo quedaba deformado
@@ -4027,7 +4036,7 @@ function moonPhaseView() {
   return new THREE.Vector3(L.dot(right), L.dot(up), -L.dot(f)).normalize();
 }
 function enterObject(entry) {
-  track('objeto-3d', { astro: entry.kind === 'sat' && entry.ref?.tipo === 'starlink' ? 'starlink' : entry.id });
+  track('objeto-3d', { astro: entry.kind === 'sat' && ['starlink', 'basura'].includes(entry.ref?.tipo) ? entry.ref.tipo : entry.id });
   const o = getObj();
   objPrev = { fov: S.fov, az: S.viewAz, alt: S.viewAlt };
   const card = entry.kind === 'sat' || entry.kind === 'iss' ? objCardFor(entry) : null;

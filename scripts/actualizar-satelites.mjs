@@ -2,10 +2,13 @@
 // satélites destacados y de Starlink, desde CelesTrak, y los guarda para la app.
 //  · data/satelites.json  → satélites destacados (pocos, con ficha)
 //  · data/starlink.tle    → todos los Starlink (solo se descarga si se activa su capa en la app)
+//  · data/basura.tle      → basura espacial rastreada de los grandes choques y pruebas antisatélite (capa «Basura espacial»)
 // CelesTrak pide no descargar los mismos datos más de una vez cada 2 horas: el robot pasa cada hora y se salta la descarga si no han pasado 2.
 import { readFile, writeFile } from 'node:fs/promises';
 
-const OUT = 'data/satelites.json', STARLINK = 'data/starlink.tle';
+const OUT = 'data/satelites.json', STARLINK = 'data/starlink.tle', BASURA = 'data/basura.tle';
+// Grupos de CelesTrak con los fragmentos de cada suceso (la app explica cada uno en su ficha)
+export const BASURA_GRUPOS = ['fengyun-1c-debris', 'cosmos-2251-debris', 'iridium-33-debris', 'cosmos-1408-debris'];
 // Satélites destacados: por número NORAD o por nombre (CelesTrak busca el nombre que contiene ese texto)
 export const SATS = [
   { id: 'tiangong', q: { CATNR: 48274 } },
@@ -68,5 +71,20 @@ async function main() {
     if (n > 1000) { await writeFile(STARLINK, txt.trim() + '\n'); console.log(`Starlink: ${n} satélites`); }
     else console.warn(`Starlink: solo ${n}, se conserva el anterior`);
   } catch (e) { console.warn('Starlink: se conserva el anterior →', e.message); }
+  // Basura espacial: si falla un grupo se conserva lo que había de ese suceso en el archivo anterior
+  const prevDeb = parseTle(await readFile(BASURA, 'utf8').catch(() => ''));
+  const partes = [];
+  for (const g of BASURA_GRUPOS) {
+    const origen = g.replace(/-debris$/, '').replace(/-/g, ' ').toUpperCase(); // «fengyun-1c-debris» → «FENGYUN 1C»
+    try {
+      const t = parseTle(await get(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${g}&FORMAT=TLE`));
+      if (!t.length) throw new Error('vacío');
+      partes.push(...t); console.log(`Basura ${g}: ${t.length}`);
+    } catch (e) {
+      const old = prevDeb.filter(x => x.nombre.startsWith(origen));
+      partes.push(...old); console.warn(`Basura ${g}: se conserva el anterior (${old.length}) →`, e.message);
+    }
+  }
+  if (partes.length > 100) await writeFile(BASURA, partes.map(t => `${t.nombre}\n${t.l1}\n${t.l2}`).join('\n') + '\n');
 }
 if (import.meta.url === `file://${process.argv[1]}`) main();

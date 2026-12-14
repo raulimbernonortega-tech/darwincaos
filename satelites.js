@@ -26,82 +26,93 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   }
   function clearExtra() { for (const s of extra) root.remove(s.group); extra = []; }
 
-  // ── Starlink: más de 10.000 puntos calculados en un «worker» (otro hilo) ──
-  const SL = { state: 'off', worker: null, lines: null, n: 0, data: null, t0: 0, t1: 0, waiting: false, lastAsk: 0, points: null };
-  function starlinkStart() {
-    SL.state = 'loading';
-    // Las órbitas de Starlink viven en la rama «datos» del repositorio (se sobrescribe cada 6 h); copia local como respaldo
-    const urls = ['https://raw.githubusercontent.com/raulimbernonortega-tech/darwincaos/datos/starlink.tle', 'data/starlink.tle'];
-    const tryGet = i => i >= urls.length ? Promise.reject(new Error('sin datos')) : fetch(urls[i]).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(() => tryGet(i + 1));
-    tryGet(0).then(txt => {
-      SL.lines = txt.split(/\r?\n/);
-      try { SL.epoch = epochOf(SAT.twoline2satrec(SL.lines[1], SL.lines[2])); } catch { SL.epoch = Date.now(); }
-      SL.worker = new Worker('starlink-worker.js?v=2.4');
-      SL.worker.onmessage = ({ data }) => {
-        if (data.type === 'ready') { SL.n = data.n; buildPoints(); SL.state = 'ok'; }
-        if (data.type === 'pos') { SL.data = data.out; SL.t0 = data.times[0]; SL.t1 = data.times[1]; SL.waiting = false; }
-      };
-      SL.worker.postMessage({ type: 'init', tle: txt });
-    }).catch(() => { SL.state = 'error'; });
+  // ── Enjambres de puntos (Starlink y basura espacial): miles de órbitas calculadas en un «worker» (otro hilo) ──
+  function makeSwarm({ urls, tipo, color, size = 3.2, idPrefix, shadow = 0.16 }) {
+    const SW = { state: 'off', worker: null, lines: null, n: 0, data: null, t0: 0, t1: 0, waiting: false, points: null, epoch: 0 };
+    function start() {
+      SW.state = 'loading';
+      const tryGet = i => i >= urls.length ? Promise.reject(new Error('sin datos')) : fetch(urls[i]).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(() => tryGet(i + 1));
+      tryGet(0).then(txt => {
+        SW.lines = txt.split(/\r?\n/);
+        try { SW.epoch = epochOf(SAT.twoline2satrec(SW.lines[1], SW.lines[2])); } catch { SW.epoch = Date.now(); }
+        SW.worker = new Worker('starlink-worker.js?v=2.4');
+        SW.worker.onmessage = ({ data }) => {
+          if (data.type === 'ready') { SW.n = data.n; build(); SW.state = 'ok'; }
+          if (data.type === 'pos') { SW.data = data.out; SW.t0 = data.times[0]; SW.t1 = data.times[1]; SW.waiting = false; }
+        };
+        SW.worker.postMessage({ type: 'init', tle: txt });
+      }).catch(() => { SW.state = 'error'; });
+    }
+    function build() {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SW.n * 3), 3));
+      g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(SW.n * 3), 3));
+      SW.points = new THREE.Points(g, new THREE.PointsMaterial({ size, sizeAttenuation: false, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false }));
+      SW.points.renderOrder = 18; SW.points.frustumCulled = false;
+      scene.add(SW.points);
+    }
+    function update(date, on, inRange = true) {
+      if (on && SW.state === 'off') start();
+      if (SW.points) SW.points.visible = !!on && inRange;
+      if (!on || SW.state !== 'ok' || !inRange) return;
+      const now = +date;
+      // Pedimos posiciones para [ahora, ahora+3 s] cada ~2 s; mientras, interpolamos
+      if (!SW.waiting && (!SW.data || now > SW.t1 - 1000 || now < SW.t0 - 5000)) {
+        SW.waiting = true;
+        const sv = A.GeoVector('Sun', date, true), l = Math.hypot(sv.x, sv.y, sv.z), p = place();
+        SW.worker.postMessage({ type: 'pos', times: [now, now + 3000], lat: p.lat, lon: p.lon, sun: [sv.x / l, sv.y / l, sv.z / l] });
+      }
+      if (!SW.data) return;
+      const f = Math.min(1.5, Math.max(0, (now - SW.t0) / (SW.t1 - SW.t0)));
+      const pos = SW.points.geometry.attributes.position.array, col = SW.points.geometry.attributes.color.array, d = SW.data;
+      for (let i = 0; i < SW.n; i++) {
+        const o = i * 6;
+        let az0 = d[o], az1 = d[o + 3]; if (az1 - az0 > Math.PI) az1 -= 2 * Math.PI; else if (az0 - az1 > Math.PI) az1 += 2 * Math.PI;
+        const az = az0 + (az1 - az0) * f, alt = d[o + 1] + (d[o + 4] - d[o + 1]) * f;
+        const ca = Math.cos(alt), r = radius - 20;
+        pos[i * 3] = r * ca * Math.sin(az); pos[i * 3 + 1] = r * Math.sin(alt); pos[i * 3 + 2] = -r * ca * Math.cos(az);
+        const k = alt < 0 ? 0 : d[o + 2] ? 0.95 : shadow; // iluminado: color pleno; en sombra: más apagado
+        col[i * 3] = k * color[0]; col[i * 3 + 1] = k * color[1]; col[i * 3 + 2] = k * color[2];
+      }
+      SW.points.geometry.attributes.position.needsUpdate = true;
+      SW.points.geometry.attributes.color.needsUpdate = true;
+    }
+    // El punto más cercano a un toque en pantalla (si lo hay a menos de 22 px) → satélite «al vuelo» con ficha
+    function pick(x, y, camera) {
+      if (SW.state !== 'ok' || !SW.points?.visible) return null;
+      const pos = SW.points.geometry.attributes.position.array, v = new THREE.Vector3();
+      let best = -1, bestD = 22;
+      for (let i = 0; i < SW.n; i++) {
+        if (pos[i * 3 + 1] < 0) continue;
+        v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).project(camera);
+        if (v.z > 1) continue;
+        const dd = Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y);
+        if (dd < bestD) { bestD = dd; best = i; }
+      }
+      if (best < 0) return null;
+      const l0 = SW.lines[best * 3]?.trim(), l1 = SW.lines[best * 3 + 1], l2 = SW.lines[best * 3 + 2];
+      if (!l1?.startsWith('1 ')) return null;
+      clearExtra();
+      const yy = +l1.slice(9, 11), launchNo = +l1.slice(11, 14);
+      const s = makeSat({ id: idPrefix + l1.slice(2, 7).trim(), tipo, nombre: l0, norad: +l1.slice(2, 7), l1, l2, lanzamiento: null, anio: (yy < 57 ? 2000 : 1900) + yy, lanzNo: launchNo });
+      extra.push(s);
+      return s;
+    }
+    // Cuántos objetos hay de cada origen (por el nombre: «COSMOS 2251 DEB» → «COSMOS 2251»)
+    function countBy(fn) { const c = {}; if (SW.lines) for (let i = 0; i < SW.lines.length; i += 3) if (SW.lines[i + 1]?.startsWith('1 ')) { const k = fn(SW.lines[i].trim()); c[k] = (c[k] || 0) + 1; } return c; }
+    return { update, pick, countBy, get n() { return SW.n; }, get epoch() { return SW.epoch; } };
   }
-  function buildPoints() {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SL.n * 3), 3));
-    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(SL.n * 3), 3));
-    SL.points = new THREE.Points(g, new THREE.PointsMaterial({ size: 3.2, sizeAttenuation: false, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false }));
-    SL.points.renderOrder = 18; SL.points.frustumCulled = false;
-    scene.add(SL.points);
-  }
+  // Las órbitas viven en la rama «datos» del repositorio (se sobrescribe en cada pasada del robot); copia local como respaldo
+  const RAW = 'https://raw.githubusercontent.com/raulimbernonortega-tech/darwincaos/datos/';
+  const SL = makeSwarm({ urls: [RAW + 'starlink.tle', 'data/starlink.tle'], tipo: 'starlink', idPrefix: 'starlink-', color: [0.85, 0.9, 1] });
+  const DEB = makeSwarm({ urls: [RAW + 'basura.tle', 'data/basura.tle'], tipo: 'basura', idPrefix: 'basura-', color: [1, 0.5, 0.22], size: 4, shadow: 0.55 }); // no se ve a simple vista: la capa la muestra siempre
   const STARLINK_DAYS = 30, STARLINK_FIRST = Date.UTC(2019, 4, 24); // primer lanzamiento de 60 Starlink: 24 de mayo de 2019
   function starlinkRange(date) { const t = +date; return t < STARLINK_FIRST ? 'prelaunch' : SL.epoch && Math.abs(t - SL.epoch) > STARLINK_DAYS * DAY ? 'range' : 'ok'; }
-  function updateStarlink(date, on) {
-    if (on && SL.state === 'off') starlinkStart();
-    const inRange = starlinkRange(date) === 'ok';
-    if (SL.points) SL.points.visible = !!on && inRange;
-    if (!on || SL.state !== 'ok' || !inRange) return;
-    const now = +date;
-    // Pedimos posiciones para [ahora, ahora+3 s] cada ~2 s; mientras, interpolamos
-    if (!SL.waiting && (!SL.data || now > SL.t1 - 1000 || now < SL.t0 - 5000)) {
-      SL.waiting = true;
-      const sv = A.GeoVector('Sun', date, true), l = Math.hypot(sv.x, sv.y, sv.z), p = place();
-      SL.worker.postMessage({ type: 'pos', times: [now, now + 3000], lat: p.lat, lon: p.lon, sun: [sv.x / l, sv.y / l, sv.z / l] });
-    }
-    if (!SL.data) return;
-    const f = Math.min(1.5, Math.max(0, (now - SL.t0) / (SL.t1 - SL.t0)));
-    const pos = SL.points.geometry.attributes.position.array, col = SL.points.geometry.attributes.color.array, d = SL.data;
-    for (let i = 0; i < SL.n; i++) {
-      const o = i * 6;
-      let az0 = d[o], az1 = d[o + 3]; if (az1 - az0 > Math.PI) az1 -= 2 * Math.PI; else if (az0 - az1 > Math.PI) az1 += 2 * Math.PI;
-      const az = az0 + (az1 - az0) * f, alt = d[o + 1] + (d[o + 4] - d[o + 1]) * f;
-      const ca = Math.cos(alt), r = radius - 20;
-      pos[i * 3] = r * ca * Math.sin(az); pos[i * 3 + 1] = r * Math.sin(alt); pos[i * 3 + 2] = -r * ca * Math.cos(az);
-      const k = alt < 0 ? 0 : d[o + 2] ? 0.95 : 0.16; // iluminado: blanco azulado; en sombra: apenas visible
-      col[i * 3] = k * 0.85; col[i * 3 + 1] = k * 0.9; col[i * 3 + 2] = k;
-    }
-    SL.points.geometry.attributes.position.needsUpdate = true;
-    SL.points.geometry.attributes.color.needsUpdate = true;
-  }
-  // El Starlink más cercano a un toque en pantalla (si lo hay a menos de 22 px)
-  function pickStarlink(x, y, camera) {
-    if (SL.state !== 'ok' || !SL.points?.visible) return null; // (oculto también fuera de fechas)
-    const pos = SL.points.geometry.attributes.position.array, v = new THREE.Vector3();
-    let best = -1, bestD = 22;
-    for (let i = 0; i < SL.n; i++) {
-      if (pos[i * 3 + 1] < 0) continue;
-      v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).project(camera);
-      if (v.z > 1) continue;
-      const dd = Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y);
-      if (dd < bestD) { bestD = dd; best = i; }
-    }
-    if (best < 0) return null;
-    const l0 = SL.lines[best * 3]?.trim(), l1 = SL.lines[best * 3 + 1], l2 = SL.lines[best * 3 + 2];
-    if (!l1?.startsWith('1 ')) return null;
-    clearExtra();
-    const yy = +l1.slice(9, 11), launchNo = +l1.slice(11, 14);
-    const s = makeSat({ id: 'starlink-' + l1.slice(2, 7).trim(), tipo: 'starlink', nombre: l0, norad: +l1.slice(2, 7), l1, l2, lanzamiento: null, anio: (yy < 57 ? 2000 : 1900) + yy, lanzNo: launchNo });
-    extra.push(s);
-    return s;
-  }
+  function updateStarlink(date, on) { SL.update(date, on, starlinkRange(date) === 'ok'); }
+  const pickStarlink = (x, y, camera) => SL.pick(x, y, camera);
+  const pickDebris = (x, y, camera) => DEB.pick(x, y, camera);
+  const debrisOrigin = name => name.replace(/\s+(DEB|R\/B)\b.*$/, '').trim();
+  const debrisCount = () => DEB.countBy(debrisOrigin);
   const starlinkCount = () => SL.n;
 
   // ── Formas aproximadas (sin modelo público): proporciones reales, materiales sencillos ──
@@ -127,6 +138,11 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
     else if (kind === 'gps') { g.add(box(2.5, 2.5, 3, M.gold)); g.add(wing(2.2, 5, 0, 4)); g.add(wing(2.2, 5, 0, -4)); }
     else if (kind === 'galileo') { g.add(box(1.5, 1.2, 2.7, M.gold)); g.add(wing(1.1, 6, 0, 3.8)); g.add(wing(1.1, 6, 0, -3.8)); }
     else if (kind === 'bluebird') { const a = box(8, 0.12, 8, M.dark); g.add(a); const b = box(1.2, 1, 1.2, M.white); b.position.y = -0.6; g.add(b); }
+    else if (kind === 'basura') { // trozo retorcido: chapa y panel arrancados
+      const a = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6, 0), M.grey); a.scale.set(1.4, 0.5, 0.9); g.add(a);
+      const b = box(0.9, 0.05, 0.5, M.panel); b.position.set(0.7, 0.2, 0.1); b.rotation.set(0.5, 0.3, 0.8); g.add(b);
+      const c = box(0.4, 0.04, 0.7, M.gold); c.position.set(-0.6, -0.1, 0.2); c.rotation.set(-0.4, 0.9, 0.2); g.add(c);
+    }
     else if (kind === 'starlink') { g.add(box(4.1, 0.35, 2.7, M.grey)); g.add(wing(12.5, 2.4, 8.5, 0.2)); g.add(wing(12.5, 2.4, -8.5, 0.2)); }
     return g;
   }
@@ -205,6 +221,10 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   }
   const nameOf = s => {
     if (s.tipo === 'starlink') return s.nombre.replace('STARLINK', 'Starlink');
+    if (s.tipo === 'basura') { // «COSMOS 2251 DEB» → «Fragmento de Cosmos 2251»
+      const o = debrisOrigin(s.nombre).toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()).replace(/\b(\d+)([a-z])\b/i, (m, a, b) => a + b.toUpperCase());
+      return /\bDEB\b/.test(s.nombre) ? (lang() === 'en' ? `${o} fragment` : `Fragmento de ${o}`) : o;
+    }
     const base = s.info[lang() === 'en' ? 'en' : 'es'] || s.nombre;
     const m = s.tipo === 'bluebird' && s.nombre.match(/(\d+)\s*$/);
     return m ? `${base} ${m[1]}` : base;
@@ -219,8 +239,9 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
 
   // ── Actualización cada fotograma ──
   const tmp = new THREE.Vector3();
-  function update(date, fov, on, selectedId, starlinkOn) {
+  function update(date, fov, on, selectedId, starlinkOn, debrisOn) {
     updateStarlink(date, starlinkOn);
+    DEB.update(date, debrisOn);
     root.visible = (on || extra.length > 0) && status === 'ok';
     if (!root.visible) return;
     const pxPerRad = innerHeight / (2 * Math.tan(fov * D2R / 2));
@@ -300,7 +321,7 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   }
 
   return {
-    load, update, service, starlinkRange, buildModel, showPath, hidePath, nextVisiblePass, visibility, lookAt, buildLabels, nameOf, pickStarlink, clearExtra, starlinkCount,
+    load, update, service, starlinkRange, buildModel, showPath, hidePath, nextVisiblePass, visibility, lookAt, buildLabels, nameOf, pickStarlink, pickDebris, debrisCount, debrisOrigin, clearExtra, starlinkCount,
     get list() { return sats; }, get status() { return status; },
   };
 }
