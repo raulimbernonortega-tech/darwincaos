@@ -3256,40 +3256,77 @@ const TOUR = [
   { target: '#dockCal', ico: '🌤️', es: ['¿Qué ver esta noche?', 'Si estará despejado, los eventos y la ISS… y te avisamos en tu calendario.'], en: ['What to see tonight?', 'Whether it will be clear, events and the ISS… with reminders in your calendar.'] },
   { target: '#dockMe', ico: '✨', es: ['Tu cielo', 'Tu edad en otros planetas y la estrella cuya luz salió cuando naciste.'], en: ['Your sky', 'Your age on other planets and the star whose light left it when you were born.'] },
 ];
-let tourStep = 0;
-function startTour() {
+// Guía de novedades del sitio del socio: se abre con ?novedades (p. ej. fundacionastrohita.darwincaos.com/?novedades)
+let tourSensor = null;
+const zenithRect = () => { const d = Math.min(innerWidth, innerHeight) * 0.34; return { left: innerWidth / 2 - d / 2, top: innerHeight / 2 - d / 2, width: d, height: d, round: true }; };
+const TOUR_SOCIO = SOCIO ? [
+  { ico: '🔭', es: [`Planetarium · ${SOCIO.nombre}`, `Esta es la versión del planetario de DarwinCaos para la ${SOCIO.nombre}. Te enseñamos lo nuevo en unos pasos.`],
+    en: [`Planetarium · ${SOCIO.nombre}`, `This is DarwinCaos' planetarium for the ${SOCIO.nombre}. Here is what's new, step by step.`] },
+  { target: '#placeBtn', ico: '📍', es: ['El cielo desde La Hita', 'La app se abre con el cielo tal como se ve desde el Complejo Astronómico La Hita. Aquí se puede cambiar a cualquier otro lugar.'],
+    en: ['The sky from La Hita', 'The app opens with the sky as seen from the La Hita Astronomical Complex. You can change the place here.'] },
+  { target: '#compass', ico: '🧭', es: ['Su logo en la brújula', 'La brújula lleva el logo de La Hita. La marca roja del borde sigue señalando el Norte y, al tocarla, el cielo gira para mirar al Norte.'],
+    en: ['Their logo on the compass', 'The compass shows the La Hita logo. The red mark on the edge still points North; tap it to face North.'] },
+  { rect: zenithRect, ico: '⬆️', prep: () => { tourSensor ??= S.sensor; if (S.sensor) setSensor(false); S.viewAz = 180; S.viewAlt = 89; }, wait: 900,
+    es: ['Y en lo alto del cielo', 'Al mirar justo hacia arriba aparece la rosa de los vientos con el logo de La Hita en el centro, siempre derecho mires hacia donde mires.'],
+    en: ['And straight overhead', 'Looking straight up you find the compass rose with the La Hita logo in the middle, always upright.'] },
+  { target: '#dockCal', ico: '📅', prep: () => { S.viewAlt = 35; }, es: ['El calendario', 'Aquí están los eventos del cielo… y ahora también una pestaña propia de la fundación.'],
+    en: ['The calendar', 'Sky events are here… and now also a tab of the foundation’s own.'] },
+  { target: '#tabSocio', ico: '🗓️', modal: true, wait: 1400, prep: () => { if (!$('modalCal').classList.contains('open')) toggleModal('modalCal'); S.calTab = 'socio'; renderCal(); },
+    es: ['Su agenda, siempre al día', 'Las actividades del observatorio salen de su propia web y se actualizan solas: fecha, hora, avisos como «aforo completo», enlace para reservar y botón para añadirla al calendario del móvil.'],
+    en: ['Their agenda, always up to date', 'Observatory activities come straight from their website and update on their own, with booking links and “add to calendar”.'] },
+  { target: '.socio-videos', ico: '▶️', modal: true, wait: 700, prep: () => { const v = document.querySelector('.socio-videos'); v?.scrollIntoView({ block: 'start' }); },
+    es: ['Sus vídeos', 'Debajo están los vídeos de su canal de YouTube. Cuando suban uno nuevo, aparecerá aquí automáticamente.'],
+    en: ['Their videos', 'Below are the videos from their YouTube channel. New uploads appear here automatically.'] },
+  { ico: '✨', prep: () => { closeModals(); },
+    es: ['Y todo el planetario', 'Lo demás sigue igual: más de 8.800 estrellas, planetas en 3D, la ISS, eclipses y los vídeos de DarwinCaos en cada astro. Gratis, sin registro y sin instalar nada.'],
+    en: ['And the whole planetarium', 'Everything else stays: 8,800+ stars, 3D planets, the ISS, eclipses and DarwinCaos videos on every object. Free, no sign-up, nothing to install.'] },
+] : null;
+let tourStep = 0, tourList = TOUR;
+function startTour(list = TOUR) {
   if (OBJ?.active) return;
   closeModals(); closeInfo(); hideNewVideo();
-  tourStep = 0; $('tour').hidden = false; document.body.classList.add('touring'); paintTour();
-  track('guia', { paso: 'inicio' });
+  tourList = list; tourStep = 0; $('tour').hidden = false; document.body.classList.add('touring'); paintTour();
+  track('guia', { paso: 'inicio', guia: list === TOUR ? 'bienvenida' : 'novedades' });
 }
 function endTour(skipped) {
-  $('tour').hidden = true; document.body.classList.remove('touring');
-  try { localStorage.setItem(TOUR_KEY, '1'); } catch { }
-  track('guia', { paso: skipped ? 'saltada' : 'completa' });
+  $('tour').hidden = true; document.body.classList.remove('touring', 'tour-modal');
+  if (tourList === TOUR) { try { localStorage.setItem(TOUR_KEY, '1'); } catch { } }
+  else { closeModals(); if (tourSensor) setSensor(true); tourSensor = null; }
+  track('guia', { paso: skipped ? 'saltada' : 'completa', guia: tourList === TOUR ? 'bienvenida' : 'novedades' });
 }
+let tourPaintGen = 0;
 function paintTour() {
-  const t = TOUR[tourStep], en = S.lang === 'en', [title, text] = t[en ? 'en' : 'es'], last = tourStep === TOUR.length - 1;
+  const t = tourList[tourStep], gen = ++tourPaintGen;
+  document.body.classList.toggle('tour-modal', !!t.modal);
+  if (t.prep && !t.prepped) { t.prepped = true; t.prep(); $('tourRing').hidden = true; setTimeout(() => { if (gen === tourPaintGen) { paintTourNow(); t.prepped = false; } }, t.wait || 450); paintTourCard(t); return; }
+  paintTourNow();
+}
+function paintTourCard(t) {
+  const en = S.lang === 'en', [title, text] = t[en ? 'en' : 'es'], last = tourStep === tourList.length - 1;
   $('tourIco').textContent = t.ico; $('tourTitle').textContent = title; $('tourText').textContent = text;
   $('tourNext').textContent = last ? (en ? 'Start exploring' : 'Empezar a explorar') : (en ? 'Next' : 'Siguiente');
   $('tourSkip').textContent = en ? 'Skip' : 'Saltar';
-  $('tourDots').replaceChildren(...TOUR.map((_, i) => Object.assign(document.createElement('i'), { className: i === tourStep ? 'on' : '' })));
+  $('tourDots').replaceChildren(...tourList.map((_, i) => Object.assign(document.createElement('i'), { className: i === tourStep ? 'on' : '' })));
+}
+function paintTourNow() {
+  const t = tourList[tourStep];
+  paintTourCard(t);
   // Foco luminoso sobre el botón real
-  const el = document.querySelector(t.target), r = el?.getBoundingClientRect();
+  const el = t.target ? document.querySelector(t.target) : null, r = t.rect ? t.rect() : el?.getBoundingClientRect();
   const ring = $('tourRing');
-  if (r && r.width) { const pad = 8; Object.assign(ring.style, { left: `${r.left - pad}px`, top: `${r.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px`, borderRadius: getComputedStyle(el).borderRadius || '16px' }); ring.hidden = false; }
+  if (r && r.width) { const pad = 8; Object.assign(ring.style, { left: `${r.left - pad}px`, top: `${r.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px`, borderRadius: r.round ? '50%' : (el && getComputedStyle(el).borderRadius) || '16px' }); ring.hidden = false; }
   else ring.hidden = true;
   // La tarjeta se coloca lejos del botón señalado
-  $('tourCard').classList.toggle('up', !!r && r.top > innerHeight * 0.55);
+  $('tourCard').classList.toggle('up', !!t.modal || (!!r && r.top > innerHeight * 0.55));
 }
-$('tourNext').onclick = () => { if (tourStep < TOUR.length - 1) { tourStep++; paintTour(); } else endTour(false); };
+$('tourNext').onclick = () => { if (tourStep < tourList.length - 1) { tourStep++; paintTour(); } else endTour(false); };
 $('tourSkip').onclick = () => endTour(true);
 { let x0 = null; const t = $('tour');
   t.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   t.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (dx < -50 && tourStep < TOUR.length - 1) { tourStep++; paintTour(); } else if (dx > 50 && tourStep > 0) { tourStep--; paintTour(); } }); }
-addEventListener('resize', () => { if (!$('tour').hidden) paintTour(); });
-$('tourAgain').onclick = () => { closeModals(); setTimeout(startTour, 200); };
+    if (dx < -50 && tourStep < tourList.length - 1) { tourStep++; paintTour(); } else if (dx > 50 && tourStep > 0) { tourStep--; paintTour(); } }); }
+addEventListener('resize', () => { if (!$('tour').hidden) paintTourNow(); });
+$('tourAgain').onclick = () => { closeModals(); setTimeout(() => startTour(), 200); };
 
 // Quien probó el diseño de pruebas (eliminado) vuelve al de siempre
 try { localStorage.removeItem('dc_ui'); } catch { }
@@ -4102,8 +4139,9 @@ async function init() {
   window.__splash?.ready(needTap, byUser => {
     startSensors(byUser);
     splashGone();
-    if (!tourDone()) setTimeout(startTour, byUser && firstVisit ? 1600 : 900); // guía de bienvenida, solo la primera vez (tras los avisos de permisos)
-    if (byUser && firstVisit && !saved.place && !urlPlace) requestLocation(true); // primera visita: «Empezar» pide también la ubicación
+    if (TOUR_SOCIO && params.has('novedades')) setTimeout(() => startTour(TOUR_SOCIO), 1200); // guía de novedades del socio (enlace para enseñarla)
+    else if (!tourDone()) setTimeout(() => startTour(), byUser && firstVisit ? 1600 : 900); // guía de bienvenida, solo la primera vez (tras los avisos de permisos)
+    if (byUser && firstVisit && !saved.place && !urlPlace && !params.has('novedades')) requestLocation(true); // primera visita: «Empezar» pide también la ubicación
     if (!saved.hinted && !urlPlace && tourDone()) setTimeout(() => toast(T().hintPlace), 1400);
     try { const st = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); st.welcomed = true; localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch { }
   });
