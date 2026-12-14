@@ -46,13 +46,13 @@ if sitio == 'pruebas':
             'var q=new URLSearchParams(location.search).get("llave"),g=null;try{g=localStorage.getItem(K)}catch(e){}'
             'if(ok(q)){try{localStorage.setItem(K,q)}catch(e){}history.replaceState(null,"",location.pathname);return}'
             'if(ok(g))return;'
-            'document.write(\'<meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;background:#020617;color:#94a3b8;font:16px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh">P\\u00e1gina privada</body><plaintext style="display:none">\')'
+            'document.write(\'<meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;background:#020617;color:#94a3b8;font:16px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh">P\\u00e1gina privada<\\/body><plaintext style="display:none">\')'
             '})();</script>')
     s = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + '\n  ' + gate, s, count=1)
     badge = ('<div style="position:fixed;left:50%;top:max(4px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;'
              'background:#f59e0b;color:#111;font:700 11px/1.6 system-ui,sans-serif;padding:0 8px;border-radius:6px;pointer-events:none">'
              f'PRUEBAS · {rama} · {commit}</div>')
-    s = s.replace('</body>', badge + '\n</body>', 1)
+    i = s.rindex('</body>'); s = s[:i] + badge + '\n' + s[i:]
 else:
     # Umami: que también cuente las visitas de este dominio (se distinguen por el dominio y por «sitio» en los eventos)
     s, n = re.subn(r'(data-domains="[^"]*)"', lambda m: m.group(1) + ',' + dominio + '"', s, count=1)
