@@ -14,7 +14,7 @@ const SAT = window.satellite;
 const APP_VERSION = '2.9.14';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
-const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
+const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
 const CHANNEL_URL = 'https://www.youtube.com/@DarwinCaos'; // ← verificar el handle real
 // Vídeos del canal por objeto. Si falta, se abre la búsqueda del canal con el nombre del objeto.
 const VIDEOS = {
@@ -228,6 +228,25 @@ const PRESET_CITIES = [
   { name: 'Santiago de Chile', pop: 6300000, lat: -33.4489, lon: -70.6693, tz: 'America/Santiago' },
   { name: 'New York', pop: 8300000, lat: 40.7128, lon: -74.006, tz: 'America/New_York' },
 ];
+
+// ───────────── Sitios de socios: la misma app con la marca de una entidad amiga ─────────────
+// fundacionastrohita.darwincaos.com → Fundación AstroHita (su logo en la brújula, su observatorio y su agenda).
+// En cualquier sitio que no sea producción se puede probar con ?sitio=astrohita.
+const SOCIOS = {
+  astrohita: {
+    id: 'astrohita', nombre: 'Fundación AstroHita', web: 'https://fundacionastrohita.org/', agendaWeb: 'https://fundacionastrohita.org/agenda/',
+    logo: 'img/socios/astrohita.png',
+    lugar: { name: 'Complejo Astronómico La Hita', pop: 500, lat: 39.568654, lon: -3.18602, tz: 'Europe/Madrid' },
+    agenda: 'data/socios/astrohita-agenda.json',
+  },
+};
+const SOCIO = (() => {
+  const h = location.hostname, q = new URLSearchParams(location.search).get('sitio');
+  if (/^fundacionastrohita\./.test(h)) return SOCIOS.astrohita;
+  if (q && SOCIOS[q] && !/^(www\.)?darwincaos\.com$/.test(h)) return SOCIOS[q];
+  return null;
+})();
+if (SOCIO) PRESET_CITIES.unshift(SOCIO.lugar); // su observatorio, primero y por defecto
 
 // ───────────── Estado y persistencia ─────────────
 const STORE_KEY = 'dc_planetario_v2';
@@ -2843,6 +2862,8 @@ function renderCal(keepScroll = false) {
   $('tabNow').classList.toggle('on', S.calTab === 'now');
   $('tabTonight').classList.toggle('on', S.calTab === 'tonight');
   $('tabEvents').classList.toggle('on', S.calTab === 'events');
+  $('tabSocio')?.classList.toggle('on', S.calTab === 'socio');
+  if (S.calTab === 'socio') { renderSocioAgenda(box); return; }
   if (S.calTab === 'events') { // ya construida o rápida de construir: sin esperas
     try { renderEvents(box); } catch (err) { console.error(err); const p = document.createElement('p'); p.className = 'note'; p.textContent = '⚠️ ' + err.message; box.append(p); }
     box.scrollTop = keepScroll ? top : 0;
@@ -2861,6 +2882,52 @@ function renderCal(keepScroll = false) {
 $('tabNow').onclick = () => { S.calTab = 'now'; renderCal(); };
 $('tabTonight').onclick = () => { S.calTab = 'tonight'; renderCal(); };
 $('tabEvents').onclick = () => { S.calTab = 'events'; renderCal(); };
+
+// Agenda propia del socio (la lee el robot de su web cada hora → data/socios/<id>-agenda.json)
+let socioAgenda = null;
+function loadSocioAgenda() {
+  if (socioAgenda) return Promise.resolve(socioAgenda);
+  const url = SOCIO.agenda, abs = `https://darwincaos.com/${url}`; // la de producción está siempre al día; si no, la copia local
+  const get = u => fetch(`${u}?t=${Math.floor(Date.now() / 600000)}`).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
+  return get(abs).catch(() => get(url)).then(j => (socioAgenda = j)).catch(() => null);
+}
+function renderSocioAgenda(box) {
+  const en = S.lang === 'en', head = document.createElement('div'); head.className = 'socio-head';
+  head.innerHTML = `<img src="${SOCIO.logo}" alt="" /><div><b>${SOCIO.nombre}</b><span>${en ? 'Activities at the observatory' : 'Actividades en el observatorio'}</span></div>`;
+  box.append(head);
+  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = en ? 'Loading…' : 'Cargando…'; box.append(wait);
+  loadSocioAgenda().then(j => {
+    if (S.calTab !== 'socio') return;
+    wait.remove();
+    const now = Date.now(), evs = (j?.eventos || []).filter(e => e.fin * 1000 > now).sort((a, b) => a.inicio - b.inicio);
+    if (!evs.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = en ? 'No activities announced yet.' : 'Aún no hay actividades anunciadas.'; box.append(p); }
+    const fmt = t => new Date(t * 1000).toLocaleString(en ? 'en-GB' : 'es-ES', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: SOCIO.lugar.tz });
+    for (const e of evs) {
+      const row = evRow({ ico: '🔭', img: e.imagen, when: fmt(e.inicio), what: e.titulo, more: [e.aviso, e.lugar].filter(Boolean).join(' · '), href: e.url,
+        cal: { title: e.titulo, start: new Date(e.inicio * 1000), end: new Date(e.fin * 1000), desc: e.resumen || '', alarm: 60, link: e.url } });
+      row.addEventListener('click', () => track('socio-agenda', { evento: e.titulo.slice(0, 40) }));
+      box.append(row);
+    }
+    const more = document.createElement('a'); more.className = 'socio-more'; more.href = SOCIO.agendaWeb; more.target = '_blank'; more.rel = 'noopener';
+    more.textContent = en ? `Full agenda and bookings at ${SOCIO.nombre} ↗` : `Agenda completa y reservas en ${SOCIO.nombre} ↗`;
+    box.append(more);
+  });
+}
+if (SOCIO) {
+  // Pestaña en el calendario
+  const t = document.createElement('button'); t.id = 'tabSocio'; t.className = 'tab'; t.type = 'button'; t.textContent = '🔭 AstroHita';
+  t.onclick = () => { S.calTab = 'socio'; renderCal(); };
+  $('tabEvents').after(t);
+  // Su logo en la brújula: el logo queda fijo y una marca roja en el borde sigue señalando el Norte
+  const c = $('compass'); c.classList.add('socio');
+  const img = Object.assign(document.createElement('img'), { src: SOCIO.logo, alt: SOCIO.nombre, className: 'socio-logo' });
+  c.prepend(img);
+  $('compassNeedle').innerHTML = '<polygon points="24,0.5 28,7.5 20,7.5" fill="#ef4444"/>';
+  // Pantalla de inicio: «con la Fundación AstroHita»
+  const by = document.querySelector('.splash-by');
+  if (by) by.insertAdjacentHTML('afterend', `<div class="splash-socio"><span>${S.lang === 'en' ? 'with' : 'con la'}</span><img src="${SOCIO.logo}" alt="${SOCIO.nombre}" /></div>`);
+  document.title = `Planetarium by DarwinCaos · ${SOCIO.nombre}`;
+}
 
 // ───────────── ✨ Mi cielo (versión 2.0): tu cumpleaños cósmico, tu estrella, pasaporte de observación y eclipses ─────────────
 // Todo se guarda solo en el móvil del usuario (localStorage): ni la fecha de nacimiento ni lo observado salen de él.
