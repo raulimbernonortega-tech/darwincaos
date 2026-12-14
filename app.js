@@ -238,6 +238,7 @@ const SOCIOS = {
     logo: 'img/socios/astrohita.png',
     lugar: { name: 'Complejo Astronómico La Hita', pop: 500, lat: 39.568654, lon: -3.18602, tz: 'Europe/Madrid' },
     agenda: 'data/socios/astrohita-agenda.json',
+    videos: 'data/socios/astrohita-videos.json', canal: 'https://www.youtube.com/@Astrohita',
   },
 };
 const SOCIO = (() => {
@@ -2884,13 +2885,14 @@ $('tabTonight').onclick = () => { S.calTab = 'tonight'; renderCal(); };
 $('tabEvents').onclick = () => { S.calTab = 'events'; renderCal(); };
 
 // Agenda propia del socio (la lee el robot de su web cada hora → data/socios/<id>-agenda.json)
-let socioAgenda = null;
-function loadSocioAgenda() {
-  if (socioAgenda) return Promise.resolve(socioAgenda);
-  const url = SOCIO.agenda, abs = `https://darwincaos.com/${url}`; // la de producción está siempre al día; si no, la copia local
+const socioData = {};
+function loadSocio(key) { // la copia de producción está siempre al día (la actualiza el robot); si no, la local
+  if (socioData[key]) return Promise.resolve(socioData[key]);
+  const url = SOCIO[key], abs = `https://darwincaos.com/${url}`;
   const get = u => fetch(`${u}?t=${Math.floor(Date.now() / 600000)}`).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
-  return get(abs).catch(() => get(url)).then(j => (socioAgenda = j)).catch(() => null);
+  return get(abs).catch(() => get(url)).then(j => (socioData[key] = j)).catch(() => null);
 }
+const loadSocioAgenda = () => loadSocio('agenda');
 function renderSocioAgenda(box) {
   const en = S.lang === 'en', head = document.createElement('div'); head.className = 'socio-head';
   head.innerHTML = `<img src="${SOCIO.logo}" alt="" /><div><b>${SOCIO.nombre}</b><span>${en ? 'Activities at the observatory' : 'Actividades en el observatorio'}</span></div>`;
@@ -2911,6 +2913,36 @@ function renderSocioAgenda(box) {
     const more = document.createElement('a'); more.className = 'socio-more'; more.href = SOCIO.agendaWeb; more.target = '_blank'; more.rel = 'noopener';
     more.textContent = en ? `Full agenda and bookings at ${SOCIO.nombre} ↗` : `Agenda completa y reservas en ${SOCIO.nombre} ↗`;
     box.append(more);
+    renderSocioVideos(box);
+  });
+}
+// Apartado «▶ Vídeos de AstroHita» (solo en su pestaña: en las fichas de los astros salen solo los vídeos de DarwinCaos)
+const SOCIO_TEMA = { sun: ['☀️ Sol', '☀️ Sun'], moon: ['🌙 Luna', '🌙 Moon'], mercury: ['Mercurio', 'Mercury'], venus: ['Venus', 'Venus'], mars: ['Marte', 'Mars'],
+  jupiter: ['Júpiter', 'Jupiter'], saturn: ['Saturno', 'Saturn'], uranus: ['Urano', 'Uranus'], neptune: ['Neptuno', 'Neptune'] };
+function renderSocioVideos(box) {
+  const en = S.lang === 'en', wrap = document.createElement('div'); wrap.className = 'socio-videos'; box.append(wrap);
+  loadSocio('videos').then(j => {
+    const vs = j?.videos || [];
+    if (!vs.length || S.calTab !== 'socio') return;
+    wrap.append(section(en ? `▶ ${SOCIO.nombre} videos` : `▶ Vídeos de ${SOCIO.nombre}`));
+    const fmt = f => new Date(f + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'es-ES', { month: 'short', year: 'numeric' });
+    const add = v => {
+      const url = `https://www.youtube.com/watch?v=${v.id}`;
+      const temas = (v.temas || []).map(t => SOCIO_TEMA[t]?.[en ? 1 : 0]).filter(Boolean).join(' · ');
+      const row = evRow({ img: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, when: [fmt(v.fecha), temas].filter(Boolean).join(' · '), what: v.titulo, href: url });
+      row.addEventListener('click', () => track('socio-video', { video: v.id }));
+      wrap.append(row);
+    };
+    vs.slice(0, 8).forEach(add);
+    if (vs.length > 8) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'socio-more';
+      b.textContent = en ? `See all ${vs.length} videos` : `Ver los ${vs.length} vídeos`;
+      b.onclick = () => { b.remove(); vs.slice(8).forEach(add); wrap.append(chan); };
+      wrap.append(b);
+    }
+    const chan = document.createElement('a'); chan.className = 'socio-more'; chan.href = SOCIO.canal; chan.target = '_blank'; chan.rel = 'noopener';
+    chan.textContent = en ? `${SOCIO.nombre} YouTube channel ↗` : `Canal de YouTube de ${SOCIO.nombre} ↗`;
+    if (vs.length <= 8) wrap.append(chan);
   });
 }
 if (SOCIO) {
