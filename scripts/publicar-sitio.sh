@@ -25,7 +25,7 @@ git archive HEAD | tar -x -C "$TMP"
 rm -rf "$TMP/.github" "$TMP/node_modules"
 echo "$DOMINIO" > "$TMP/CNAME"
 printf 'User-agent: *\nDisallow: /\n' > "$TMP/robots.txt"
-# Icono de la app instalada: en la web de AstroHita, el icono combinado DarwinCaos + La Hita (opción C1, en diagonal)
+# Icono de la app instalada: en la web de AstroHita, el icono combinado DarwinCaos + La Hita (opción C2: en diagonal, La Hita arriba)
 if [ "$SITIO" = astrohita ] || [ "${ICONO_SOCIO:-}" = astrohita ]; then
   cp "$TMP"/img/socios/astrohita-icons/*.png "$TMP/img/icons/"
   python3 - "$TMP/manifest.webmanifest" <<'PY'
