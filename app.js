@@ -3260,8 +3260,8 @@ const TOUR = [
 let tourSensor = null;
 const zenithRect = () => { const d = Math.min(innerWidth, innerHeight) * 0.34; return { left: innerWidth / 2 - d / 2, top: innerHeight / 2 - d / 2, width: d, height: d, round: true }; };
 const TOUR_SOCIO = SOCIO ? [
-  { ico: '🔭', es: [`Planetarium · ${SOCIO.nombre}`, `Esta es la versión del planetario de DarwinCaos para la ${SOCIO.nombre}. Te enseñamos lo nuevo en unos pasos.`],
-    en: [`Planetarium · ${SOCIO.nombre}`, `This is DarwinCaos' planetarium for the ${SOCIO.nombre}. Here is what's new, step by step.`] },
+  { ico: '🔭', img: SOCIO.logo, es: [`Planetarium · ${SOCIO.nombre}`, `Esta es la versión del planetario de DarwinCaos para la ${SOCIO.nombre}: desde la pantalla de inicio sale «con la» y su logo. Te enseñamos lo nuevo en unos pasos.`],
+    en: [`Planetarium · ${SOCIO.nombre}`, `This is DarwinCaos' planetarium for the ${SOCIO.nombre}: the start screen shows “with” and their logo. Here is what's new, step by step.`] },
   { target: '#placeBtn', ico: '📍', es: ['El cielo desde La Hita', 'La app se abre con el cielo tal como se ve desde el Complejo Astronómico La Hita. Aquí se puede cambiar a cualquier otro lugar.'],
     en: ['The sky from La Hita', 'The app opens with the sky as seen from the La Hita Astronomical Complex. You can change the place here.'] },
   { target: '#compass', ico: '🧭', es: ['Su logo en la brújula', 'La brújula lleva el logo de La Hita. La marca roja del borde sigue señalando el Norte y, al tocarla, el cielo gira para mirar al Norte.'],
@@ -3303,7 +3303,9 @@ function paintTour() {
 }
 function paintTourCard(t) {
   const en = S.lang === 'en', [title, text] = t[en ? 'en' : 'es'], last = tourStep === tourList.length - 1;
-  $('tourIco').textContent = t.ico; $('tourTitle').textContent = title; $('tourText').textContent = text;
+  if (t.img) $('tourIco').replaceChildren(Object.assign(document.createElement('img'), { src: t.img, alt: '', style: 'height:64px;width:auto' }));
+  else $('tourIco').textContent = t.ico;
+  $('tourTitle').textContent = title; $('tourText').textContent = text;
   $('tourNext').textContent = last ? (en ? 'Start exploring' : 'Empezar a explorar') : (en ? 'Next' : 'Siguiente');
   $('tourSkip').textContent = en ? 'Skip' : 'Saltar';
   $('tourDots').replaceChildren(...tourList.map((_, i) => Object.assign(document.createElement('i'), { className: i === tourStep ? 'on' : '' })));
