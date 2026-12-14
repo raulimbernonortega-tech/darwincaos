@@ -25,6 +25,16 @@ git archive HEAD | tar -x -C "$TMP"
 rm -rf "$TMP/.github" "$TMP/node_modules"
 echo "$DOMINIO" > "$TMP/CNAME"
 printf 'User-agent: *\nDisallow: /\n' > "$TMP/robots.txt"
+# Icono de la app instalada: en la web de AstroHita, el icono combinado DarwinCaos + La Hita (opción C1, en diagonal)
+if [ "$SITIO" = astrohita ] || [ "${ICONO_SOCIO:-}" = astrohita ]; then
+  cp "$TMP"/img/socios/astrohita-icons/*.png "$TMP/img/icons/"
+  python3 - "$TMP/manifest.webmanifest" <<'PY'
+import json, sys
+p = sys.argv[1]; m = json.load(open(p, encoding='utf-8'))
+m['description'] = 'El cielo real desde el Complejo Astronómico La Hita y desde cualquier lugar: planetas, Luna, estrellas, constelaciones, satélites y la agenda de la Fundación AstroHita.'
+json.dump(m, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+PY
+fi
 
 python3 - "$TMP/index.html" "$SITIO" "$DOMINIO" "$RAMA" "$COMMIT" <<'PY'
 import re, sys
