@@ -610,7 +610,7 @@ function drawRose() {
   // Logo en el centro
   ctx.fillStyle = 'rgba(3,7,18,0.85)'; ctx.strokeStyle = 'rgba(125,211,252,0.8)'; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.arc(0, 0, 150, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  if (roseLogo) { // recorte redondo hasta el círculo azul del logo
+  if (SOCIO) { /* el logo del socio va aparte (sprite), siempre derecho en pantalla */ } else if (roseLogo) { // recorte redondo hasta el círculo azul del logo
     ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 150, 0, Math.PI * 2); ctx.clip();
     const k = 300 / (LOGO_CIRCLE * Math.min(roseLogo.width, roseLogo.height));
     ctx.drawImage(roseLogo, -roseLogo.width * k / 2, -roseLogo.height * k / 2, roseLogo.width * k, roseLogo.height * k);
@@ -625,7 +625,7 @@ function drawRose() {
 {
   const img = new Image();
   img.onload = () => { roseLogo = img; drawRose(); };
-  img.src = 'img/logo.png'; // pon aquí el logo del canal (PNG, idealmente cuadrado y con fondo transparente)
+  if (!SOCIO) img.src = 'img/logo.png'; // pon aquí el logo del canal (PNG, idealmente cuadrado y con fondo transparente)
   const h = R.ground - 40, size = 2 * h * Math.tan(13 * D2R); // ~13° de radio alrededor del cenit
   const rose = new THREE.Mesh(new THREE.PlaneGeometry(size, size),
     new THREE.MeshBasicMaterial({ map: roseTex, transparent: true, opacity: 0.85, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
@@ -633,6 +633,15 @@ function drawRose() {
   rose.rotation.x = Math.PI / 2; // mira hacia abajo; el borde superior del lienzo queda al Sur
   rose.renderOrder = 10; // por encima de las líneas de constelaciones, para que el logo quede limpio
   roseGroup.add(rose);
+  if (SOCIO) { // Logo del socio en el centro: un sprite siempre mira a la cámara y se mantiene derecho, mires hacia donde mires
+    const tex = loadTex(SOCIO.logo);
+    const logo = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.95, depthWrite: false, depthTest: false }));
+    const w = size * 250 / 1024;
+    logo.scale.set(w, w * 117 / 248, 1);
+    logo.position.y = h - 1;
+    logo.renderOrder = 11;
+    roseGroup.add(logo);
+  }
 }
 
 const gridGroup = new THREE.Group();
