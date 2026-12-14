@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-13T10:04:52.517Z",
+ "actualizado": "2026-12-14T02:02:18.855Z",
  "videos": [
   {
    "id": "mscY0ZERn88",
@@ -564,21 +564,8 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Electron | BlackSky Gen-3 6",
-   "fecha": "2026-12-13T12:45:00Z",
-   "estado": "Go",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | USSF-321",
-   "fecha": "2026-12-14T00:11:00Z",
+   "fecha": "2026-12-14T02:10:58Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -603,14 +590,14 @@
    "relevante": false
   },
   {
-   "nombre": "HASTE | Blizzard",
-   "fecha": "2026-12-14T17:30:00Z",
+   "nombre": "Electron | BlackSky Gen-3 6",
+   "fecha": "2026-12-14T12:00:00Z",
    "estado": "Go",
    "proveedor": "Rocket Lab",
    "cohete": "Electron",
-   "lugar": "Wallops Flight Facility, Virginia, USA",
-   "mision": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
-   "tipo": "Government/Top Secret",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
+   "tipo": "Earth Science",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
@@ -625,6 +612,19 @@
    "mision": "Details TBD.",
    "tipo": "Unknown",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193659.png",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "HASTE | Blizzard",
+   "fecha": "2026-12-15T17:30:00Z",
+   "estado": "Go",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Wallops Flight Facility, Virginia, USA",
+   "mision": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -1087,6 +1087,29 @@
  ],
  "noticias": [
   {
+   "titulo": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+   "resumen": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature brought the number of countries joining the Art",
+   "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq202612130004-14b767.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-13T16:59:26Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 5,
+   "mini": "data/miniaturas/1f32b58387dda5.jpg"
+  },
+  {
+   "titulo": "Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC",
+   "resumen": "SpaceX is pushing for Flight 16 to launch before the end of the year, with…\nThe post Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC appeared first on NASASpaceFlight.com.",
+   "url": "https://www.nasaspaceflight.com/2026/12/flight-16-testing-booster-24-arrives-ksc/",
+   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-13-13-20-00-244.jpg",
+   "fuente": "NASASpaceflight",
+   "fecha": "2026-12-13T13:23:52Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 4
+  },
+  {
    "titulo": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
    "resumen": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a b",
    "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
@@ -1121,18 +1144,6 @@
    "idioma": "en",
    "puntos": 3,
    "mini": "data/miniaturas/cf945a2a66cd41.jpg"
-  },
-  {
-   "titulo": "Aircraft Motion – Newton’s first law",
-   "resumen": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Motion – Newton’s First Law Newton’s Laws of Motion Sir Isaac Newton first presented his three laws of motion in the “Principia Mathematica Philosophiae Naturalis” in 1686. His first law states that every object remains at rest or in unifo",
-   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-motion-newtons-first-law/",
-   "imagen": "https://www.nasa.gov/wp-content/uploads/2025/07/bga-aircraft-motion-newton1st-law.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-12-11T17:03:30Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 3,
-   "mini": "data/miniaturas/4eaa1e047716c5.jpg"
   },
   {
    "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
@@ -1200,6 +1211,29 @@
   ],
   "en": [
    {
+    "titulo": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+    "resumen": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature brought the number of countries joining the Art",
+    "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq202612130004-14b767.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-13T16:59:26Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5,
+    "mini": "data/miniaturas/1f32b58387dda5.jpg"
+   },
+   {
+    "titulo": "Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC",
+    "resumen": "SpaceX is pushing for Flight 16 to launch before the end of the year, with…\nThe post Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC appeared first on NASASpaceFlight.com.",
+    "url": "https://www.nasaspaceflight.com/2026/12/flight-16-testing-booster-24-arrives-ksc/",
+    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-13-13-20-00-244.jpg",
+    "fuente": "NASASpaceflight",
+    "fecha": "2026-12-13T13:23:52Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 4
+   },
+   {
     "titulo": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
     "resumen": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a b",
     "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
@@ -1234,18 +1268,6 @@
     "idioma": "en",
     "puntos": 3,
     "mini": "data/miniaturas/cf945a2a66cd41.jpg"
-   },
-   {
-    "titulo": "Aircraft Motion – Newton’s first law",
-    "resumen": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Motion – Newton’s First Law Newton’s Laws of Motion Sir Isaac Newton first presented his three laws of motion in the “Principia Mathematica Philosophiae Naturalis” in 1686. His first law states that every object remains at rest or in unifo",
-    "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-motion-newtons-first-law/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2025/07/bga-aircraft-motion-newton1st-law.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-11T17:03:30Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 3,
-    "mini": "data/miniaturas/4eaa1e047716c5.jpg"
    }
   ]
  },
