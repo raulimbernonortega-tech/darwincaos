@@ -134,6 +134,33 @@
     /* Modo Objeto */
     body.objmode > *:not(#objView):not(#sky) { visibility: hidden !important; }
     #objView { position: fixed; inset: 0; z-index: 40; animation: objIn .6s ease; }
+    /* 📸 ¿Qué estoy viendo? */
+    #idShutter { display: none; position: fixed; left: 50%; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 66px); transform: translateX(-50%); z-index: 16; background: none; border: 0; padding: 0; color: #fff; text-align: center; }
+    #idShutter i { display: block; margin: 0 auto; width: 70px; height: 70px; border-radius: 50%; border: 4px solid #fff; background: rgba(255,255,255,.18); box-shadow: 0 0 0 2px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.5); position: relative; }
+    #idShutter i::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: #fff; transition: transform .12s; }
+    #idShutter:active i::after { transform: scale(.85); }
+    #idShutter span { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(2,6,18,.7); }
+    body.camera #idShutter { display: block; }
+    body.idview #idShutter, body.clean #idShutter { display: none; }
+    #idView { position: fixed; inset: 0; z-index: 45; background: #000; display: flex; flex-direction: column; }
+    #idView[hidden] { display: none; }
+    #idStage { position: relative; flex: 1; overflow: hidden; touch-action: none; display: flex; align-items: center; justify-content: center; }
+    #idCanvas { max-width: 100%; max-height: 100%; transform-origin: center; will-change: transform; }
+    .idTop { position: absolute; top: calc(env(safe-area-inset-top) + 10px); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; z-index: 2; }
+    .idTop { pointer-events: none; } .idTop > * { pointer-events: auto; }
+    .idTop #idLevels { display: flex; gap: 6px; flex-wrap: wrap; }
+    .idTop .chip { font-size: 13px; padding: 7px 13px; }
+    #idClose { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: rgba(0,0,0,.6); color: #fff; font-size: 18px; flex: none; }
+    .idBottom { padding: 10px 12px calc(env(safe-area-inset-bottom) + 12px); background: #050914; border-top: 1px solid var(--border); }
+    .idBottom p { margin: 0 0 4px; font-size: 12.5px; color: #bae6fd; text-align: center; }
+    .idBottom p#idHint { color: #94a3b8; font-size: 11.5px; margin-bottom: 9px; }
+    .idBottom .row { display: flex; gap: 8px; }
+    .idBottom .row button { flex: 1; padding: 11px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: #fff; font-weight: 700; font-size: 14px; }
+    .idBottom .row #idShare { background: var(--accent-strong); border-color: var(--accent); }
+    #idTip { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2; background: rgba(8,15,30,.95); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; min-width: 200px; max-width: calc(100vw - 30px); }
+    #idTip[hidden] { display: none; }
+    #idTip b { font-size: 16px; } #idTip span { font-size: 12px; color: #94a3b8; }
+    #idTip button { margin-top: 6px; align-self: flex-start; background: var(--accent-strong); border: 0; color: #fff; font-weight: 700; padding: 7px 12px; border-radius: 10px; }
     #objView[hidden] { display: none !important; }
     @keyframes objIn { from { opacity: 0; } to { opacity: 1; } }
     #objTouch { position: absolute; inset: 0; touch-action: none; }
@@ -394,7 +421,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.14" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.15" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -647,7 +674,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.14</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.15</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -710,6 +737,16 @@
     </div>
   </div>
 
+  <button id="idShutter" type="button" aria-label="¿Qué estoy viendo?"><i></i><span data-i18n="idShutter">¿Qué estoy viendo?</span></button>
+  <section id="idView" hidden>
+    <div id="idStage"><canvas id="idCanvas"></canvas>
+      <header class="idTop"><button id="idClose" type="button" aria-label="Cerrar">✕</button><div id="idLevels"></div></header>
+      <div id="idTip" hidden></div>
+    </div>
+    <footer class="idBottom"><p id="idStatus"></p><p id="idHint"></p>
+      <div class="row"><button id="idRetake" type="button"></button><button id="idSave" type="button"></button><button id="idShare" type="button"></button></div>
+    </footer>
+  </section>
   <section id="objView" hidden>
     <div id="objTouch"></div>
     <div id="objLabels"></div>
@@ -735,9 +772,9 @@
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.14"></script>
-  <script src="vendor/satellite.min.js?v=2.9.14"></script>
-  <script src="vendor/geomag.min.js?v=2.9.14"></script>
-  <script type="module" src="app.js?v=2.9.14"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.15"></script>
+  <script src="vendor/satellite.min.js?v=2.9.15"></script>
+  <script src="vendor/geomag.min.js?v=2.9.15"></script>
+  <script type="module" src="app.js?v=2.9.15"></script>
 </body>
 </html>

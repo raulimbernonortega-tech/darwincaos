@@ -2,16 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.14';
-import { createSatellites } from './satelites.js?v=2.9.14';
-import { SkyMusic } from './musica.js?v=2.9.14';
+import { createObjectView } from './objeto.js?v=2.9.15';
+import { createPhotoId } from './foto.js?v=2.9.15';
+import { createSatellites } from './satelites.js?v=2.9.15';
+import { SkyMusic } from './musica.js?v=2.9.15';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.14';
+const APP_VERSION = '2.9.15';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -58,7 +59,7 @@ const I18N = {
     hintPlace: 'Toca 📍 para ver el cielo desde tu ubicación', shotNow: '📸 Lo que ves ahora', shotSpecial: '🎂 Fecha especial', postTitlePh: 'Título: «El día que nací»…', postCityPh: 'Ciudad (por defecto, la actual)', postMake: '✨ Crear postal', postDefault: 'El cielo de un día especial',
     phFull: 'Luna llena', phNew: 'Luna nueva', phWax: 'Luna creciente', phWan: 'Luna menguante', dayTime: 'era de día', belowTag: '↓ Bajo el horizonte', searchTitle: '🔎 Buscar', tabNow: '🔭 Ahora',
     locHelpIOS: '📍 Tu iPhone tiene bloqueada la ubicación para las webs. Para activarla: Ajustes › Privacidad y seguridad › Localización (activada) › Sitios web de Safari › «Preguntar» o «Al usar la app». Después vuelve a pulsar «Usar mi ubicación». Mientras tanto usamos tu ubicación aproximada.',
-    locHelpOther: '📍 La ubicación está bloqueada para esta web. Actívala en los ajustes del navegador (icono del candado junto a la dirección › Permisos › Ubicación) y vuelve a pulsar «Usar mi ubicación».', shotTitle: '📸 Compartir el cielo', shotShare: '📤 Compartir', shotSave: '💾 Guardar',
+    locHelpOther: '📍 La ubicación está bloqueada para esta web. Actívala en los ajustes del navegador (icono del candado junto a la dirección › Permisos › Ubicación) y vuelve a pulsar «Usar mi ubicación».', idShutter: '¿Qué estoy viendo?', shotTitle: '📸 Compartir el cielo', shotShare: '📤 Compartir', shotSave: '💾 Guardar',
     shotFormats: { square: '◻️ Cuadrado', story: '▯ Vertical', wide: '▭ Horizontal' }, shotDefault: 'El cielo de esta noche', shotText: 'Míralo en Planetarium by DarwinCaos:', shotSaved: 'Imagen guardada ✔', calTitle: '📅 Calendario', tabTonight: '🌙 Esta noche', tabEvents: '📅 Eventos', cleanMode: 'Pantalla limpia (ocultar menús)', showMenus: 'Mostrar menús', readMore: 'Leer más ▾', readLess: 'Leer menos ▴',
     locating: 'Buscando tu ubicación…', approx: 'aprox.', gpsDenied: 'Permiso de ubicación denegado.', usedApprox: 'Usamos tu ubicación aproximada.',
     searchCityHint: 'Escribe tu ciudad en el buscador.', turnTo: 'Gira hacia',
@@ -98,7 +99,7 @@ const I18N = {
     hintPlace: 'Tap 📍 to see the sky from your location', shotNow: '📸 What you see now', shotSpecial: '🎂 Special date', postTitlePh: 'Title: “The day I was born”…', postCityPh: 'City (current one by default)', postMake: '✨ Create postcard', postDefault: 'The sky on a special day',
     phFull: 'Full Moon', phNew: 'New Moon', phWax: 'Waxing Moon', phWan: 'Waning Moon', dayTime: 'it was daytime', belowTag: '↓ Below the horizon', searchTitle: '🔎 Search', tabNow: '🔭 Now',
     locHelpIOS: '📍 Your iPhone blocks location for websites. To enable it: Settings › Privacy & Security › Location Services (on) › Safari Websites › “Ask” or “While Using the App”. Then tap “Use my location” again. Meanwhile we use your approximate location.',
-    locHelpOther: '📍 Location is blocked for this site. Enable it in your browser settings (padlock icon next to the address › Permissions › Location) and tap “Use my location” again.', shotTitle: '📸 Share the sky', shotShare: '📤 Share', shotSave: '💾 Save',
+    locHelpOther: '📍 Location is blocked for this site. Enable it in your browser settings (padlock icon next to the address › Permissions › Location) and tap “Use my location” again.', idShutter: 'What am I looking at?', shotTitle: '📸 Share the sky', shotShare: '📤 Share', shotSave: '💾 Save',
     shotFormats: { square: '◻️ Square', story: '▯ Vertical', wide: '▭ Landscape' }, shotDefault: 'Tonight’s sky', shotText: 'See it in Planetarium by DarwinCaos:', shotSaved: 'Image saved ✔', calTitle: '📅 Calendar', tabTonight: '🌙 Tonight', tabEvents: '📅 Events', cleanMode: 'Clean screen (hide menus)', showMenus: 'Show menus', readMore: 'Read more ▾', readLess: 'Read less ▴',
     locating: 'Finding your location…', approx: 'approx.', gpsDenied: 'Location permission denied.', usedApprox: 'Using your approximate location.',
     searchCityHint: 'Type your city in the search box.', turnTo: 'Turn to',
@@ -2050,7 +2051,7 @@ async function setCamera(on) {
     // iOS solo concede el permiso de sensores dentro del toque: lo pedimos ANTES que la cámara
     const sensorReq = S.sensor ? null : setSensor(true);
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
       $('cameraFeed').srcObject = stream;
       await sensorReq;
       setFov(62);
@@ -3732,8 +3733,12 @@ function renderShot(w, h) {
   camera.aspect = prev.aspect; starUniforms.uPx.value = prev.px;
   if (view?.enabled) camera.setViewOffset(view.fullWidth, view.fullHeight, view.offsetX, view.offsetY, view.width, view.height); else camera.updateProjectionMatrix();
 
-  // Pie de foto
-  const u = Math.min(w, h) / 1080, band = (S.shotExtra ? 240 : 190) * u, y0 = h - band;
+  drawShotFooter(ctx, w, h, S.shotCap || T().shotDefault, S.shotExtra);
+  return out;
+}
+// Pie de foto: logo, qué se ve, lugar y fecha y el canal (también lo usa «¿Qué estoy viendo?»)
+function drawShotFooter(ctx, w, h, caption, extra) {
+  const u = Math.min(w, h) / 1080, band = (extra ? 240 : 190) * u, y0 = h - band;
   const g = ctx.createLinearGradient(0, y0 - 80 * u, 0, h);
   g.addColorStop(0, 'rgba(2,6,18,0)'); g.addColorStop(0.45, 'rgba(2,6,18,0.82)'); g.addColorStop(1, 'rgba(2,6,18,0.95)');
   ctx.fillStyle = g; ctx.fillRect(0, y0 - 80 * u, w, band + 80 * u);
@@ -3748,15 +3753,14 @@ function renderShot(w, h) {
   const tx = cx + R + 28 * u, maxW = w - tx - 40 * u;
   const fit = (txt, size, weight) => { let s = size; do { ctx.font = `${weight} ${s * u}px system-ui, -apple-system, "Segoe UI", sans-serif`; s -= 2; } while (ctx.measureText(txt).width > maxW && s > 16); };
   ctx.textBaseline = 'alphabetic'; ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 8 * u;
-  const caption = S.shotCap || T().shotDefault, date = simDate();
+  const date = simDate();
   const when = date.toLocaleString(S.lang, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', ...tzOpt() });
-  const y1 = S.shotExtra ? cy - 46 * u : cy - 22 * u;
+  const y1 = extra ? cy - 46 * u : cy - 22 * u;
   fit(caption, 44, 800); ctx.fillStyle = '#f8fafc'; ctx.fillText(caption, tx, y1);
   fit(`📍 ${S.place.name} · ${when}`, 28, 600); ctx.fillStyle = '#bae6fd'; ctx.fillText(`📍 ${S.place.name} · ${when}`, tx, y1 + 40 * u);
-  if (S.shotExtra) { fit(S.shotExtra, 26, 500); ctx.fillStyle = '#e2e8f0'; ctx.fillText(S.shotExtra, tx, y1 + 76 * u); }
-  fit('DarwinCaos · youtube.com/@darwincaos', 26, 700); ctx.fillStyle = '#38bdf8'; ctx.fillText('DarwinCaos · youtube.com/@darwincaos', tx, y1 + (S.shotExtra ? 112 : 76) * u);
+  if (extra) { fit(extra, 26, 500); ctx.fillStyle = '#e2e8f0'; ctx.fillText(extra, tx, y1 + 76 * u); }
+  fit('DarwinCaos · youtube.com/@darwincaos', 26, 700); ctx.fillStyle = '#38bdf8'; ctx.fillText('DarwinCaos · youtube.com/@darwincaos', tx, y1 + (extra ? 112 : 76) * u);
   ctx.shadowBlur = 0;
-  return out;
 }
 function makeShot() {
   const [w, h] = SHOT_FORMATS[S.shotFormat];
@@ -3873,6 +3877,44 @@ $('shotShare').onclick = async () => {
     else { saveShot(); toast(T().shotSaved); }
   } catch { /* el usuario canceló */ }
 };
+
+// ───────────── 📸 ¿Qué estoy viendo? (foto con nombres, en foto.js) ─────────────
+let starEntryByIdx = null;
+function photoCollect() {
+  starEntryByIdx ||= new Map(CATALOG.filter(e => e.kind === 'star').map(e => [e.idx, e]));
+  const items = [], cons = [], up = w => vecToAltAz(w).alt;
+  const sunAlt = up(BODIES[0].holder.getWorldPosition(new THREE.Vector3())), magMax = sunAlt > 0 ? 1 : sunAlt > -6 ? 2.5 : 4.5; // en el crepúsculo solo las más brillantes
+  BODIES.forEach(b => {
+    const w = b.holder.getWorldPosition(new THREE.Vector3());
+    if (up(w) < -1) return;
+    const kind = b.id === 'sun' ? 'sun' : b.id === 'moon' ? 'moon' : 'planet';
+    items.push({ kind, w, mag: kind === 'planet' ? -2 : -10, faint: !!b.dwarf || ['uranus', 'neptune', 'pluto'].includes(b.id), name: bodyName(b), entry: bodyEntry(b.id), sub: bodyEntry(b.id)?.sub() });
+  });
+  if (issNow && issNow.alt > 0) { const e = bodyEntry('iss'); items.push({ kind: 'iss', w: altAzVec(issNow.az, issNow.alt, R.iss), mag: -3, name: 'ISS', entry: e, sub: e?.sub() }); }
+  DATA.stars.forEach(([, , m], i) => {
+    if (m > magMax) return;
+    const w = DATA.starVec[i].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix);
+    if (up(w) < 0) return;
+    const e = starEntryByIdx.get(i);
+    items.push({ kind: 'star', w, mag: m, name: e ? e.name() : null, entry: e || null, sub: e?.sub() });
+  });
+  CATALOG.filter(e => e.kind === 'dso').forEach(e => { const w = e.world(); if (w && up(w) > 0) items.push({ kind: 'dso', w, mag: 5, eye: !!e.ref.eye, name: e.name(), entry: e, sub: e.sub() }); });
+  DATA.cons.forEach(con => {
+    const w = con.center.clone().multiplyScalar(R.lines).applyMatrix4(skyGroup.matrix);
+    if (up(w) < -15) return;
+    const v = conSegments(con, R.lines).map(p => p.applyMatrix4(skyGroup.matrix)), seg = [];
+    for (let i = 0; i < v.length; i += 2) seg.push([v[i], v[i + 1]]);
+    const e = bodyEntry('c:' + con.id);
+    cons.push({ name: S.lang === 'en' ? con.en : con.es, w, seg, entry: e, sub: e?.sub() });
+  });
+  return { items, cons };
+}
+const PHOTO = createPhotoId({
+  THREE, camera, video: $('cameraFeed'), lang: () => S.lang, collect: photoCollect, footer: drawShotFooter, track, toast,
+  openEntry: e => { if (e) openInfo(e); },
+  shareText: () => `${S.lang === 'en' ? 'Identified with' : 'Identificado con'} Planetarium by DarwinCaos: https://darwincaos.com/?utm_source=foto&utm_medium=compartir&utm_campaign=que-estoy-viendo`,
+});
+if (params.has('fotoprueba')) Object.assign(window, { PHOTO, __app: { S, setFov, camera, renderer } }); // pruebas automáticas
 
 // Ajuste del lienzo al tamaño real de la pantalla. En iPhone, al abrir y cerrar el teclado del buscador
 // la página se encoge, se desplaza o se amplía y a veces NO avisa al volver: el cielo quedaba deformado

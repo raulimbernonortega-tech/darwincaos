@@ -1,11 +1,11 @@
 // «Ayudante» de la app instalable (service worker): guarda la app en el móvil para que abra al
 // instante y funcione sin cobertura. Lo que cambia (noticias, vídeos, órbitas) se pide primero a
 // internet y, si no hay conexión, se usa lo último guardado.
-const VERSION = '2.9.14';
+const VERSION = '2.9.15';
 const CACHE = `planetario-${VERSION}`;
 // Lo imprescindible para arrancar sin conexión
 const CORE = [
-  './', 'index.html', 'manifest.webmanifest', `app.js?v=${VERSION}`, `objeto.js?v=${VERSION}`, `satelites.js?v=${VERSION}`, `musica.js?v=${VERSION}`, 'starlink-worker.js?v=2.4',
+  './', 'index.html', 'manifest.webmanifest', `app.js?v=${VERSION}`, `objeto.js?v=${VERSION}`, `foto.js?v=${VERSION}`, `satelites.js?v=${VERSION}`, `musica.js?v=${VERSION}`, 'starlink-worker.js?v=2.4',
   `vendor/three.module.min.js`, `vendor/astronomy.browser.min.js?v=${VERSION}`, `vendor/satellite.min.js?v=${VERSION}`, `vendor/geomag.min.js?v=${VERSION}`,
   'vendor/addons/GLTFLoader.js', 'vendor/addons/utils/BufferGeometryUtils.js', 'vendor/addons/libs/meshopt_decoder.module.js',
   `data/cielo.json?v=${VERSION}`, `data/descripciones.json?v=${VERSION}`, `data/mitologia.json?v=${VERSION}`,
@@ -27,7 +27,8 @@ self.addEventListener('fetch', e => {
   const same = url.origin === location.origin;
   // Datos que cambian y la propia página: primero internet; sin conexión, lo guardado
   if (req.mode === 'navigate' || DYNAMIC.test(url.href)) {
-    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => { // no-cache: siempre pregunta si hay versión nueva (si no la hay, no se descarga de nuevo) if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
+    // no-cache: siempre pregunta si hay versión nueva (si no la hay, no se descarga de nuevo)
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
     return;
   }
