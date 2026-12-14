@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T02:02:18.855Z",
+ "actualizado": "2026-12-14T17:43:38.641Z",
  "videos": [
   {
    "id": "mscY0ZERn88",
@@ -564,58 +564,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Falcon 9 Block 5 | USSF-321",
-   "fecha": "2026-12-14T02:10:58Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Long March 12 | SatNet LEO Group TBD?",
-   "fecha": "2026-12-14T07:25:00Z",
-   "estado": "Go",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 12",
-   "lugar": "Wenchang Space Launch Site, People's Republic of China",
-   "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_thumbnail_20241128132937.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Electron | BlackSky Gen-3 6",
-   "fecha": "2026-12-14T12:00:00Z",
-   "estado": "Go",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Kinetica 1 | Unknown Payload",
-   "fecha": "2026-12-15T03:15:00Z",
-   "estado": "Go",
-   "proveedor": "CAS Space",
-   "cohete": "Kinetica 1",
-   "lugar": "Haiyang Oriental Spaceport",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193659.png",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "HASTE | Blizzard",
    "fecha": "2026-12-15T17:30:00Z",
    "estado": "Go",
@@ -625,6 +573,19 @@
    "mision": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
    "tipo": "Government/Top Secret",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Kinetica 1 | Unknown Payload",
+   "fecha": "2026-12-16T03:15:00Z",
+   "estado": "Go",
+   "proveedor": "CAS Space",
+   "cohete": "Kinetica 1",
+   "lugar": "Haiyang Oriental Spaceport",
+   "mision": "Details TBD.",
+   "tipo": "Unknown",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193659.png",
    "enlace": null,
    "relevante": false
   },
@@ -653,6 +614,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Long March 6A | Unknown Payload",
+   "fecha": "2026-12-18T17:10:00Z",
+   "estado": "Go",
+   "proveedor": "China Aerospace Science and Technology Corporation",
+   "cohete": "Long March 6A",
+   "lugar": "Taiyuan Satellite Launch Center, People's Republic of China",
+   "mision": "Details TBD.",
+   "tipo": "Unknown",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_thumbnail_20251209050224.jpeg",
+   "enlace": null,
+   "relevante": false
   },
   {
    "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
@@ -708,8 +682,8 @@
   },
   {
    "nombre": "Vega-C | IRIDE 1",
-   "fecha": "2026-12-23T00:00:00Z",
-   "estado": "TBD",
+   "fecha": "2026-12-23T09:44:00Z",
+   "estado": "TBC",
    "proveedor": "Avio S.p.A",
    "cohete": "Vega-C",
    "lugar": "Guiana Space Centre, French Guiana",
@@ -1083,31 +1057,46 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
    "enlace": null,
    "relevante": false
+  },
+  {
+   "nombre": "Falcon Heavy | Griffin Mission One",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon Heavy",
+   "lugar": "Kennedy Space Center, FL, USA",
+   "mision": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
+   "tipo": "Lunar Exploration",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193632.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "New Glenn | Blue Ring-1",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Blue Origin",
+   "cohete": "New Glenn",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "The first mission of Blue Ring, Blue Origin's all-in-one, high-powered hybrid solar electric and chemical propelled spacecraft, will test the spacecraft's operations in Geostationary Transfer Orbit (GTO), as well as subsequent operations after reaching Geostationary Orbit (GEO).\r\n\r\nIt will carry one of Scout Space's flagship next-generation space domain awareness (SDA) Owl sensors, which is designed to enhance real-time tracking, characterization, and assessment of space objects by integrating advanced optical sensing, onboard artificial intelligence-driven processing, and autonomous decision-making capabilities to deliver domain-wide intelligence in space in support of the U.S. Space Force’s space control mission set.\r\n\r\nBlue Ring will also carry Optimum Technologies (OpTech)'s next-generation Caracal optical payload, which is designed to provide actionable insights on resident space objects and orbital activity and includes onboard image storage, object detection algorithms, and passive thermal control. The payload is designed to operate flexibly across dynamic orbits over a year-long mission profile.\r\n\r\nSeveral internal Blue Origin payloads will also be hosted.",
+   "tipo": "Space Situational Awareness",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_thumbnail_20240313170027.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
   {
-   "titulo": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
-   "resumen": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature brought the number of countries joining the Art",
-   "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
-   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq202612130004-14b767.jpg",
+   "titulo": "NASA Data to Discovery Challenge",
+   "resumen": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars",
+   "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2022/12/iss066e084304_advanced-plant-habitat.jpg",
    "fuente": "NASA",
-   "fecha": "2026-12-13T16:59:26Z",
+   "fecha": "2026-12-14T14:44:48Z",
    "destacado": false,
    "idioma": "en",
-   "puntos": 5,
-   "mini": "data/miniaturas/1f32b58387dda5.jpg"
-  },
-  {
-   "titulo": "Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC",
-   "resumen": "SpaceX is pushing for Flight 16 to launch before the end of the year, with…\nThe post Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC appeared first on NASASpaceFlight.com.",
-   "url": "https://www.nasaspaceflight.com/2026/12/flight-16-testing-booster-24-arrives-ksc/",
-   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-13-13-20-00-244.jpg",
-   "fuente": "NASASpaceflight",
-   "fecha": "2026-12-13T13:23:52Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 4
+   "puntos": 8,
+   "mini": "data/miniaturas/89fac79da6f072.jpg"
   },
   {
    "titulo": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
@@ -1134,16 +1123,52 @@
    "mini": "data/miniaturas/71f6dbced0e232.jpg"
   },
   {
-   "titulo": "Voyager 1 stopped communicating, so NASA tried turning it off and on again",
-   "resumen": "Voyager 1 is now more than one light-day from Earth.",
-   "url": "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/",
-   "imagen": "https://cdn.arstechnica.net/wp-content/uploads/2023/07/GettyImages-1157145069.jpg",
-   "fuente": "Arstechnica",
-   "fecha": "2026-12-11T20:07:30Z",
+   "titulo": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
+   "resumen": "Getting humans to the Moon and Mars is one challenge. Staying there is another, requiring new ways to build habitats, manufacture materials, and repair equipment far from Earth. The International Space Station provides a unique environment to test technology outside of Earth’s gr",
+   "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/iss066e078282medium.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-10T16:30:00Z",
    "destacado": false,
    "idioma": "en",
-   "puntos": 3,
-   "mini": "data/miniaturas/cf945a2a66cd41.jpg"
+   "puntos": 7,
+   "mini": "data/miniaturas/54282dc09c368e.jpg"
+  },
+  {
+   "titulo": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+   "resumen": "From the ESA Blogs.",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+   "imagen": "https://media.esa.int/global/public/common/misc/2026/12/403033/image-thumb__403033__fit_large/bepicolombo-mpo-simbio-sys-first-mercury-image-2026-10-18.ded0b972.webp",
+   "fuente": "ESA",
+   "fecha": "2026-12-10T09:40:00Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 9,
+   "mini": "data/miniaturas/3c79b0ffed5bae.jpg"
+  },
+  {
+   "titulo": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
+   "resumen": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory, according to new research published Wednesday. These cosmic giants appear to be only 570 light-years apart, which is the smal",
+   "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/chandra/2026/doubleagn.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-09T19:46:11Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 6,
+   "mini": "data/miniaturas/cb2f25d8d59216.jpg"
+  },
+  {
+   "titulo": "NASA’s Europa Clipper Snaps Earth Images on Way to Jupiter’s Icy Moon",
+   "resumen": "NASA’s Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3, using our home planet’s gravity for a boost on its way to the Jupiter system. The spacecraft will conduct dozens of flybys of Jupiter’s moon Europa after entering orbit around the giant planet i",
+   "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26821-clipper-ethemis-16x9-1.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-09T17:33:54Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 9,
+   "mini": "data/miniaturas/1d969127c6f89a.jpg"
   },
   {
    "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
@@ -1211,27 +1236,16 @@
   ],
   "en": [
    {
-    "titulo": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
-    "resumen": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature brought the number of countries joining the Art",
-    "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq202612130004-14b767.jpg",
+    "titulo": "NASA Data to Discovery Challenge",
+    "resumen": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars",
+    "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2022/12/iss066e084304_advanced-plant-habitat.jpg",
     "fuente": "NASA",
-    "fecha": "2026-12-13T16:59:26Z",
+    "fecha": "2026-12-14T14:44:48Z",
     "destacado": false,
     "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/1f32b58387dda5.jpg"
-   },
-   {
-    "titulo": "Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC",
-    "resumen": "SpaceX is pushing for Flight 16 to launch before the end of the year, with…\nThe post Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/12/flight-16-testing-booster-24-arrives-ksc/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-13-13-20-00-244.jpg",
-    "fuente": "NASASpaceflight",
-    "fecha": "2026-12-13T13:23:52Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 4
+    "puntos": 8,
+    "mini": "data/miniaturas/89fac79da6f072.jpg"
    },
    {
     "titulo": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
@@ -1258,16 +1272,64 @@
     "mini": "data/miniaturas/71f6dbced0e232.jpg"
    },
    {
-    "titulo": "Voyager 1 stopped communicating, so NASA tried turning it off and on again",
-    "resumen": "Voyager 1 is now more than one light-day from Earth.",
-    "url": "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/",
-    "imagen": "https://cdn.arstechnica.net/wp-content/uploads/2023/07/GettyImages-1157145069.jpg",
-    "fuente": "Arstechnica",
-    "fecha": "2026-12-11T20:07:30Z",
+    "titulo": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
+    "resumen": "Getting humans to the Moon and Mars is one challenge. Staying there is another, requiring new ways to build habitats, manufacture materials, and repair equipment far from Earth. The International Space Station provides a unique environment to test technology outside of Earth’s gr",
+    "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/iss066e078282medium.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-10T16:30:00Z",
     "destacado": false,
     "idioma": "en",
-    "puntos": 3,
-    "mini": "data/miniaturas/cf945a2a66cd41.jpg"
+    "puntos": 7,
+    "mini": "data/miniaturas/54282dc09c368e.jpg"
+   },
+   {
+    "titulo": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+    "resumen": "From the ESA Blogs.",
+    "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+    "imagen": "https://media.esa.int/global/public/common/misc/2026/12/403033/image-thumb__403033__fit_large/bepicolombo-mpo-simbio-sys-first-mercury-image-2026-10-18.ded0b972.webp",
+    "fuente": "ESA",
+    "fecha": "2026-12-10T09:40:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 9,
+    "mini": "data/miniaturas/3c79b0ffed5bae.jpg"
+   },
+   {
+    "titulo": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
+    "resumen": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory, according to new research published Wednesday. These cosmic giants appear to be only 570 light-years apart, which is the smal",
+    "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/chandra/2026/doubleagn.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-09T19:46:11Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/cb2f25d8d59216.jpg"
+   },
+   {
+    "titulo": "NASA’s Europa Clipper Snaps Earth Images on Way to Jupiter’s Icy Moon",
+    "resumen": "NASA’s Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3, using our home planet’s gravity for a boost on its way to the Jupiter system. The spacecraft will conduct dozens of flybys of Jupiter’s moon Europa after entering orbit around the giant planet i",
+    "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26821-clipper-ethemis-16x9-1.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-09T17:33:54Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 9,
+    "mini": "data/miniaturas/1d969127c6f89a.jpg"
+   },
+   {
+    "titulo": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
+    "resumen": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special C",
+    "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nasa-italy-moon-base-signing-dec-8.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-08T22:09:10Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/13b016b8b3dc73.jpg"
    }
   ]
  },
