@@ -8,7 +8,7 @@ App web de planetario (three.js) del canal de YouTube DarwinCaos. Publicada en h
 - Al cambiar app.js, objeto.js, satelites.js, musica.js o index.html, subir la versión (`APP_VERSION` en app.js, `VERSION` en sw.js y los `?v=` de index.html y app.js).
 - Datos reales siempre. Las imágenes hechas con IA llevan `"ia": true` y el crédito «Recreación artística (IA) · DarwinCaos».
 - Nombre de la app en todas partes: «Planetarium by DarwinCaos».
-- **Los arreglos de errores (fix) se suben SIEMPRE en modo urgente**: directos a `main` (producción), solo el arreglo, sin esperar al resto de cambios ni a congelaciones. Después se lleva también a `wip/fotos`.
+- **Los arreglos de errores (fix) se suben SIEMPRE en modo urgente**: directos a `main` (producción), solo el arreglo, sin esperar al resto de cambios. Después se lleva también a `wip/fotos`.
 
 ## Enlaces de los vídeos (norma del dueño)
 - **Quien llega desde un vídeo entra SIEMPRE por la pantalla de inicio de la app**, nunca directo a un astro o una estrella.
