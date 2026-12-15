@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.17';
-import { createPhotoId } from './foto.js?v=2.9.17';
-import { createSatellites } from './satelites.js?v=2.9.17';
-import { SkyMusic } from './musica.js?v=2.9.17';
+import { createObjectView } from './objeto.js?v=2.9.18';
+import { createPhotoId } from './foto.js?v=2.9.18';
+import { createSatellites } from './satelites.js?v=2.9.18';
+import { SkyMusic } from './musica.js?v=2.9.18';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.17';
+const APP_VERSION = '2.9.18';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -1349,7 +1349,12 @@ function infoStats(entry) {
       if (ori?.sat_es) stats.push([en ? 'Comes from' : 'Viene de', ori[en ? 'sat_en' : 'sat_es']]);
       if (ori?.masa) stats.push([en ? 'Original satellite mass' : 'Masa del satélite original', ori.masa]);
       if (cnt) stats.push([en ? 'Pieces still in orbit' : 'Trozos aún en órbita', fmtNum(cnt)]);
-      stats.push([en ? 'Size' : 'Tamaño', en ? 'Over ~10 cm (tracked)' : 'Más de ~10 cm (rastreado)']);
+      const rcs = SATS.debrisRcs(s.norad); // eco de radar en m² → diámetro equivalente aproximado
+      if (rcs > 0) {
+        const cm = 200 * Math.sqrt(rcs / Math.PI), tam = cm >= 100 ? `${fmtNum(cm / 100, 1)} m` : `${fmtNum(Math.max(5, Math.round(cm / 5) * 5))} cm`;
+        const cat = rcs < 0.1 ? (en ? 'Small' : 'Pequeño') : rcs < 1 ? (en ? 'Medium' : 'Mediano') : (en ? 'Large' : 'Grande');
+        stats.push([en ? 'Size (by radar)' : 'Tamaño (por radar)', en ? `${cat} · about ${tam}` : `${cat} · unos ${tam}`]);
+      } else stats.push([en ? 'Size' : 'Tamaño', en ? 'Over ~10 cm (tracked)' : 'Más de ~10 cm (rastreado)']);
     }
     if (s.tipo === 'starlink') stats.push([en ? 'Constellation' : 'Constelación', en ? `${fmtNum(SATS.starlinkCount())} Starlink in orbit` : `${fmtNum(SATS.starlinkCount())} Starlink en órbita`]);
     if (s.info.orbita === 'geo') stats.push([en ? 'In the sky' : 'En el cielo', en ? 'Always at the same spot' : 'Siempre en el mismo punto']);
@@ -1359,7 +1364,7 @@ function infoStats(entry) {
     if (s.info.orbita !== 'geo' && s.tipo !== 'basura' && SATS.service(s, date) === 'ok') stats.push([en ? 'Next naked-eye pass' : 'Próximo paso visible', nv ? `${fmtTime(nv.start)} · ${fmtNum(nv.maxAlt)}° ${azName(nv.maxAz)}` : (en ? 'None in 36 h' : 'Ninguno en 36 h')]);
     if (s.info.modelo) stats.push([en ? '3D model' : 'Modelo 3D', `NASA${s.info.modeloNota ? ` (${s.info.modeloNota})` : ''}`]);
     fact = s.info[en ? 'en_txt' : 'es_txt'];
-    if (s.tipo === 'basura') { const ori = s.info.origenes?.[SATS.debrisOrigin(s.nombre)]; if (ori) fact = `${ori[en ? 'en' : 'es']} ${fact}`; }
+    if (s.tipo === 'basura') { const ori = s.info.origenes?.[SATS.debrisOrigin(s.nombre)]; if (ori) fact = `${ori[en ? 'en' : 'es']} ${fact}`; if (s.info.material_es) fact += ` ${s.info[en ? 'material_en' : 'material_es']}`; }
   } else if (entry.kind === 'probe') {
     const en = S.lang === 'en', pr = probeAt(entry.ref, date), launch = new Date(entry.ref.launch + 'T12:00:00Z');
     fact = DESC[entry.id]?.[S.lang]?.texto?.[0] || '';

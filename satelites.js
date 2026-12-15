@@ -113,6 +113,12 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   const pickDebris = (x, y, camera) => DEB.pick(x, y, camera);
   const debrisOrigin = name => name.replace(/\s+(DEB|R\/B)\b.*$/, '').trim();
   const debrisCount = () => DEB.countBy(debrisOrigin);
+  // Eco de radar de cada trozo (m²): se descarga la primera vez que se pide; la ficha se refresca sola y lo muestra
+  let RCS = null, rcsLoading = false;
+  const debrisRcs = norad => {
+    if (!RCS && !rcsLoading) { rcsLoading = true; fetch('data/basura-info.json').then(r => r.json()).then(j => { RCS = j.rcs || {}; }).catch(() => { RCS = {}; }); }
+    return RCS ? RCS[norad] ?? null : undefined;
+  };
   const starlinkCount = () => SL.n;
 
   // ── Formas aproximadas (sin modelo público): proporciones reales, materiales sencillos ──
@@ -242,6 +248,7 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   function update(date, fov, on, selectedId, starlinkOn, debrisOn) {
     updateStarlink(date, starlinkOn);
     DEB.update(date, debrisOn);
+    if (debrisOn) debrisRcs(0); // tamaños por radar listos antes de abrir una ficha
     root.visible = (on || extra.length > 0) && status === 'ok';
     if (!root.visible) return;
     const pxPerRad = innerHeight / (2 * Math.tan(fov * D2R / 2));
@@ -321,7 +328,7 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   }
 
   return {
-    load, update, service, starlinkRange, buildModel, showPath, hidePath, nextVisiblePass, visibility, lookAt, buildLabels, nameOf, pickStarlink, pickDebris, debrisCount, debrisOrigin, clearExtra, starlinkCount,
+    load, update, service, starlinkRange, buildModel, showPath, hidePath, nextVisiblePass, visibility, lookAt, buildLabels, nameOf, pickStarlink, pickDebris, debrisCount, debrisOrigin, debrisRcs, clearExtra, starlinkCount,
     get list() { return sats; }, get status() { return status; },
   };
 }

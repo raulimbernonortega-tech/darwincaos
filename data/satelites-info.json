@@ -379,7 +379,9 @@
           "es": "Satélite espía soviético de 1982 destruido por un misil ruso en una prueba antisatélite, a unos 480 km de altura. Dejó más de 1.500 trozos rastreados y la tripulación de la Estación Espacial tuvo que refugiarse en sus naves. Casi todos ya han caído y se han quemado.",
           "en": "A 1982 Soviet spy satellite destroyed by a Russian missile in an anti-satellite test, about 480 km up. It left more than 1,500 tracked pieces and the Space Station crew had to shelter in their spacecraft. Almost all have already fallen and burned up."
         }
-      }
+      },
+      "material_es": "¿De qué está hecho? No se sabe trozo por trozo: nadie lo ha visto de cerca. Lo más probable es que sea aluminio del cuerpo del satélite, un pedazo de panel solar o de antena, o un jirón de la lámina aislante dorada o plateada que envuelve los satélites.",
+      "material_en": "What is it made of? Nobody knows piece by piece: no one has seen it up close. Most likely aluminium from the satellite's body, a piece of solar panel or antenna, or a shred of the gold or silver insulating foil that wraps satellites."
     }
   }
 }
