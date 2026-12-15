@@ -895,5 +895,27 @@
    "en": "The other satellite in the crash: an Iridium like this one, a working mobile phone satellite. The Russian Cosmos 2251 had been switched off for 14 years.",
    "credito": "Cliff · Wikimedia Commons · CC BY 2.0"
   }
+ ],
+ "basura:FENGYUN 1C": [
+  {
+   "f": "basura-fengyun-orbitas.webp",
+   "es": "Las órbitas de los trozos de Fengyun-1C un mes después de la prueba antisatélite: rodean toda la Tierra. En blanco, la órbita de la Estación Espacial.",
+   "en": "The orbits of the Fengyun-1C pieces one month after the anti-satellite test: they wrap around the whole Earth. In white, the Space Station's orbit.",
+   "credito": "NASA Orbital Debris Program Office · Wikimedia Commons · Dominio público"
+  }
+ ],
+ "basura:COSMOS 1408": [
+  {
+   "f": "basura-cosmos1408-nube.webp",
+   "es": "La nube de Cosmos 1408 vista con telescopio el 15 de noviembre de 2021, poco después del impacto. Cada círculo es un trozo; las rayas son estrellas, porque el telescopio va siguiendo a los trozos.",
+   "en": "The Cosmos 1408 cloud seen through a telescope on 15 November 2021, shortly after the impact. Each circle is a piece; the streaks are stars, because the telescope is following the pieces.",
+   "credito": "Numerica Corporation · Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+   "f": "basura-cosmos1408-iss.webp",
+   "es": "En azul, la órbita de la Estación Espacial; en rosa, la de Cosmos 1408, y en rojo, dónde lo alcanzó el misil. Donde las órbitas se cruzan, los astronautas tuvieron que refugiarse en sus naves.",
+   "en": "In blue, the Space Station orbit; in pink, Cosmos 1408; in red, where the missile hit it. Where the orbits cross, the astronauts had to shelter in their spacecraft.",
+   "credito": "Jonathan McDowell · Wikimedia Commons · CC BY 4.0"
+  }
  ]
 }
