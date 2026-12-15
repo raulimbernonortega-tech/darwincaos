@@ -27,7 +27,8 @@ self.addEventListener('fetch', e => {
   const same = url.origin === location.origin;
   // Datos que cambian y la propia página: primero internet; sin conexión, lo guardado
   if (req.mode === 'navigate' || DYNAMIC.test(url.href)) {
-    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => { // no-cache: siempre pregunta si hay versión nueva (si no la hay, no se descarga de nuevo) if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
+    // no-cache: siempre pregunta si hay versión nueva (si no la hay, no se descarga de nuevo)
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
     return;
   }
