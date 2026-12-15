@@ -19,6 +19,10 @@ App web de planetario (three.js) del canal de YouTube DarwinCaos. Publicada en h
 - Solo se promocionan vídeos largos; los shorts no salen en la app.
 - Los vídeos sí aparecen dentro de las fichas de los astros de los que hablan (`asignar` en `data/videos-asignados.json`).
 
+## Estadísticas (Umami)
+- `darwincaos.com/?no-contar` → ese dispositivo deja de contar en Umami (para el dueño y su equipo); `?contar` lo vuelve a activar.
+  Va por dominio: hay que abrirlo también en `fundacionastrohita.darwincaos.com`. El entorno de pruebas no lleva Umami.
+
 ## Robot
 - `.github/workflows/actualizar-calendario.yml`: programado cada hora (GitHub se salta muchas ejecuciones), y también al guardar
   `data/videos-asignados.json` o `data/eventos-manuales.json` en `main`, o a mano.

@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.21';
-import { createPhotoId } from './foto.js?v=2.9.21';
-import { createSatellites } from './satelites.js?v=2.9.21';
-import { SkyMusic } from './musica.js?v=2.9.21';
+import { createObjectView } from './objeto.js?v=2.9.22';
+import { createPhotoId } from './foto.js?v=2.9.22';
+import { createSatellites } from './satelites.js?v=2.9.22';
+import { SkyMusic } from './musica.js?v=2.9.22';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.21';
+const APP_VERSION = '2.9.22';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -3454,6 +3454,15 @@ if (params.get('utm_source')) {
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => u.searchParams.delete(k));
     history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash);
   }, 5000);
+}
+
+// ?no-contar / ?contar (el aviso a Umami ya lo hace index.html antes de cargar Umami): confirmación y dirección limpia
+if (params.has('no-contar') || params.has('contar')) {
+  const off = params.has('no-contar');
+  setTimeout(() => toast(off ? (S.lang === 'en' ? '📊 This device no longer counts in the statistics' : '📊 Este dispositivo ya no cuenta en las estadísticas')
+    : (S.lang === 'en' ? '📊 This device counts in the statistics again' : '📊 Este dispositivo vuelve a contar en las estadísticas')), 1500);
+  const u = new URL(location.href); u.searchParams.delete('no-contar'); u.searchParams.delete('contar');
+  history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash);
 }
 
 // ───────────── Teclado del móvil ─────────────
