@@ -2,20 +2,23 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.22';
-import { createPhotoId } from './foto.js?v=2.9.22';
-import { createSatellites } from './satelites.js?v=2.9.22';
-import { SkyMusic } from './musica.js?v=2.9.22';
+import { createObjectView } from './objeto.js?v=2.9.23';
+import { createPhotoId } from './foto.js?v=2.9.23';
+import { createSatellites } from './satelites.js?v=2.9.23';
+import { SkyMusic } from './musica.js?v=2.9.23';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.22';
+const APP_VERSION = '2.9.23';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
+// 🗺️ Mapa de uso: cada apartado que se abre manda el evento «seccion» (Umami › Eventos y Viajes)
+const SECCION = { modalRate: 'valorar', modalMe: 'mi-cielo', modalShot: 'compartir-cielo', modalCal: 'calendario', modalPlace: 'lugar', modalTime: 'hora', modalSky: 'buscador', modalLayers: 'capas', modalAbout: 'acerca-de' };
+const seccion = nombre => track('seccion', { nombre });
 const CHANNEL_URL = 'https://www.youtube.com/@DarwinCaos'; // ← verificar el handle real
 // Vídeos del canal por objeto. Si falta, se abre la búsqueda del canal con el nombre del objeto.
 const VIDEOS = {
@@ -1394,6 +1397,7 @@ function infoStats(entry) {
   return { stats, fact };
 }
 function openInfo(entry) {
+  seccion('ficha-' + ({ body: 'astro', planet: 'astro', earth: 'tierra', iss: 'iss', star: 'estrella', con: 'constelacion', dso: 'cielo-profundo', sat: 'satelite', probe: 'sonda' }[entry.kind] || entry.kind));
   track('ficha', { objeto: entry.kind === 'sat' && ['starlink', 'basura'].includes(entry.ref?.tipo) ? entry.ref.tipo : entry.id });
   SATS.hidePath();
   S.selected = entry;
@@ -2086,8 +2090,8 @@ async function setCamera(on) {
   applyLayers();
   $('btnCamera').classList.toggle('active', on);
 }
-$('btnSensor').onclick = () => setSensor(S.sensorPending ? true : !S.sensor); // marcado pero pendiente (iOS) → activar
-$('btnCamera').onclick = () => setCamera(!S.camera);
+$('btnSensor').onclick = () => { if (!S.sensor) seccion('seguir-movil'); setSensor(S.sensorPending ? true : !S.sensor); }; // marcado pero pendiente (iOS) → activar
+$('btnCamera').onclick = () => { if (!S.camera) seccion('camara'); setCamera(!S.camera); };
 
 // ───────────── Interfaz ─────────────
 let toastTimer;
@@ -2100,6 +2104,7 @@ function toggleModal(id) {
   if (open) return;
   closeInfo();
   $(id).classList.add('open'); if (MODALS[id]) $(MODALS[id]).classList.add('active');
+  if (SECCION[id]) track('seccion', { nombre: SECCION[id] });
   if (id === 'modalSky') { renderSkyList($('search').value); document.body.classList.add('searching'); fitSearchToKeyboard(); } // la lista sale encima del buscador, sin taparlo
   if (id === 'modalLayers') renderLayers();
   if (id === 'modalPlace') renderCities();
@@ -2114,12 +2119,12 @@ $('infoPoint').onclick = () => S.selected && pointTo(S.selected, true);
 $('infoShare').onclick = () => share(S.selected);
 $('subscribeBtn').href = `${CHANNEL_URL}?sub_confirmation=1`;
 
-$('dockRed').onclick = () => { S.red = !S.red; if (S.red) track('modo-rojo'); applyRed(); persist(); };
+$('dockRed').onclick = () => { S.red = !S.red; if (S.red) { track('modo-rojo'); seccion('modo-rojo'); } applyRed(); persist(); };
 // Pantalla limpia (sobre todo para móvil): oculta los menús; quedan la brújula y el botón ☰ para recuperarlos
-$('dockClean').onclick = () => { closeModals(); document.body.classList.add('clean'); };
+$('dockClean').onclick = () => { seccion('pantalla-limpia'); closeModals(); document.body.classList.add('clean'); };
 $('uiBtn').onclick = () => document.body.classList.remove('clean');
 function applyRed() { document.documentElement.classList.toggle('red', S.red); document.body.classList.toggle('red', S.red); $('dockRed').classList.toggle('active', S.red); }
-$('dockLang').onclick = () => { S.lang = S.lang === 'es' ? 'en' : 'es'; applyLanguage(); persist(); };
+$('dockLang').onclick = () => { S.lang = S.lang === 'es' ? 'en' : 'es'; seccion('idioma-' + S.lang); applyLanguage(); persist(); };
 function applyLanguage() {
   SATS?.buildLabels();
   buildCardinals();
@@ -2251,12 +2256,22 @@ $('search').addEventListener('input', e => {
   const open = $('modalSky').classList.contains('open');
   if (!open && e.target.value.trim()) toggleModal('modalSky'); // borrar el texto no abre la lista
   else if (open) renderSkyList(e.target.value);
+  // Qué busca la gente: al dejar de escribir 2 s (mín. 3 letras). «resultados: 0» = algo que la app no tiene
+  clearTimeout(searchTrack.t);
+  const txt = e.target.value.trim().toLowerCase().slice(0, 40);
+  if (txt.length >= 3) searchTrack.t = setTimeout(() => searchTrack(txt), 2000);
 });
+function searchTrack(txt) {
+  if (txt === searchTrack.last) return;
+  searchTrack.last = txt;
+  track('busqueda', { texto: txt, resultados: $('skyList').querySelectorAll('.row').length });
+}
 $('search').addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   const q = fold(e.target.value.trim());
   if (!q) return;
   const lq = loose(e.target.value), hit = CATALOG.find(x => x.names.some(n => fold(n) === q || loose(n) === lq)) || CATALOG.find(x => x.names.some(n => fold(n).includes(q) || (lq.length > 2 && loose(n).includes(lq)))) || (starSearch(e.target.value).length ? anyStarEntry(starSearch(e.target.value)[0]) : null);
+  clearTimeout(searchTrack.t); searchTrack(e.target.value.trim().toLowerCase().slice(0, 40));
   if (hit) { clearSearch(); openInfo(hit); pointTo(hit); }
   else { toggleModal('modalPlace'); $('cityInput').value = e.target.value.trim(); searchCity(e.target.value.trim()); }
 });
@@ -3985,8 +4000,8 @@ function updateAlignMarks() {
     if (ok) el.style.transform = `translate(${(markV.x + 1) / 2 * innerWidth}px, ${(1 - markV.y) / 2 * innerHeight}px)`;
   });
 }
-$('idShutter').onclick = () => alignSky();
-$('idSnap').onclick = () => PHOTO.capture();
+$('idShutter').onclick = () => { seccion('cuadrar'); alignSky(); };
+$('idSnap').onclick = () => { seccion('foto-nombres'); PHOTO.capture(); };
 if (params.has('fotoprueba')) Object.assign(window, { alignSky, qFix, PHOTO, __app: { S, setFov, camera, renderer, SATS, pick, scene } }); // pruebas automáticas
 
 // Ajuste del lienzo al tamaño real de la pantalla. En iPhone, al abrir y cerrar el teclado del buscador
