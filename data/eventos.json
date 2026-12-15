@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-14T19:16:58.652Z",
+ "actualizado": "2026-12-15T14:12:27.921Z",
  "videos": [
+  {
+   "id": "ZbpIXmMuSeQ",
+   "titulo": "China podría quedarse a VIVIR en la Luna antes que la NASA",
+   "fecha": "2026-12-14T20:07:33+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=ZbpIXmMuSeQ",
+   "miniatura": "https://i3.ytimg.com/vi/ZbpIXmMuSeQ/hqdefault.jpg"
+  },
   {
    "id": "mscY0ZERn88",
    "titulo": "¿Cómo se vería el CIELO NOCTURNO desde el Centro de la Vía Láctea? (Simulación)",
@@ -564,19 +572,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "HASTE | Blizzard",
-   "fecha": "2026-12-15T17:30:00Z",
-   "estado": "Go",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Wallops Flight Facility, Virginia, USA",
-   "mision": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Kinetica 1 | Unknown Payload",
    "fecha": "2026-12-16T03:15:00Z",
    "estado": "Go",
@@ -586,6 +581,19 @@
    "mision": "Details TBD.",
    "tipo": "Unknown",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193659.png",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "HASTE | Blizzard",
+   "fecha": "2026-12-16T17:30:00Z",
+   "estado": "Go",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Wallops Flight Facility, Virginia, USA",
+   "mision": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -696,12 +704,12 @@
   },
   {
    "nombre": "Vega-C | IRIDE 1",
-   "fecha": "2026-12-23T09:44:00Z",
-   "estado": "TBC",
+   "fecha": "2026-12-23T09:44:25Z",
+   "estado": "Go",
    "proveedor": "Avio S.p.A",
    "cohete": "Vega-C",
    "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard.",
+   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
    "tipo": "Earth Science",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
    "enlace": null,
@@ -795,19 +803,6 @@
    "mision": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
    "tipo": "Government/Top Secret",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Electron | iQPS Launch 11",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "Synthetic aperture radar Earth observation satellite for Japanese Earth imaging company iQPS.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -1083,9 +1078,34 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_thumbnail_20240313170027.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "SSLV | AayulSAT-1A & others",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Indian Space Research Organization",
+   "cohete": "SSLV",
+   "lugar": "Satish Dhawan Space Centre, India",
+   "mision": "Ride-share launch of multiple satellites, including the in-orbit refueling demonstration satellite AayulSAT-1A from OrbitAID Aerospace. Other payload's identities TBD.",
+   "tipo": "Technology",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193926.jpeg",
+   "enlace": null,
+   "relevante": false
   }
  ],
  "noticias": [
+  {
+   "titulo": "Hubble Reveals the Darker Side of Star Formation",
+   "resumen": "This Hubble image features a rarely seen site of star formation, the Coalsack Nebula.",
+   "url": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
+   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/nebulae/absorption/Hubble_NorthernCoalsack_potm2612a.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-15T13:25:33Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 6,
+   "mini": "data/miniaturas/2d2be5a941d215.jpg"
+  },
   {
    "titulo": "NASA Data to Discovery Challenge",
    "resumen": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars",
@@ -1169,18 +1189,6 @@
    "idioma": "en",
    "puntos": 9,
    "mini": "data/miniaturas/1d969127c6f89a.jpg"
-  },
-  {
-   "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
-   "resumen": "Siete nuevas vistas captadas por el telescopio espacial Nancy Grace Roman de la NASA demuestran su capacidad de hacer rápidos sondeos del universo en alta resolución, y validan nuevas tecnologías que, más adelante, serán utilizadas para obtener imágenes directas de planetas fuera",
-   "url": "https://ciencia.nasa.gov/universo/primeras-imagenes-telescopio-roman-nasa/",
-   "imagen": null,
-   "fuente": "NASA Ciencia",
-   "fecha": "2026-12-07T20:37:58.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 11
   }
  ],
  "noticiasPorIdioma": {
@@ -1235,6 +1243,18 @@
    }
   ],
   "en": [
+   {
+    "titulo": "Hubble Reveals the Darker Side of Star Formation",
+    "resumen": "This Hubble image features a rarely seen site of star formation, the Coalsack Nebula.",
+    "url": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/nebulae/absorption/Hubble_NorthernCoalsack_potm2612a.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-15T13:25:33Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/2d2be5a941d215.jpg"
+   },
    {
     "titulo": "NASA Data to Discovery Challenge",
     "resumen": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars",
@@ -1318,18 +1338,6 @@
     "idioma": "en",
     "puntos": 9,
     "mini": "data/miniaturas/1d969127c6f89a.jpg"
-   },
-   {
-    "titulo": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
-    "resumen": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special C",
-    "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nasa-italy-moon-base-signing-dec-8.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-08T22:09:10Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/13b016b8b3dc73.jpg"
    }
   ]
  },
@@ -1406,9 +1414,9 @@
    "url": "https://www.youtube.com/watch?v=r-MgtOW4ugI&t=807s"
   },
   "moon": {
-   "id": "1BzYvOnM-N4",
-   "titulo": "Saltó en la LUNA para divertirse y CASI MUERE (Charles Duke, Apolo 16)",
-   "url": "https://www.youtube.com/watch?v=1BzYvOnM-N4"
+   "id": "ZbpIXmMuSeQ",
+   "titulo": "China podría quedarse a VIVIR en la Luna antes que la NASA",
+   "url": "https://www.youtube.com/watch?v=ZbpIXmMuSeQ"
   },
   "carina": {
    "id": "2qhO5yR7dL8",
@@ -1672,6 +1680,15 @@
    }
   ],
   "moon": [
+   {
+    "id": "ZbpIXmMuSeQ",
+    "titulo": "China podría quedarse a VIVIR en la Luna antes que la NASA",
+    "url": "https://www.youtube.com/watch?v=ZbpIXmMuSeQ",
+    "miniatura": "https://i3.ytimg.com/vi/ZbpIXmMuSeQ/hqdefault.jpg",
+    "fecha": "2026-12-14T20:07:33+00:00",
+    "corto": false,
+    "puntos": 100
+   },
    {
     "id": "1BzYvOnM-N4",
     "titulo": "Saltó en la LUNA para divertirse y CASI MUERE (Charles Duke, Apolo 16)",
