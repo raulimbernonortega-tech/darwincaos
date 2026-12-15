@@ -24,18 +24,21 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
   let shot = null, level = 1, zoom = { s: 1, x: 0, y: 0 }, blob = null;
 
   // ── Captura ──
-  function capture() {
-    if (!video.videoWidth) { toast(T().noVideo); return; }
+  // Imagen (vídeo de la cámara o una imagen de prueba) recortada igual que se ve en pantalla + cámara congelada
+  function grab(src) {
+    const sw = src.videoWidth || src.width, sh = src.videoHeight || src.height;
     const cw = innerWidth, ch = innerHeight;
     const s = outScale(cw, ch), W = Math.round(cw * s), H = Math.round(ch * s);
     const img = document.createElement('canvas'); img.width = W; img.height = H;
-    const g = img.getContext('2d');
-    const k = Math.max(W / video.videoWidth, H / video.videoHeight); // igual que object-fit: cover
-    g.drawImage(video, (W - video.videoWidth * k) / 2, (H - video.videoHeight * k) / 2, video.videoWidth * k, video.videoHeight * k);
+    const k = Math.max(W / sw, H / sh); // igual que object-fit: cover
+    img.getContext('2d').drawImage(src, (W - sw * k) / 2, (H - sh * k) / 2, sw * k, sh * k);
     const cam = camera.clone();
     cam.clearViewOffset(); cam.aspect = cw / ch; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
-    const data = collect();
-    shot = { img, W, H, cam, data, items: [], cons: [], fit: null, date: new Date() };
+    return { img, W, H, cam, data: collect(), items: [], cons: [], fit: null, date: new Date() };
+  }
+  function capture() {
+    if (!video.videoWidth) { toast(T().noVideo); return; }
+    shot = grab(video);
     level = 1; zoom = { s: 1, x: 0, y: 0 };
     open();
     $('idStatus').textContent = T().searching;
@@ -58,7 +61,7 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
     return Math.asin(THREE.MathUtils.clamp(v.y, -1, 1)) * 180 / Math.PI;
   }
 
-  function analyse() {
+  function project() {
     const { W, H, data } = shot, m = 0.15;
     shot.items = data.items.map(it => { const p = proj(it.w); return p && p[0] > -m * W && p[0] < (1 + m) * W && p[1] > -m * H && p[1] < (1 + m) * H ? { ...it, p } : null; }).filter(Boolean);
     shot.cons = data.cons.map(c => {
@@ -66,8 +69,11 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
       const p = proj(c.w);
       return seg.length ? { ...c, seg, p } : null;
     }).filter(Boolean);
-    const pts = detect();
-    shot.fit = match(pts);
+  }
+  function analyse() {
+    const { W, H } = shot;
+    project();
+    shot.fit = match(detect());
     if (shot.fit) {
       const f = shot.fit, cx = W / 2, cy = H / 2, cs = Math.cos(f.rot), sn = Math.sin(f.rot);
       const tf = p => { const x = p[0] - cx, y = p[1] - cy; return [cx + f.s * (cs * x - sn * y) + f.tx, cy + f.s * (sn * x + cs * y) + f.ty]; };
@@ -124,9 +130,9 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
   }
 
   // ── Afinado: pequeño giro, escala y desplazamiento que mejor casan lo esperado con lo detectado ──
-  function match(pts) {
+  function match(pts, reach = 0.16) {
     if (pts.length < 2) return null;
-    const { W, H } = shot, cx = W / 2, cy = H / 2, diag = Math.hypot(W, H), sig = 0.013 * diag, maxT = 0.16 * diag;
+    const { W, H } = shot, cx = W / 2, cy = H / 2, diag = Math.hypot(W, H), sig = 0.013 * diag, maxT = reach * diag;
     const exp = shot.items.filter(it => it.kind !== 'sun' && it.kind !== 'moon' && !it.faint && (it.kind === 'planet' || it.mag < 3.6))
       .sort((a, b) => a.mag - b.mag).slice(0, 14).map(it => ({ it, wt: it.kind === 'planet' ? 3 : THREE.MathUtils.clamp(3 - it.mag, 0.6, 3) }));
     if (exp.length < 2) return null;
@@ -159,7 +165,7 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
     exp.forEach(e => {
       const x = e.it.p[0] - cx, y = e.it.p[1] - cy, X = cx + best.s * (cs * x - sn * y) + best.tx, Y = cy + best.s * (sn * x + cs * y) + best.ty;
       let bp = null, dm = sig * sig; for (const p of pts) { const dd = (p.x - X) ** 2 + (p.y - Y) ** 2; if (dd < dm) { dm = dd; bp = p; } }
-      if (bp) pairs.push([x, y, bp.x - cx, bp.y - cy]);
+      if (bp) { pairs.push([x, y, bp.x - cx, bp.y - cy]); (best.used ||= []).push(e.it); }
     });
     if (pairs.length >= 2) {
       const n = pairs.length, mx = pairs.reduce((a, q) => a + q[0], 0) / n, my = pairs.reduce((a, q) => a + q[1], 0) / n, Mx = pairs.reduce((a, q) => a + q[2], 0) / n, My = pairs.reduce((a, q) => a + q[3], 0) / n;
@@ -338,9 +344,62 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
     st.addEventListener('pointerup', onUp); st.addEventListener('pointercancel', onUp);
     st.addEventListener('wheel', e => { e.preventDefault(); zoom.s = THREE.MathUtils.clamp(zoom.s * Math.exp(-e.deltaY * 0.002), 1, 6); clamp(); applyZoom(); clearTimeout(wire.t); wire.t = setTimeout(() => onUp({ pointerId: -1 }), 200); }, { passive: false });
     $('idClose').onclick = close; $('idRetake').onclick = close; $('idSave').onclick = save; $('idShare').onclick = share;
-    $('idShutter').onclick = capture;
   }
   wire();
+  // ── 🎯 Cuadrar con el cielo ──
+  // Foto interna (no se enseña), se buscan las estrellas y se calcula el giro que hay que dar a la cámara virtual
+  // para que lo dibujado caiga encima de lo real. Devuelve { q (giro en el sistema del mundo), deg, names } o { fail }.
+  const MAXDEG = 35;
+  // Comprobación final (con la cámara ya corregida): los puntos más brillantes de la foto tienen que caer sobre
+  // astros conocidos y los astros brillantes esperados tienen que verse. Evita «cuadrar» con estrellas equivocadas.
+  function verify(pts) {
+    const { W, H } = shot, r2 = (0.02 * Math.hypot(W, H)) ** 2;
+    const known = shot.items.filter(it => it.kind !== 'dso' && it.kind !== 'sun' && (it.kind !== 'star' || it.mag < 3.8));
+    const near = (x, y, list) => list.some(it => (it.p[0] - x) ** 2 + (it.p[1] - y) ** 2 < r2);
+    const top = pts.slice(0, 6), okPts = top.filter(p => near(p.x, p.y, known)).length;
+    if (okPts < Math.ceil(top.length * 0.67)) return false;
+    const brightExp = shot.items.filter(it => inFrame(it) && ((it.kind === 'planet' && !it.faint) || (it.kind === 'star' && it.mag < 2)) && pixelAlt(it.p[0], it.p[1]) > 5);
+    const seen = brightExp.filter(it => pts.some(p => (it.p[0] - p.x) ** 2 + (it.p[1] - p.y) ** 2 < r2)).length;
+    return brightExp.length < 2 || seen >= Math.ceil(brightExp.length * 0.5);
+  }
+  // Giro (sistema del mundo) que lleva la cámara congelada a donde de verdad apuntaba, según el ajuste de la foto
+  function rotFromFit(fit) {
+    const { W, H, cam } = shot, cx = W / 2, cy = H / 2, cs = Math.cos(fit.rot), sn = Math.sin(fit.rot);
+    // Lo que se ve en el píxel P de la foto es lo que la cámara de los sensores ponía en tf⁻¹(P)
+    const inv = (X, Y) => { const x = X - cx - fit.tx, y = Y - cy - fit.ty; return [cx + (cs * x + sn * y) / fit.s, cy + (-sn * x + cs * y) / fit.s]; };
+    const dir = ([x, y]) => new THREE.Vector3(x / W * 2 - 1, 1 - y / H * 2, 0.5).unproject(cam).sub(cam.position).normalize();
+    const fwd = dir(inv(cx, cy)), rt = dir(inv(cx + 0.25 * W, cy));
+    const xA = rt.sub(fwd.clone().multiplyScalar(fwd.dot(rt))).normalize(), zA = fwd.clone().negate(), yA = new THREE.Vector3().crossVectors(zA, xA);
+    return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA, yA, zA)).multiply(cam.quaternion.clone().invert());
+  }
+  function align(src = video) {
+    if (!src || !(src.videoWidth || src.width)) return { fail: 'video' };
+    const keep = shot; shot = grab(src);
+    try {
+      project();
+      const bright = shot.items.filter(it => (it.kind === 'planet' && !it.faint) || (it.kind === 'star' && it.mag < 3.6)).length;
+      if (bright < 2) return { fail: 'few' };
+      const pts = detect(), { W, H, cam } = shot, cam0 = cam.quaternion.clone();
+      let fit = match(pts, 0.26), last = null;
+      if (!fit) return { fail: 'nomatch' };
+      // Hasta 3 pasadas sobre la misma foto: tras cada corrección lo esperado cae más cerca y el ajuste afina
+      for (let it = 0; it < 3 && fit; it++) {
+        last = fit;
+        cam.quaternion.premultiply(rotFromFit(fit)); cam.updateMatrixWorld(true);
+        project();
+        if (Math.abs(fit.tx) + Math.abs(fit.ty) < 0.002 * W && Math.abs(fit.rot) < 0.002) break;
+        fit = match(pts, 0.06);
+      }
+      fit = last;
+      if (!verify(pts)) return { fail: 'nomatch' };
+      const q = cam.quaternion.clone().multiply(cam0.invert());
+      const deg = 2 * Math.acos(Math.min(1, Math.abs(q.w))) * 180 / Math.PI;
+      if (deg > MAXDEG) return { fail: 'nomatch' };
+      const used = (fit.used || []).sort((a, b) => a.mag - b.mag);
+      return { q, deg, n: fit.n, names: used.filter(it => it.name).slice(0, 3).map(it => it.name), marks: used.map(it => it.w.clone()) };
+    } finally { shot = keep; }
+  }
+
   // Para probar sin salir a la calle: una imagen cualquiera con la orientación actual del cielo
   function fromImage(image) {
     const cw = innerWidth, ch = innerHeight, sc = outScale(cw, ch), W = Math.round(cw * sc), H = Math.round(ch * sc);
@@ -352,5 +411,5 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
     level = 1; zoom = { s: 1, x: 0, y: 0 }; open(); analyse(); paint();
     return shot;
   }
-  return { capture, close, fromImage, get shot() { return shot; } };
+  return { capture, close, fromImage, align, get shot() { return shot; } };
 }
