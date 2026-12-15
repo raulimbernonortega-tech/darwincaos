@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.20';
-import { createPhotoId } from './foto.js?v=2.9.20';
-import { createSatellites } from './satelites.js?v=2.9.20';
-import { SkyMusic } from './musica.js?v=2.9.20';
+import { createObjectView } from './objeto.js?v=2.9.21';
+import { createPhotoId } from './foto.js?v=2.9.21';
+import { createSatellites } from './satelites.js?v=2.9.21';
+import { SkyMusic } from './musica.js?v=2.9.21';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.20';
+const APP_VERSION = '2.9.21';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -64,7 +64,7 @@ const I18N = {
     locating: 'Buscando tu ubicación…', approx: 'aprox.', gpsDenied: 'Permiso de ubicación denegado.', usedApprox: 'Usamos tu ubicación aproximada.',
     searchCityHint: 'Escribe tu ciudad en el buscador.', turnTo: 'Gira hacia',
     L: { planets: 'Sol, Luna y planetas', iss: 'Estación Espacial (ISS)', sats: 'Satélites destacados', starlink: 'Starlink (más de 10.000)', debris: 'Basura espacial (trozos rastreados)', lines: 'Líneas de constelaciones', art: 'Ilustraciones mitológicas',
-      conNames: 'Nombres de constelaciones', starNames: 'Nombres de estrellas', deep: 'Galaxias, nebulosas y agujeros negros',
+      conNames: 'Nombres de constelaciones', stars: 'Estrellas', starNames: 'Nombres de estrellas', deep: 'Galaxias, nebulosas y agujeros negros',
       ecliptic: 'Eclíptica', grid: 'Cuadrícula altura/acimut', meteors: 'Estrellas fugaces (lluvias reales)', atmosphere: 'Luz del día y crepúsculo',
       skyline: 'Silueta de ciudad en el horizonte', cardinals: 'Puntos cardinales en el horizonte', rose: 'Rosa de los vientos (en lo alto del cielo)', realDay: 'Día realista (oculta las estrellas con luz solar)' },
     envTitle: 'Entorno (paisaje y contaminación lumínica)', envOpts: { auto: '🤖 Automático', city: '🏙️ Ciudad', town: '🏘️ Pueblo', country: '🌲 Campo' },
@@ -104,7 +104,7 @@ const I18N = {
     locating: 'Finding your location…', approx: 'approx.', gpsDenied: 'Location permission denied.', usedApprox: 'Using your approximate location.',
     searchCityHint: 'Type your city in the search box.', turnTo: 'Turn to',
     L: { planets: 'Sun, Moon & planets', iss: 'Space Station (ISS)', sats: 'Featured satellites', starlink: 'Starlink (10,000+)', debris: 'Space debris (tracked pieces)', lines: 'Constellation lines', art: 'Mythological artwork',
-      conNames: 'Constellation names', starNames: 'Star names', deep: 'Galaxies, nebulae & black holes',
+      conNames: 'Constellation names', stars: 'Stars', starNames: 'Star names', deep: 'Galaxies, nebulae & black holes',
       ecliptic: 'Ecliptic', grid: 'Alt/Az grid', meteors: 'Shooting stars (real showers)', atmosphere: 'Daylight & twilight',
       skyline: 'City skyline on the horizon', cardinals: 'Cardinal points on the horizon', rose: 'Compass rose (at the zenith)', realDay: 'Realistic daytime (hide stars in sunlight)' },
     envTitle: 'Surroundings (landscape & light pollution)', envOpts: { auto: '🤖 Automatic', city: '🏙️ City', town: '🏘️ Town', country: '🌲 Countryside' },
@@ -266,7 +266,7 @@ const urlPlace = params.has('lat') && params.has('lon')
 const S = {
   lang: params.get('lang') || saved.lang || ((navigator.language || 'es').startsWith('es') ? 'es' : 'en'),
   place: urlPlace || saved.place || PRESET_CITIES[0],
-  layers: Object.assign({ planets: true, iss: true, sats: true, starlink: false, debris: false, lines: true, art: true, conNames: true, starNames: true, deep: true, ecliptic: false, grid: false, meteors: true, atmosphere: true, skyline: true, rose: true, cardinals: true, realDay: false }, saved.layers),
+  layers: Object.assign({ planets: true, iss: true, sats: true, starlink: false, debris: false, lines: true, art: true, conNames: true, stars: true, starNames: true, deep: true, ecliptic: false, grid: false, meteors: true, atmosphere: true, skyline: true, rose: true, cardinals: true, realDay: false }, saved.layers),
   envMode: saved.envMode || 'auto', // auto | city | town | country
   red: !!saved.red,
   nightBright: typeof saved.nightBright === 'number' ? saved.nightBright : 0.5, // brillo del cielo nocturno (0 realista … 1 muy visible)
@@ -1841,6 +1841,7 @@ function pick(x, y) {
   const v = new THREE.Vector3();
   for (const e of CATALOG) {
     if (e.layer && !S.layers[e.layer]) continue;
+    if (e.kind === 'star' && !S.layers.stars) continue;
     const w = e.world();
     if (!w) continue;
     v.copy(w).project(camera);
@@ -1856,7 +1857,7 @@ function pick(x, y) {
   // (se compara con el sitio del primer toque: al abrirse la ficha el cielo se desplaza y la Luna ya no está bajo el dedo)
   if ((!best || best.kind === 'con') && S.layers.debris) { const s = SATS.pickDebris(x, y, camera); if (s) best = satEntry(s); } // un trozo de basura espacial
   if ((!best || best.kind === 'con') && S.layers.starlink) { const s = SATS.pickStarlink(x, y, camera); if (s) best = satEntry(s); } // un Starlink suelto (antes que la constelación de fondo)
-  if ((!best || best.kind === 'con') && STARDB) { const i = pickStar(x, y); if (i >= 0) best = anyStarEntry(i); } // cualquiera de las 8.878 estrellas
+  if ((!best || best.kind === 'con') && STARDB && S.layers.stars) { const i = pickStar(x, y); if (i >= 0) best = anyStarEntry(i); } // cualquiera de las 8.878 estrellas
   lastPick = { id: best?.id || null, entry: best, t: performance.now(), x, y };
   if (best) openInfo(best); else closeInfo();
 }
@@ -2140,7 +2141,7 @@ function applyLanguage() {
 function applyLayers() {
   const L = S.layers;
   bodiesGroup.visible = L.planets; linesGroup.visible = L.lines; artGroup.visible = L.art; conNameGroup.visible = L.conNames;
-  starNameGroup.visible = L.starNames; dsoGroup.visible = L.deep; eclipticGroup.visible = L.ecliptic; gridGroup.visible = L.grid;
+  starsGroup.visible = L.stars; starNameGroup.visible = L.starNames && L.stars; dsoGroup.visible = L.deep; eclipticGroup.visible = L.ecliptic; gridGroup.visible = L.grid;
   meteorGroup.visible = L.meteors;
   skylineGroup.visible = L.skyline && !S.camera; roseGroup.visible = L.rose; cardinalGroup.visible = L.cardinals;
 }
