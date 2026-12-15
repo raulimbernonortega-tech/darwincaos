@@ -855,5 +855,45 @@
    "en": "The whole Abell 3128 cluster, about 800 million light-years away, with thousands of more distant galaxies behind it, seen by the Roman telescope.",
    "credito": "NASA/STScI (telescopio Roman) · dominio público"
   }
+ ],
+ "basura:IRIDIUM 33": [
+  {
+   "f": "basura-iridium-satelite.webp",
+   "es": "Un satélite Iridium como Iridium 33: 66 de ellos daban cobertura de telefonía móvil a todo el planeta desde 1998. Este es un ejemplar expuesto en un museo.",
+   "en": "An Iridium satellite like Iridium 33: 66 of them gave the whole planet mobile phone coverage from 1998. This one is on display in a museum.",
+   "credito": "Cliff · Wikimedia Commons · CC BY 2.0"
+  },
+  {
+   "f": "basura-iridium-cosmos-choque.webp",
+   "es": "Las órbitas de los dos satélites se cruzaron sobre Siberia el 10 de febrero de 2009, a 789 km de altura. Chocaron a casi 42.000 km/h.",
+   "en": "The orbits of the two satellites crossed over Siberia on 10 February 2009, 789 km up. They collided at almost 42,000 km/h.",
+   "credito": "Rlandmann · Wikimedia Commons · CC BY-SA 3.0 (globo: NASA World Wind)"
+  },
+  {
+   "f": "basura-iridium-cosmos-20min.webp",
+   "es": "La nube de trozos solo 20 minutos después del choque: dos enjambres que se fueron repartiendo por toda la órbita en pocos meses.",
+   "en": "The cloud of pieces just 20 minutes after the collision: two swarms that spread around the whole orbit within a few months.",
+   "credito": "Rlandmann · Wikimedia Commons · CC BY-SA 3.0 (datos: Univ. de Southampton)"
+  }
+ ],
+ "basura:COSMOS 2251": [
+  {
+   "f": "basura-iridium-cosmos-choque.webp",
+   "es": "Las órbitas de los dos satélites se cruzaron sobre Siberia el 10 de febrero de 2009, a 789 km de altura. Chocaron a casi 42.000 km/h.",
+   "en": "The orbits of the two satellites crossed over Siberia on 10 February 2009, 789 km up. They collided at almost 42,000 km/h.",
+   "credito": "Rlandmann · Wikimedia Commons · CC BY-SA 3.0 (globo: NASA World Wind)"
+  },
+  {
+   "f": "basura-iridium-cosmos-20min.webp",
+   "es": "La nube de trozos solo 20 minutos después del choque: dos enjambres que se fueron repartiendo por toda la órbita en pocos meses.",
+   "en": "The cloud of pieces just 20 minutes after the collision: two swarms that spread around the whole orbit within a few months.",
+   "credito": "Rlandmann · Wikimedia Commons · CC BY-SA 3.0 (datos: Univ. de Southampton)"
+  },
+  {
+   "f": "basura-iridium-satelite.webp",
+   "es": "El otro satélite del choque: un Iridium como este, de telefonía móvil, que estaba en servicio. El Cosmos 2251 ruso llevaba 14 años apagado.",
+   "en": "The other satellite in the crash: an Iridium like this one, a working mobile phone satellite. The Russian Cosmos 2251 had been switched off for 14 years.",
+   "credito": "Cliff · Wikimedia Commons · CC BY 2.0"
+  }
  ]
 }

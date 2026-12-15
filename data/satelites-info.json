@@ -361,12 +361,18 @@
         "COSMOS 2251": {
           "fecha": "2009-02-10",
           "es": "Satélite militar ruso fuera de servicio que chocó con el satélite Iridium 33 sobre Siberia, a unos 790 km de altura y a unos 42.000 km/h. Fue el primer choque accidental entre dos satélites.",
-          "en": "A retired Russian military satellite that collided with the Iridium 33 satellite over Siberia, about 790 km up, at about 42,000 km/h. It was the first accidental collision between two satellites."
+          "en": "A retired Russian military satellite that collided with the Iridium 33 satellite over Siberia, about 790 km up, at about 42,000 km/h. It was the first accidental collision between two satellites.",
+          "sat_es": "Strela-2M, satélite militar ruso de comunicaciones (lanzado en 1993, apagado desde 1995)",
+          "sat_en": "Strela-2M, a Russian military communications satellite (launched 1993, switched off since 1995)",
+          "masa": "900 kg"
         },
         "IRIDIUM 33": {
           "fecha": "2009-02-10",
           "es": "Satélite de telefonía estadounidense, en servicio, que chocó con el satélite ruso Cosmos 2251 sobre Siberia, a unos 790 km de altura. Fue el primer choque accidental entre dos satélites.",
-          "en": "An active US phone satellite that collided with the Russian satellite Cosmos 2251 over Siberia, about 790 km up. It was the first accidental collision between two satellites."
+          "en": "An active US phone satellite that collided with the Russian satellite Cosmos 2251 over Siberia, about 790 km up. It was the first accidental collision between two satellites.",
+          "sat_es": "Iridium, satélite de telefonía móvil de EE. UU. (lanzado en 1997, en servicio)",
+          "sat_en": "Iridium, a US mobile phone satellite (launched 1997, in service)",
+          "masa": "560 kg"
         },
         "COSMOS 1408": {
           "fecha": "2021-11-15",

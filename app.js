@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.16';
-import { createPhotoId } from './foto.js?v=2.9.16';
-import { createSatellites } from './satelites.js?v=2.9.16';
-import { SkyMusic } from './musica.js?v=2.9.16';
+import { createObjectView } from './objeto.js?v=2.9.17';
+import { createPhotoId } from './foto.js?v=2.9.17';
+import { createSatellites } from './satelites.js?v=2.9.17';
+import { SkyMusic } from './musica.js?v=2.9.17';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.16';
+const APP_VERSION = '2.9.17';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -1346,6 +1346,8 @@ function infoStats(entry) {
     if (s.tipo === 'basura') { // de qué suceso viene y cuántos trozos suyos siguen en órbita
       const o = SATS.debrisOrigin(s.nombre), ori = s.info.origenes?.[o], cnt = SATS.debrisCount()[o];
       if (ori) stats.push([en ? 'Origin' : 'Origen', `${o.replace(/(\S)(\S*)/g, (m, a, b) => a + b.toLowerCase())} · ${new Date(ori.fecha + 'T12:00:00Z').toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric' })}`]);
+      if (ori?.sat_es) stats.push([en ? 'Comes from' : 'Viene de', ori[en ? 'sat_en' : 'sat_es']]);
+      if (ori?.masa) stats.push([en ? 'Original satellite mass' : 'Masa del satélite original', ori.masa]);
       if (cnt) stats.push([en ? 'Pieces still in orbit' : 'Trozos aún en órbita', fmtNum(cnt)]);
       stats.push([en ? 'Size' : 'Tamaño', en ? 'Over ~10 cm (tracked)' : 'Más de ~10 cm (rastreado)']);
     }
@@ -3986,7 +3988,7 @@ const OBJECT_IDS = new Set(['proxima', 'moon', 'mars', 'sun', 'mercury', 'venus'
 const OBJ_ICON = { proxima: '🔴', moon: '🌕', mars: '🔴', sun: '☀️', mercury: '🌑', venus: '🟡', earth: '🌍', jupiter: '🟠', saturn: '🪐', uranus: '🔵', neptune: '🔵', pluto: '⚪' };
 const photoOnly = e => e?.kind === 'sat' && !e.ref.info.modelo; // satélites sin modelo 3D fiel: en vez de una maqueta, sus fotos a pantalla completa
 const canObject = e => !!e && (OBJECT_IDS.has(e.id) || (e.kind === 'sat' && !photoOnly(e)) || e.kind === 'iss');
-const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), ...(e.kind === 'star' && STARDB ? starPhotos(e) : []),
+const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' && e.ref.tipo === 'basura' ? FOTOS['basura:' + SATS.debrisOrigin(e.ref.nombre)] : null) || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), // basura: fotos del suceso del que sale ...(e.kind === 'star' && STARDB ? starPhotos(e) : []),
   ...(e.kind === 'dso' && e.ref.dss ? [{ tile: starCrop((e.ref.dssAt?.[0] ?? e.ref.ra) * 15, e.ref.dssAt?.[1] ?? e.ref.dec, e.ref.dss), mark: true, credito: 'DSS2 (STScI / Caltech / Palomar) · CDS',
     es: `Foto real de telescopio: ${e.name()} es el puntito del centro del círculo. A esta distancia, hasta lo más brillante del universo se ve diminuto.`, en: `A real telescope photo: ${e.name()} is the dot in the centre of the circle. At this distance, even the brightest thing in the universe looks tiny.` }] : [])];
 let OBJ = null, objPrev = null;
