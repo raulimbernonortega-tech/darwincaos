@@ -10,11 +10,6 @@ App web de planetario (three.js) del canal de YouTube DarwinCaos. Publicada en h
 - Nombre de la app en todas partes: «Planetarium by DarwinCaos».
 - **Los arreglos de errores (fix) se suben SIEMPRE en modo urgente**: directos a `main` (producción), solo el arreglo, sin esperar al resto de cambios. Después se lleva también a `wip/fotos`.
 
-## 🔒 Congelado (desde el 15 dic 2026, hasta que el dueño diga lo contrario)
-- La Fundación AstroHita está probando https://fundacionastrohita.darwincaos.com (versión 2.9.14).
-  **No publicar en AstroHita** (`scripts/publicar-sitio.sh astrohita` está bloqueado) **ni fusionar `wip/fotos` en `main`** sin permiso expreso del dueño.
-- El entorno de pruebas sí se puede seguir usando. El robot de datos sigue funcionando (solo refresca datos: agenda, vídeos, Starlink).
-
 ## Enlaces de los vídeos (norma del dueño)
 - **Quien llega desde un vídeo entra SIEMPRE por la pantalla de inicio de la app**, nunca directo a un astro o una estrella.
   Las UTM (`utm_source=youtube&utm_medium=video&utm_campaign=<vídeo>&utm_content=descripcion|comentario`) son las que

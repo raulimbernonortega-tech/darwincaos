@@ -15,11 +15,6 @@ case "$SITIO" in
   astrohita) DOMINIO=fundacionastrohita.darwincaos.com; REPO=darwincaos-astrohita ;;
   *) echo "Sitio desconocido: $SITIO" >&2; exit 1 ;;
 esac
-# 🔒 Congelado mientras la Fundación AstroHita prueba su web (orden del dueño, 15 dic 2026).
-# Para publicar de verdad hay que quitar este bloque o lanzar con DESCONGELAR_ASTROHITA=si, solo con permiso del dueño.
-if [ "$SITIO" = astrohita ] && [ "${DESCONGELAR_ASTROHITA:-}" != si ]; then
-  echo "La web de AstroHita está CONGELADA mientras la Fundación la prueba. No se publica nada." >&2; exit 1
-fi
 REMOTO="${SITIO_REMOTO:-https://github.com/raulimbernonortega-tech/$REPO.git}"
 RAMA="$(git rev-parse --abbrev-ref HEAD)"
 COMMIT="$(git rev-parse --short HEAD)"
