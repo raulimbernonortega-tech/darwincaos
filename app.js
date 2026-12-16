@@ -2,19 +2,23 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.14';
-import { createSatellites } from './satelites.js?v=2.9.14';
-import { SkyMusic } from './musica.js?v=2.9.14';
+import { createObjectView } from './objeto.js?v=2.9.25';
+import { createPhotoId } from './foto.js?v=2.9.25';
+import { createSatellites } from './satelites.js?v=2.9.25';
+import { SkyMusic } from './musica.js?v=2.9.25';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.14';
+const APP_VERSION = '2.9.25';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
-const track = (name, data) => { try { window.umami?.track(name, data); } catch { } };
+const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
+// 🗺️ Mapa de uso: cada apartado que se abre manda el evento «seccion» (Umami › Eventos y Viajes)
+const SECCION = { modalRate: 'valorar', modalMe: 'mi-cielo', modalShot: 'compartir-cielo', modalCal: 'calendario', modalPlace: 'lugar', modalTime: 'hora', modalSky: 'buscador', modalLayers: 'capas', modalAbout: 'acerca-de' };
+const seccion = nombre => track('seccion', { nombre });
 const CHANNEL_URL = 'https://www.youtube.com/@DarwinCaos'; // ← verificar el handle real
 // Vídeos del canal por objeto. Si falta, se abre la búsqueda del canal con el nombre del objeto.
 const VIDEOS = {
@@ -58,12 +62,12 @@ const I18N = {
     hintPlace: 'Toca 📍 para ver el cielo desde tu ubicación', shotNow: '📸 Lo que ves ahora', shotSpecial: '🎂 Fecha especial', postTitlePh: 'Título: «El día que nací»…', postCityPh: 'Ciudad (por defecto, la actual)', postMake: '✨ Crear postal', postDefault: 'El cielo de un día especial',
     phFull: 'Luna llena', phNew: 'Luna nueva', phWax: 'Luna creciente', phWan: 'Luna menguante', dayTime: 'era de día', belowTag: '↓ Bajo el horizonte', searchTitle: '🔎 Buscar', tabNow: '🔭 Ahora',
     locHelpIOS: '📍 Tu iPhone tiene bloqueada la ubicación para las webs. Para activarla: Ajustes › Privacidad y seguridad › Localización (activada) › Sitios web de Safari › «Preguntar» o «Al usar la app». Después vuelve a pulsar «Usar mi ubicación». Mientras tanto usamos tu ubicación aproximada.',
-    locHelpOther: '📍 La ubicación está bloqueada para esta web. Actívala en los ajustes del navegador (icono del candado junto a la dirección › Permisos › Ubicación) y vuelve a pulsar «Usar mi ubicación».', shotTitle: '📸 Compartir el cielo', shotShare: '📤 Compartir', shotSave: '💾 Guardar',
+    locHelpOther: '📍 La ubicación está bloqueada para esta web. Actívala en los ajustes del navegador (icono del candado junto a la dirección › Permisos › Ubicación) y vuelve a pulsar «Usar mi ubicación».', idShutter: 'Cuadrar con el cielo', idSnap: 'Foto con nombres', alignBusy: '🎯 Buscando estrellas… mantén el móvil quieto', alignOk: (n, d) => `✓ Cuadrado con ${n}${d >= 1 ? ` (corregidos ${d}°)` : ''}`, alignFew: 'En esta zona hay muy pocas estrellas brillantes. Apunta a otra parte del cielo y vuelve a pulsar.', alignNo: 'No veo estrellas suficientes. Apunta a una zona más oscura, sin farolas ni nubes, y mantén el móvil quieto.', alignNoFit: (n, top) => `Veo ${n} puntos de luz, pero no consigo casarlos con el cielo.${top.length ? ` Intenta que salgan en la pantalla ${top.join(' y ')} y mantén el móvil quieto.` : ' Apunta a otra zona y mantén el móvil quieto.'}`, alignNoVideo: 'La cámara aún no está lista', shotTitle: '📸 Compartir el cielo', shotShare: '📤 Compartir', shotSave: '💾 Guardar',
     shotFormats: { square: '◻️ Cuadrado', story: '▯ Vertical', wide: '▭ Horizontal' }, shotDefault: 'El cielo de esta noche', shotText: 'Míralo en Planetarium by DarwinCaos:', shotSaved: 'Imagen guardada ✔', calTitle: '📅 Calendario', tabTonight: '🌙 Esta noche', tabEvents: '📅 Eventos', cleanMode: 'Pantalla limpia (ocultar menús)', showMenus: 'Mostrar menús', readMore: 'Leer más ▾', readLess: 'Leer menos ▴',
     locating: 'Buscando tu ubicación…', approx: 'aprox.', gpsDenied: 'Permiso de ubicación denegado.', usedApprox: 'Usamos tu ubicación aproximada.',
     searchCityHint: 'Escribe tu ciudad en el buscador.', turnTo: 'Gira hacia',
-    L: { planets: 'Sol, Luna y planetas', iss: 'Estación Espacial (ISS)', sats: 'Satélites destacados', starlink: 'Starlink (más de 10.000)', lines: 'Líneas de constelaciones', art: 'Ilustraciones mitológicas',
-      conNames: 'Nombres de constelaciones', starNames: 'Nombres de estrellas', deep: 'Galaxias, nebulosas y agujeros negros',
+    L: { planets: 'Sol, Luna y planetas', iss: 'Estación Espacial (ISS)', sats: 'Satélites destacados', starlink: 'Starlink (más de 10.000)', debris: 'Basura espacial (trozos rastreados)', lines: 'Líneas de constelaciones', art: 'Ilustraciones mitológicas',
+      conNames: 'Nombres de constelaciones', stars: 'Estrellas', starNames: 'Nombres de estrellas', deep: 'Galaxias, nebulosas y agujeros negros',
       ecliptic: 'Eclíptica', grid: 'Cuadrícula altura/acimut', meteors: 'Estrellas fugaces (lluvias reales)', atmosphere: 'Luz del día y crepúsculo',
       skyline: 'Silueta de ciudad en el horizonte', cardinals: 'Puntos cardinales en el horizonte', rose: 'Rosa de los vientos (en lo alto del cielo)', realDay: 'Día realista (oculta las estrellas con luz solar)' },
     envTitle: 'Entorno (paisaje y contaminación lumínica)', envOpts: { auto: '🤖 Automático', city: '🏙️ Ciudad', town: '🏘️ Pueblo', country: '🌲 Campo' },
@@ -98,12 +102,12 @@ const I18N = {
     hintPlace: 'Tap 📍 to see the sky from your location', shotNow: '📸 What you see now', shotSpecial: '🎂 Special date', postTitlePh: 'Title: “The day I was born”…', postCityPh: 'City (current one by default)', postMake: '✨ Create postcard', postDefault: 'The sky on a special day',
     phFull: 'Full Moon', phNew: 'New Moon', phWax: 'Waxing Moon', phWan: 'Waning Moon', dayTime: 'it was daytime', belowTag: '↓ Below the horizon', searchTitle: '🔎 Search', tabNow: '🔭 Now',
     locHelpIOS: '📍 Your iPhone blocks location for websites. To enable it: Settings › Privacy & Security › Location Services (on) › Safari Websites › “Ask” or “While Using the App”. Then tap “Use my location” again. Meanwhile we use your approximate location.',
-    locHelpOther: '📍 Location is blocked for this site. Enable it in your browser settings (padlock icon next to the address › Permissions › Location) and tap “Use my location” again.', shotTitle: '📸 Share the sky', shotShare: '📤 Share', shotSave: '💾 Save',
+    locHelpOther: '📍 Location is blocked for this site. Enable it in your browser settings (padlock icon next to the address › Permissions › Location) and tap “Use my location” again.', idShutter: 'Line up with the sky', idSnap: 'Photo with names', alignBusy: '🎯 Looking for stars… hold the phone still', alignOk: (n, d) => `✓ Lined up with ${n}${d >= 1 ? ` (corrected ${d}°)` : ''}`, alignFew: 'There are very few bright stars here. Aim at another part of the sky and tap again.', alignNo: "I can't see enough stars. Aim at a darker area, away from street lights and clouds, and hold the phone still.", alignNoFit: (n, top) => `I can see ${n} points of light but can't match them to the sky.${top.length ? ` Try to get ${top.join(' and ')} on screen and hold the phone still.` : ' Aim at another area and hold the phone still.'}`, alignNoVideo: 'The camera is not ready yet', shotTitle: '📸 Share the sky', shotShare: '📤 Share', shotSave: '💾 Save',
     shotFormats: { square: '◻️ Square', story: '▯ Vertical', wide: '▭ Landscape' }, shotDefault: 'Tonight’s sky', shotText: 'See it in Planetarium by DarwinCaos:', shotSaved: 'Image saved ✔', calTitle: '📅 Calendar', tabTonight: '🌙 Tonight', tabEvents: '📅 Events', cleanMode: 'Clean screen (hide menus)', showMenus: 'Show menus', readMore: 'Read more ▾', readLess: 'Read less ▴',
     locating: 'Finding your location…', approx: 'approx.', gpsDenied: 'Location permission denied.', usedApprox: 'Using your approximate location.',
     searchCityHint: 'Type your city in the search box.', turnTo: 'Turn to',
-    L: { planets: 'Sun, Moon & planets', iss: 'Space Station (ISS)', sats: 'Featured satellites', starlink: 'Starlink (10,000+)', lines: 'Constellation lines', art: 'Mythological artwork',
-      conNames: 'Constellation names', starNames: 'Star names', deep: 'Galaxies, nebulae & black holes',
+    L: { planets: 'Sun, Moon & planets', iss: 'Space Station (ISS)', sats: 'Featured satellites', starlink: 'Starlink (10,000+)', debris: 'Space debris (tracked pieces)', lines: 'Constellation lines', art: 'Mythological artwork',
+      conNames: 'Constellation names', stars: 'Stars', starNames: 'Star names', deep: 'Galaxies, nebulae & black holes',
       ecliptic: 'Ecliptic', grid: 'Alt/Az grid', meteors: 'Shooting stars (real showers)', atmosphere: 'Daylight & twilight',
       skyline: 'City skyline on the horizon', cardinals: 'Cardinal points on the horizon', rose: 'Compass rose (at the zenith)', realDay: 'Realistic daytime (hide stars in sunlight)' },
     envTitle: 'Surroundings (landscape & light pollution)', envOpts: { auto: '🤖 Automatic', city: '🏙️ City', town: '🏘️ Town', country: '🌲 Countryside' },
@@ -229,6 +233,26 @@ const PRESET_CITIES = [
   { name: 'New York', pop: 8300000, lat: 40.7128, lon: -74.006, tz: 'America/New_York' },
 ];
 
+// ───────────── Sitios de socios: la misma app con la marca de una entidad amiga ─────────────
+// fundacionastrohita.darwincaos.com → Fundación AstroHita (su logo en la brújula, su observatorio y su agenda).
+// En cualquier sitio que no sea producción se puede probar con ?sitio=astrohita.
+const SOCIOS = {
+  astrohita: {
+    id: 'astrohita', nombre: 'Fundación AstroHita', web: 'https://fundacionastrohita.org/', agendaWeb: 'https://fundacionastrohita.org/agenda/',
+    logo: 'img/socios/astrohita.png',
+    lugar: { name: 'Complejo Astronómico La Hita', pop: 500, lat: 39.568654, lon: -3.18602, tz: 'Europe/Madrid' },
+    agenda: 'data/socios/astrohita-agenda.json',
+    videos: 'data/socios/astrohita-videos.json', canal: 'https://www.youtube.com/@Astrohita',
+  },
+};
+const SOCIO = (() => {
+  const h = location.hostname, q = new URLSearchParams(location.search).get('sitio');
+  if (/^fundacionastrohita\./.test(h)) return SOCIOS.astrohita;
+  if (q && SOCIOS[q] && !/^(www\.)?darwincaos\.com$/.test(h)) return SOCIOS[q];
+  return null;
+})();
+if (SOCIO) PRESET_CITIES.unshift(SOCIO.lugar); // su observatorio, primero y por defecto
+
 // ───────────── Estado y persistencia ─────────────
 const STORE_KEY = 'dc_planetario_v2';
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } })();
@@ -245,7 +269,7 @@ const urlPlace = params.has('lat') && params.has('lon')
 const S = {
   lang: params.get('lang') || saved.lang || ((navigator.language || 'es').startsWith('es') ? 'es' : 'en'),
   place: urlPlace || saved.place || PRESET_CITIES[0],
-  layers: Object.assign({ planets: true, iss: true, sats: true, starlink: false, lines: true, art: true, conNames: true, starNames: true, deep: true, ecliptic: false, grid: false, meteors: true, atmosphere: true, skyline: true, rose: true, cardinals: true, realDay: false }, saved.layers),
+  layers: Object.assign({ planets: true, iss: true, sats: true, starlink: false, debris: false, lines: true, art: true, conNames: true, stars: true, starNames: true, deep: true, ecliptic: false, grid: false, meteors: true, atmosphere: true, skyline: true, rose: true, cardinals: true, realDay: false }, saved.layers),
   envMode: saved.envMode || 'auto', // auto | city | town | country
   red: !!saved.red,
   nightBright: typeof saved.nightBright === 'number' ? saved.nightBright : 0.5, // brillo del cielo nocturno (0 realista … 1 muy visible)
@@ -590,7 +614,7 @@ function drawRose() {
   // Logo en el centro
   ctx.fillStyle = 'rgba(3,7,18,0.85)'; ctx.strokeStyle = 'rgba(125,211,252,0.8)'; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.arc(0, 0, 150, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  if (roseLogo) { // recorte redondo hasta el círculo azul del logo
+  if (SOCIO) { /* el logo del socio va aparte (sprite), siempre derecho en pantalla */ } else if (roseLogo) { // recorte redondo hasta el círculo azul del logo
     ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 150, 0, Math.PI * 2); ctx.clip();
     const k = 300 / (LOGO_CIRCLE * Math.min(roseLogo.width, roseLogo.height));
     ctx.drawImage(roseLogo, -roseLogo.width * k / 2, -roseLogo.height * k / 2, roseLogo.width * k, roseLogo.height * k);
@@ -605,7 +629,7 @@ function drawRose() {
 {
   const img = new Image();
   img.onload = () => { roseLogo = img; drawRose(); };
-  img.src = 'img/logo.png'; // pon aquí el logo del canal (PNG, idealmente cuadrado y con fondo transparente)
+  if (!SOCIO) img.src = 'img/logo.png'; // pon aquí el logo del canal (PNG, idealmente cuadrado y con fondo transparente)
   const h = R.ground - 40, size = 2 * h * Math.tan(13 * D2R); // ~13° de radio alrededor del cenit
   const rose = new THREE.Mesh(new THREE.PlaneGeometry(size, size),
     new THREE.MeshBasicMaterial({ map: roseTex, transparent: true, opacity: 0.85, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
@@ -613,6 +637,15 @@ function drawRose() {
   rose.rotation.x = Math.PI / 2; // mira hacia abajo; el borde superior del lienzo queda al Sur
   rose.renderOrder = 10; // por encima de las líneas de constelaciones, para que el logo quede limpio
   roseGroup.add(rose);
+  if (SOCIO) { // Logo del socio en el centro: un sprite siempre mira a la cámara y se mantiene derecho, mires hacia donde mires
+    const tex = loadTex(SOCIO.logo);
+    const logo = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.95, depthWrite: false, depthTest: false }));
+    const w = size * 250 / 1024;
+    logo.scale.set(w, w * 117 / 248, 1);
+    logo.position.y = h - 1;
+    logo.renderOrder = 11;
+    roseGroup.add(logo);
+  }
 }
 
 const gridGroup = new THREE.Group();
@@ -1086,8 +1119,8 @@ Promise.all([import('./vendor/addons/GLTFLoader.js'), import('./vendor/addons/li
     const holder = new THREE.Group(); holder.add(obj); holder.scale.setScalar(1 / Math.max(size.x, size.y, size.z));
     ISS.scaled.remove(ISS.model); ISS.model = holder; ISS.scaled.add(holder);
   }, undefined, () => { /* nos quedamos con el modelo dibujado */ }));
-const satEntry = s => ({ id: 'sat:' + s.id, kind: 'sat', ref: s, layer: s.tipo === 'starlink' ? 'starlink' : 'sats',
-  names: [s.info.es, s.info.en, s.nombre].filter(Boolean), name: () => SATS.nameOf(s), sub: () => `🛰️ ${s.info.agencia || ''}`,
+const satEntry = s => ({ id: 'sat:' + s.id, kind: 'sat', ref: s, layer: s.tipo === 'starlink' ? 'starlink' : s.tipo === 'basura' ? 'debris' : 'sats',
+  names: [s.info.es, s.info.en, s.nombre].filter(Boolean), name: () => SATS.nameOf(s), sub: () => (s.tipo === 'basura' ? `🧩 ${s.info[S.lang === 'en' ? 'en' : 'es']}` : `🛰️ ${s.info.agencia || ''}`),
   world: () => (s.now ? altAzVec(s.now.az, s.now.alt, R.iss - 10) : null) });
 function satEntries() {
   for (const s of SATS.list) {
@@ -1311,15 +1344,30 @@ function infoStats(entry) {
       stats.push([en ? 'Orbit height' : 'Altura de vuelo', `${fmtNum(n.height)} km`], [t.speed, `${fmtNum(n.speed)} km/h`], [en ? 'One orbit' : 'Una vuelta', n.period > 1200 ? (en ? '1 day (geostationary)' : '1 día (geoestacionario)') : `${fmtNum(n.period)} min`]);
     }
     if (s.lanzamiento) stats.push([en ? 'Launched' : 'Lanzamiento', new Date(s.lanzamiento + 'T12:00:00Z').toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric' })]);
+    else if (s.anio && s.tipo === 'basura') stats.push([en ? 'Original satellite launched' : 'Satélite original lanzado en', `${s.anio}`]);
     else if (s.anio) stats.push([en ? 'Launched' : 'Lanzamiento', en ? `${s.anio} (launch #${s.lanzNo} of the year)` : `${s.anio} (lanzamiento nº ${s.lanzNo} del año)`]);
+    if (s.tipo === 'basura') { // de qué suceso viene y cuántos trozos suyos siguen en órbita
+      const o = SATS.debrisOrigin(s.nombre), ori = s.info.origenes?.[o], cnt = SATS.debrisCount()[o];
+      if (ori) stats.push([en ? 'Origin' : 'Origen', `${o.replace(/(\S)(\S*)/g, (m, a, b) => a + b.toLowerCase())} · ${new Date(ori.fecha + 'T12:00:00Z').toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric' })}`]);
+      if (ori?.sat_es) stats.push([en ? 'Comes from' : 'Viene de', ori[en ? 'sat_en' : 'sat_es']]);
+      if (ori?.masa) stats.push([en ? 'Original satellite mass' : 'Masa del satélite original', ori.masa]);
+      if (cnt) stats.push([en ? 'Pieces still in orbit' : 'Trozos aún en órbita', fmtNum(cnt)]);
+      const rcs = SATS.debrisRcs(s.norad); // eco de radar en m² → diámetro equivalente aproximado
+      if (rcs > 0) {
+        const cm = 200 * Math.sqrt(rcs / Math.PI), tam = cm >= 100 ? `${fmtNum(cm / 100, 1)} m` : `${fmtNum(Math.max(5, Math.round(cm / 5) * 5))} cm`;
+        const cat = rcs < 0.1 ? (en ? 'Small' : 'Pequeño') : rcs < 1 ? (en ? 'Medium' : 'Mediano') : (en ? 'Large' : 'Grande');
+        stats.push([en ? 'Size (by radar)' : 'Tamaño (por radar)', en ? `${cat} · about ${tam}` : `${cat} · unos ${tam}`]);
+      } else stats.push([en ? 'Size' : 'Tamaño', en ? 'Over ~10 cm (tracked)' : 'Más de ~10 cm (rastreado)']);
+    }
     if (s.tipo === 'starlink') stats.push([en ? 'Constellation' : 'Constelación', en ? `${fmtNum(SATS.starlinkCount())} Starlink in orbit` : `${fmtNum(SATS.starlinkCount())} Starlink en órbita`]);
     if (s.info.orbita === 'geo') stats.push([en ? 'In the sky' : 'En el cielo', en ? 'Always at the same spot' : 'Siempre en el mismo punto']);
     else if (s.path?.start && !s.path.now) stats.push([en ? 'Next pass' : 'Próximo paso', `${fmtTime(s.path.start)} · ${fmtNum(s.path.maxAlt)}°`]);
     else if (s.path?.now) stats.push([en ? 'Sets' : 'Se pone', fmtTime(s.path.end)]);
     const nv = SATS.nextVisiblePass(s, date, 36);
-    if (s.info.orbita !== 'geo' && SATS.service(s, date) === 'ok') stats.push([en ? 'Next naked-eye pass' : 'Próximo paso visible', nv ? `${fmtTime(nv.start)} · ${fmtNum(nv.maxAlt)}° ${azName(nv.maxAz)}` : (en ? 'None in 36 h' : 'Ninguno en 36 h')]);
+    if (s.info.orbita !== 'geo' && s.tipo !== 'basura' && SATS.service(s, date) === 'ok') stats.push([en ? 'Next naked-eye pass' : 'Próximo paso visible', nv ? `${fmtTime(nv.start)} · ${fmtNum(nv.maxAlt)}° ${azName(nv.maxAz)}` : (en ? 'None in 36 h' : 'Ninguno en 36 h')]);
     if (s.info.modelo) stats.push([en ? '3D model' : 'Modelo 3D', `NASA${s.info.modeloNota ? ` (${s.info.modeloNota})` : ''}`]);
     fact = s.info[en ? 'en_txt' : 'es_txt'];
+    if (s.tipo === 'basura') { const ori = s.info.origenes?.[SATS.debrisOrigin(s.nombre)]; if (ori) fact = `${ori[en ? 'en' : 'es']} ${fact}`; if (s.info.material_es) fact += ` ${s.info[en ? 'material_en' : 'material_es']}`; }
   } else if (entry.kind === 'probe') {
     const en = S.lang === 'en', pr = probeAt(entry.ref, date), launch = new Date(entry.ref.launch + 'T12:00:00Z');
     fact = DESC[entry.id]?.[S.lang]?.texto?.[0] || '';
@@ -1349,7 +1397,8 @@ function infoStats(entry) {
   return { stats, fact };
 }
 function openInfo(entry) {
-  track('ficha', { objeto: entry.kind === 'sat' && entry.ref?.tipo === 'starlink' ? 'starlink' : entry.id });
+  seccion('ficha-' + ({ body: 'astro', planet: 'astro', earth: 'tierra', iss: 'iss', star: 'estrella', con: 'constelacion', dso: 'cielo-profundo', sat: 'satelite', probe: 'sonda' }[entry.kind] || entry.kind));
+  track('ficha', { objeto: entry.kind === 'sat' && ['starlink', 'basura'].includes(entry.ref?.tipo) ? entry.ref.tipo : entry.id });
   SATS.hidePath();
   S.selected = entry;
   if (entry.kind === 'sat') { entry.ref.now = SATS.lookAt(entry.ref, simDate()); entry.ref.path = SATS.showPath(entry.ref, simDate()); } // posición ya y su recorrido por el cielo
@@ -1796,6 +1845,7 @@ function pick(x, y) {
   const v = new THREE.Vector3();
   for (const e of CATALOG) {
     if (e.layer && !S.layers[e.layer]) continue;
+    if (e.kind === 'star' && !S.layers.stars) continue;
     const w = e.world();
     if (!w) continue;
     v.copy(w).project(camera);
@@ -1809,8 +1859,9 @@ function pick(x, y) {
   }
   // Doble toque sobre la Luna → modo Objeto
   // (se compara con el sitio del primer toque: al abrirse la ficha el cielo se desplaza y la Luna ya no está bajo el dedo)
+  if ((!best || best.kind === 'con') && S.layers.debris) { const s = SATS.pickDebris(x, y, camera); if (s) best = satEntry(s); } // un trozo de basura espacial
   if ((!best || best.kind === 'con') && S.layers.starlink) { const s = SATS.pickStarlink(x, y, camera); if (s) best = satEntry(s); } // un Starlink suelto (antes que la constelación de fondo)
-  if ((!best || best.kind === 'con') && STARDB) { const i = pickStar(x, y); if (i >= 0) best = anyStarEntry(i); } // cualquiera de las 8.878 estrellas
+  if ((!best || best.kind === 'con') && STARDB && S.layers.stars) { const i = pickStar(x, y); if (i >= 0) best = anyStarEntry(i); } // cualquiera de las 8.878 estrellas
   lastPick = { id: best?.id || null, entry: best, t: performance.now(), x, y };
   if (best) openInfo(best); else closeInfo();
 }
@@ -1898,6 +1949,9 @@ $('zoomOut').onclick = () => setFov(S.fov * 1.8);
 // Orientación del dispositivo → cuaternión (brújula absoluta en Android, webkitCompassHeading en iOS)
 const sensorQ = new THREE.Quaternion();
 let sensorReady = false, compassOffset = null;
+// 🎯 «Cuadrar con el cielo»: giro extra (sistema del mundo) que corrige el error de la brújula, medido con las estrellas de la cámara
+const qFix = new THREE.Quaternion(), qTarget = new THREE.Quaternion();
+let compassLocked = false;
 const qBack = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
 const zee = new THREE.Vector3(0, 0, 1), euler = new THREE.Euler(), qScreen = new THREE.Quaternion();
 // Android/Chrome: «AbsoluteOrientationSensor» da directamente un cuaternión a 60 Hz respecto al Norte.
@@ -1952,6 +2006,7 @@ function onOrientation(e) {
       const azRel = Math.atan2(ref.x, -ref.z) * R2D;
       const off = (((h - azRel) % 360) + 360) % 360;
       if (compassOffset == null) compassOffset = off;
+      else if (compassLocked) { /* cuadrado con las estrellas: la brújula ya no manda */ }
       else {
         const diff = ((off - compassOffset + 540) % 360) - 180;
         if (Math.abs(diff) > 25) { // lectura suelta muy distinta: la ignoramos salvo que persista (recalibración real)
@@ -1992,6 +2047,7 @@ async function setSensor(on, silent = false) {
   if (!on && S.camera) await setCamera(false);
   S.sensor = on;
   if (!on && quatSensor) { try { quatSensor.stop(); } catch { } usingQuatSensor = sensorReady = false; }
+  if (!on) { qFix.identity(); compassLocked = false; }
   if (!on) { const d = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion), aa = vecToAltAz(d); S.viewAz = aa.az; S.viewAlt = aa.alt; }
   $('btnSensor').classList.toggle('active', on);
   setTimeout(() => { if (S.sensor && !sensorReady) { if (!silent) toast(T().sensorFail); setSensor(false); } }, 4000);
@@ -2021,7 +2077,7 @@ async function setCamera(on) {
     // iOS solo concede el permiso de sensores dentro del toque: lo pedimos ANTES que la cámara
     const sensorReq = S.sensor ? null : setSensor(true);
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
       $('cameraFeed').srcObject = stream;
       await sensorReq;
       setFov(62);
@@ -2034,8 +2090,8 @@ async function setCamera(on) {
   applyLayers();
   $('btnCamera').classList.toggle('active', on);
 }
-$('btnSensor').onclick = () => setSensor(S.sensorPending ? true : !S.sensor); // marcado pero pendiente (iOS) → activar
-$('btnCamera').onclick = () => setCamera(!S.camera);
+$('btnSensor').onclick = () => { if (!S.sensor) seccion('seguir-movil'); setSensor(S.sensorPending ? true : !S.sensor); }; // marcado pero pendiente (iOS) → activar
+$('btnCamera').onclick = () => { if (!S.camera) seccion('camara'); setCamera(!S.camera); };
 
 // ───────────── Interfaz ─────────────
 let toastTimer;
@@ -2048,6 +2104,7 @@ function toggleModal(id) {
   if (open) return;
   closeInfo();
   $(id).classList.add('open'); if (MODALS[id]) $(MODALS[id]).classList.add('active');
+  if (SECCION[id]) track('seccion', { nombre: SECCION[id] });
   if (id === 'modalSky') { renderSkyList($('search').value); document.body.classList.add('searching'); fitSearchToKeyboard(); } // la lista sale encima del buscador, sin taparlo
   if (id === 'modalLayers') renderLayers();
   if (id === 'modalPlace') renderCities();
@@ -2062,12 +2119,12 @@ $('infoPoint').onclick = () => S.selected && pointTo(S.selected, true);
 $('infoShare').onclick = () => share(S.selected);
 $('subscribeBtn').href = `${CHANNEL_URL}?sub_confirmation=1`;
 
-$('dockRed').onclick = () => { S.red = !S.red; if (S.red) track('modo-rojo'); applyRed(); persist(); };
+$('dockRed').onclick = () => { S.red = !S.red; if (S.red) { track('modo-rojo'); seccion('modo-rojo'); } applyRed(); persist(); };
 // Pantalla limpia (sobre todo para móvil): oculta los menús; quedan la brújula y el botón ☰ para recuperarlos
-$('dockClean').onclick = () => { closeModals(); document.body.classList.add('clean'); };
+$('dockClean').onclick = () => { seccion('pantalla-limpia'); closeModals(); document.body.classList.add('clean'); };
 $('uiBtn').onclick = () => document.body.classList.remove('clean');
 function applyRed() { document.documentElement.classList.toggle('red', S.red); document.body.classList.toggle('red', S.red); $('dockRed').classList.toggle('active', S.red); }
-$('dockLang').onclick = () => { S.lang = S.lang === 'es' ? 'en' : 'es'; applyLanguage(); persist(); };
+$('dockLang').onclick = () => { S.lang = S.lang === 'es' ? 'en' : 'es'; seccion('idioma-' + S.lang); applyLanguage(); persist(); };
 function applyLanguage() {
   SATS?.buildLabels();
   buildCardinals();
@@ -2089,7 +2146,7 @@ function applyLanguage() {
 function applyLayers() {
   const L = S.layers;
   bodiesGroup.visible = L.planets; linesGroup.visible = L.lines; artGroup.visible = L.art; conNameGroup.visible = L.conNames;
-  starNameGroup.visible = L.starNames; dsoGroup.visible = L.deep; eclipticGroup.visible = L.ecliptic; gridGroup.visible = L.grid;
+  starsGroup.visible = L.stars; starNameGroup.visible = L.starNames && L.stars; dsoGroup.visible = L.deep; eclipticGroup.visible = L.ecliptic; gridGroup.visible = L.grid;
   meteorGroup.visible = L.meteors;
   skylineGroup.visible = L.skyline && !S.camera; roseGroup.visible = L.rose; cardinalGroup.visible = L.cardinals;
 }
@@ -2199,12 +2256,22 @@ $('search').addEventListener('input', e => {
   const open = $('modalSky').classList.contains('open');
   if (!open && e.target.value.trim()) toggleModal('modalSky'); // borrar el texto no abre la lista
   else if (open) renderSkyList(e.target.value);
+  // Qué busca la gente: al dejar de escribir 2 s (mín. 3 letras). «resultados: 0» = algo que la app no tiene
+  clearTimeout(searchTrack.t);
+  const txt = e.target.value.trim().toLowerCase().slice(0, 40);
+  if (txt.length >= 3) searchTrack.t = setTimeout(() => searchTrack(txt), 2000);
 });
+function searchTrack(txt) {
+  if (txt === searchTrack.last) return;
+  searchTrack.last = txt;
+  track('busqueda', { texto: txt, resultados: $('skyList').querySelectorAll('.row').length });
+}
 $('search').addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   const q = fold(e.target.value.trim());
   if (!q) return;
   const lq = loose(e.target.value), hit = CATALOG.find(x => x.names.some(n => fold(n) === q || loose(n) === lq)) || CATALOG.find(x => x.names.some(n => fold(n).includes(q) || (lq.length > 2 && loose(n).includes(lq)))) || (starSearch(e.target.value).length ? anyStarEntry(starSearch(e.target.value)[0]) : null);
+  clearTimeout(searchTrack.t); searchTrack(e.target.value.trim().toLowerCase().slice(0, 40));
   if (hit) { clearSearch(); openInfo(hit); pointTo(hit); }
   else { toggleModal('modalPlace'); $('cityInput').value = e.target.value.trim(); searchCity(e.target.value.trim()); }
 });
@@ -2843,6 +2910,8 @@ function renderCal(keepScroll = false) {
   $('tabNow').classList.toggle('on', S.calTab === 'now');
   $('tabTonight').classList.toggle('on', S.calTab === 'tonight');
   $('tabEvents').classList.toggle('on', S.calTab === 'events');
+  $('tabSocio')?.classList.toggle('on', S.calTab === 'socio');
+  if (S.calTab === 'socio') { renderSocioAgenda(box); return; }
   if (S.calTab === 'events') { // ya construida o rápida de construir: sin esperas
     try { renderEvents(box); } catch (err) { console.error(err); const p = document.createElement('p'); p.className = 'note'; p.textContent = '⚠️ ' + err.message; box.append(p); }
     box.scrollTop = keepScroll ? top : 0;
@@ -2861,6 +2930,83 @@ function renderCal(keepScroll = false) {
 $('tabNow').onclick = () => { S.calTab = 'now'; renderCal(); };
 $('tabTonight').onclick = () => { S.calTab = 'tonight'; renderCal(); };
 $('tabEvents').onclick = () => { S.calTab = 'events'; renderCal(); };
+
+// Agenda propia del socio (la lee el robot de su web cada hora → data/socios/<id>-agenda.json)
+const socioData = {};
+function loadSocio(key) { // la copia de producción está siempre al día (la actualiza el robot); si no, la local
+  if (socioData[key]) return Promise.resolve(socioData[key]);
+  const url = SOCIO[key], abs = `https://darwincaos.com/${url}`;
+  const get = u => fetch(`${u}?t=${Math.floor(Date.now() / 600000)}`).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
+  return get(abs).catch(() => get(url)).then(j => (socioData[key] = j)).catch(() => null);
+}
+const loadSocioAgenda = () => loadSocio('agenda');
+function renderSocioAgenda(box) {
+  const en = S.lang === 'en', head = document.createElement('div'); head.className = 'socio-head';
+  head.innerHTML = `<img src="${SOCIO.logo}" alt="" /><div><b>${SOCIO.nombre}</b><span>${en ? 'Activities at the observatory' : 'Actividades en el observatorio'}</span></div>`;
+  box.append(head);
+  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = en ? 'Loading…' : 'Cargando…'; box.append(wait);
+  loadSocioAgenda().then(j => {
+    if (S.calTab !== 'socio') return;
+    wait.remove();
+    const now = Date.now(), evs = (j?.eventos || []).filter(e => e.fin * 1000 > now).sort((a, b) => a.inicio - b.inicio);
+    if (!evs.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = en ? 'No activities announced yet.' : 'Aún no hay actividades anunciadas.'; box.append(p); }
+    const fmt = t => new Date(t * 1000).toLocaleString(en ? 'en-GB' : 'es-ES', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: SOCIO.lugar.tz });
+    for (const e of evs) {
+      const row = evRow({ ico: '🔭', img: e.imagen, when: fmt(e.inicio), what: e.titulo, more: [e.aviso, e.lugar].filter(Boolean).join(' · '), href: e.url,
+        cal: { title: e.titulo, start: new Date(e.inicio * 1000), end: new Date(e.fin * 1000), desc: e.resumen || '', alarm: 60, link: e.url } });
+      row.addEventListener('click', () => track('socio-agenda', { evento: e.titulo.slice(0, 40) }));
+      box.append(row);
+    }
+    const more = document.createElement('a'); more.className = 'socio-more'; more.href = SOCIO.agendaWeb; more.target = '_blank'; more.rel = 'noopener';
+    more.textContent = en ? `Full agenda and bookings at ${SOCIO.nombre} ↗` : `Agenda completa y reservas en ${SOCIO.nombre} ↗`;
+    box.append(more);
+    renderSocioVideos(box);
+  });
+}
+// Apartado «▶ Vídeos de AstroHita» (solo en su pestaña: en las fichas de los astros salen solo los vídeos de DarwinCaos)
+const SOCIO_TEMA = { sun: ['☀️ Sol', '☀️ Sun'], moon: ['🌙 Luna', '🌙 Moon'], mercury: ['Mercurio', 'Mercury'], venus: ['Venus', 'Venus'], mars: ['Marte', 'Mars'],
+  jupiter: ['Júpiter', 'Jupiter'], saturn: ['Saturno', 'Saturn'], uranus: ['Urano', 'Uranus'], neptune: ['Neptuno', 'Neptune'] };
+function renderSocioVideos(box) {
+  const en = S.lang === 'en', wrap = document.createElement('div'); wrap.className = 'socio-videos'; box.append(wrap);
+  loadSocio('videos').then(j => {
+    const vs = j?.videos || [];
+    if (!vs.length || S.calTab !== 'socio') return;
+    wrap.append(section(en ? `▶ ${SOCIO.nombre} videos` : `▶ Vídeos de ${SOCIO.nombre}`));
+    const fmt = f => new Date(f + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'es-ES', { month: 'short', year: 'numeric' });
+    const add = v => {
+      const url = `https://www.youtube.com/watch?v=${v.id}`;
+      const temas = (v.temas || []).map(t => SOCIO_TEMA[t]?.[en ? 1 : 0]).filter(Boolean).join(' · ');
+      const row = evRow({ img: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, when: [fmt(v.fecha), temas].filter(Boolean).join(' · '), what: v.titulo, href: url });
+      row.addEventListener('click', () => track('socio-video', { video: v.id }));
+      wrap.append(row);
+    };
+    vs.slice(0, 8).forEach(add);
+    if (vs.length > 8) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'socio-more';
+      b.textContent = en ? `See all ${vs.length} videos` : `Ver los ${vs.length} vídeos`;
+      b.onclick = () => { b.remove(); vs.slice(8).forEach(add); wrap.append(chan); };
+      wrap.append(b);
+    }
+    const chan = document.createElement('a'); chan.className = 'socio-more'; chan.href = SOCIO.canal; chan.target = '_blank'; chan.rel = 'noopener';
+    chan.textContent = en ? `${SOCIO.nombre} YouTube channel ↗` : `Canal de YouTube de ${SOCIO.nombre} ↗`;
+    if (vs.length <= 8) wrap.append(chan);
+  });
+}
+if (SOCIO) {
+  // Pestaña en el calendario
+  const t = document.createElement('button'); t.id = 'tabSocio'; t.className = 'tab'; t.type = 'button'; t.textContent = '🔭 AstroHita';
+  t.onclick = () => { S.calTab = 'socio'; renderCal(); };
+  $('tabEvents').after(t);
+  // Su logo en la brújula: el logo queda fijo y una marca roja en el borde sigue señalando el Norte
+  const c = $('compass'); c.classList.add('socio');
+  const img = Object.assign(document.createElement('img'), { src: SOCIO.logo, alt: SOCIO.nombre, className: 'socio-logo' });
+  c.prepend(img);
+  $('compassNeedle').innerHTML = '<polygon points="24,0.5 28,7.5 20,7.5" fill="#ef4444"/>';
+  // Pantalla de inicio: «con la Fundación AstroHita»
+  const by = document.querySelector('.splash-by');
+  if (by) by.insertAdjacentHTML('afterend', `<div class="splash-socio"><span>${S.lang === 'en' ? 'with' : 'con la'}</span><img src="${SOCIO.logo}" alt="${SOCIO.nombre}" /></div>`);
+  document.title = `Planetarium by DarwinCaos · ${SOCIO.nombre}`;
+}
 
 // ───────────── ✨ Mi cielo (versión 2.0): tu cumpleaños cósmico, tu estrella, pasaporte de observación y eclipses ─────────────
 // Todo se guarda solo en el móvil del usuario (localStorage): ni la fecha de nacimiento ni lo observado salen de él.
@@ -3148,40 +3294,79 @@ const TOUR = [
   { target: '#dockCal', ico: '🌤️', es: ['¿Qué ver esta noche?', 'Si estará despejado, los eventos y la ISS… y te avisamos en tu calendario.'], en: ['What to see tonight?', 'Whether it will be clear, events and the ISS… with reminders in your calendar.'] },
   { target: '#dockMe', ico: '✨', es: ['Tu cielo', 'Tu edad en otros planetas y la estrella cuya luz salió cuando naciste.'], en: ['Your sky', 'Your age on other planets and the star whose light left it when you were born.'] },
 ];
-let tourStep = 0;
-function startTour() {
+// Guía de novedades del sitio del socio: se abre con ?novedades (p. ej. fundacionastrohita.darwincaos.com/?novedades)
+let tourSensor = null;
+const zenithRect = () => { const d = Math.min(innerWidth, innerHeight) * 0.34; return { left: innerWidth / 2 - d / 2, top: innerHeight / 2 - d / 2, width: d, height: d, round: true }; };
+const TOUR_SOCIO = SOCIO ? [
+  { ico: '🔭', img: SOCIO.logo, es: [`Planetarium · ${SOCIO.nombre}`, `Esta es la versión del planetario de DarwinCaos para la ${SOCIO.nombre}: desde la pantalla de inicio sale «con la» y su logo. Te enseñamos lo nuevo en unos pasos.`],
+    en: [`Planetarium · ${SOCIO.nombre}`, `This is DarwinCaos' planetarium for the ${SOCIO.nombre}: the start screen shows “with” and their logo. Here is what's new, step by step.`] },
+  { target: '#placeBtn', ico: '📍', es: ['El cielo desde La Hita', 'La app se abre con el cielo tal como se ve desde el Complejo Astronómico La Hita. Aquí se puede cambiar a cualquier otro lugar.'],
+    en: ['The sky from La Hita', 'The app opens with the sky as seen from the La Hita Astronomical Complex. You can change the place here.'] },
+  { target: '#compass', ico: '🧭', es: ['Su logo en la brújula', 'La brújula lleva el logo de La Hita. La marca roja del borde sigue señalando el Norte y, al tocarla, el cielo gira para mirar al Norte.'],
+    en: ['Their logo on the compass', 'The compass shows the La Hita logo. The red mark on the edge still points North; tap it to face North.'] },
+  { rect: zenithRect, ico: '⬆️', prep: () => { tourSensor ??= S.sensor; if (S.sensor) setSensor(false); S.viewAz = 180; S.viewAlt = 89; }, wait: 900,
+    es: ['Y en lo alto del cielo', 'Al mirar justo hacia arriba aparece la rosa de los vientos con el logo de La Hita en el centro, siempre derecho mires hacia donde mires.'],
+    en: ['And straight overhead', 'Looking straight up you find the compass rose with the La Hita logo in the middle, always upright.'] },
+  { target: '#dockCal', ico: '📅', prep: () => { S.viewAlt = 35; }, es: ['El calendario', 'Aquí están los eventos del cielo… y ahora también una pestaña propia de la fundación.'],
+    en: ['The calendar', 'Sky events are here… and now also a tab of the foundation’s own.'] },
+  { target: '#tabSocio', ico: '🗓️', modal: true, wait: 1400, prep: () => { if (!$('modalCal').classList.contains('open')) toggleModal('modalCal'); S.calTab = 'socio'; renderCal(); },
+    es: ['Su agenda, siempre al día', 'Las actividades del observatorio salen de su propia web y se actualizan solas: fecha, hora, avisos como «aforo completo», enlace para reservar y botón para añadirla al calendario del móvil.'],
+    en: ['Their agenda, always up to date', 'Observatory activities come straight from their website and update on their own, with booking links and “add to calendar”.'] },
+  { target: '.socio-videos', ico: '▶️', modal: true, wait: 700, prep: () => { const v = document.querySelector('.socio-videos'); v?.scrollIntoView({ block: 'start' }); },
+    es: ['Sus vídeos', 'Debajo están los vídeos de su canal de YouTube. Cuando suban uno nuevo, aparecerá aquí automáticamente.'],
+    en: ['Their videos', 'Below are the videos from their YouTube channel. New uploads appear here automatically.'] },
+  { ico: '✨', prep: () => { closeModals(); },
+    es: ['Y todo el planetario', 'Lo demás sigue igual: más de 8.800 estrellas, planetas en 3D, la ISS, eclipses y los vídeos de DarwinCaos en cada astro. Gratis, sin registro y sin instalar nada.'],
+    en: ['And the whole planetarium', 'Everything else stays: 8,800+ stars, 3D planets, the ISS, eclipses and DarwinCaos videos on every object. Free, no sign-up, nothing to install.'] },
+] : null;
+let tourStep = 0, tourList = TOUR;
+function startTour(list = TOUR) {
   if (OBJ?.active) return;
   closeModals(); closeInfo(); hideNewVideo();
-  tourStep = 0; $('tour').hidden = false; document.body.classList.add('touring'); paintTour();
-  track('guia', { paso: 'inicio' });
+  tourList = list; tourStep = 0; $('tour').hidden = false; document.body.classList.add('touring'); paintTour();
+  track('guia', { paso: 'inicio', guia: list === TOUR ? 'bienvenida' : 'novedades' });
 }
 function endTour(skipped) {
-  $('tour').hidden = true; document.body.classList.remove('touring');
-  try { localStorage.setItem(TOUR_KEY, '1'); } catch { }
-  track('guia', { paso: skipped ? 'saltada' : 'completa' });
+  $('tour').hidden = true; document.body.classList.remove('touring', 'tour-modal');
+  if (tourList === TOUR) { try { localStorage.setItem(TOUR_KEY, '1'); } catch { } }
+  else { closeModals(); if (tourSensor) setSensor(true); tourSensor = null; }
+  track('guia', { paso: skipped ? 'saltada' : 'completa', guia: tourList === TOUR ? 'bienvenida' : 'novedades' });
 }
+let tourPaintGen = 0;
 function paintTour() {
-  const t = TOUR[tourStep], en = S.lang === 'en', [title, text] = t[en ? 'en' : 'es'], last = tourStep === TOUR.length - 1;
-  $('tourIco').textContent = t.ico; $('tourTitle').textContent = title; $('tourText').textContent = text;
+  const t = tourList[tourStep], gen = ++tourPaintGen;
+  document.body.classList.toggle('tour-modal', !!t.modal);
+  if (t.prep && !t.prepped) { t.prepped = true; t.prep(); $('tourRing').hidden = true; setTimeout(() => { if (gen === tourPaintGen) { paintTourNow(); t.prepped = false; } }, t.wait || 450); paintTourCard(t); return; }
+  paintTourNow();
+}
+function paintTourCard(t) {
+  const en = S.lang === 'en', [title, text] = t[en ? 'en' : 'es'], last = tourStep === tourList.length - 1;
+  if (t.img) $('tourIco').replaceChildren(Object.assign(document.createElement('img'), { src: t.img, alt: '', style: 'height:64px;width:auto' }));
+  else $('tourIco').textContent = t.ico;
+  $('tourTitle').textContent = title; $('tourText').textContent = text;
   $('tourNext').textContent = last ? (en ? 'Start exploring' : 'Empezar a explorar') : (en ? 'Next' : 'Siguiente');
   $('tourSkip').textContent = en ? 'Skip' : 'Saltar';
-  $('tourDots').replaceChildren(...TOUR.map((_, i) => Object.assign(document.createElement('i'), { className: i === tourStep ? 'on' : '' })));
+  $('tourDots').replaceChildren(...tourList.map((_, i) => Object.assign(document.createElement('i'), { className: i === tourStep ? 'on' : '' })));
+}
+function paintTourNow() {
+  const t = tourList[tourStep];
+  paintTourCard(t);
   // Foco luminoso sobre el botón real
-  const el = document.querySelector(t.target), r = el?.getBoundingClientRect();
+  const el = t.target ? document.querySelector(t.target) : null, r = t.rect ? t.rect() : el?.getBoundingClientRect();
   const ring = $('tourRing');
-  if (r && r.width) { const pad = 8; Object.assign(ring.style, { left: `${r.left - pad}px`, top: `${r.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px`, borderRadius: getComputedStyle(el).borderRadius || '16px' }); ring.hidden = false; }
+  if (r && r.width) { const pad = 8; Object.assign(ring.style, { left: `${r.left - pad}px`, top: `${r.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px`, borderRadius: r.round ? '50%' : (el && getComputedStyle(el).borderRadius) || '16px' }); ring.hidden = false; }
   else ring.hidden = true;
   // La tarjeta se coloca lejos del botón señalado
-  $('tourCard').classList.toggle('up', !!r && r.top > innerHeight * 0.55);
+  $('tourCard').classList.toggle('up', !!t.modal || (!!r && r.top > innerHeight * 0.55));
 }
-$('tourNext').onclick = () => { if (tourStep < TOUR.length - 1) { tourStep++; paintTour(); } else endTour(false); };
+$('tourNext').onclick = () => { if (tourStep < tourList.length - 1) { tourStep++; paintTour(); } else endTour(false); };
 $('tourSkip').onclick = () => endTour(true);
 { let x0 = null; const t = $('tour');
   t.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   t.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (dx < -50 && tourStep < TOUR.length - 1) { tourStep++; paintTour(); } else if (dx > 50 && tourStep > 0) { tourStep--; paintTour(); } }); }
-addEventListener('resize', () => { if (!$('tour').hidden) paintTour(); });
-$('tourAgain').onclick = () => { closeModals(); setTimeout(startTour, 200); };
+    if (dx < -50 && tourStep < tourList.length - 1) { tourStep++; paintTour(); } else if (dx > 50 && tourStep > 0) { tourStep--; paintTour(); } }); }
+addEventListener('resize', () => { if (!$('tour').hidden) paintTourNow(); });
+$('tourAgain').onclick = () => { closeModals(); setTimeout(() => startTour(), 200); };
 
 // Quien probó el diseño de pruebas (eliminado) vuelve al de siempre
 try { localStorage.removeItem('dc_ui'); } catch { }
@@ -3286,6 +3471,15 @@ if (params.get('utm_source')) {
   }, 5000);
 }
 
+// ?no-contar / ?contar (el aviso a Umami ya lo hace index.html antes de cargar Umami): confirmación y dirección limpia
+if (params.has('no-contar') || params.has('contar')) {
+  const off = params.has('no-contar');
+  setTimeout(() => toast(off ? (S.lang === 'en' ? '📊 This device no longer counts in the statistics' : '📊 Este dispositivo ya no cuenta en las estadísticas')
+    : (S.lang === 'en' ? '📊 This device counts in the statistics again' : '📊 Este dispositivo vuelve a contar en las estadísticas')), 1500);
+  const u = new URL(location.href); u.searchParams.delete('no-contar'); u.searchParams.delete('contar');
+  history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash);
+}
+
 // ───────────── Teclado del móvil ─────────────
 // En iPhone, al abrirse el teclado la pantalla no se reduce: un panel anclado abajo queda detrás del teclado.
 // Mientras el teclado esté abierto, el panel abierto se coloca en la zona visible (visualViewport) y el campo
@@ -3381,7 +3575,7 @@ function frame(now) {
   updateSkyMatrix(date);
   updateBodies(date);
   if (S.layers.iss) updateISS(date); else ISS.group.visible = false;
-  SATS.update(date, S.fov, S.layers.sats, S.selected?.kind === 'sat' ? S.selected.ref.id : null, S.layers.starlink);
+  SATS.update(date, S.fov, S.layers.sats, S.selected?.kind === 'sat' ? S.selected.ref.id : null, S.layers.starlink, S.layers.debris);
   updateProbes(date);
   // Viaje en el tiempo con la capa Starlink activa: aviso de por qué desaparecen (solo al cambiar de situación)
   const slr = S.layers.starlink ? SATS.starlinkRange(date) : 'ok';
@@ -3392,7 +3586,7 @@ function frame(now) {
   }
 
   // Cámara
-  if (S.sensor && sensorReady) camera.quaternion.slerp(sensorQ, 1 - Math.exp(-dt * (usingQuatSensor ? 22 : 14))); // suavizado independiente de los fps
+  if (S.sensor && sensorReady) camera.quaternion.slerp(qTarget.multiplyQuaternions(qFix, sensorQ), 1 - Math.exp(-dt * (usingQuatSensor ? 22 : 14))); // suavizado independiente de los fps
   else {
     const tr = S.tracking && S.targetAz == null && entryAltAz(S.tracking);
     if (tr) { S.viewAz = tr.az; S.viewAlt = THREE.MathUtils.clamp(tr.alt, -89, 89); }
@@ -3408,6 +3602,7 @@ function frame(now) {
     camera.lookAt(altAzVec(S.viewAz, S.viewAlt));
   }
   camera.getWorldDirection(camDir);
+  updateAlignMarks();
   const view = vecToAltAz(camDir);
   { // al bajar la vista, el suelo se aclara poco a poco (y vuelve a ser sólido al subirla)
     const target = THREE.MathUtils.smoothstep(-view.alt, 2, 14) * (S.camera ? 0 : 1);
@@ -3585,8 +3780,12 @@ function renderShot(w, h) {
   camera.aspect = prev.aspect; starUniforms.uPx.value = prev.px;
   if (view?.enabled) camera.setViewOffset(view.fullWidth, view.fullHeight, view.offsetX, view.offsetY, view.width, view.height); else camera.updateProjectionMatrix();
 
-  // Pie de foto
-  const u = Math.min(w, h) / 1080, band = (S.shotExtra ? 240 : 190) * u, y0 = h - band;
+  drawShotFooter(ctx, w, h, S.shotCap || T().shotDefault, S.shotExtra);
+  return out;
+}
+// Pie de foto: logo, qué se ve, lugar y fecha y el canal (también lo usa «¿Qué estoy viendo?»)
+function drawShotFooter(ctx, w, h, caption, extra) {
+  const u = Math.min(w, h) / 1080, band = (extra ? 240 : 190) * u, y0 = h - band;
   const g = ctx.createLinearGradient(0, y0 - 80 * u, 0, h);
   g.addColorStop(0, 'rgba(2,6,18,0)'); g.addColorStop(0.45, 'rgba(2,6,18,0.82)'); g.addColorStop(1, 'rgba(2,6,18,0.95)');
   ctx.fillStyle = g; ctx.fillRect(0, y0 - 80 * u, w, band + 80 * u);
@@ -3601,15 +3800,14 @@ function renderShot(w, h) {
   const tx = cx + R + 28 * u, maxW = w - tx - 40 * u;
   const fit = (txt, size, weight) => { let s = size; do { ctx.font = `${weight} ${s * u}px system-ui, -apple-system, "Segoe UI", sans-serif`; s -= 2; } while (ctx.measureText(txt).width > maxW && s > 16); };
   ctx.textBaseline = 'alphabetic'; ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 8 * u;
-  const caption = S.shotCap || T().shotDefault, date = simDate();
+  const date = simDate();
   const when = date.toLocaleString(S.lang, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', ...tzOpt() });
-  const y1 = S.shotExtra ? cy - 46 * u : cy - 22 * u;
+  const y1 = extra ? cy - 46 * u : cy - 22 * u;
   fit(caption, 44, 800); ctx.fillStyle = '#f8fafc'; ctx.fillText(caption, tx, y1);
   fit(`📍 ${S.place.name} · ${when}`, 28, 600); ctx.fillStyle = '#bae6fd'; ctx.fillText(`📍 ${S.place.name} · ${when}`, tx, y1 + 40 * u);
-  if (S.shotExtra) { fit(S.shotExtra, 26, 500); ctx.fillStyle = '#e2e8f0'; ctx.fillText(S.shotExtra, tx, y1 + 76 * u); }
-  fit('DarwinCaos · youtube.com/@darwincaos', 26, 700); ctx.fillStyle = '#38bdf8'; ctx.fillText('DarwinCaos · youtube.com/@darwincaos', tx, y1 + (S.shotExtra ? 112 : 76) * u);
+  if (extra) { fit(extra, 26, 500); ctx.fillStyle = '#e2e8f0'; ctx.fillText(extra, tx, y1 + 76 * u); }
+  fit('DarwinCaos · youtube.com/@darwincaos', 26, 700); ctx.fillStyle = '#38bdf8'; ctx.fillText('DarwinCaos · youtube.com/@darwincaos', tx, y1 + (extra ? 112 : 76) * u);
   ctx.shadowBlur = 0;
-  return out;
 }
 function makeShot() {
   const [w, h] = SHOT_FORMATS[S.shotFormat];
@@ -3727,6 +3925,85 @@ $('shotShare').onclick = async () => {
   } catch { /* el usuario canceló */ }
 };
 
+// ───────────── 📸 ¿Qué estoy viendo? (foto con nombres, en foto.js) ─────────────
+let starEntryByIdx = null;
+function photoCollect() {
+  starEntryByIdx ||= new Map(CATALOG.filter(e => e.kind === 'star').map(e => [e.idx, e]));
+  const items = [], cons = [], up = w => vecToAltAz(w).alt;
+  const sunAlt = up(BODIES[0].holder.getWorldPosition(new THREE.Vector3())), magMax = sunAlt > 0 ? 1 : sunAlt > -6 ? 2.5 : 4.5; // en el crepúsculo solo las más brillantes
+  BODIES.forEach(b => {
+    const w = b.holder.getWorldPosition(new THREE.Vector3());
+    if (up(w) < -1) return;
+    const kind = b.id === 'sun' ? 'sun' : b.id === 'moon' ? 'moon' : 'planet';
+    items.push({ kind, w, mag: kind === 'planet' ? -2 : -10, faint: !!b.dwarf || ['uranus', 'neptune', 'pluto'].includes(b.id), name: bodyName(b), entry: bodyEntry(b.id), sub: bodyEntry(b.id)?.sub() });
+  });
+  if (issNow && issNow.alt > 0) { const e = bodyEntry('iss'); items.push({ kind: 'iss', w: altAzVec(issNow.az, issNow.alt, R.iss), mag: -3, name: 'ISS', entry: e, sub: e?.sub() }); }
+  DATA.stars.forEach(([, , m], i) => {
+    if (m > magMax) return;
+    const w = DATA.starVec[i].clone().multiplyScalar(R.stars).applyMatrix4(skyGroup.matrix);
+    if (up(w) < 0) return;
+    const e = starEntryByIdx.get(i);
+    items.push({ kind: 'star', w, mag: m, name: e ? e.name() : null, entry: e || null, sub: e?.sub() });
+  });
+  CATALOG.filter(e => e.kind === 'dso').forEach(e => { const w = e.world(); if (w && up(w) > 0) items.push({ kind: 'dso', w, mag: 5, eye: !!e.ref.eye, name: e.name(), entry: e, sub: e.sub() }); });
+  DATA.cons.forEach(con => {
+    const w = con.center.clone().multiplyScalar(R.lines).applyMatrix4(skyGroup.matrix);
+    if (up(w) < -15) return;
+    const v = conSegments(con, R.lines).map(p => p.applyMatrix4(skyGroup.matrix)), seg = [];
+    for (let i = 0; i < v.length; i += 2) seg.push([v[i], v[i + 1]]);
+    const e = bodyEntry('c:' + con.id);
+    cons.push({ name: S.lang === 'en' ? con.en : con.es, w, seg, entry: e, sub: e?.sub() });
+  });
+  return { items, cons };
+}
+const PHOTO = createPhotoId({
+  THREE, camera, video: $('cameraFeed'), lang: () => S.lang, collect: photoCollect, footer: drawShotFooter, track, toast,
+  openEntry: e => { if (e) openInfo(e); },
+  shareText: () => `${S.lang === 'en' ? 'Identified with' : 'Identificado con'} Planetarium by DarwinCaos: https://darwincaos.com/?utm_source=foto&utm_medium=compartir&utm_campaign=que-estoy-viendo`,
+});
+// 🎯 Cuadrar con el cielo: foto interna → estrellas reconocidas → giro que corrige la realidad aumentada en directo
+let alignMarks = null;
+function alignSky(src) {
+  const btn = $('idShutter');
+  if (btn.disabled) return;
+  btn.disabled = true; toast(T().alignBusy);
+  setTimeout(() => { // que se vea el aviso antes de calcular
+    let r;
+    try { r = PHOTO.align(src); } catch { r = { fail: 'nomatch' }; }
+    btn.disabled = false;
+    track('cuadrar', { ok: r.fail ? 0 : 1, motivo: r.fail ? r.fail + (r.info ? '-' + r.info.paso : '') : '', grados: r.deg ? Math.round(r.deg) : 0, astros: r.n || 0, puntos: r.info?.pts ?? 0 });
+    if (r.fail) { toast(r.fail === 'video' ? T().alignNoVideo : r.fail === 'few' ? T().alignFew : r.info && r.info.pts >= 2 ? T().alignNoFit(r.info.pts, r.info.top) : T().alignNo); return; }
+    qFix.premultiply(r.q); compassLocked = true;
+    if (!S.sensor) camera.quaternion.premultiply(r.q); // sin sensores (pruebas): giramos la vista directamente
+    const list = r.names.length > 1 ? `${r.names.slice(0, -1).join(', ')} ${S.lang === 'en' ? 'and' : 'y'} ${r.names.at(-1)}` : r.names[0] || `${r.n} ${S.lang === 'en' ? 'stars' : 'estrellas'}`;
+    toast(T().alignOk(list, Math.round(r.deg)));
+    navigator.vibrate?.(40);
+    showAlignMarks(r.marks);
+  }, 60);
+}
+function showAlignMarks(ws) {
+  const box = $('alignMarks');
+  box.replaceChildren(...ws.map(() => { const d = document.createElement('i'); return d; }));
+  alignMarks = { ws, until: performance.now() + 2600 };
+  box.hidden = false;
+}
+const markV = new THREE.Vector3();
+function updateAlignMarks() {
+  if (!alignMarks) return;
+  const box = $('alignMarks');
+  if (performance.now() > alignMarks.until || !S.camera) { alignMarks = null; box.hidden = true; return; }
+  camera.updateMatrixWorld();
+  [...box.children].forEach((el, i) => {
+    markV.copy(alignMarks.ws[i]).project(camera);
+    const ok = markV.z < 1 && Math.abs(markV.x) < 1.1 && Math.abs(markV.y) < 1.1;
+    el.style.display = ok ? '' : 'none';
+    if (ok) el.style.transform = `translate(${(markV.x + 1) / 2 * innerWidth}px, ${(1 - markV.y) / 2 * innerHeight}px)`;
+  });
+}
+$('idShutter').onclick = () => { seccion('cuadrar'); alignSky(); };
+$('idSnap').onclick = () => { seccion('foto-nombres'); PHOTO.capture(); };
+if (params.has('fotoprueba')) Object.assign(window, { alignSky, qFix, PHOTO, __app: { S, setFov, camera, renderer, SATS, pick, scene } }); // pruebas automáticas
+
 // Ajuste del lienzo al tamaño real de la pantalla. En iPhone, al abrir y cerrar el teclado del buscador
 // la página se encoge, se desplaza o se amplía y a veces NO avisa al volver: el cielo quedaba deformado
 // hasta recargar. Por eso, además del aviso, lo comprobamos nosotros mismos varias veces por segundo.
@@ -3788,7 +4065,7 @@ const OBJECT_IDS = new Set(['proxima', 'moon', 'mars', 'sun', 'mercury', 'venus'
 const OBJ_ICON = { proxima: '🔴', moon: '🌕', mars: '🔴', sun: '☀️', mercury: '🌑', venus: '🟡', earth: '🌍', jupiter: '🟠', saturn: '🪐', uranus: '🔵', neptune: '🔵', pluto: '⚪' };
 const photoOnly = e => e?.kind === 'sat' && !e.ref.info.modelo; // satélites sin modelo 3D fiel: en vez de una maqueta, sus fotos a pantalla completa
 const canObject = e => !!e && (OBJECT_IDS.has(e.id) || (e.kind === 'sat' && !photoOnly(e)) || e.kind === 'iss');
-const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), ...(e.kind === 'star' && STARDB ? starPhotos(e) : []),
+const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' && e.ref.tipo === 'basura' ? FOTOS['basura:' + SATS.debrisOrigin(e.ref.nombre)] : null) || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), // basura: fotos del suceso del que sale ...(e.kind === 'star' && STARDB ? starPhotos(e) : []),
   ...(e.kind === 'dso' && e.ref.dss ? [{ tile: starCrop((e.ref.dssAt?.[0] ?? e.ref.ra) * 15, e.ref.dssAt?.[1] ?? e.ref.dec, e.ref.dss), mark: true, credito: 'DSS2 (STScI / Caltech / Palomar) · CDS',
     es: `Foto real de telescopio: ${e.name()} es el puntito del centro del círculo. A esta distancia, hasta lo más brillante del universo se ve diminuto.`, en: `A real telescope photo: ${e.name()} is the dot in the centre of the circle. At this distance, even the brightest thing in the universe looks tiny.` }] : [])];
 let OBJ = null, objPrev = null;
@@ -3838,7 +4115,7 @@ function moonPhaseView() {
   return new THREE.Vector3(L.dot(right), L.dot(up), -L.dot(f)).normalize();
 }
 function enterObject(entry) {
-  track('objeto-3d', { astro: entry.kind === 'sat' && entry.ref?.tipo === 'starlink' ? 'starlink' : entry.id });
+  track('objeto-3d', { astro: entry.kind === 'sat' && ['starlink', 'basura'].includes(entry.ref?.tipo) ? entry.ref.tipo : entry.id });
   const o = getObj();
   objPrev = { fov: S.fov, az: S.viewAz, alt: S.viewAlt };
   const card = entry.kind === 'sat' || entry.kind === 'iss' ? objCardFor(entry) : null;
@@ -3994,8 +4271,9 @@ async function init() {
   window.__splash?.ready(needTap, byUser => {
     startSensors(byUser);
     splashGone();
-    if (!tourDone()) setTimeout(startTour, byUser && firstVisit ? 1600 : 900); // guía de bienvenida, solo la primera vez (tras los avisos de permisos)
-    if (byUser && firstVisit && !saved.place && !urlPlace) requestLocation(true); // primera visita: «Empezar» pide también la ubicación
+    if (TOUR_SOCIO && params.has('novedades')) setTimeout(() => startTour(TOUR_SOCIO), 1200); // guía de novedades del socio (enlace para enseñarla)
+    else if (!tourDone()) setTimeout(() => startTour(), byUser && firstVisit ? 1600 : 900); // guía de bienvenida, solo la primera vez (tras los avisos de permisos)
+    if (byUser && firstVisit && !saved.place && !urlPlace && !params.has('novedades')) requestLocation(true); // primera visita: «Empezar» pide también la ubicación
     if (!saved.hinted && !urlPlace && tourDone()) setTimeout(() => toast(T().hintPlace), 1400);
     try { const st = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); st.welcomed = true; localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch { }
   });

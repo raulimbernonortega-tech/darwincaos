@@ -1,0 +1,39 @@
+{
+ "fuente": "https://fundacionastrohita.org/agenda/",
+ "actualizado": "2026-12-14T09:19:12.356Z",
+ "eventos": [
+  {
+   "id": 8695,
+   "titulo": "Luces en la oscuridad",
+   "inicio": 1796490000,
+   "fin": 1796511000,
+   "url": "https://fundacionastrohita.org/events/luces-en-la-oscuridad/",
+   "imagen": "https://fundacionastrohita.org/wp-content/uploads/2026/10/diciembre-300x200.jpg",
+   "resumen": "Un viaje por las estrellas que iluminan el invierno Mientras en la Tierra la Navidad llena de luces las ciudades pocos saben que diciembre también transforma el el",
+   "aviso": "aforo completo",
+   "lugar": "Complejo Astronómico La Hita"
+  },
+  {
+   "id": 8698,
+   "titulo": "✨ Bajo las Gemínidas",
+   "inicio": 1797094800,
+   "fin": 1797115800,
+   "url": "https://fundacionastrohita.org/events/%e2%9c%a8-bajo-las-geminidas/",
+   "imagen": "https://fundacionastrohita.org/wp-content/uploads/2025/10/1540x866-300x191.jpg",
+   "resumen": "VEN A DISFRUTAR DE UNA DE LAS LLUVIAS DE ESTRELLAS MÁS IMPORTANTES DEL AÑO: GEMÍNIDAS Una noche para",
+   "aviso": "Actividad nocturna",
+   "lugar": "Complejo Astronómico La Hita"
+  },
+  {
+   "id": 8699,
+   "titulo": "Observación de la Luna y Saturno",
+   "inicio": 1797699600,
+   "fin": 1797720600,
+   "url": "https://fundacionastrohita.org/events/observacion-de-la-luna-y-saturno-5/",
+   "imagen": "https://fundacionastrohita.org/wp-content/uploads/2023/08/saturno-luna-300x204.jpg",
+   "resumen": "Esta noche observaremos la Luna a través de telescopios y contemplaremos algunos de sus fenómenos más curiosos: juegos de luces y sombras, texturas geológicas y detalles de su historia que",
+   "aviso": "Observación con telescopios",
+   "lugar": "Complejo Astronómico La Hita"
+  }
+ ]
+}

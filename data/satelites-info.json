@@ -331,6 +331,61 @@
         "Freshly launched, they fly in a line: the 'Starlink train' has triggered 'UFO' sightings all over the world.",
         "They talk to each other with lasers and last about 5 years, then burn up as they re-enter the atmosphere."
       ]
+    },
+    "basura": {
+      "es": "Basura espacial",
+      "en": "Space debris",
+      "agencia": "",
+      "aprox": "basura",
+      "tam": 0.3,
+      "mag": 10.5,
+      "orbita": "baja",
+      "es_txt": "Las redes de radares siguen los trozos de más de unos 10 cm y se conoce su órbita; los más pequeños (más de un millón entre 1 y 10 cm, según la ESA) no se pueden seguir. A unos 28.000 km/h, un trozo de 1 cm golpea con la energía de una granada de mano.",
+      "en_txt": "Radar networks track pieces larger than about 10 cm and their orbits are known; smaller ones (over a million between 1 and 10 cm, according to ESA) cannot be tracked. At about 28,000 km/h, a 1 cm piece hits with the energy of a hand grenade.",
+      "cur_es": [
+        "Los trozos no se ven a simple vista: son pequeños y oscuros. Hace falta un telescopio.",
+        "La Estación Espacial Internacional tiene blindaje y, varias veces al año, enciende sus motores para esquivar algún fragmento.",
+        "Cuanto más alto está un trozo, más tarda en caer: por debajo de 500 km se quema en pocos años; por encima de 800 km puede seguir ahí durante siglos."
+      ],
+      "cur_en": [
+        "The pieces can't be seen with the naked eye: they are small and dark. You need a telescope.",
+        "The International Space Station is shielded and, several times a year, fires its engines to dodge a fragment.",
+        "The higher a piece is, the longer it takes to fall: below 500 km it burns up within a few years; above 800 km it can stay there for centuries."
+      ],
+      "origenes": {
+        "FENGYUN 1C": {
+          "fecha": "2007-01-11",
+          "es": "Satélite meteorológico chino destruido por un misil de China en una prueba antisatélite, a unos 865 km de altura. Es la mayor nube de basura espacial de la historia: más de 3.000 trozos rastreados, muchos de ellos seguirán en órbita durante décadas.",
+          "en": "A Chinese weather satellite destroyed by a Chinese missile in an anti-satellite test, about 865 km up. It is the largest debris cloud in history: more than 3,000 tracked pieces, many of which will stay in orbit for decades.",
+          "sat_es": "Fengyun-1C, satélite meteorológico chino (lanzado en 1999)",
+          "sat_en": "Fengyun-1C, Chinese weather satellite (launched in 1999)"
+        },
+        "COSMOS 2251": {
+          "fecha": "2009-02-10",
+          "es": "Satélite militar ruso fuera de servicio que chocó con el satélite Iridium 33 sobre Siberia, a unos 790 km de altura y a unos 42.000 km/h. Fue el primer choque accidental entre dos satélites.",
+          "en": "A retired Russian military satellite that collided with the Iridium 33 satellite over Siberia, about 790 km up, at about 42,000 km/h. It was the first accidental collision between two satellites.",
+          "sat_es": "Strela-2M, satélite militar ruso de comunicaciones (lanzado en 1993, apagado desde 1995)",
+          "sat_en": "Strela-2M, a Russian military communications satellite (launched 1993, switched off since 1995)",
+          "masa": "900 kg"
+        },
+        "IRIDIUM 33": {
+          "fecha": "2009-02-10",
+          "es": "Satélite de telefonía estadounidense, en servicio, que chocó con el satélite ruso Cosmos 2251 sobre Siberia, a unos 790 km de altura. Fue el primer choque accidental entre dos satélites.",
+          "en": "An active US phone satellite that collided with the Russian satellite Cosmos 2251 over Siberia, about 790 km up. It was the first accidental collision between two satellites.",
+          "sat_es": "Iridium, satélite de telefonía móvil de EE. UU. (lanzado en 1997, en servicio)",
+          "sat_en": "Iridium, a US mobile phone satellite (launched 1997, in service)",
+          "masa": "560 kg"
+        },
+        "COSMOS 1408": {
+          "fecha": "2021-11-15",
+          "es": "Satélite espía soviético de 1982 destruido por un misil ruso en una prueba antisatélite, a unos 480 km de altura. Dejó más de 1.500 trozos rastreados y la tripulación de la Estación Espacial tuvo que refugiarse en sus naves. Casi todos ya han caído y se han quemado.",
+          "en": "A 1982 Soviet spy satellite destroyed by a Russian missile in an anti-satellite test, about 480 km up. It left more than 1,500 tracked pieces and the Space Station crew had to shelter in their spacecraft. Almost all have already fallen and burned up.",
+          "sat_es": "Tselina-D, satélite espía soviético de escucha de radio (lanzado en 1982)",
+          "sat_en": "Tselina-D, Soviet radio-eavesdropping spy satellite (launched in 1982)"
+        }
+      },
+      "material_es": "¿De qué está hecho? No se sabe trozo por trozo: nadie lo ha visto de cerca. Lo más probable es que sea aluminio del cuerpo del satélite, un pedazo de panel solar o de antena, o un jirón de la lámina aislante dorada o plateada que envuelve los satélites.",
+      "material_en": "What is it made of? Nobody knows piece by piece: no one has seen it up close. Most likely aluminium from the satellite's body, a piece of solar panel or antenna, or a shred of the gold or silver insulating foil that wraps satellites."
     }
   }
 }
