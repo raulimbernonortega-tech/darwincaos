@@ -102,27 +102,33 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
     const sample = [];
     for (let y = 4; y < h - 4; y += 3) for (let x = 4; x < w - 4; x += 3) sample.push(Math.abs(L[y * w + x] - mean(x, y)));
     sample.sort((a, b) => a - b);
-    const thr = Math.max(22, 6 * 1.48 * (sample[sample.length >> 1] || 0));
-    const out = [];
+    const noise = 1.48 * (sample[sample.length >> 1] || 0), thr = Math.max(22, 6 * noise), tol = Math.max(12, 3.5 * noise);
+    const out = [], ring = [];
     for (let y = 3; y < h - 3; y++) for (let x = 3; x < w - 3; x++) {
       const v = L[y * w + x], bg = mean(x, y), d = v - bg;
-      if (d < thr || bg > 150) continue;
+      if (d < thr || bg > 190) continue; // cielo de ciudad: el fondo puede ser bastante claro
       let peak = true, big = 0;
       for (let j = -2; j <= 2 && peak; j++) for (let i = -2; i <= 2; i++) { const u = L[(y + j) * w + x + i]; if (u > v) { peak = false; break; } }
       if (!peak) continue;
       for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const xx = x + i, yy = y + j; if (xx >= 0 && yy >= 0 && xx < w && yy < h && L[yy * w + xx] > bg + d / 2) big++; }
-      if (big > 30) continue; // manchas grandes: farolas, la Luna
-      // Fondo con textura (ramas, nubes iluminadas, edificios): una estrella está sobre cielo liso
-      let busy = 0;
+      // Manchas grandes: farolas, la Luna. Un planeta muy brillante sale en el vídeo como una manchita algo mayor
+      if (big > (d > 3 * thr ? 48 : 30)) continue;
+      // Fondo con textura (ramas, nubes iluminadas, edificios): una estrella está sobre cielo liso.
+      // Se mira un anillo alrededor del punto (fuera de su halo) y se compara con su mediana, con tolerancia según el grano
+      const core = Math.min(4, Math.ceil(Math.sqrt(big / Math.PI)) + 1);
+      ring.length = 0;
       for (let j = -6; j <= 6; j++) for (let i = -6; i <= 6; i++) {
-        if (Math.abs(i) <= 2 && Math.abs(j) <= 2) continue;
+        if (Math.max(Math.abs(i), Math.abs(j)) <= core) continue;
         const xx = x + i, yy = y + j; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
-        if (Math.abs(L[yy * w + xx] - bg) > 12) busy++;
+        ring.push(L[yy * w + xx]);
       }
-      if (busy > 14) continue;
+      ring.sort((a, b) => a - b);
+      const med = ring[ring.length >> 1];
+      let busy = 0; for (const u of ring) if (Math.abs(u - med) > tol) busy++;
+      if (busy > ring.length * 0.15) continue;
       const X = x / sc, Y = y / sc;
       if (pixelAlt(X, Y) < 2) continue;
-      out.push({ x: X, y: Y, d });
+      out.push({ x: X, y: Y, d: v - med });
     }
     out.sort((a, b) => b.d - a.d);
     shot.pts = out.slice(0, 25);
@@ -352,13 +358,17 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
   const MAXDEG = 35;
   // Comprobación final (con la cámara ya corregida): los puntos más brillantes de la foto tienen que caer sobre
   // astros conocidos y los astros brillantes esperados tienen que verse. Evita «cuadrar» con estrellas equivocadas.
-  function verify(pts) {
+  function verify(pts, fit) {
     const { W, H } = shot, r2 = (0.02 * Math.hypot(W, H)) ** 2;
     const known = shot.items.filter(it => it.kind !== 'dso' && it.kind !== 'sun' && (it.kind !== 'star' || it.mag < 3.8));
     const near = (x, y, list) => list.some(it => (it.p[0] - x) ** 2 + (it.p[1] - y) ** 2 < r2);
-    const top = pts.slice(0, 6), okPts = top.filter(p => near(p.x, p.y, known)).length;
-    if (okPts < Math.ceil(top.length * 0.67)) return false;
-    const brightExp = shot.items.filter(it => inFrame(it) && ((it.kind === 'planet' && !it.faint) || (it.kind === 'star' && it.mag < 2)) && pixelAlt(it.p[0], it.p[1]) > 5);
+    // Solo cuentan los puntos claramente brillantes (un píxel suelto o un avión lejano no deben tumbar el ajuste)
+    const top = pts.filter(p => p.d >= 0.35 * pts[0].d).slice(0, 6), okPts = top.filter(p => near(p.x, p.y, known)).length;
+    if (okPts < Math.max(Math.min(2, top.length), Math.ceil(top.length * 0.6))) return false;
+    // Los astros brillantes que deberían verse tienen que verse. En la ciudad solo se ven los más brillantes:
+    // se exigen los que son al menos tan brillantes como el más débil que sí se ha reconocido
+    const lim = Math.max(...(fit.used || []).map(it => it.mag), -5) + 0.3;
+    const brightExp = shot.items.filter(it => inFrame(it) && ((it.kind === 'planet' && !it.faint) || (it.kind === 'star' && it.mag < 2)) && it.mag <= lim && pixelAlt(it.p[0], it.p[1]) > 5);
     const seen = brightExp.filter(it => pts.some(p => (it.p[0] - p.x) ** 2 + (it.p[1] - p.y) ** 2 < r2)).length;
     return brightExp.length < 2 || seen >= Math.ceil(brightExp.length * 0.5);
   }
@@ -381,7 +391,9 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
       if (bright < 2) return { fail: 'few' };
       const pts = detect(), { W, H, cam } = shot, cam0 = cam.quaternion.clone();
       let fit = match(pts, 0.26), last = null;
-      if (!fit) return { fail: 'nomatch' };
+      // Para el aviso: cuántos puntos se han visto y qué astros brillantes hay en pantalla
+      const info = { pts: pts.length, top: shot.items.filter(it => inFrame(it) && it.name && ((it.kind === 'planet' && !it.faint) || (it.kind === 'star' && it.mag < 1))).sort((a, b) => a.mag - b.mag).slice(0, 2).map(it => it.name) };
+      if (!fit) return { fail: 'nomatch', info: { ...info, paso: pts.length < 2 ? 'puntos' : 'casar' } };
       // Hasta 3 pasadas sobre la misma foto: tras cada corrección lo esperado cae más cerca y el ajuste afina
       for (let it = 0; it < 3 && fit; it++) {
         last = fit;
@@ -391,7 +403,7 @@ export function createPhotoId({ THREE, lang, camera, video, collect, footer, ope
         fit = match(pts, 0.06);
       }
       fit = last;
-      if (!verify(pts)) return { fail: 'nomatch' };
+      if (!verify(pts, fit)) return { fail: 'nomatch', info: { ...info, paso: 'comprobar' } };
       const q = cam.quaternion.clone().multiply(cam0.invert());
       const deg = 2 * Math.acos(Math.min(1, Math.abs(q.w))) * 180 / Math.PI;
       if (deg > MAXDEG) return { fail: 'nomatch' };

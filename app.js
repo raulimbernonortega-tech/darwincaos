@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.24';
-import { createPhotoId } from './foto.js?v=2.9.24';
-import { createSatellites } from './satelites.js?v=2.9.24';
-import { SkyMusic } from './musica.js?v=2.9.24';
+import { createObjectView } from './objeto.js?v=2.9.25';
+import { createPhotoId } from './foto.js?v=2.9.25';
+import { createSatellites } from './satelites.js?v=2.9.25';
+import { SkyMusic } from './musica.js?v=2.9.25';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.24';
+const APP_VERSION = '2.9.25';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -62,7 +62,7 @@ const I18N = {
     hintPlace: 'Toca 📍 para ver el cielo desde tu ubicación', shotNow: '📸 Lo que ves ahora', shotSpecial: '🎂 Fecha especial', postTitlePh: 'Título: «El día que nací»…', postCityPh: 'Ciudad (por defecto, la actual)', postMake: '✨ Crear postal', postDefault: 'El cielo de un día especial',
     phFull: 'Luna llena', phNew: 'Luna nueva', phWax: 'Luna creciente', phWan: 'Luna menguante', dayTime: 'era de día', belowTag: '↓ Bajo el horizonte', searchTitle: '🔎 Buscar', tabNow: '🔭 Ahora',
     locHelpIOS: '📍 Tu iPhone tiene bloqueada la ubicación para las webs. Para activarla: Ajustes › Privacidad y seguridad › Localización (activada) › Sitios web de Safari › «Preguntar» o «Al usar la app». Después vuelve a pulsar «Usar mi ubicación». Mientras tanto usamos tu ubicación aproximada.',
-    locHelpOther: '📍 La ubicación está bloqueada para esta web. Actívala en los ajustes del navegador (icono del candado junto a la dirección › Permisos › Ubicación) y vuelve a pulsar «Usar mi ubicación».', idShutter: 'Cuadrar con el cielo', idSnap: 'Foto con nombres', alignBusy: '🎯 Buscando estrellas… mantén el móvil quieto', alignOk: (n, d) => `✓ Cuadrado con ${n}${d >= 1 ? ` (corregidos ${d}°)` : ''}`, alignFew: 'En esta zona hay muy pocas estrellas brillantes. Apunta a otra parte del cielo y vuelve a pulsar.', alignNo: 'No veo estrellas suficientes. Apunta a una zona más oscura, sin farolas ni nubes, y mantén el móvil quieto.', alignNoVideo: 'La cámara aún no está lista', shotTitle: '📸 Compartir el cielo', shotShare: '📤 Compartir', shotSave: '💾 Guardar',
+    locHelpOther: '📍 La ubicación está bloqueada para esta web. Actívala en los ajustes del navegador (icono del candado junto a la dirección › Permisos › Ubicación) y vuelve a pulsar «Usar mi ubicación».', idShutter: 'Cuadrar con el cielo', idSnap: 'Foto con nombres', alignBusy: '🎯 Buscando estrellas… mantén el móvil quieto', alignOk: (n, d) => `✓ Cuadrado con ${n}${d >= 1 ? ` (corregidos ${d}°)` : ''}`, alignFew: 'En esta zona hay muy pocas estrellas brillantes. Apunta a otra parte del cielo y vuelve a pulsar.', alignNo: 'No veo estrellas suficientes. Apunta a una zona más oscura, sin farolas ni nubes, y mantén el móvil quieto.', alignNoFit: (n, top) => `Veo ${n} puntos de luz, pero no consigo casarlos con el cielo.${top.length ? ` Intenta que salgan en la pantalla ${top.join(' y ')} y mantén el móvil quieto.` : ' Apunta a otra zona y mantén el móvil quieto.'}`, alignNoVideo: 'La cámara aún no está lista', shotTitle: '📸 Compartir el cielo', shotShare: '📤 Compartir', shotSave: '💾 Guardar',
     shotFormats: { square: '◻️ Cuadrado', story: '▯ Vertical', wide: '▭ Horizontal' }, shotDefault: 'El cielo de esta noche', shotText: 'Míralo en Planetarium by DarwinCaos:', shotSaved: 'Imagen guardada ✔', calTitle: '📅 Calendario', tabTonight: '🌙 Esta noche', tabEvents: '📅 Eventos', cleanMode: 'Pantalla limpia (ocultar menús)', showMenus: 'Mostrar menús', readMore: 'Leer más ▾', readLess: 'Leer menos ▴',
     locating: 'Buscando tu ubicación…', approx: 'aprox.', gpsDenied: 'Permiso de ubicación denegado.', usedApprox: 'Usamos tu ubicación aproximada.',
     searchCityHint: 'Escribe tu ciudad en el buscador.', turnTo: 'Gira hacia',
@@ -102,7 +102,7 @@ const I18N = {
     hintPlace: 'Tap 📍 to see the sky from your location', shotNow: '📸 What you see now', shotSpecial: '🎂 Special date', postTitlePh: 'Title: “The day I was born”…', postCityPh: 'City (current one by default)', postMake: '✨ Create postcard', postDefault: 'The sky on a special day',
     phFull: 'Full Moon', phNew: 'New Moon', phWax: 'Waxing Moon', phWan: 'Waning Moon', dayTime: 'it was daytime', belowTag: '↓ Below the horizon', searchTitle: '🔎 Search', tabNow: '🔭 Now',
     locHelpIOS: '📍 Your iPhone blocks location for websites. To enable it: Settings › Privacy & Security › Location Services (on) › Safari Websites › “Ask” or “While Using the App”. Then tap “Use my location” again. Meanwhile we use your approximate location.',
-    locHelpOther: '📍 Location is blocked for this site. Enable it in your browser settings (padlock icon next to the address › Permissions › Location) and tap “Use my location” again.', idShutter: 'Line up with the sky', idSnap: 'Photo with names', alignBusy: '🎯 Looking for stars… hold the phone still', alignOk: (n, d) => `✓ Lined up with ${n}${d >= 1 ? ` (corrected ${d}°)` : ''}`, alignFew: 'There are very few bright stars here. Aim at another part of the sky and tap again.', alignNo: "I can't see enough stars. Aim at a darker area, away from street lights and clouds, and hold the phone still.", alignNoVideo: 'The camera is not ready yet', shotTitle: '📸 Share the sky', shotShare: '📤 Share', shotSave: '💾 Save',
+    locHelpOther: '📍 Location is blocked for this site. Enable it in your browser settings (padlock icon next to the address › Permissions › Location) and tap “Use my location” again.', idShutter: 'Line up with the sky', idSnap: 'Photo with names', alignBusy: '🎯 Looking for stars… hold the phone still', alignOk: (n, d) => `✓ Lined up with ${n}${d >= 1 ? ` (corrected ${d}°)` : ''}`, alignFew: 'There are very few bright stars here. Aim at another part of the sky and tap again.', alignNo: "I can't see enough stars. Aim at a darker area, away from street lights and clouds, and hold the phone still.", alignNoFit: (n, top) => `I can see ${n} points of light but can't match them to the sky.${top.length ? ` Try to get ${top.join(' and ')} on screen and hold the phone still.` : ' Aim at another area and hold the phone still.'}`, alignNoVideo: 'The camera is not ready yet', shotTitle: '📸 Share the sky', shotShare: '📤 Share', shotSave: '💾 Save',
     shotFormats: { square: '◻️ Square', story: '▯ Vertical', wide: '▭ Landscape' }, shotDefault: 'Tonight’s sky', shotText: 'See it in Planetarium by DarwinCaos:', shotSaved: 'Image saved ✔', calTitle: '📅 Calendar', tabTonight: '🌙 Tonight', tabEvents: '📅 Events', cleanMode: 'Clean screen (hide menus)', showMenus: 'Show menus', readMore: 'Read more ▾', readLess: 'Read less ▴',
     locating: 'Finding your location…', approx: 'approx.', gpsDenied: 'Location permission denied.', usedApprox: 'Using your approximate location.',
     searchCityHint: 'Type your city in the search box.', turnTo: 'Turn to',
@@ -3971,8 +3971,8 @@ function alignSky(src) {
     let r;
     try { r = PHOTO.align(src); } catch { r = { fail: 'nomatch' }; }
     btn.disabled = false;
-    track('cuadrar', { ok: r.fail ? 0 : 1, motivo: r.fail || '', grados: r.deg ? Math.round(r.deg) : 0, astros: r.n || 0 });
-    if (r.fail) { toast(r.fail === 'video' ? T().alignNoVideo : r.fail === 'few' ? T().alignFew : T().alignNo); return; }
+    track('cuadrar', { ok: r.fail ? 0 : 1, motivo: r.fail ? r.fail + (r.info ? '-' + r.info.paso : '') : '', grados: r.deg ? Math.round(r.deg) : 0, astros: r.n || 0, puntos: r.info?.pts ?? 0 });
+    if (r.fail) { toast(r.fail === 'video' ? T().alignNoVideo : r.fail === 'few' ? T().alignFew : r.info && r.info.pts >= 2 ? T().alignNoFit(r.info.pts, r.info.top) : T().alignNo); return; }
     qFix.premultiply(r.q); compassLocked = true;
     if (!S.sensor) camera.quaternion.premultiply(r.q); // sin sensores (pruebas): giramos la vista directamente
     const list = r.names.length > 1 ? `${r.names.slice(0, -1).join(', ')} ${S.lang === 'en' ? 'and' : 'y'} ${r.names.at(-1)}` : r.names[0] || `${r.n} ${S.lang === 'en' ? 'stars' : 'estrellas'}`;
