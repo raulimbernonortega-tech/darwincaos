@@ -212,6 +212,8 @@
     #newVideo b { font-size: 11px; color: #fca5a5; letter-spacing: .03em; text-transform: uppercase; }
     #nvTitle { font-size: 13px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     #nvClose { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(148,163,184,.15); color: #e2e8f0; font-size: 15px; }
+    #btnSensor.busy, #btnCamera.busy { animation: btnBusy .7s ease-in-out infinite alternate; } /* arrancando brújula o cámara */
+    @keyframes btnBusy { from { opacity: 1; } to { opacity: .45; } }
     @keyframes nvIn { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
     body.clean #focusBanner { top: calc(max(10px, env(safe-area-inset-top)) + 14px); } /* el nombre de la constelación se mantiene */
     /* Calendario */

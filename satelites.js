@@ -27,6 +27,7 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   function clearExtra() { for (const s of extra) root.remove(s.group); extra = []; }
 
   // ── Enjambres de puntos (Starlink y basura espacial): miles de órbitas calculadas en un «worker» (otro hilo) ──
+  let swarmFov = 62; // campo de visión actual: con mucho zoom los puntos se mueven en cada fotograma
   function makeSwarm({ urls, tipo, color, size = 3.2, idPrefix, shadow = 0.16 }) {
     const SW = { state: 'off', worker: null, lines: null, n: 0, data: null, t0: 0, t1: 0, waiting: false, points: null, epoch: 0 };
     function start() {
@@ -63,6 +64,11 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
         SW.worker.postMessage({ type: 'pos', times: [now, now + 3000], lat: p.lat, lon: p.lon, sun: [sv.x / l, sv.y / l, sv.z / l] });
       }
       if (!SW.data) return;
+      // Miles de puntos: no hace falta moverlos 60 veces por segundo (con la cámara abierta pesaba en Android).
+      // 10 veces por segundo con el cielo entero, más a menudo al ampliar; siempre al saltar en el tiempo
+      const rt = performance.now(), step = swarmFov < 8 ? 0 : swarmFov < 25 ? 50 : 100;
+      if (SW.drawnAt && rt - SW.drawnAt < step && Math.abs(now - SW.drawnFor) < 2000) return;
+      SW.drawnAt = rt; SW.drawnFor = now;
       const f = Math.min(1.5, Math.max(0, (now - SW.t0) / (SW.t1 - SW.t0)));
       const pos = SW.points.geometry.attributes.position.array, col = SW.points.geometry.attributes.color.array, d = SW.data;
       for (let i = 0; i < SW.n; i++) {
@@ -246,6 +252,7 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
   // ── Actualización cada fotograma ──
   const tmp = new THREE.Vector3();
   function update(date, fov, on, selectedId, starlinkOn, debrisOn) {
+    swarmFov = fov;
     updateStarlink(date, starlinkOn);
     DEB.update(date, debrisOn);
     if (debrisOn) debrisRcs(0); // tamaños por radar listos antes de abrir una ficha
