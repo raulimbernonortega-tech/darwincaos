@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T09:00:42.025Z",
+ "actualizado": "2026-12-17T13:31:42.517Z",
  "videos": [
   {
    "id": "jLxEVMRmppg",
@@ -1190,6 +1190,18 @@
    "mini": "data/miniaturas/7cd5d841c82937.jpg"
   },
   {
+   "titulo": "NASA Data to Discovery Challenge",
+   "resumen": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars",
+   "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2022/12/iss066e084304_advanced-plant-habitat.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-14T14:44:48Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 8,
+   "mini": "data/miniaturas/89fac79da6f072.jpg"
+  },
+  {
    "titulo": "Descubren tres posibles exolunas en la nebulosa de Orión",
    "resumen": "Un grupo de investigadores han anunciado el descubrimiento de tres posibles exolunas en la nebulosa de Orión. Serían tres satélites de un mismo planeta, mucho más masivo que Júpiter. A lo largo de los años, ha habido diferentes intentos de detección de satélites alrededor de plan",
    "url": "https://www.astrobitacora.com/descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion/?utm_source=rss&utm_medium=rss&utm_campaign=descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion",
@@ -1201,19 +1213,6 @@
    "espacio": true,
    "puntos": 10,
    "mini": "data/miniaturas/4ff067069f9dd7.jpg"
-  },
-  {
-   "titulo": "BepiColombo ya tiene dos naves en Mercurio: ESA y JAXA separan sus orbitadores a 8.847 kilómetros del planeta en la primera misión de dos satélites en su órbita",
-   "resumen": "Es la primera misión de Europa y de Japón a Mercurio y la segunda en la historia en entrar en su órbita. ",
-   "url": "https://www.infoespacial.com/texto-diario/mostrar/6126765/bepicolombo-tiene-naves-mercurio-esa-jaxa-separan-orbitadores-8847-kilometros-planeta-primera-mision-satelites-orbita",
-   "imagen": "https://www.infoespacial.com/images/showid2/8265733?w=640&h=360&zc=2&videoshadow=1",
-   "fuente": "Infoespacial",
-   "fecha": "2026-12-10T10:45:00.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 15,
-   "mini": "data/miniaturas/3710082728da86.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1325,6 +1324,18 @@
   ],
   "en": [
    {
+    "titulo": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!",
+    "resumen": "Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail. Pushing cosmic boundaries: The telescope’s first science-quality images ",
+    "url": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a015100/a015123/Roman_banner.png",
+    "fuente": "NASA",
+    "fecha": "2026-12-16T21:08:26Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5,
+    "mini": "data/miniaturas/9fee101b1b0263.jpg"
+   },
+   {
     "titulo": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
     "resumen": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcoming spacecraft operations. Port relocation coverage will stream live beginning at 6 a",
     "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
@@ -1407,18 +1418,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/54282dc09c368e.jpg"
-   },
-   {
-    "titulo": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
-    "resumen": "From the ESA Blogs.",
-    "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
-    "imagen": "https://media.esa.int/global/public/common/misc/2026/12/403033/image-thumb__403033__fit_large/bepicolombo-mpo-simbio-sys-first-mercury-image-2026-10-18.ded0b972.webp",
-    "fuente": "ESA",
-    "fecha": "2026-12-10T09:40:00Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 9,
-    "mini": "data/miniaturas/3c79b0ffed5bae.jpg"
    }
   ]
  },
