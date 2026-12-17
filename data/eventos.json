@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-16T08:16:35.660Z",
+ "actualizado": "2026-12-17T08:46:25.337Z",
  "videos": [
+  {
+   "id": "jLxEVMRmppg",
+   "titulo": "Así SUENA el magnetar más cercano (su ritmo real)",
+   "fecha": "2026-12-16T20:07:35+00:00",
+   "corto": true,
+   "url": "https://www.youtube.com/shorts/jLxEVMRmppg",
+   "miniatura": "https://i3.ytimg.com/vi/jLxEVMRmppg/hqdefault.jpg"
+  },
   {
    "id": "UaDeTTlu3wc",
    "titulo": "El MAGNETAR más cercano volvió a despertar (y así nos afectaría)",
@@ -580,32 +588,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "HASTE | Blizzard",
-   "fecha": "2026-12-16T17:30:00Z",
-   "estado": "Go",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Wallops Flight Facility, Virginia, USA",
-   "mision": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | USSF-491",
-   "fecha": "2026-12-17T02:21:00Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Ariane 62 | Metop-SG B1",
    "fecha": "2026-12-18T00:36:00Z",
    "estado": "Go",
@@ -1100,6 +1082,32 @@
    "enlace": null,
    "relevante": false,
    "tema": "starship"
+  },
+  {
+   "nombre": "Astra Rocket 4 | Maiden Flight",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Astra Space",
+   "cohete": "Astra Rocket 4",
+   "lugar": "Wallops Flight Facility, Virginia, USA",
+   "mision": "First flight of Astra Space's second generation small satellite launch vehicle.",
+   "tipo": "Test Flight",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/astra_rocket_4_image_thumbnail_20250918165934.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Epsilon S | Demo Flight",
+   "fecha": "2027-02-01T03:30:00Z",
+   "estado": "Go",
+   "proveedor": "Japan Aerospace Exploration Agency",
+   "cohete": "Epsilon S",
+   "lugar": "Uchinoura Space Center, Japan",
+   "mision": "Demonstration flight of the Epsilon S launch vehicle. It will carry the Satellite Laser Ranging (SLR) payload, an orbit verification payload consisting of a passive satellite with laser reflecting mirrors for precise tracking of the orbit of the SLR.",
+   "tipo": "Test Flight",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193620.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
@@ -1152,6 +1160,18 @@
    "mini": "data/miniaturas/89fac79da6f072.jpg"
   },
   {
+   "titulo": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
+   "resumen": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a b",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-13T05:05:00Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 6,
+   "mini": "data/miniaturas/f07a1bd4cc909e.jpg"
+  },
+  {
    "titulo": "Rise of “Rise”: NASA’s Artemis II Mission’s Beloved ZGI, Moon Mascot",
    "resumen": "NASA’s historic Artemis II mission, which took place in April 2026, flew astronauts around the Moon for the first time since NASA’s Apollo program ended more than fifty years ago. These crew members included NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA ",
    "url": "https://www.nasa.gov/general/rise-of-rise-nasas-artemis-ii-missions-beloved-zgi-moon-mascot/",
@@ -1186,18 +1206,6 @@
    "idioma": "en",
    "puntos": 9,
    "mini": "data/miniaturas/3c79b0ffed5bae.jpg"
-  },
-  {
-   "titulo": "NASA’s Europa Clipper Snaps Earth Images on Way to Jupiter’s Icy Moon",
-   "resumen": "NASA’s Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3, using our home planet’s gravity for a boost on its way to the Jupiter system. The spacecraft will conduct dozens of flybys of Jupiter’s moon Europa after entering orbit around the giant planet i",
-   "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
-   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26821-clipper-ethemis-16x9-1.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-12-09T17:33:54Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 9,
-   "mini": "data/miniaturas/1d969127c6f89a.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1206,49 +1214,40 @@
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
     "resumen": "Siete nuevas vistas captadas por el telescopio espacial Nancy Grace Roman de la NASA demuestran su capacidad de hacer rápidos sondeos del universo en alta resolución, y validan nuevas tecnologías que, más adelante, serán utilizadas para obtener imágenes directas de planetas fuera",
     "url": "https://ciencia.nasa.gov/universo/primeras-imagenes-telescopio-roman-nasa/",
-    "imagen": null,
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/science/first-images/Roman%20First%207.jpg?w=2048&h=2048&fit=clip",
     "fuente": "NASA Ciencia",
     "fecha": "2026-12-07T20:37:58.000Z",
     "destacado": false,
     "idioma": "es",
     "espacio": true,
-    "puntos": 11
+    "puntos": 11,
+    "mini": "data/miniaturas/7615cfd2ae2660.jpg"
    },
    {
     "titulo": "Lentes Visión de Roman",
     "resumen": "Visión de Roman son unos lentes diseñados para ofrecer una idea de lo distinta que será la vista del universo que captará el telescopio espacial Nancy Grace Roman de la NASA. Con ellos tendrás una idea tangible de la gran extensión del cielo que Roman podrá abarcar en una sola im",
     "url": "https://ciencia.nasa.gov/universo/lentes-vision-de-roman/",
-    "imagen": null,
+    "imagen": "https://assets.science.nasa.gov/content/dam/science/missions/rst/education/Spinning%20Glasses.gif",
     "fuente": "NASA Ciencia",
     "fecha": "2026-12-04T17:00:00.000Z",
     "destacado": false,
     "idioma": "es",
     "espacio": true,
-    "puntos": 6
+    "puntos": 6,
+    "mini": "data/miniaturas/92730e837d9e43.jpg"
    },
    {
     "titulo": "Consejos de la NASA para observar el cielo en diciembre de 2026",
     "resumen": "Una nave espacial con destino a Júpiter pasa cerca de la Tierra, una de las mejores lluvias de meteoros del año ilumina la noche y una superluna concluye el 2026 con broche de oro. Eventos descatados: Europa Clipper sobrevuela la Tierra En su ruta hacia Europa, la luna helada de ",
     "url": "https://ciencia.nasa.gov/ciencias-terrestres/consejos-de-la-nasa-para-observar-el-cielo-en-diciembre-de-2026/",
-    "imagen": "https://www.youtube.com/embed/snQpf4hln5g",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2026/december/Geminids_Composite_Kevin%20Key%20via%20Flickr_CC%20BY-NC-SA.jpg?w=5472&h=3648&fit=clip",
     "fuente": "NASA Ciencia",
     "fecha": "2026-12-01T22:00:01.000Z",
     "destacado": false,
     "idioma": "es",
     "espacio": true,
-    "puntos": 9
-   },
-   {
-    "titulo": "Europa Clipper de la NASA pasará cerca de la Tierra en su camino hacia una luna helada de Júpiter",
-    "resumen": "La nave espacial de la misión Europa Clipper de la NASA pasará pronto cerca de la Tierra antes de emprender un viaje directo de varios años de duración hacia Júpiter, donde este orbitador investigará si el océano que se encuentra debajo de la corteza de hielo de la luna […] Siste",
-    "url": "https://ciencia.nasa.gov/sistema-solar/europa-clipper-nasa-asistencia-gravitatoria-tierra/",
-    "imagen": "https://www.youtube.com/embed/0si_IMH7JmU",
-    "fuente": "NASA Ciencia",
-    "fecha": "2026-11-25T16:06:25.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 12
+    "puntos": 9,
+    "mini": "data/miniaturas/ea4a040605e8ec.jpg"
    }
   ],
   "en": [
@@ -1301,6 +1300,18 @@
     "mini": "data/miniaturas/89fac79da6f072.jpg"
    },
    {
+    "titulo": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
+    "resumen": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a b",
+    "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-13T05:05:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/f07a1bd4cc909e.jpg"
+   },
+   {
     "titulo": "Rise of “Rise”: NASA’s Artemis II Mission’s Beloved ZGI, Moon Mascot",
     "resumen": "NASA’s historic Artemis II mission, which took place in April 2026, flew astronauts around the Moon for the first time since NASA’s Apollo program ended more than fifty years ago. These crew members included NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA ",
     "url": "https://www.nasa.gov/general/rise-of-rise-nasas-artemis-ii-missions-beloved-zgi-moon-mascot/",
@@ -1335,18 +1346,6 @@
     "idioma": "en",
     "puntos": 9,
     "mini": "data/miniaturas/3c79b0ffed5bae.jpg"
-   },
-   {
-    "titulo": "NASA’s Europa Clipper Snaps Earth Images on Way to Jupiter’s Icy Moon",
-    "resumen": "NASA’s Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3, using our home planet’s gravity for a boost on its way to the Jupiter system. The spacecraft will conduct dozens of flybys of Jupiter’s moon Europa after entering orbit around the giant planet i",
-    "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26821-clipper-ethemis-16x9-1.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-09T17:33:54Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 9,
-    "mini": "data/miniaturas/1d969127c6f89a.jpg"
    }
   ]
  },
