@@ -161,9 +161,31 @@ export function mapSnapi(json) {
   return (json.results || []).map(a => ({ titulo: a.title, resumen: (a.summary || '').slice(0, 280), url: a.url, imagen: a.image_url || null,
     fuente: a.news_site || '', fecha: a.published_at, destacado: !!a.featured, idioma: 'en' }));
 }
+// Foto de una noticia RSS. Muchas webs en español (NASA Ciencia…) no la ponen en <enclosure>: va dentro del texto
+// (<img> en content:encoded) o en <media:thumbnail>. Un vídeo de YouTube incrustado → su miniatura.
+const ytThumb = u => { const id = (u.match(/youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=)([\w-]{11})/) || u.match(/youtu\.be\/([\w-]{11})/) || [])[1]; return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null; };
+const isPic = u => /\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(u) || /dynamicimage|\/image|imagen|foto|photo/i.test(u);
+export function rssImage(it) {
+  const attr = re => decode((it.match(re) || [])[1] || '');
+  const cands = [
+    attr(/<enclosure[^>]+type="image[^"]*"[^>]*url="([^"]+)"/), attr(/<enclosure[^>]+url="([^"]+)"[^>]*type="image/),
+    attr(/<media:thumbnail[^>]+url="([^"]+)"/), attr(/<media:content[^>]+url="([^"]+)"/), attr(/<enclosure[^>]+url="([^"]+)"/),
+  ].filter(Boolean);
+  for (const u of cands) if (!ytThumb(u) && isPic(u)) return u;
+  const body = decode(tag(it, 'content:encoded') + ' ' + tag(it, 'description'));
+  const img = [...body.matchAll(/<img[^>]+src="([^"]+)"/gi)].map(m => decode(m[1])).find(u => /^https?:/.test(u) && !/\.svg(\?|$)|pixel|gravatar|emoji|logo/i.test(u));
+  if (img) return img;
+  for (const u of [...cands, ...[...body.matchAll(/<iframe[^>]+src="([^"]+)"/gi)].map(m => m[1])]) { const t = ytThumb(u); if (t) return t; }
+  return null;
+}
+// Último recurso: la foto de portada de la página de la noticia (og:image)
+export function ogImage(html, base) {
+  const m = html.match(/<meta[^>]+(?:property|name)="(?:og:image|twitter:image)(?::src)?"[^>]+content="([^"]+)"/i) || html.match(/<meta[^>]+content="([^"]+)"[^>]+(?:property|name)="(?:og:image|twitter:image)"/i);
+  try { return m ? new URL(decode(m[1]), base).href : null; } catch { return null; }
+}
 export function parseRssItems(xml, fuente, espacio = false) {
   return [...xml.matchAll(/<item[\s>]([\s\S]*?)<\/item>/g)].map(([, it]) => {
-    const enc = (it.match(/<enclosure[^>]+url="([^"]+)"/) || [])[1] || (it.match(/<media:content[^>]+url="([^"]+)"/) || [])[1] || null;
+    const enc = rssImage(it);
     const desc = tag(it, 'description').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
       .replace(/^Read this story in English here\.?\s*/i, '').replace(/\s*The post .{0,200}? appeared first on [^.]+\.?\s*$/i, '').trim(); // coletillas de WordPress/NASA
     const cats = [...it.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/g)].map(m => decode(m[1]).trim()).join(' ');
@@ -439,6 +461,10 @@ async function main() {
     out.noticias = pickNews(news);
     out.noticiasPorIdioma = { es: pickNews(news.filter(n => n.idioma === 'es'), Date.now(), NEWS_DAYS_ES), en: pickNews(news.filter(n => n.idioma === 'en')) };
     console.log(`Noticias por idioma: ${out.noticiasPorIdioma.es.length} en español, ${out.noticiasPorIdioma.en.length} en inglés`);
+    for (const n of new Set([...out.noticias, ...out.noticiasPorIdioma.es])) { // noticias sin foto en el RSS → la de su página
+      if (n.imagen) continue;
+      try { n.imagen = ogImage(await get(n.url), n.url); } catch { }
+    }
     await makeThumbs([out.noticias, out.noticiasPorIdioma.es, out.noticiasPorIdioma.en]).catch(e => console.log('Miniaturas: ' + e.message));
     console.log(`Noticias relevantes seleccionadas: ${out.noticias.length}`);
     out.noticias.forEach(n => console.log(`  [${n.puntos}] ${n.fuente}: ${n.titulo}`));
