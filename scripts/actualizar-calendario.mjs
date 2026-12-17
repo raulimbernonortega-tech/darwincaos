@@ -107,7 +107,9 @@ const MAJOR = ['artemis', 'crew', 'astronaut', 'spacewalk', 'mars', 'moon', 'lun
   'marte', 'luna', 'astronauta', 'telescopio', 'agujero negro', 'descubr', 'primer', 'récord', 'cometa', 'asteroide', 'eclipse', 'exoplaneta', 'galaxia',
   'sol ', 'solar', 'estrella', 'planeta', 'universo', 'misión', 'nave', 'estación espacial', 'nebulosa', 'supernova', 'lluvia de estrellas'];
 const NOISE = ['starlink group', 'contract', 'funding', 'raises', 'acquire', 'acquisition', 'earnings', 'revenue', 'stock', 'ipo', 'series a', 'series b', 'investor',
-  'partnership', 'podcast', 'roundup', 'this week in', 'weekly', 'job', 'hiring', 'webinar', 'conference', 'award', 'sponsor', 'deal', 'merger', 'layoff', 'quarter'];
+  'partnership', 'podcast', 'roundup', 'this week in', 'weekly', 'job', 'hiring', 'webinar', 'conference', 'award', 'sponsor', 'deal', 'merger', 'layoff', 'quarter',
+  // en español (Infoespacial y la prensa económica): negocios y defensa, no lo que se ve en el cielo
+  'contrato', 'contratos', 'inversión', 'invertirá', 'financiación', 'defensa', 'militar', 'militares', 'adquisición', 'compra', 'jornadas'];
 const OFFICIAL = ['NASA', 'ESA', 'JPL', 'European Space Agency', 'SINC'];
 // Coincidencia por palabras (no por trozos: «equipo» no debe contar como «ipo»).
 // Las palabras clave son raíces: deben empezar palabra; las de exclusión deben ser palabra completa.
@@ -201,7 +203,7 @@ export function parseRssItems(xml, fuente, espacio = false) {
     const desc = tag(it, 'description').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
       .replace(/^Read this story in English here\.?\s*/i, '').replace(/\s*The post .{0,200}? appeared first on [^.]+\.?\s*$/i, '').trim(); // coletillas de WordPress/NASA
     const cats = [...it.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/g)].map(m => decode(m[1]).trim()).join(' ');
-    return { titulo: tag(it, 'title'), resumen: (desc + ' ' + cats).slice(0, 280), url: tag(it, 'link'), imagen: enc,
+    return { titulo: tag(it, 'title').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), resumen: (desc + ' ' + cats).slice(0, 280), url: tag(it, 'link'), imagen: enc,
       fuente, fecha: new Date(tag(it, 'pubDate') || tag(it, 'dc:date') || Date.now()).toISOString(), destacado: false, idioma: 'es', espacio };
   }).filter(n => n.titulo && n.url);
 }
