@@ -95,6 +95,6 @@ async function main() {
     } catch (e) { console.warn(`Basura ${g} (radar): se conserva el anterior →`, e.message); }
   }
   for (const [k, v] of Object.entries(prevInfo)) if (!(k in rcs) && vivos.has(k)) rcs[k] = v;
-  if (Object.keys(rcs).length) await writeFile(BASURA_INFO, JSON.stringify({ fuente: 'CelesTrak SATCAT (eco de radar, m²)', rcs }) // sin fecha: solo cambia si cambian los datos + '\n');
+  if (Object.keys(rcs).length) await writeFile(BASURA_INFO, JSON.stringify({ fuente: 'CelesTrak SATCAT (eco de radar, m²)', rcs }) + '\n'); // sin fecha: solo cambia si cambian los datos
 }
 if (import.meta.url === `file://${process.argv[1]}`) main();
