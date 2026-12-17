@@ -16,8 +16,19 @@ const OUT = 'data/eventos.json';
 const ES_SOURCES = [
   { nombre: 'NASA Ciencia', home: 'https://ciencia.nasa.gov/', feeds: ['https://ciencia.nasa.gov/feed/'], espacio: true },
   { nombre: 'ESA', home: 'https://www.esa.int/Space_in_Member_States/Spain', feeds: ['https://www.esa.int/rssfeed/Space_in_Member_States/Spain'], espacio: true },
-  { nombre: 'Agencia SINC', home: 'https://www.agenciasinc.es/', feeds: [], espacio: false },
+  { nombre: 'Agencia SINC', home: 'https://www.agenciasinc.es/', feeds: ['https://www.agenciasinc.es/rss/Ciencias/Espacio'], espacio: false },
+  // Más fuentes en español (si una no responde o no tiene RSS, simplemente no aporta noticias)
+  { nombre: 'Eureka (Daniel Marín)', home: 'https://danielmarin.naukas.com/', feeds: ['https://danielmarin.naukas.com/feed/'], espacio: true },
+  { nombre: 'IAC', home: 'https://www.iac.es/es', feeds: ['https://www.iac.es/es/rss.xml'], espacio: true },
+  { nombre: 'Sociedad Española de Astronomía', home: 'https://www.sea-astronomia.es/', feeds: ['https://www.sea-astronomia.es/rss.xml'], espacio: true },
+  { nombre: 'Infoespacial', home: 'https://www.infoespacial.com/', feeds: ['https://www.infoespacial.com/rss/', 'https://www.infoespacial.com/feed'], espacio: true },
+  { nombre: 'Astrobitácora', home: 'https://astrobitacora.com/', feeds: ['https://astrobitacora.com/feed/'], espacio: true },
+  { nombre: 'Europa Press', home: 'https://www.europapress.es/ciencia/astronomia/', feeds: ['https://www.europapress.es/rss/rss.aspx?ch=00668'], espacio: false },
+  { nombre: 'El País', home: 'https://elpais.com/ciencia/', feeds: ['https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada'], espacio: false },
+  { nombre: 'Xataka', home: 'https://www.xataka.com/categoria/espacio', feeds: ['https://www.xataka.com/categoria/espacio/rss2.xml', 'https://www.xataka.com/tag/espacio/rss2.xml'], espacio: false },
+  { nombre: 'Muy Interesante', home: 'https://www.muyinteresante.com/espacio/', feeds: ['https://www.muyinteresante.com/rss/espacio', 'https://www.muyinteresante.com/feed'], espacio: false },
 ];
+const NEWS_PER_SOURCE = 3; // como mucho 3 noticias de la misma web, para que haya variedad
 const MANUAL = 'data/eventos-manuales.json';
 const ASSIGN = 'data/videos-asignados.json'; // asignaciones manuales de vídeos a astros y temas
 const INFO = 'data/videos-info.json'; // descripciones de los vídeos (solo para el robot)
@@ -149,6 +160,7 @@ export function pickNews(items, now = Date.now(), days = NEWS_DAYS) {
     .sort((a, b) => b.puntos - a.puntos || Date.parse(b.fecha) - Date.parse(a.fecha))
     .forEach(n => {
       if (/^apod\b/i.test(n.titulo) && apod++ >= 1) return;        // la foto del día de la NASA: como mucho una
+      if (kept.filter(k => k.fuente === n.fuente).length >= NEWS_PER_SOURCE && n.idioma === 'es') return; // variedad de fuentes en español
       const dup = kept.findIndex(k => sameStoryAnyLang(k, n));     // misma noticia en otra web u otro idioma
       if (dup >= 0) { if (n.idioma === 'es' && kept[dup].idioma !== 'es') kept[dup] = n; return; } // preferimos la versión en español
       kept.push(n);
