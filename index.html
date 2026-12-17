@@ -203,6 +203,8 @@
     #newVideo b { font-size: 11px; color: #fca5a5; letter-spacing: .03em; text-transform: uppercase; }
     #nvTitle { font-size: 13px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     #nvClose { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(148,163,184,.15); color: #e2e8f0; font-size: 15px; }
+    #btnSensor.busy, #btnCamera.busy { animation: btnBusy .7s ease-in-out infinite alternate; } /* arrancando brújula o cámara */
+    @keyframes btnBusy { from { opacity: 1; } to { opacity: .45; } }
     @keyframes nvIn { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
     body.clean #focusBanner { top: calc(max(10px, env(safe-area-inset-top)) + 14px); } /* el nombre de la constelación se mantiene */
     /* Calendario */
@@ -436,7 +438,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.26" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.27" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -689,7 +691,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.26</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.27</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -789,9 +791,9 @@
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.26"></script>
-  <script src="vendor/satellite.min.js?v=2.9.26"></script>
-  <script src="vendor/geomag.min.js?v=2.9.26"></script>
-  <script type="module" src="app.js?v=2.9.26"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.27"></script>
+  <script src="vendor/satellite.min.js?v=2.9.27"></script>
+  <script src="vendor/geomag.min.js?v=2.9.27"></script>
+  <script type="module" src="app.js?v=2.9.27"></script>
 </body>
 </html>

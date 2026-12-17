@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.26';
-import { createPhotoId } from './foto.js?v=2.9.26';
-import { createSatellites } from './satelites.js?v=2.9.26';
-import { SkyMusic } from './musica.js?v=2.9.26';
+import { createObjectView } from './objeto.js?v=2.9.27';
+import { createPhotoId } from './foto.js?v=2.9.27';
+import { createSatellites } from './satelites.js?v=2.9.27';
+import { SkyMusic } from './musica.js?v=2.9.27';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.26';
+const APP_VERSION = '2.9.27';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -2092,8 +2092,10 @@ async function setCamera(on) {
   applyLayers();
   $('btnCamera').classList.toggle('active', on);
 }
-$('btnSensor').onclick = () => { if (!S.sensor) seccion('seguir-movil'); setSensor(S.sensorPending ? true : !S.sensor); }; // marcado pero pendiente (iOS) → activar
-$('btnCamera').onclick = () => { if (!S.camera) seccion('camara'); setCamera(!S.camera); };
+// Respuesta inmediata al toque: el botón se marca y late mientras arrancan la brújula o la cámara (en Android pueden tardar ~1 s)
+const busyBtn = async (id, on, job) => { const b = $(id); b.classList.toggle('active', on); b.classList.add('busy'); try { await job(); } finally { b.classList.remove('busy'); } };
+$('btnSensor').onclick = () => { if (!S.sensor) seccion('seguir-movil'); const on = S.sensorPending ? true : !S.sensor; busyBtn('btnSensor', on, () => setSensor(on)); }; // marcado pero pendiente (iOS) → activar
+$('btnCamera').onclick = () => { if (!S.camera) seccion('camara'); const on = !S.camera; busyBtn('btnCamera', on, () => setCamera(on)); };
 
 // ───────────── Interfaz ─────────────
 let toastTimer;
@@ -2584,6 +2586,16 @@ function addToCalendar({ title, start, end, desc = '', alarm = 15, link }) {
     `SUMMARY:${esc(title)}`, `DESCRIPTION:${esc(`${desc}${desc ? '\n\n' : ''}${S.lang === 'en' ? 'See it in Planetarium by DarwinCaos' : 'Míralo en Planetarium by DarwinCaos'}: ${link}`)}`, `URL:${link}`, `LOCATION:${esc(S.place.name)}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(title)}`, `TRIGGER:-PT${alarm}M`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   if (isIOS) { location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(body); return; } // Safari abre «Añadir al calendario»
+  if (/Android/i.test(navigator.userAgent)) { // Android no abre los .ics: lo mandamos a Google Calendar (app o web), con el evento ya relleno
+    const g = new URL('https://calendar.google.com/calendar/render');
+    g.searchParams.set('action', 'TEMPLATE'); g.searchParams.set('text', title);
+    g.searchParams.set('dates', `${ics(start)}/${ics(end || new Date(+start + 30 * 60e3))}`);
+    g.searchParams.set('details', `${desc}${desc ? '\n\n' : ''}${S.lang === 'en' ? 'See it in Planetarium by DarwinCaos' : 'Míralo en Planetarium by DarwinCaos'}: ${link}`);
+    g.searchParams.set('location', S.place.name);
+    window.open(g.toString(), '_blank', 'noopener');
+    toast(S.lang === 'en' ? 'Tap "Save" in Google Calendar' : 'Pulsa «Guardar» en Google Calendar');
+    return;
+  }
   const url = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
   const a = Object.assign(document.createElement('a'), { href: url, download: `${title.replace(/[^\p{L}\p{N} ]+/gu, '').trim().slice(0, 40) || 'evento'}.ics` });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 15000);
