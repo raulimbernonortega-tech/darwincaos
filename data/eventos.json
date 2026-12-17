@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T19:08:32.407Z",
+ "actualizado": "2026-12-17T22:55:01.115Z",
  "videos": [
   {
    "id": "FWp6xUhXOHw",
@@ -870,19 +870,6 @@
    "relevante": false
   },
   {
-   "nombre": "Gravity-2 | Demo Flight",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Orienspace Technology",
-   "cohete": "Gravity-2",
-   "lugar": "Haiyang Oriental Spaceport",
-   "mision": "First test launch of OrienSpace’s Gravity-2 rocket.",
-   "tipo": "Test Flight",
-   "imagen": null,
-   "enlace": null,
-   "relevante": true
-  },
-  {
    "nombre": "HASTE | Leidos-4",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
@@ -909,32 +896,6 @@
    "relevante": false
   },
   {
-   "nombre": "Hyperbola-3 | Demo Flight",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "i-Space",
-   "cohete": "Hyperbola-3",
-   "lugar": "Wenchang Space Launch Site, People's Republic of China",
-   "mision": "First test launch of i-Space’s Hyperbola-3 rocket.",
-   "tipo": "Test Flight",
-   "imagen": null,
-   "enlace": null,
-   "relevante": true
-  },
-  {
-   "nombre": "Long March 10A | Demo Flight",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 10A",
-   "lugar": "Wenchang Space Launch Site, People's Republic of China",
-   "mision": "First test launch of CASC/CALT’s Long March 10A rocket. Payload is expected to be a prototype of the Low Earth Orbit mission version of the Mengzhou crew spacecraft.",
-   "tipo": "Test Flight",
-   "imagen": null,
-   "enlace": null,
-   "relevante": true
-  },
-  {
    "nombre": "Long March 12A | Flight 2",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
@@ -957,19 +918,6 @@
    "mision": "Note: Launch vehicle name is provisional.\r\n\r\nFirst orbital full version launch of the South Korean military small satellite launch vehicle, after 2 sub-orbital tests of individual stages on 30 March and 30 December 2022, and 1 orbital test flight without the 2nd stage on 4 December 2023. Details TBD.",
    "tipo": "Test Flight",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192440.png",
-   "enlace": null,
-   "relevante": true
-  },
-  {
-   "nombre": "Nebula-1 | Demo Flight",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Deep Blue Aerospace",
-   "cohete": "Nebula-1",
-   "lugar": "Haiyang Oriental Spaceport",
-   "mision": "First test launch of Deep Blue Aerospace’s Nebula-1 rocket.\r\n\r\nThe test flight profile is reported to be sub-orbital.",
-   "tipo": "Test Flight",
-   "imagen": null,
    "enlace": null,
    "relevante": true
   },
@@ -1113,6 +1061,59 @@
    "mision": "Ride-share launch of multiple satellites, including the in-orbit refueling demonstration satellite AayulSAT-1A from OrbitAID Aerospace. Other payload's identities TBD.",
    "tipo": "Technology",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193926.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Starship | Starlink Group 30-1 (Starship Flight 17)",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Starship V3",
+   "lugar": "Kennedy Space Center, FL, USA",
+   "mision": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
+   "enlace": null,
+   "relevante": false,
+   "tema": "starship"
+  },
+  {
+   "nombre": "Astra Rocket 4 | Maiden Flight",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Astra Space",
+   "cohete": "Astra Rocket 4",
+   "lugar": "Wallops Flight Facility, Virginia, USA",
+   "mision": "First flight of Astra Space's second generation small satellite launch vehicle.",
+   "tipo": "Test Flight",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/astra_rocket_4_image_thumbnail_20250918165934.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Epsilon S | Demo Flight",
+   "fecha": "2027-02-01T03:30:00Z",
+   "estado": "Go",
+   "proveedor": "Japan Aerospace Exploration Agency",
+   "cohete": "Epsilon S",
+   "lugar": "Uchinoura Space Center, Japan",
+   "mision": "Demonstration flight of the Epsilon S launch vehicle. It will carry the Satellite Laser Ranging (SLR) payload, an orbit verification payload consisting of a passive satellite with laser reflecting mirrors for precise tracking of the orbit of the SLR.",
+   "tipo": "Test Flight",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193620.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Firefly Alpha Block 2 | QuickSounder",
+   "fecha": "2027-02-15T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Firefly Aerospace",
+   "cohete": "Firefly Alpha Block 2",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "QuickSounder is the first satellite mission of the Near Earth Orbit Network (NEON) program of the National Oceanic and Atmospheric Administration (NOAA), which aims to replace the current Joint Polar Satellite System (JPSS) series of polar orbit weather satellites. This pathfinder mission will demonstrate NOAA's ability to launch a small satellite within 3 years, flying a refurbished Advanced Technology Microwave Sounder (ATMS) instrument to polar orbit.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/firefly_alpha_l_image_thumbnail_20240605174157.jpeg",
    "enlace": null,
    "relevante": false
   }
