@@ -20,6 +20,10 @@ App web de planetario (three.js) del canal de YouTube DarwinCaos. Publicada en h
 - Solo se promocionan vídeos largos; los shorts no salen en la app.
 - Los vídeos sí aparecen dentro de las fichas de los astros de los que hablan (`asignar` en `data/videos-asignados.json`).
 
+## «Cuadrar con el cielo» (botón 🎯 en la cámara)
+- Solo funciona en el entorno de pruebas (y en local): en darwincaos.com y AstroHita el botón no existe (`ALIGN_ON` en app.js).
+  No se activa en producción hasta que el dueño lo pruebe en la calle y dé permiso.
+
 ## Estadísticas (Umami)
 - `darwincaos.com/?no-contar` → ese dispositivo deja de contar en Umami (para el dueño y su equipo); `?contar` lo vuelve a activar.
   Va por dominio: hay que abrirlo también en `fundacionastrohita.darwincaos.com`. El entorno de pruebas no lleva Umami.

@@ -147,6 +147,7 @@
     #idSnap { display: none; position: fixed; left: calc(50% + 78px); bottom: calc(max(12px, env(safe-area-inset-bottom)) + 92px); z-index: 16; width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); background: rgba(2,6,18,.6); color: #fff; font-size: 22px; padding: 0; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
     body.camera #idSnap { display: block; }
     body.idview #idSnap, body.clean #idSnap { display: none; }
+    body.no-align #idSnap { left: calc(50% - 24px); } /* sin «Cuadrar»: el botón de la foto va en el centro */
     #alignMarks { position: fixed; inset: 0; pointer-events: none; z-index: 15; }
     #alignMarks i { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fde047; box-shadow: 0 0 12px #fde047; animation: alignPulse .65s ease-in-out infinite alternate; }
     @keyframes alignPulse { from { opacity: 1; scale: 1; } to { opacity: .35; scale: 1.35; } }
@@ -435,7 +436,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.25" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.26" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -688,7 +689,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.25</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.26</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -788,9 +789,9 @@
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.25"></script>
-  <script src="vendor/satellite.min.js?v=2.9.25"></script>
-  <script src="vendor/geomag.min.js?v=2.9.25"></script>
-  <script type="module" src="app.js?v=2.9.25"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.26"></script>
+  <script src="vendor/satellite.min.js?v=2.9.26"></script>
+  <script src="vendor/geomag.min.js?v=2.9.26"></script>
+  <script type="module" src="app.js?v=2.9.26"></script>
 </body>
 </html>

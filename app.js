@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.25';
-import { createPhotoId } from './foto.js?v=2.9.25';
-import { createSatellites } from './satelites.js?v=2.9.25';
-import { SkyMusic } from './musica.js?v=2.9.25';
+import { createObjectView } from './objeto.js?v=2.9.26';
+import { createPhotoId } from './foto.js?v=2.9.26';
+import { createSatellites } from './satelites.js?v=2.9.26';
+import { SkyMusic } from './musica.js?v=2.9.26';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.25';
+const APP_VERSION = '2.9.26';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -262,6 +262,8 @@ function persist() {
   } catch { /* almacenamiento no disponible */ }
 }
 const params = new URLSearchParams(location.search);
+// 🎯 «Cuadrar con el cielo» solo en el entorno de pruebas hasta probarlo en la calle (orden del dueño, 17 dic 2026)
+const ALIGN_ON = /^(entorno-pruebas\.darwincaos\.com|localhost|127\.0\.0\.1)$/.test(location.hostname) || params.has('fotoprueba');
 const urlPlace = params.has('lat') && params.has('lon')
   ? { name: params.get('name') || `${(+params.get('lat')).toFixed(2)}, ${(+params.get('lon')).toFixed(2)}`, lat: +params.get('lat'), lon: +params.get('lon'), tz: params.get('tz') || undefined }
   : null;
@@ -3799,7 +3801,8 @@ function drawShotFooter(ctx, w, h, caption, extra) {
   ctx.strokeStyle = 'rgba(56,189,248,0.9)'; ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
   const tx = cx + R + 28 * u, maxW = w - tx - 40 * u;
   const fit = (txt, size, weight) => { let s = size; do { ctx.font = `${weight} ${s * u}px system-ui, -apple-system, "Segoe UI", sans-serif`; s -= 2; } while (ctx.measureText(txt).width > maxW && s > 16); };
-  ctx.textBaseline = 'alphabetic'; ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 8 * u;
+  // textAlign: la foto con nombres deja a veces «center» (nombres de constelaciones) y el texto se montaba encima del logo
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 8 * u;
   const date = simDate();
   const when = date.toLocaleString(S.lang, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', ...tzOpt() });
   const y1 = extra ? cy - 46 * u : cy - 22 * u;
@@ -4000,7 +4003,8 @@ function updateAlignMarks() {
     if (ok) el.style.transform = `translate(${(markV.x + 1) / 2 * innerWidth}px, ${(1 - markV.y) / 2 * innerHeight}px)`;
   });
 }
-$('idShutter').onclick = () => { seccion('cuadrar'); alignSky(); };
+if (ALIGN_ON) $('idShutter').onclick = () => { seccion('cuadrar'); alignSky(); };
+else { $('idShutter').remove(); document.body.classList.add('no-align'); }
 $('idSnap').onclick = () => { seccion('foto-nombres'); PHOTO.capture(); };
 if (params.has('fotoprueba')) Object.assign(window, { alignSky, qFix, PHOTO, __app: { S, setFov, camera, renderer, SATS, pick, scene } }); // pruebas automáticas
 
