@@ -47,7 +47,7 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
     function build() {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SW.n * 3), 3));
-      g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(SW.n * 3), 3));
+      g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(SW.n * 4), 4)); // RGBA: la transparencia apaga los puntos (el negro tapaba la imagen de la cámara en RA)
       SW.points = new THREE.Points(g, new THREE.PointsMaterial({ size, sizeAttenuation: false, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false }));
       SW.points.renderOrder = 18; SW.points.frustumCulled = false;
       scene.add(SW.points);
@@ -77,8 +77,8 @@ export function createSatellites({ THREE, SAT, A, scene, radius, altAzVec, scree
         const az = az0 + (az1 - az0) * f, alt = d[o + 1] + (d[o + 4] - d[o + 1]) * f;
         const ca = Math.cos(alt), r = radius - 20;
         pos[i * 3] = r * ca * Math.sin(az); pos[i * 3 + 1] = r * Math.sin(alt); pos[i * 3 + 2] = -r * ca * Math.cos(az);
-        const k = alt < 0 ? 0 : d[o + 2] ? 0.95 : shadow; // iluminado: color pleno; en sombra: más apagado
-        col[i * 3] = k * color[0]; col[i * 3 + 1] = k * color[1]; col[i * 3 + 2] = k * color[2];
+        const k = alt < 0 ? 0 : d[o + 2] ? 0.95 : shadow; // iluminado: color pleno; en sombra: más apagado; bajo el horizonte: invisible
+        col[i * 4] = color[0]; col[i * 4 + 1] = color[1]; col[i * 4 + 2] = color[2]; col[i * 4 + 3] = k; // mismo brillo que antes (suma color × k), sin oscurecer la cámara
       }
       SW.points.geometry.attributes.position.needsUpdate = true;
       SW.points.geometry.attributes.color.needsUpdate = true;
