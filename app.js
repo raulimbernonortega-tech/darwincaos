@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.26';
-import { createPhotoId } from './foto.js?v=2.9.26';
-import { createSatellites } from './satelites.js?v=2.9.26';
-import { SkyMusic } from './musica.js?v=2.9.26';
+import { createObjectView } from './objeto.js?v=2.9.27';
+import { createPhotoId } from './foto.js?v=2.9.27';
+import { createSatellites } from './satelites.js?v=2.9.27';
+import { SkyMusic } from './musica.js?v=2.9.27';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.26';
+const APP_VERSION = '2.9.27';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -4045,8 +4045,49 @@ document.addEventListener('click', e => {
   track('youtube', { tipo: /sub_confirmation/.test(a.href) ? 'suscribirse' : /\/watch\b/.test(a.href) ? 'video' : 'canal', desde });
 }, true);
 let installEvt = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; paintInstall(); }); // Android/Chrome: lo instalamos con nuestro botón
-addEventListener('appinstalled', () => { track('app-instalada'); installEvt = null; paintInstall(); toast(S.lang === 'en' ? 'Installed ✔' : 'Instalada ✔'); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; paintInstall(); installNudge(); }); // Android/Chrome: lo instalamos con nuestro botón
+addEventListener('appinstalled', () => { track('app-instalada'); installEvt = null; paintInstall(); hideInstallCard(); toast(S.lang === 'en' ? 'Installed ✔' : 'Instalada ✔'); });
+// Aviso «Instala Planetarium» solo en Android (Chrome, Samsung Internet…: los que instalan con un toque).
+// Desde la 2.ª visita, o tras 90 s de uso en la 1.ª; nunca encima de la pantalla de inicio, la guía, otro aviso o una ventana.
+// «Ahora no» → 14 días sin verlo; tras 3 «Ahora no», no vuelve.
+const IC_KEY = 'dc_aviso_instalar', isAndroid = /Android/i.test(navigator.userAgent);
+const icState = () => { try { return Object.assign({ no: 0, hasta: 0 }, JSON.parse(localStorage.getItem(IC_KEY) || '{}')); } catch { return { no: 0, hasta: 0 }; } };
+let icShown = false, icTimer = 0;
+const icStart = Date.now();
+function hideInstallCard() { $('installCard').hidden = true; nvSpace(); }
+function installNudge() {
+  clearTimeout(icTimer);
+  if (icShown || !isAndroid || !installEvt || isStandalone()) return;
+  const st = icState();
+  if (st.no >= 3 || Date.now() < st.hasta) return;
+  const wait = USE.visits >= 2 ? 0 : 90e3 - (Date.now() - icStart);
+  const busy = !nvSplash || (!nvDone && Date.now() - icStart < 30e3) || document.body.classList.contains('touring') || document.body.classList.contains('clean') || !$('newVideo').hidden
+    || document.querySelector('.modal.open') || $('infoCard').classList.contains('open');
+  if (wait > 0 || busy) { icTimer = setTimeout(installNudge, Math.max(wait, 4000)); return; }
+  icShown = true;
+  const en = S.lang === 'en';
+  $('icHead').textContent = en ? '📲 Install Planetarium' : '📲 Instala Planetarium';
+  $('icBody').textContent = en ? 'Open it like an app from your home screen. Works without signal.' : 'Ábrela como una app desde tu pantalla de inicio. Funciona sin cobertura.';
+  $('icYes').textContent = en ? 'Install' : 'Instalar';
+  $('icNo').textContent = en ? 'Not now' : 'Ahora no';
+  $('icYes').onclick = async () => {
+    hideInstallCard();
+    const ev = installEvt; installEvt = null;
+    if (!ev) return;
+    ev.prompt();
+    const r = await ev.userChoice.catch(() => ({ outcome: 'error' }));
+    track('aviso-instalar', { resultado: r.outcome === 'accepted' ? 'instalada' : 'cancelada' });
+    paintInstall();
+  };
+  $('icNo').onclick = () => {
+    hideInstallCard();
+    const st = icState(); st.no++; st.hasta = Date.now() + 14 * 864e5;
+    try { localStorage.setItem(IC_KEY, JSON.stringify(st)); } catch { }
+    track('aviso-instalar', { resultado: 'ahora-no' });
+  };
+  $('installCard').hidden = false; nvSpace();
+  track('aviso-instalar', { resultado: 'visto' });
+}
 function paintInstall() {
   const en = S.lang === 'en', btn = $('installBtn'), help = $('installHelp');
   help.hidden = true;
@@ -4197,10 +4238,10 @@ let nvSplash = false, nvFeed = false, nvTimer = 0, nvDone = false;
 const nvSeen = () => { try { return JSON.parse(localStorage.getItem(NV_KEY) || '{}'); } catch { return {}; } };
 const nvMark = (id, v) => { try { const m = nvSeen(); m[id] = v; localStorage.setItem(NV_KEY, JSON.stringify(m)); } catch { } };
 // Mientras se ve el aviso, «Vista inicial» y «Bajo el horizonte» suben por encima para que no se tapen
-function nvSpace() { const nv = $('newVideo'), on = !nv.hidden; document.body.classList.toggle('nv-on', on);
+function nvSpace() { const nv = $('newVideo').hidden ? $('installCard') : $('newVideo'), on = !nv.hidden; document.body.classList.toggle('nv-on', on); // también el aviso de instalar
   if (on) document.body.style.setProperty('--nvH', `${nv.offsetHeight + 8}px`); }
 addEventListener('resize', nvSpace);
-function hideNewVideo() { $('newVideo').hidden = true; clearTimeout(nvTimer); nvSpace(); }
+function hideNewVideo() { $('newVideo').hidden = true; clearTimeout(nvTimer); nvSpace(); if (typeof installNudge === 'function') setTimeout(installNudge, 3000); }
 function showNewVideo() {
   if (nvDone || !nvSplash || !nvFeed || !FEED?.videos) return;
   if (document.body.classList.contains('touring')) { setTimeout(showNewVideo, 2000); return; } // primero la guía de bienvenida
@@ -4213,6 +4254,7 @@ function showNewVideo() {
   $('nvLink').href = v.url;
   $('nvLink').onclick = () => { nvMark(v.id, 'x'); hideNewVideo(); };
   $('nvClose').onclick = () => { nvMark(v.id, 'x'); hideNewVideo(); };
+  if (!$('installCard').hidden) { $('installCard').hidden = true; icShown = false; } // el vídeo nuevo tiene prioridad; el de instalar vuelve después
   $('newVideo').hidden = false; nvSpace();
   track('aviso-video', { video: v.id });
 }
