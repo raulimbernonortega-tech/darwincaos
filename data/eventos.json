@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-17T13:31:42.517Z",
+ "actualizado": "2026-12-17T18:12:41.419Z",
  "videos": [
+  {
+   "id": "FWp6xUhXOHw",
+   "titulo": "Lo que NO se contó del primer PASEO ESPACIAL (Leonov casi no vuelve)",
+   "fecha": "2026-12-17T17:00:26+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=FWp6xUhXOHw",
+   "miniatura": "https://i3.ytimg.com/vi/FWp6xUhXOHw/hqdefault.jpg"
+  },
   {
    "id": "jLxEVMRmppg",
    "titulo": "Así SUENA el magnetar más cercano (su ritmo real)",
@@ -1112,6 +1120,19 @@
  ],
  "noticias": [
   {
+   "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
+   "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
+   "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
+   "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
+   "fuente": "El País",
+   "fecha": "2026-12-17T16:00:00.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 10,
+   "mini": "data/miniaturas/83a3e46361acd4.jpg"
+  },
+  {
    "titulo": "Europa da el primer paso para tener su propia nave espacial tripulada",
    "resumen": "Los 23 países de la Agencia Espacial Europea acuerdan un proyecto para ganar independencia frente a Estados Unidos Ciencia ESA Espacio exterior Europa Estados Unidos China Astronautas Exploración espacial",
    "url": "https://elpais.com/ciencia/2026-12-15/europa-da-el-primer-paso-para-tener-su-propia-nave-espacial-tripulada.html",
@@ -1200,19 +1221,6 @@
    "idioma": "en",
    "puntos": 8,
    "mini": "data/miniaturas/89fac79da6f072.jpg"
-  },
-  {
-   "titulo": "Descubren tres posibles exolunas en la nebulosa de Orión",
-   "resumen": "Un grupo de investigadores han anunciado el descubrimiento de tres posibles exolunas en la nebulosa de Orión. Serían tres satélites de un mismo planeta, mucho más masivo que Júpiter. A lo largo de los años, ha habido diferentes intentos de detección de satélites alrededor de plan",
-   "url": "https://www.astrobitacora.com/descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion/?utm_source=rss&utm_medium=rss&utm_campaign=descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion",
-   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/concepto-tres-exolunas-orion.jpg",
-   "fuente": "Astrobitácora",
-   "fecha": "2026-12-10T16:57:11.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 10,
-   "mini": "data/miniaturas/4ff067069f9dd7.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1324,6 +1332,18 @@
   ],
   "en": [
    {
+    "titulo": "Northern Coalsack Nebula",
+    "resumen": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation. First identified in images from Hubble, this dark and dusty scene is in the constellation Cygnus (The Swan) and is inhabited by two remarkable concentra",
+    "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/55708937897-df7c818d76-o.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-17T17:13:58Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 7,
+    "mini": "data/miniaturas/05863e70332dea.jpg"
+   },
+   {
     "titulo": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!",
     "resumen": "Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail. Pushing cosmic boundaries: The telescope’s first science-quality images ",
     "url": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
@@ -1406,18 +1426,6 @@
     "idioma": "en",
     "puntos": 8,
     "mini": "data/miniaturas/71f6dbced0e232.jpg"
-   },
-   {
-    "titulo": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
-    "resumen": "Getting humans to the Moon and Mars is one challenge. Staying there is another, requiring new ways to build habitats, manufacture materials, and repair equipment far from Earth. The International Space Station provides a unique environment to test technology outside of Earth’s gr",
-    "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/iss066e078282medium.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-10T16:30:00Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 7,
-    "mini": "data/miniaturas/54282dc09c368e.jpg"
    }
   ]
  },
