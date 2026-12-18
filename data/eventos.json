@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-17T22:55:01.115Z",
+ "actualizado": "2026-12-18T02:31:10.523Z",
  "videos": [
+  {
+   "id": "X7pVf5wDEx8",
+   "titulo": "Su traje se HINCHÓ en el espacio y no podía volver a entrar",
+   "fecha": "2026-12-18T01:00:36+00:00",
+   "corto": true,
+   "url": "https://www.youtube.com/shorts/X7pVf5wDEx8",
+   "miniatura": "https://i1.ytimg.com/vi/X7pVf5wDEx8/hqdefault.jpg"
+  },
   {
    "id": "FWp6xUhXOHw",
    "titulo": "Lo que NO se contó del primer PASEO ESPACIAL (Leonov casi no vuelve)",
@@ -596,19 +604,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Ariane 62 | Metop-SG B1",
-   "fecha": "2026-12-18T00:36:00Z",
-   "estado": "Go",
-   "proveedor": "Arianespace",
-   "cohete": "Ariane 62",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
-   "enlace": null,
-   "relevante": true
-  },
-  {
    "nombre": "Long March 6A | Unknown Payload",
    "fecha": "2026-12-18T17:10:00Z",
    "estado": "Go",
@@ -620,6 +615,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_thumbnail_20251209050224.jpeg",
    "enlace": null,
    "relevante": false
+  },
+  {
+   "nombre": "Ariane 62 | Metop-SG B1",
+   "fecha": "2026-12-19T00:37:05Z",
+   "estado": "TBC",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "enlace": null,
+   "relevante": true
   },
   {
    "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
@@ -636,7 +644,7 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fecha": "2026-12-19T16:35:00Z",
+   "fecha": "2026-12-20T20:45:00Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -675,19 +683,6 @@
    "relevante": false
   },
   {
-   "nombre": "Electron | LOXSAT 1",
-   "fecha": "2026-12-21T01:45:00Z",
-   "estado": "TBC",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
-   "tipo": "Technology",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Kuaizhou 11 | Unknown Payload",
    "fecha": "2026-12-21T18:35:00Z",
    "estado": "Go",
@@ -697,6 +692,19 @@
    "mision": "Details TBD.",
    "tipo": "Unknown",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Electron | LOXSAT 1",
+   "fecha": "2026-12-22T01:45:00Z",
+   "estado": "Go",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
+   "tipo": "Technology",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -1332,6 +1340,18 @@
   ],
   "en": [
    {
+    "titulo": "NASA Leaders, Gene Kranz to Discuss Moon Base Mission Control",
+    "resumen": "During a fireside chat, NASA will share the vision to support the agency’s Moon Base and Artemis Programs at 10:30 a.m. EST on Monday, Dec. 21, live from the agency’s Johnson Space Center in Houston. As NASA prepares to send Artemis astronauts to live and work on the Moon Base, h",
+    "url": "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/moon-base-artists-concept.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-17T23:11:51Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5,
+    "mini": "data/miniaturas/4a5cb5128f7f8e.jpg"
+   },
+   {
     "titulo": "Northern Coalsack Nebula",
     "resumen": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation. First identified in images from Hubble, this dark and dusty scene is in the constellation Cygnus (The Swan) and is inhabited by two remarkable concentra",
     "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
@@ -1342,18 +1362,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/05863e70332dea.jpg"
-   },
-   {
-    "titulo": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!",
-    "resumen": "Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail. Pushing cosmic boundaries: The telescope’s first science-quality images ",
-    "url": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a015100/a015123/Roman_banner.png",
-    "fuente": "NASA",
-    "fecha": "2026-12-16T21:08:26Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/9fee101b1b0263.jpg"
    },
    {
     "titulo": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
