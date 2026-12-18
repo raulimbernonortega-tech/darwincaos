@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.darwincaos.planetarium",
+    "sha256_cert_fingerprints": [
+      "63:18:8B:90:9A:79:1C:09:89:DE:4A:F0:C3:D9:BE:DD:BF:32:DF:CC:60:1B:A6:EF:DC:75:C9:F1:59:31:8A:8E"
+    ]
+  }
+}]
