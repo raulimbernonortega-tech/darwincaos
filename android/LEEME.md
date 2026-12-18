@@ -11,3 +11,7 @@ Las novedades de la web y del robot llegan solas; solo hay que volver a subir la
 
 Compilar: `ANDROID_HOME=… ./gradlew bundleRelease` y firmar el .aab con `jarsigner` y la llave de subida.
 Antes de cada nueva subida, aumentar `appVersionCode` (twa-manifest.json y app/build.gradle).
+
+## Icono (v1.0.1)
+Observatorio con la Vía Láctea y la cabeza de DarwinCaos recortada por el aro. Fuentes en `android/icono/`
+(`icon-512.png` = icono de la tienda; `maskable-512.png` = icono adaptable de Android). La web conserva su icono.
