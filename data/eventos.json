@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T02:31:10.523Z",
+ "actualizado": "2026-12-18T09:52:14.061Z",
  "videos": [
   {
    "id": "X7pVf5wDEx8",
@@ -761,6 +761,19 @@
    "relevante": false
   },
   {
+   "nombre": "Smart Dragon 3 | Unknown Payload",
+   "fecha": "2026-12-27T00:00:00Z",
+   "estado": "TBC",
+   "proveedor": "China Rocket Co. Ltd.",
+   "cohete": "Smart Dragon 3",
+   "lugar": "Haiyang Oriental Spaceport",
+   "mision": "Details TBD.",
+   "tipo": "Unknown",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_thumbnail_20240925074607.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Long March 12 | SatNet LEO Group TBD?",
    "fecha": "2026-12-28T20:00:00Z",
    "estado": "TBC",
@@ -1111,22 +1124,22 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193620.jpeg",
    "enlace": null,
    "relevante": true
-  },
-  {
-   "nombre": "Firefly Alpha Block 2 | QuickSounder",
-   "fecha": "2027-02-15T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Firefly Aerospace",
-   "cohete": "Firefly Alpha Block 2",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "QuickSounder is the first satellite mission of the Near Earth Orbit Network (NEON) program of the National Oceanic and Atmospheric Administration (NOAA), which aims to replace the current Joint Polar Satellite System (JPSS) series of polar orbit weather satellites. This pathfinder mission will demonstrate NOAA's ability to launch a small satellite within 3 years, flying a refurbished Advanced Technology Microwave Sounder (ATMS) instrument to polar orbit.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/firefly_alpha_l_image_thumbnail_20240605174157.jpeg",
-   "enlace": null,
-   "relevante": false
   }
  ],
  "noticias": [
+  {
+   "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
+   "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
+   "url": "https://www.xataka.com/espacio/llevamos-siglos-buscando-estrella-belen-cielo-cientifico-mit-529-millones-simulaciones-acaban-cerrar-caso",
+   "imagen": "https://i.blogs.es/220d8f/estrella-reyes/1024_2000.jpeg",
+   "fuente": "Xataka",
+   "fecha": "2026-12-18T07:26:04.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 10,
+   "mini": "data/miniaturas/ec86a4efe8779b.jpg"
+  },
   {
    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
@@ -1180,19 +1193,6 @@
    "mini": "data/miniaturas/c915112f48afd7.jpg"
   },
   {
-   "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
-   "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
-   "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
-   "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
-   "fuente": "Eureka (Daniel Marín)",
-   "fecha": "2026-12-14T20:01:08.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 12,
-   "mini": "data/miniaturas/9a9874357a8ac4.jpg"
-  },
-  {
    "titulo": "La curiosa forma en que el cometa 3I/ATLAS refleja la luz…",
    "resumen": "El cometa 3I/ATLAS es el tercer objeto interestelar que ha visitado el Sistema Solar y, ahora, se ha analizado cómo refleja la luz del Sol. Es interesantísimo porque supone una gran oportunidad para estudiar mejor un objeto que se formó en otra región de la Vía Láctea y que llegó",
    "url": "https://www.astrobitacora.com/la-curiosa-forma-en-que-el-cometa-3i-atlas-refleja-la-luz/?utm_source=rss&utm_medium=rss&utm_campaign=la-curiosa-forma-en-que-el-cometa-3i-atlas-refleja-la-luz",
@@ -1234,6 +1234,32 @@
  "noticiasPorIdioma": {
   "es": [
    {
+    "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
+    "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
+    "url": "https://www.xataka.com/espacio/llevamos-siglos-buscando-estrella-belen-cielo-cientifico-mit-529-millones-simulaciones-acaban-cerrar-caso",
+    "imagen": "https://i.blogs.es/220d8f/estrella-reyes/1024_2000.jpeg",
+    "fuente": "Xataka",
+    "fecha": "2026-12-18T07:26:04.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 10,
+    "mini": "data/miniaturas/ec86a4efe8779b.jpg"
+   },
+   {
+    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
+    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
+    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
+    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
+    "fuente": "El País",
+    "fecha": "2026-12-17T16:00:00.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 10,
+    "mini": "data/miniaturas/83a3e46361acd4.jpg"
+   },
+   {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
@@ -1245,19 +1271,6 @@
     "espacio": true,
     "puntos": 13,
     "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
-   },
-   {
-    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
-    "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
-    "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-14T20:01:08.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 12,
-    "mini": "data/miniaturas/9a9874357a8ac4.jpg"
    },
    {
     "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1273,6 +1286,19 @@
     "mini": "data/miniaturas/7cd5d841c82937.jpg"
    },
    {
+    "titulo": "Descubren tres posibles exolunas en la nebulosa de Orión",
+    "resumen": "Un grupo de investigadores han anunciado el descubrimiento de tres posibles exolunas en la nebulosa de Orión. Serían tres satélites de un mismo planeta, mucho más masivo que Júpiter. A lo largo de los años, ha habido diferentes intentos de detección de satélites alrededor de plan",
+    "url": "https://www.astrobitacora.com/descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion/?utm_source=rss&utm_medium=rss&utm_campaign=descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion",
+    "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/concepto-tres-exolunas-orion.jpg",
+    "fuente": "Astrobitácora",
+    "fecha": "2026-12-10T16:57:11.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 10,
+    "mini": "data/miniaturas/4ff067069f9dd7.jpg"
+   },
+   {
     "titulo": "BepiColombo ya tiene dos naves en Mercurio: ESA y JAXA separan sus orbitadores a 8.847 kilómetros del planeta en la primera misión de dos satélites en su órbita",
     "resumen": "Es la primera misión de Europa y de Japón a Mercurio y la segunda en la historia en entrar en su órbita. ",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6126765/bepicolombo-tiene-naves-mercurio-esa-jaxa-separan-orbitadores-8847-kilometros-planeta-primera-mision-satelites-orbita",
@@ -1284,19 +1310,6 @@
     "espacio": true,
     "puntos": 15,
     "mini": "data/miniaturas/3710082728da86.jpg"
-   },
-   {
-    "titulo": "La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte",
-    "resumen": "La NASA ha perdido dos orbitadores marcianos en seis meses. Si en junio se daba por finalizada la misión de la sonda MAVEN, ahora le ha tocado el turno a […] La entrada La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte fue escrita en Eureka . Astronáutica M",
-    "url": "https://danielmarin.naukas.com/2026/12/10/la-sonda-mars-odyssey-finaliza-su-mision-tras-25-anos-alrededor-de-marte/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/imagesmars20141019odyssey-16-9-580x326.jpg",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-09T23:27:48.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/cc9a25e975bad9.jpg"
    },
    {
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
@@ -1323,19 +1336,6 @@
     "espacio": true,
     "puntos": 11,
     "mini": "data/miniaturas/ee903150df975e.jpg"
-   },
-   {
-    "titulo": "La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa",
-    "resumen": "China se ha convertido en el tercer país en recoger muestras de un asteroide tras Japón y Estados Unidos el 5 de diciembre de 2026 al completar la sonda Tianwen […] La entrada La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa fue escrita en Eureka . Astronáutica ",
-    "url": "https://danielmarin.naukas.com/2026/12/05/la-sonda-china-tianwen-2-recoge-muestras-del-asteroide-kamooalewa/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/Captura-de-pantalla-2026-12-05-a-las-23.22.59-580x579.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-05T21:28:22.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/6391d1759a0c43.jpg"
    }
   ],
   "en": [
