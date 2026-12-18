@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T09:52:14.061Z",
+ "actualizado": "2026-12-18T16:23:30.582Z",
  "videos": [
   {
    "id": "X7pVf5wDEx8",
@@ -617,19 +617,6 @@
    "relevante": false
   },
   {
-   "nombre": "Ariane 62 | Metop-SG B1",
-   "fecha": "2026-12-19T00:37:05Z",
-   "estado": "TBC",
-   "proveedor": "Arianespace",
-   "cohete": "Ariane 62",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
-   "enlace": null,
-   "relevante": true
-  },
-  {
    "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
    "fecha": "2026-12-19T08:53:00Z",
    "estado": "Go",
@@ -774,6 +761,19 @@
    "relevante": false
   },
   {
+   "nombre": "Falcon 9 Block 5 | USSF-xxx (\"R-9\")",
+   "fecha": "2026-12-28T01:48:00Z",
+   "estado": "TBC",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Long March 12 | SatNet LEO Group TBD?",
    "fecha": "2026-12-28T20:00:00Z",
    "estado": "TBC",
@@ -787,17 +787,17 @@
    "relevante": false
   },
   {
-   "nombre": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
+   "nombre": "Ariane 62 | Metop-SG B1",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
    "enlace": null,
-   "relevante": false
+   "relevante": true
   },
   {
    "nombre": "Electron | BlackSky Gen-3 7",
@@ -808,110 +808,6 @@
    "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "mision": "BlackSky Gen-3 Earth-imaging satellites",
    "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer A",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer C",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "Tranche 1 Tracking Layer C is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer D",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer D",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer F",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | USSF-31",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Cape Canaveral SFS, FL, USA",
-   "mision": "Classified US Space Force carrying two payloads directly to geostationary orbit.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "HASTE | Leidos-4",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Wallops Flight Facility, Virginia, USA",
-   "mision": "",
-   "tipo": "",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "HASTE | Leidos-5",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Wallops Flight Facility, Virginia, USA",
-   "mision": "",
-   "tipo": "",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
@@ -943,15 +839,15 @@
    "relevante": true
   },
   {
-   "nombre": "Vikram-I | NILA III & SCOPE",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Skyroot Aerospace",
-   "cohete": "Vikram-I",
-   "lugar": "Satish Dhawan Space Centre, India",
-   "mision": "Second launch of Skyroot Aerospace's Vikram-I launch vehicle. \r\n\r\n2 payloads will be launched on board:\r\n- HEX20 (India)'s NILA III satellite (4U cubesat), which will test OhmSpace (Italy)'s high-temperature resistojet/3D-printed electric propulsion system for high-thrust orbital manoeuvres\r\n- Skyroot's own SCOPE satellite (4U cubesat)\r\n\r\nExolaunch of Germany will provide the cubesat deployer.",
-   "tipo": "Technology",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/vikram-i_on_lau_image_thumbnail_20260717052523.jpeg",
+   "nombre": "Falcon 9 Block 5 | NROL-195",
+   "fecha": "2027-01-03T08:50:00Z",
+   "estado": "TBC",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241024165957.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -1124,9 +1020,139 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193620.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Firefly Alpha Block 2 | QuickSounder",
+   "fecha": "2027-02-15T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Firefly Aerospace",
+   "cohete": "Firefly Alpha Block 2",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "QuickSounder is the first satellite mission of the Near Earth Orbit Network (NEON) program of the National Oceanic and Atmospheric Administration (NOAA), which aims to replace the current Joint Polar Satellite System (JPSS) series of polar orbit weather satellites. This pathfinder mission will demonstrate NOAA's ability to launch a small satellite within 3 years, flying a refurbished Advanced Technology Microwave Sounder (ATMS) instrument to polar orbit.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/firefly_alpha_l_image_thumbnail_20240605174157.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Ariane 62 | Galileo L15 (FOC FM28 & FM31)",
+   "fecha": "2027-02-28T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Payload consists of two satellites for Europe's Galileo navigation system.",
+   "tipo": "Navigation",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer G",
+   "fecha": "2027-02-28T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | SICRAL 3A",
+   "fecha": "2027-02-28T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "SICRAL 3A and 3B are next generation communication satellites for the Italian Ministry of Defence, providing UHF and SHF communications services in replacement of SICRAL 2 and adding Ka-band capacities. One of the satellites will provide UHF and SHF band communications, while the other carries a Ka-band payload. These 2 geostationary satellites will provide confidential strategic and tactical communications, to support defense missions both in Italy and abroad, as well as supporting security, public rescue and civil protection services. The new SICRAL 3 system is designed to meet Italian defense communications and interoperability requirements.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Transporter 19 (Dedicated SSO Rideshare)",
+   "fecha": "2027-02-28T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
+   "tipo": "Dedicated Rideshare",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "New Glenn | Raven-1",
+   "fecha": "2027-02-28T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Blue Origin",
+   "cohete": "New Glenn",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "The first mission of Raven (formerly known as Blue Ring), Blue Origin's all-in-one, high-powered hybrid solar electric and chemical propelled spacecraft, will test the spacecraft's operations in Geostationary Transfer Orbit (GTO), as well as subsequent operations after reaching Geostationary Orbit (GEO).\r\n\r\nIt will carry one of Scout Space's flagship next-generation space domain awareness (SDA) Owl sensors, which is designed to enhance real-time tracking, characterization, and assessment of space objects by integrating advanced optical sensing, onboard artificial intelligence-driven processing, and autonomous decision-making capabilities to deliver domain-wide intelligence in space in support of the U.S. Space Force’s space control mission set.\r\n\r\nRaven will also carry Optimum Technologies (OpTech)'s next-generation Caracal optical payload, which is designed to provide actionable insights on resident space objects and orbital activity and includes onboard image storage, object detection algorithms, and passive thermal control. The payload is designed to operate flexibly across dynamic orbits over a year-long mission profile.\r\n\r\nSeveral internal Blue Origin payloads will also be hosted.",
+   "tipo": "Space Situational Awareness",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_thumbnail_20240313170027.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Ariane 62 Block 2 | PLATO",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62 Block 2",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Plato, for PLAnetary Transits and Oscillations of stars, is a European Space Agency (ESA) mission with 26 cameras to study terrestrial exoplanets in orbits up to the habitable zone of Sun-like stars. Its goal is to measure the sizes of exoplanets and discover exomoons and rings around them, as well as characterise planets' host stars by studying tiny light variations in the starlight it receives.",
+   "tipo": "Astrophysics",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Crew-14",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "SpaceX Crew-14 is the fourteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
+   "tipo": "Human Exploration",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192609.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
+  {
+   "titulo": "El telescopio espacial Nancy Grace Roman de la NASA observa crisol estelar en el complejo de la nebulosa de Carina",
+   "resumen": "El telescopio espacial Nancy Grace Roman de la NASA revela la imagen de alta resolución más amplia obtenida hasta ahora del complejo de la nebulosa de Carina, una región de formación estelar. Esta nueva imagen panorámica, publicada por primera vez el 7 de diciembre, está repleta ",
+   "url": "https://ciencia.nasa.gov/universo/roman-nasa-crisol-estelar-en-carina/",
+   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/ciencia/universo/2026/ciencia_roman-first-images-release/Carina%20Crop.jpg?w=2512&h=1413&fit=clip",
+   "fuente": "NASA Ciencia",
+   "fecha": "2026-12-18T13:20:09.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": true,
+   "puntos": 9,
+   "mini": "data/miniaturas/b239d0cffdf6ee.jpg"
+  },
+  {
+   "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
+   "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
+   "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
+   "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
+   "fuente": "El País",
+   "fecha": "2026-12-18T10:53:42.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 10,
+   "mini": "data/miniaturas/83a3e46361acd4.jpg"
+  },
   {
    "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
    "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
@@ -1139,32 +1165,6 @@
    "espacio": false,
    "puntos": 10,
    "mini": "data/miniaturas/ec86a4efe8779b.jpg"
-  },
-  {
-   "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
-   "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
-   "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
-   "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
-   "fuente": "El País",
-   "fecha": "2026-12-17T16:00:00.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": false,
-   "puntos": 10,
-   "mini": "data/miniaturas/83a3e46361acd4.jpg"
-  },
-  {
-   "titulo": "Europa da el primer paso para tener su propia nave espacial tripulada",
-   "resumen": "Los 23 países de la Agencia Espacial Europea acuerdan un proyecto para ganar independencia frente a Estados Unidos Ciencia ESA Espacio exterior Europa Estados Unidos China Astronautas Exploración espacial",
-   "url": "https://elpais.com/ciencia/2026-12-15/europa-da-el-primer-paso-para-tener-su-propia-nave-espacial-tripulada.html",
-   "imagen": "https://imagenes.elpais.com/resizer/v2/5D244ARXVBMHRINNHGAIST4VDM.jpg?auth=399886d0776129809fd226e364c1eb5364fcbe066db8d22e63e33f166b4d2471",
-   "fuente": "El País",
-   "fecha": "2026-12-15T17:12:57.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": false,
-   "puntos": 8,
-   "mini": "data/miniaturas/f6291df42ce9c2.jpg"
   },
   {
    "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
@@ -1219,20 +1219,33 @@
    "mini": "data/miniaturas/7cd5d841c82937.jpg"
   },
   {
-   "titulo": "NASA Data to Discovery Challenge",
-   "resumen": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars",
-   "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
-   "imagen": "https://www.nasa.gov/wp-content/uploads/2022/12/iss066e084304_advanced-plant-habitat.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-12-14T14:44:48Z",
+   "titulo": "Una estrella antigua revela nuevas pistas sobre las primeras estrellas del universo",
+   "resumen": "Un equipo de investigación del IAC descubre una estrella excepcionalmente pobre en hierro que contiene elementos pesados inesperados, lo que ofrece nuevas pistas sobre el enriquecimiento químico más primitivo del cosmos. El estudio se publica en la revista&nbsp; The Astrophysical",
+   "url": "https://www.iac.es/es/divulgacion/noticias/una-estrella-antigua-revela-nuevas-pistas-sobre-las-primeras-estrellas-del-universo",
+   "imagen": null,
+   "fuente": "IAC",
+   "fecha": "2026-12-14T00:00:00.000Z",
    "destacado": false,
-   "idioma": "en",
-   "puntos": 8,
-   "mini": "data/miniaturas/89fac79da6f072.jpg"
+   "idioma": "es",
+   "espacio": true,
+   "puntos": 10
   }
  ],
  "noticiasPorIdioma": {
   "es": [
+   {
+    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
+    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
+    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
+    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
+    "fuente": "El País",
+    "fecha": "2026-12-18T10:53:42.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 10,
+    "mini": "data/miniaturas/83a3e46361acd4.jpg"
+   },
    {
     "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
     "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
@@ -1245,19 +1258,6 @@
     "espacio": false,
     "puntos": 10,
     "mini": "data/miniaturas/ec86a4efe8779b.jpg"
-   },
-   {
-    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
-    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
-    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
-    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
-    "fuente": "El País",
-    "fecha": "2026-12-17T16:00:00.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": false,
-    "puntos": 10,
-    "mini": "data/miniaturas/83a3e46361acd4.jpg"
    },
    {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
@@ -1286,17 +1286,16 @@
     "mini": "data/miniaturas/7cd5d841c82937.jpg"
    },
    {
-    "titulo": "Descubren tres posibles exolunas en la nebulosa de Orión",
-    "resumen": "Un grupo de investigadores han anunciado el descubrimiento de tres posibles exolunas en la nebulosa de Orión. Serían tres satélites de un mismo planeta, mucho más masivo que Júpiter. A lo largo de los años, ha habido diferentes intentos de detección de satélites alrededor de plan",
-    "url": "https://www.astrobitacora.com/descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion/?utm_source=rss&utm_medium=rss&utm_campaign=descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion",
-    "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/concepto-tres-exolunas-orion.jpg",
-    "fuente": "Astrobitácora",
-    "fecha": "2026-12-10T16:57:11.000Z",
+    "titulo": "Una estrella antigua revela nuevas pistas sobre las primeras estrellas del universo",
+    "resumen": "Un equipo de investigación del IAC descubre una estrella excepcionalmente pobre en hierro que contiene elementos pesados inesperados, lo que ofrece nuevas pistas sobre el enriquecimiento químico más primitivo del cosmos. El estudio se publica en la revista&nbsp; The Astrophysical",
+    "url": "https://www.iac.es/es/divulgacion/noticias/una-estrella-antigua-revela-nuevas-pistas-sobre-las-primeras-estrellas-del-universo",
+    "imagen": null,
+    "fuente": "IAC",
+    "fecha": "2026-12-14T00:00:00.000Z",
     "destacado": false,
     "idioma": "es",
     "espacio": true,
-    "puntos": 10,
-    "mini": "data/miniaturas/4ff067069f9dd7.jpg"
+    "puntos": 10
    },
    {
     "titulo": "BepiColombo ya tiene dos naves en Mercurio: ESA y JAXA separan sus orbitadores a 8.847 kilómetros del planeta en la primera misión de dos satélites en su órbita",
@@ -1340,16 +1339,40 @@
   ],
   "en": [
    {
-    "titulo": "NASA Leaders, Gene Kranz to Discuss Moon Base Mission Control",
-    "resumen": "During a fireside chat, NASA will share the vision to support the agency’s Moon Base and Artemis Programs at 10:30 a.m. EST on Monday, Dec. 21, live from the agency’s Johnson Space Center in Houston. As NASA prepares to send Artemis astronauts to live and work on the Moon Base, h",
-    "url": "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/moon-base-artists-concept.jpg",
+    "titulo": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
+    "resumen": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct relevance to astrobiology and exoplanets. Its clouds are dominated by concentrated sulfuric acid, a solvent that may be m",
+    "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/niac-2026-phase-2-carr.png",
     "fuente": "NASA",
-    "fecha": "2026-12-17T23:11:51Z",
+    "fecha": "2026-12-18T15:27:54Z",
     "destacado": false,
     "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/4a5cb5128f7f8e.jpg"
+    "puntos": 6,
+    "mini": "data/miniaturas/93cc0bf4a726da.jpg"
+   },
+   {
+    "titulo": "A Lunar Long-Baseline Optical Imaging Interferometer: Artemis-enabled Stellar Imager (AeSI)",
+    "resumen": "Kenneth CarpenterNASA Goddard Space Flight Center The Artemis-enabled Stellar Imager (AeSI) represents a transformative opportunity to advance astrophysical imaging through the unique advantages of a lunar-based UV/optical interferometer. Building on the findings of our NIAC Phas",
+    "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/a-lunar-long-baseline-optical-imaging-interferometer-artemis-enabled-stellar-imager-aesi/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/niac-2026-phase-2-carpenter.png",
+    "fuente": "NASA",
+    "fecha": "2026-12-18T15:16:46Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 7,
+    "mini": "data/miniaturas/c0ac5eedbe44b9.jpg"
+   },
+   {
+    "titulo": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form",
+    "resumen": "NASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars without elements heavier than hydrogen and helium. Researchers have long waited for direct evidence about the universe’s oldest stars, becau",
+    "url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2026/12/STScI-01M4RGRNK1RM91ZMJHWVPRT7C6.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-18T13:00:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/3b9580602e3a99.jpg"
    },
    {
     "titulo": "Northern Coalsack Nebula",
@@ -1410,30 +1433,6 @@
     "idioma": "en",
     "puntos": 8,
     "mini": "data/miniaturas/89fac79da6f072.jpg"
-   },
-   {
-    "titulo": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
-    "resumen": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a b",
-    "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-13T05:05:00Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/f07a1bd4cc909e.jpg"
-   },
-   {
-    "titulo": "Rise of “Rise”: NASA’s Artemis II Mission’s Beloved ZGI, Moon Mascot",
-    "resumen": "NASA’s historic Artemis II mission, which took place in April 2026, flew astronauts around the Moon for the first time since NASA’s Apollo program ended more than fifty years ago. These crew members included NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA ",
-    "url": "https://www.nasa.gov/general/rise-of-rise-nasas-artemis-ii-missions-beloved-zgi-moon-mascot/",
-    "imagen": "https://images-assets.nasa.gov/image/NHQ202605120023/NHQ202605120023~large.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-11T21:39:41Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 8,
-    "mini": "data/miniaturas/71f6dbced0e232.jpg"
    }
   ]
  },
