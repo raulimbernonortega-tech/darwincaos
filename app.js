@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.30';
-import { createPhotoId } from './foto.js?v=2.9.30';
-import { createSatellites } from './satelites.js?v=2.9.30';
-import { SkyMusic } from './musica.js?v=2.9.30';
+import { createObjectView } from './objeto.js?v=2.9.31';
+import { createPhotoId } from './foto.js?v=2.9.31';
+import { createSatellites } from './satelites.js?v=2.9.31';
+import { SkyMusic } from './musica.js?v=2.9.31';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.30';
+const APP_VERSION = '2.9.31';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -263,7 +263,16 @@ function persist() {
 }
 const params = new URLSearchParams(location.search);
 // 🎯 «Cuadrar con el cielo» solo en el entorno de pruebas hasta probarlo en la calle (orden del dueño, 17 dic 2026)
-const ALIGN_ON = /^(entorno-pruebas\.darwincaos\.com|localhost|127\.0\.0\.1)$/.test(location.hostname) || params.has('fotoprueba');
+// «Cuadrar con el cielo» (🎯): sin terminar de probar. Nunca en producción; en el entorno de pruebas solo para el dueño:
+// se activa con ?cuadrar (queda recordado en ese móvil) y se quita con ?cuadrar=0. Los probadores no lo ven.
+const ALIGN_ON = (() => {
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || params.has('fotoprueba')) return true;
+  if (location.hostname !== 'entorno-pruebas.darwincaos.com') return false;
+  try {
+    if (params.has('cuadrar')) localStorage.setItem('dc_cuadrar', params.get('cuadrar') === '0' ? '0' : '1');
+    return localStorage.getItem('dc_cuadrar') === '1';
+  } catch { return params.has('cuadrar') && params.get('cuadrar') !== '0'; }
+})();
 const urlPlace = params.has('lat') && params.has('lon')
   ? { name: params.get('name') || `${(+params.get('lat')).toFixed(2)}, ${(+params.get('lon')).toFixed(2)}`, lat: +params.get('lat'), lon: +params.get('lon'), tz: params.get('tz') || undefined }
   : null;
