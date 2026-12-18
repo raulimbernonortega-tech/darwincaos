@@ -1,0 +1,42 @@
+{
+  "packageId": "com.darwincaos.planetarium",
+  "host": "darwincaos.com",
+  "name": "Planetarium by DarwinCaos",
+  "launcherName": "Planetarium",
+  "display": "standalone",
+  "themeColor": "#030712",
+  "themeColorDark": "#030712",
+  "navigationColor": "#030712",
+  "navigationColorDark": "#030712",
+  "navigationDividerColor": "#030712",
+  "navigationDividerColorDark": "#030712",
+  "backgroundColor": "#030712",
+  "enableNotifications": false,
+  "startUrl": "/?app=1&utm_source=google-play&utm_medium=app",
+  "iconUrl": "https://darwincaos.com/img/icons/icon-512.png",
+  "maskableIconUrl": "https://darwincaos.com/img/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./subida.keystore",
+    "alias": "subida"
+  },
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://darwincaos.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://darwincaos.com/",
+  "minSdkVersion": 21,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": []
+}
