@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T16:23:30.582Z",
+ "actualizado": "2026-12-18T20:41:46.691Z",
  "videos": [
   {
    "id": "X7pVf5wDEx8",
@@ -604,19 +604,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Long March 6A | Unknown Payload",
-   "fecha": "2026-12-18T17:10:00Z",
-   "estado": "Go",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 6A",
-   "lugar": "Taiyuan Satellite Launch Center, People's Republic of China",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_thumbnail_20251209050224.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
    "fecha": "2026-12-19T08:53:00Z",
    "estado": "Go",
@@ -696,19 +683,6 @@
    "relevante": false
   },
   {
-   "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
-   "fecha": "2026-12-22T20:16:00Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Vega-C | IRIDE 1",
    "fecha": "2026-12-23T09:44:25Z",
    "estado": "Go",
@@ -720,6 +694,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "fecha": "2026-12-23T20:02:00Z",
+   "estado": "Go",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
+   "enlace": null,
+   "relevante": false
   },
   {
    "nombre": "Long March 2C | Unknown Payload",
@@ -1124,6 +1111,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192609.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer H",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
   }
  ],
  "noticias": [
@@ -1193,17 +1193,17 @@
    "mini": "data/miniaturas/c915112f48afd7.jpg"
   },
   {
-   "titulo": "La curiosa forma en que el cometa 3I/ATLAS refleja la luz…",
-   "resumen": "El cometa 3I/ATLAS es el tercer objeto interestelar que ha visitado el Sistema Solar y, ahora, se ha analizado cómo refleja la luz del Sol. Es interesantísimo porque supone una gran oportunidad para estudiar mejor un objeto que se formó en otra región de la Vía Láctea y que llegó",
-   "url": "https://www.astrobitacora.com/la-curiosa-forma-en-que-el-cometa-3i-atlas-refleja-la-luz/?utm_source=rss&utm_medium=rss&utm_campaign=la-curiosa-forma-en-que-el-cometa-3i-atlas-refleja-la-luz",
-   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2025/10/3i-atlas-color-gemini.jpg",
-   "fuente": "Astrobitácora",
-   "fecha": "2026-12-14T18:11:24.000Z",
+   "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
+   "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
+   "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
+   "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
+   "fuente": "Eureka (Daniel Marín)",
+   "fecha": "2026-12-14T20:01:08.000Z",
    "destacado": false,
    "idioma": "es",
    "espacio": true,
-   "puntos": 9,
-   "mini": "data/miniaturas/11e2611eb709fc.jpg"
+   "puntos": 12,
+   "mini": "data/miniaturas/9a9874357a8ac4.jpg"
   },
   {
    "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1234,32 +1234,6 @@
  "noticiasPorIdioma": {
   "es": [
    {
-    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
-    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
-    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
-    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
-    "fuente": "El País",
-    "fecha": "2026-12-18T10:53:42.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": false,
-    "puntos": 10,
-    "mini": "data/miniaturas/83a3e46361acd4.jpg"
-   },
-   {
-    "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
-    "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
-    "url": "https://www.xataka.com/espacio/llevamos-siglos-buscando-estrella-belen-cielo-cientifico-mit-529-millones-simulaciones-acaban-cerrar-caso",
-    "imagen": "https://i.blogs.es/220d8f/estrella-reyes/1024_2000.jpeg",
-    "fuente": "Xataka",
-    "fecha": "2026-12-18T07:26:04.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": false,
-    "puntos": 10,
-    "mini": "data/miniaturas/ec86a4efe8779b.jpg"
-   },
-   {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
@@ -1271,6 +1245,19 @@
     "espacio": true,
     "puntos": 13,
     "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
+   },
+   {
+    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
+    "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
+    "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
+    "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
+    "fuente": "Eureka (Daniel Marín)",
+    "fecha": "2026-12-14T20:01:08.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 12,
+    "mini": "data/miniaturas/9a9874357a8ac4.jpg"
    },
    {
     "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1286,18 +1273,6 @@
     "mini": "data/miniaturas/7cd5d841c82937.jpg"
    },
    {
-    "titulo": "Una estrella antigua revela nuevas pistas sobre las primeras estrellas del universo",
-    "resumen": "Un equipo de investigación del IAC descubre una estrella excepcionalmente pobre en hierro que contiene elementos pesados inesperados, lo que ofrece nuevas pistas sobre el enriquecimiento químico más primitivo del cosmos. El estudio se publica en la revista&nbsp; The Astrophysical",
-    "url": "https://www.iac.es/es/divulgacion/noticias/una-estrella-antigua-revela-nuevas-pistas-sobre-las-primeras-estrellas-del-universo",
-    "imagen": null,
-    "fuente": "IAC",
-    "fecha": "2026-12-14T00:00:00.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 10
-   },
-   {
     "titulo": "BepiColombo ya tiene dos naves en Mercurio: ESA y JAXA separan sus orbitadores a 8.847 kilómetros del planeta en la primera misión de dos satélites en su órbita",
     "resumen": "Es la primera misión de Europa y de Japón a Mercurio y la segunda en la historia en entrar en su órbita. ",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6126765/bepicolombo-tiene-naves-mercurio-esa-jaxa-separan-orbitadores-8847-kilometros-planeta-primera-mision-satelites-orbita",
@@ -1309,6 +1284,19 @@
     "espacio": true,
     "puntos": 15,
     "mini": "data/miniaturas/3710082728da86.jpg"
+   },
+   {
+    "titulo": "La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte",
+    "resumen": "La NASA ha perdido dos orbitadores marcianos en seis meses. Si en junio se daba por finalizada la misión de la sonda MAVEN, ahora le ha tocado el turno a […] La entrada La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte fue escrita en Eureka . Astronáutica M",
+    "url": "https://danielmarin.naukas.com/2026/12/10/la-sonda-mars-odyssey-finaliza-su-mision-tras-25-anos-alrededor-de-marte/",
+    "imagen": "https://danielmarin.naukas.com/files/2026/12/imagesmars20141019odyssey-16-9-580x326.jpg",
+    "fuente": "Eureka (Daniel Marín)",
+    "fecha": "2026-12-09T23:27:48.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 11,
+    "mini": "data/miniaturas/cc9a25e975bad9.jpg"
    },
    {
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
@@ -1335,6 +1323,19 @@
     "espacio": true,
     "puntos": 11,
     "mini": "data/miniaturas/ee903150df975e.jpg"
+   },
+   {
+    "titulo": "La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa",
+    "resumen": "China se ha convertido en el tercer país en recoger muestras de un asteroide tras Japón y Estados Unidos el 5 de diciembre de 2026 al completar la sonda Tianwen […] La entrada La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa fue escrita en Eureka . Astronáutica ",
+    "url": "https://danielmarin.naukas.com/2026/12/05/la-sonda-china-tianwen-2-recoge-muestras-del-asteroide-kamooalewa/",
+    "imagen": "https://danielmarin.naukas.com/files/2026/12/Captura-de-pantalla-2026-12-05-a-las-23.22.59-580x579.png",
+    "fuente": "Eureka (Daniel Marín)",
+    "fecha": "2026-12-05T21:28:22.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 11,
+    "mini": "data/miniaturas/6391d1759a0c43.jpg"
    }
   ],
   "en": [
