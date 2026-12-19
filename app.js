@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.39';
-import { createPhotoId } from './foto.js?v=2.9.39';
-import { createSatellites } from './satelites.js?v=2.9.39';
-import { SkyMusic } from './musica.js?v=2.9.39';
+import { createObjectView } from './objeto.js?v=2.9.40';
+import { createPhotoId } from './foto.js?v=2.9.40';
+import { createSatellites } from './satelites.js?v=2.9.40';
+import { SkyMusic } from './musica.js?v=2.9.40';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.39';
+const APP_VERSION = '2.9.40';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -3207,6 +3207,15 @@ function renderBirth(box, en) {
   hero.innerHTML = `<img src="img/planets/retratos/tierra.webp" alt=""><div><b>${fmtNum(a.orbits, 1)}</b><span>${en ? 'trips around the Sun' : 'vueltas al Sol'}${ME.name ? `, ${ME.name}` : ''}</span>
     <small>${en ? `${bigNum(a.km, en)} km travelled riding on the Earth` : `${bigNum(a.km, en)} km recorridos a lomos de la Tierra`}</small></div>`;
   box.append(hero);
+  // Qué significa «vueltas al Sol»: un dibujo de la órbita con lo que llevas de la vuelta de este año
+  const done = Math.floor(a.orbits), frac = a.orbits - done, ang = frac * 2 * Math.PI, R = 30, ex = 40 + R * Math.sin(ang), ey = 40 - R * Math.cos(ang);
+  const lap = document.createElement('div'); lap.className = 'cosLap';
+  lap.innerHTML = `<svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" fill="none" stroke="rgba(148,163,184,.3)" stroke-width="2" stroke-dasharray="2 3"/>
+    <path d="M40 ${40 - R} A${R} ${R} 0 ${frac > 0.5 ? 1 : 0} 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="40" cy="40" r="9" fill="#fbbf24"/><circle cx="40" cy="40" r="13" fill="#fbbf24" opacity=".25"/><circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="6" fill="#60a5fa" stroke="#fff" stroke-width="1.5"/><text x="40" y="${40 - R - 4}" text-anchor="middle" font-size="9">🎂</text></svg>
+    <p>${en ? `Every year the Earth goes <b>once around the Sun</b>, and you ride on it: each birthday is one full lap. You have completed <b>${done}</b> and you are <b>${fmtNum(frac * 100)} %</b> of the way through lap ${done + 1}, which ends on your next birthday.`
+      : `Cada año la Tierra da <b>una vuelta completa al Sol</b>, y tú viajas en ella: cada cumpleaños es una vuelta. Ya has completado <b>${done}</b> y llevas el <b>${fmtNum(frac * 100)} %</b> de la vuelta ${done + 1}, que terminará en tu próximo cumpleaños.`}</p>`;
+  box.append(lap);
   // Cromos: tu edad en cada planeta, con fotos reales; tocar uno con 🎂 lo apunta en el calendario
   const nextEarth = (() => { const n = Math.floor(a.years) + 1, d = new Date(b); d.setFullYear(b.getFullYear() + n); return { n, date: d }; })();
   const PL = [['mercury', 'mercurio', 'Mercurio', 'Mercury'], ['venus', 'venus', 'Venus', 'Venus'], ['earth', 'tierra', 'Tierra', 'Earth'], ['mars', 'marte', 'Marte', 'Mars'],
@@ -3322,7 +3331,8 @@ async function shareCosmicCard() {
   g.restore();
   txt(g, `${ME.name ? ME.name.toUpperCase() + ' · ' : ''}${en ? 'COSMIC AGE' : 'EDAD CÓSMICA'}`, 56, 96, 32, '#7dd3fc', 800, 'left', 4);
   txt(g, fmtNum(a.orbits, 1), 50, 270, 186, '#fde68a', 900);
-  fitTxt(g, `${en ? 'trips around the Sun' : 'vueltas al Sol'} · ${bigNum(a.km, en)} km`, 56, 345, 44, '#fff', 700, W - 112);
+  fitTxt(g, en ? 'trips around the Sun riding on the Earth' : 'vueltas al Sol a bordo de la Tierra', 56, 340, 44, '#fff', 700, W - 112);
+  fitTxt(g, en ? `one per birthday · ${bigNum(a.km, en)} km travelled` : `una por cumpleaños · ${bigNum(a.km, en)} km recorridos`, 56, 392, 34, '#bae6fd', 600, W - 112);
   // Cromos de los 8 planetas
   const cw = 237, ch = 312, gx = 18, x0 = (W - 4 * cw - 3 * gx) / 2, y0 = 640;
   PLANET_CROMOS.forEach(([p], i) => {

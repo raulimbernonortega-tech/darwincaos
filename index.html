@@ -234,6 +234,8 @@
     .cosHero b { display: block; font-size: 52px; font-weight: 900; color: #fde68a; line-height: 1; } .cosHero span { display: block; font-size: 15px; font-weight: 700; }
     .cosHero small { display: block; font-size: 12px; color: #cbd5e1; margin-top: 3px; max-width: 250px; }
     .cosSec { display: flex; flex-direction: column; gap: 8px; }
+    .cosLap { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: rgba(15,25,46,.7); border: 1px solid rgba(56,189,248,.25); flex: none; }
+    .cosLap svg { flex: none; } .cosLap p { font-size: 13px; line-height: 1.42; color: #cbd5e1; margin: 0; } .cosLap b { color: #fde68a; }
     .cosCards { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .cosCard { position: relative; height: 172px; border-radius: 16px; overflow: hidden; background: #0f172a; border: 1px solid rgba(148,163,184,.25); padding: 0; font: inherit; color: inherit; text-align: left; }
     .cosCard img { position: absolute; left: 50%; top: -16px; width: 144px; height: 144px; margin-left: -72px; border-radius: 50%; }
@@ -516,7 +518,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.39" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.40" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -769,7 +771,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.39</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.40</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -868,15 +870,15 @@
     <button id="nvClose" type="button" aria-label="Cerrar">✕</button>
   </div>
   <div id="installCard" class="pill" role="dialog" aria-labelledby="icHead" hidden>
-    <img src="img/icons/icon-192.png?v=2.9.39" alt="" width="44" height="44" />
+    <img src="img/icons/icon-192.png?v=2.9.40" alt="" width="44" height="44" />
     <span class="icText"><b id="icHead">📲 Instala Planetarium</b><span id="icBody">Ábrela como una app desde tu pantalla de inicio. Funciona sin cobertura.</span></span>
     <span class="icBtns"><button id="icYes" class="btn primary" type="button">Instalar</button><button id="icNo" type="button">Ahora no</button></span>
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.39"></script>
-  <script src="vendor/satellite.min.js?v=2.9.39"></script>
-  <script src="vendor/geomag.min.js?v=2.9.39"></script>
-  <script type="module" src="app.js?v=2.9.39"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.40"></script>
+  <script src="vendor/satellite.min.js?v=2.9.40"></script>
+  <script src="vendor/geomag.min.js?v=2.9.40"></script>
+  <script type="module" src="app.js?v=2.9.40"></script>
 </body>
 </html>
