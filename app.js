@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.36';
-import { createPhotoId } from './foto.js?v=2.9.36';
-import { createSatellites } from './satelites.js?v=2.9.36';
-import { SkyMusic } from './musica.js?v=2.9.36';
+import { createObjectView } from './objeto.js?v=2.9.37';
+import { createPhotoId } from './foto.js?v=2.9.37';
+import { createSatellites } from './satelites.js?v=2.9.37';
+import { SkyMusic } from './musica.js?v=2.9.37';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.36';
+const APP_VERSION = '2.9.37';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -3043,11 +3043,15 @@ const birthDate = () => (ME.birth ? new Date(ME.birth + 'T12:00:00') : null);
 let NEAR = null; // estrellas cercanas con su distancia (HYG / Hipparcos)
 const loadNear = () => NEAR ? Promise.resolve(NEAR) : fetch(`data/estrellas-cercanas.json?v=${APP_VERSION}`).then(r => r.json()).then(d => (NEAR = d));
 const GREEK_ES = { 'α': 'Alfa', 'β': 'Beta', 'γ': 'Gamma', 'δ': 'Delta', 'ε': 'Épsilon', 'ζ': 'Zeta', 'η': 'Eta', 'θ': 'Theta', 'ι': 'Iota', 'κ': 'Kappa', 'λ': 'Lambda', 'μ': 'Mu', 'ν': 'Nu', 'ξ': 'Xi', 'ο': 'Ómicron', 'π': 'Pi', 'ρ': 'Rho', 'σ': 'Sigma', 'τ': 'Tau', 'υ': 'Ípsilon', 'φ': 'Fi', 'χ': 'Ji', 'ψ': 'Psi', 'ω': 'Omega' };
+// «36 de la Osa Mayor», «Alfa del Centauro», «Beta de Orión»: artículo delante de las constelaciones que son cosas o animales
+const CON_LA = /^(Ballena|Brújula|Copa|Corona|Cruz|Escuadra|Flecha|Grulla|Hidra|Jirafa|Lira|Mesa|Mosca|Máquina|Osa|Paleta|Paloma|Popa|Quilla|Serpiente|Vela)\b/;
+const CON_EL = /^(Ave|Águila|Altar|Bastón|Boyero|Caballito|Camaleón|Centauro|Cincel|Cisne|Cochero|Compás|Conejo|Cuervo|Delfín|Dragón|Erídano|Escudo|Escultor|Fénix|Horno|Indio|Lagarto|León|Lince|Lobo|Microscopio|Pavo|Pelo|Perro|Pez|Reloj|Retículo|Sextante|Telescopio|Triángulo|Tucán|Unicornio|Zorro)\b/;
+const deCon = c => (c === 'Lebreles' ? 'de los Lebreles' : CON_LA.test(c) ? `de la ${c}` : CON_EL.test(c) ? `del ${c}` : `de ${c}`);
 function nearName(st) {
   const con = NEAR.cons[st.c]?.[S.lang === 'en' ? 1 : 0] || st.c;
   if (st.pe || st.p) return { name: S.lang === 'en' ? (st.p || st.pe) : (st.pe || st.p), con };
   const g = st.g && (GREEK_ES[st.g[0]] ? `${GREEK_ES[st.g[0]]}${st.g.slice(1)}` : st.g);
-  return { name: S.lang === 'en' ? `${g} ${con}` : `${g} de ${con}`, con };
+  return { name: S.lang === 'en' ? `${g} ${con}` : `${g} ${deCon(con)}`, con };
 }
 // La estrella cuya luz salió el año en que naciste (su distancia en años luz ≈ tu edad); a igualdad, la más brillante
 function birthdayStar(ageYears) {
@@ -3182,41 +3186,56 @@ function renderBirth(box, en) {
     $('meSave').onclick = () => { track('cumpleanos-guardado'); const v = $('meBirth').value; if (!v) return toast(en ? 'Choose a date' : 'Elige una fecha'); ME.birth = v; ME.name = $('meName').value.trim(); S.meEdit = false; saveMe(); renderMe(); };
     return;
   }
-  const a = cosmicAge(), b = birthDate();
-  const card = document.createElement('div'); card.className = 'cosmic';
-  const who = ME.name ? `${ME.name}, ` : '';
-  card.innerHTML = `<div class="cosHead">🌍 ${who}${en ? 'you have travelled' : 'has dado'} <b>${fmtNum(a.orbits, 1)}</b> ${en ? 'times around the Sun' : 'vueltas al Sol'}</div>
-    <p class="note">${en ? `and travelled <b>${bigNum(a.km, en)} km</b> around it without leaving the sofa.` : `y viajado <b>${bigNum(a.km, en)} km</b> a su alrededor, sin moverte del sofá.`}</p>
-    <div class="mini">${en ? '🪐 Your age on other worlds' : '🪐 Tu edad en otros mundos'}</div>
-    <div class="cosGrid">${Object.keys(PLANET_YEAR).map(p => `<div><span>${PL_ICON[p]} ${bodyName(BODIES.find(x => x.id === p))}</span><b>${ageOn(a.planets[p], en)}</b></div>`).join('')}</div>
-    <p class="note">🌌 ${en ? `Riding with the Sun, you have also travelled about <b>${bigNum(a.galaxyKm, en)} km</b> around the centre of the Milky Way.` : `Con el Sol, además, has recorrido unos <b>${bigNum(a.galaxyKm, en)} km</b> alrededor del centro de la Vía Láctea.`}</p>`;
-  box.append(card);
-  // Próximos cumpleaños en otros planetas (con aviso en el calendario)
-  const nx = document.createElement('div'); nx.className = 'cosNext';
-  const mk = (p, label) => { const d = a.next[p]; const row = document.createElement('div'); row.className = 'ev';
-    row.innerHTML = `<span class="ico">${PL_ICON[p]}</span><div><div class="when">${d.date.toLocaleDateString(S.lang, { day: 'numeric', month: 'long', year: 'numeric' })}</div><div class="what">${label.replace('{n}', d.n)}</div></div>`;
-    const c = document.createElement('button'); c.type = 'button'; c.className = 'vchip calchip'; c.textContent = `📅 ${en ? 'Remind me' : 'Avisarme'}`;
-    c.onclick = () => addToCalendar({ title: `🎂 ${label.replace('{n}', d.n)}`, start: new Date(d.date.setHours(10, 0, 0, 0)), end: new Date(+d.date + 3600e3), alarm: 0, desc: en ? 'Your cosmic birthday — open Planetarium by DarwinCaos' : 'Tu cumpleaños cósmico — ábrelo en el Planetarium by DarwinCaos', link: deepLink(p, d.date) });
-    row.querySelector('div').append(c); nx.append(row); };
-  nx.append(Object.assign(document.createElement('div'), { className: 'mini', textContent: en ? '🎂 Your next cosmic birthdays' : '🎂 Tus próximos cumpleaños cósmicos' }));
-  mk('mercury', en ? 'You turn {n} on Mercury' : 'Cumples {n} años en Mercurio');
-  mk('mars', en ? 'You turn {n} on Mars' : 'Cumples {n} años en Marte');
-  mk('jupiter', en ? 'You turn {n} on Jupiter' : 'Cumples {n} años en Júpiter');
-  box.append(nx);
-  // Tu estrella de cumpleaños
-  const sb = document.createElement('div'); sb.className = 'cosStar'; sb.innerHTML = `<p class="note">${en ? 'Finding your star…' : 'Buscando tu estrella…'}</p>`;
+  const a = cosmicAge(), b = birthDate(), now = simDate();
+  const dfmt = (d, o = { day: 'numeric', month: 'short', year: 'numeric' }) => d.toLocaleDateString(S.lang, o);
+  // Portada: tu edad en vueltas al Sol sobre la Tierra real
+  const hero = document.createElement('div'); hero.className = 'cosHero';
+  hero.innerHTML = `<img src="img/planets/retratos/tierra.webp" alt=""><div><b>${fmtNum(a.orbits, 1)}</b><span>${en ? 'trips around the Sun' : 'vueltas al Sol'}${ME.name ? `, ${ME.name}` : ''}</span>
+    <small>${en ? `${bigNum(a.km, en)} km travelled riding on the Earth` : `${bigNum(a.km, en)} km recorridos a lomos de la Tierra`}</small></div>`;
+  box.append(hero);
+  // Cromos: tu edad en cada planeta, con fotos reales; tocar uno con 🎂 lo apunta en el calendario
+  const nextEarth = (() => { const n = Math.floor(a.years) + 1, d = new Date(b); d.setFullYear(b.getFullYear() + n); return { n, date: d }; })();
+  const PL = [['mercury', 'mercurio', 'Mercurio', 'Mercury'], ['venus', 'venus', 'Venus', 'Venus'], ['earth', 'tierra', 'Tierra', 'Earth'], ['mars', 'marte', 'Marte', 'Mars'],
+    ['jupiter', 'jupiter', 'Júpiter', 'Jupiter'], ['saturn', 'saturno', 'Saturno', 'Saturn'], ['uranus', 'urano', 'Urano', 'Uranus'], ['neptune', 'neptuno', 'Neptuno', 'Neptune']];
+  const yearTxt = p => { const d = p === 'earth' ? 365.256 : PLANET_YEAR[p]; return d < 1000 ? (en ? `its year: ${fmtNum(Math.round(d))} days` : `su año: ${fmtNum(Math.round(d))} días`) : (en ? `its year: ${fmtNum(d / 365.256, d > 20000 ? 0 : 1)} of ours` : `su año: ${fmtNum(d / 365.256, d > 20000 ? 0 : 1)} de los nuestros`); };
+  const sec = document.createElement('div'); sec.className = 'cosSec';
+  sec.innerHTML = `<div class="mini">${en ? '🪐 Your age on each planet' : '🪐 Tu edad en cada planeta'}</div>`;
+  const grid = document.createElement('div'); grid.className = 'cosCards';
+  for (const [p, f, es, enName] of PL) {
+    const age = p === 'earth' ? a.years : a.planets[p], nx = p === 'earth' ? nextEarth : a.next[p];
+    const soon = nx.date - now < 12 * 365.25 * 864e5, label = en ? enName : es;
+    const c = document.createElement(soon ? 'button' : 'div'); c.className = 'cosCard' + (p === 'earth' ? ' me' : '');
+    if (soon) c.type = 'button';
+    c.innerHTML = `<img src="img/planets/retratos/${f}.webp" alt="" loading="lazy"><div><div class="n">${label}${p === 'earth' ? (en ? ' · you' : ' · tú') : ''}</div><div class="a">${ageOn(age, en)}</div>
+      <div class="c">${soon ? `🎂 ${en ? `${nx.n} on ${dfmt(nx.date)}` : `${nx.n} el ${dfmt(nx.date)}`}` : yearTxt(p)}</div></div>`;
+    if (soon) c.onclick = () => { const d = new Date(nx.date); const t = en ? `You turn ${nx.n} on ${label}` : `Cumples ${nx.n} años en ${label}`;
+      addToCalendar({ title: `🎂 ${t}`, start: new Date(d.setHours(10, 0, 0, 0)), end: new Date(+d + 3600e3), alarm: 0, desc: en ? 'Your cosmic birthday — open Planetarium by DarwinCaos' : 'Tu cumpleaños cósmico — ábrelo en el Planetarium by DarwinCaos', link: p === 'earth' ? undefined : deepLink(p, d) }); };
+    grid.append(c);
+  }
+  sec.append(grid);
+  sec.insertAdjacentHTML('beforeend', `<p class="note">${en ? 'Tap a card with 🎂 to get a calendar reminder. ' : 'Toca un cromo con 🎂 y te lo apunto en el calendario. '}🌌 ${en ? `Riding with the Sun, you have also travelled about <b>${bigNum(a.galaxyKm, en)} km</b> around the centre of the Milky Way.` : `Con el Sol, además, has recorrido unos <b>${bigNum(a.galaxyKm, en)} km</b> alrededor del centro de la Vía Láctea.`}</p>`);
+  box.append(sec);
+  // Tu estrella de cumpleaños: el viaje de su luz como una línea del tiempo
+  const sb = document.createElement('div'); sb.className = 'cosSec'; sb.innerHTML = `<p class="note">${en ? 'Finding your star…' : 'Buscando tu estrella…'}</p>`;
   box.append(sb);
   loadNear().then(() => {
-    const st = birthdayStar(a.years), { name, con } = nearName(st);
-    const left = new Date(+simDate() - st.ly * 365.2422 * 864e5), diff = a.years - st.ly;
-    const when = left.toLocaleDateString(S.lang, { month: 'long', year: 'numeric' });
-    const rel = Math.abs(diff) < 1 / 12 ? (en ? 'right when you were born' : 'justo cuando naciste') : diff > 0 ? (en ? `when you were ${ageOn(diff, en)} old` : `cuando tenías ${ageOn(diff, en)}`) : (en ? `${ageOn(-diff, en)} before you were born` : `${ageOn(-diff, en)} antes de que nacieras`);
+    const st = birthdayStar(a.years), { name } = nearName(st);
+    const left = new Date(+now - st.ly * 365.2422 * 864e5), diff = a.years - st.ly;
+    const when = dfmt(left, { month: 'long', year: 'numeric' }), born = dfmt(b, { day: 'numeric', month: 'long', year: 'numeric' });
     const aa = vecToAltAz(eqVec(st.ra, st.de, 1).applyMatrix4(skyGroup.matrixWorld));
-    sb.innerHTML = `<div class="cosHead">⭐ ${en ? 'Your birthday star' : 'Tu estrella de cumpleaños'}: <b>${name}</b></div>
-      <p class="note">${en ? `In ${con}, ${fmtNum(st.ly, 1)} light-years away. The light reaching your eyes tonight left it in <b>${when}</b>, ${rel}: it has been travelling towards you your whole life.`
-        : `En ${con}, a ${fmtNum(st.ly, 1)} años luz. La luz que te llega esta noche salió de ella en <b>${when}</b>, ${rel}: lleva toda tu vida viajando hacia ti.`}</p>
-      <p class="note">${st.m <= 4.5 ? (en ? '👁️ Visible to the naked eye' : '👁️ Se ve a simple vista') : (en ? '🔭 Faint: best with binoculars' : '🔭 Débil: mejor con prismáticos')} · ${aa.alt > 0 ? (en ? `now ${fmtNum(aa.alt)}° high towards ${azName(aa.az)}` : `ahora a ${fmtNum(aa.alt)}° hacia el ${azName(aa.az)}`) : (en ? 'below the horizon right now' : 'ahora bajo el horizonte')}</p>`;
-    const go = document.createElement('button'); go.type = 'button'; go.className = 'btn ghost'; go.textContent = `🎯 ${en ? 'Find it in the sky' : 'Búscala en el cielo'}`;
+    const km = st.ly * 9.4607e12, kmTxt = en ? `${fmtNum(Math.round(km / 1e12))} trillion km` : `${fmtNum(Math.round(km / 1e12))} billones de km`;
+    const ev = (w, t, cls = "") => `<div class="tev${cls}"><div class="w">${w}</div><p>${t}</p></div>`;
+    const evLeft = ev(when, en ? 'The light you will see tonight leaves the star.' : 'Sale de la estrella la luz que verás esta noche.');
+    const evBorn = ev(born, Math.abs(diff) < 1 / 12 ? (en ? 'You are born, almost at the same time.' : 'Naces, casi a la vez.') : diff < 0 ? (en ? `You are born. The light has been travelling for ${ageOn(-diff, en)}.` : `Naces. La luz lleva ${ageOn(-diff, en)} de viaje.`) : (en ? 'You are born.' : 'Naces.'));
+    const steps = diff > 1 / 12 ? [evBorn, evLeft] : [evLeft, evBorn];
+    steps.push(ev(en ? 'While you grow up' : 'Mientras creces', en ? 'It travels at <b>300,000 km per second</b>: seven and a half times around the Earth every second.' : 'Viaja a <b>300.000 km por segundo</b>: siete vueltas y media a la Tierra cada segundo.'));
+    steps.push(ev(en ? 'Tonight' : 'Esta noche', en ? `It reaches your eyes after <b>${fmtNum(st.ly, 1)} years</b> and ${kmTxt}.` : `Llega a tus ojos después de <b>${fmtNum(st.ly, 1)} años</b> y ${kmTxt}.`, ' now'));
+    sb.innerHTML = `<div class="mini">⭐ ${en ? 'The journey of your star\'s light' : 'El viaje de la luz de tu estrella'}</div>
+      <p class="cosStarName"><b>${name}</b>, ${en ? `${fmtNum(st.ly, 1)} light-years away` : `a ${fmtNum(st.ly, 1)} años luz`}. ${st.m <= 4.5 ? (en ? '👁️ Visible to the naked eye' : '👁️ Se ve a simple vista') : (en ? '🔭 Faint: best with binoculars' : '🔭 Débil: mejor con prismáticos')} · ${aa.alt > 0 ? (en ? `now ${fmtNum(aa.alt)}° high towards ${azName(aa.az)}` : `ahora a ${fmtNum(aa.alt)}° hacia el ${azName(aa.az)}`) : (en ? 'below the horizon right now' : 'ahora bajo el horizonte')}.</p>
+      <div class="cosTl">${steps.join('')}</div>
+      <div class="cosLy">📏 ${en ? '<b>A light-year</b> does not measure time, it measures <b>distance</b>: how far light travels in one year, about 9.5 trillion km. That is why looking far away means looking into the past.'
+        : '<b>Un año luz</b> no mide tiempo, mide <b>distancia</b>: lo que recorre la luz en un año, unos 9,5 billones de km. Por eso, al mirar lejos, miramos al pasado.'}</div>`;
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'btn'; go.textContent = `🎯 ${en ? 'Find it in the sky' : 'Búscala en el cielo'}`;
     go.onclick = () => { closeModals(); const e = starEntry(st, `⭐ ${name}`); S.selected = null; pointTo(e, true); };
     sb.append(go);
     ME._star = { name, ly: st.ly, when };
