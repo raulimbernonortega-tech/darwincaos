@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.31';
-import { createPhotoId } from './foto.js?v=2.9.31';
-import { createSatellites } from './satelites.js?v=2.9.31';
-import { SkyMusic } from './musica.js?v=2.9.31';
+import { createObjectView } from './objeto.js?v=2.9.32';
+import { createPhotoId } from './foto.js?v=2.9.32';
+import { createSatellites } from './satelites.js?v=2.9.32';
+import { SkyMusic } from './musica.js?v=2.9.32';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.31';
+const APP_VERSION = '2.9.32';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -4134,6 +4134,53 @@ const canObject = e => !!e && (OBJECT_IDS.has(e.id) || (e.kind === 'sat' && !pho
 const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' && e.ref.tipo === 'basura' ? FOTOS['basura:' + SATS.debrisOrigin(e.ref.nombre)] : null) || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), // basura: fotos del suceso del que sale ...(e.kind === 'star' && STARDB ? starPhotos(e) : []),
   ...(e.kind === 'dso' && e.ref.dss ? [{ tile: starCrop((e.ref.dssAt?.[0] ?? e.ref.ra) * 15, e.ref.dssAt?.[1] ?? e.ref.dec, e.ref.dss), mark: true, credito: 'DSS2 (STScI / Caltech / Palomar) · CDS',
     es: `Foto real de telescopio: ${e.name()} es el puntito del centro del círculo. A esta distancia, hasta lo más brillante del universo se ve diminuto.`, en: `A real telescope photo: ${e.name()} is the dot in the centre of the circle. At this distance, even the brightest thing in the universe looks tiny.` }] : [])];
+// Lunas que giran alrededor de su planeta en el modo 3D: tamaño real respecto al planeta, distancias acortadas para que quepan; 4 s = 1 día (negativo = gira al revés)
+const moon3d = (id, es, en, a, r, days, color, phase, meta_es, meta_en, txt_es, txt_en) => ({ id, a, r, period: days * 4, phase, color, tipo: 'luna', label: { id, es, en, meta_es, meta_en, txt_es, txt_en } });
+const MOONS3D = {
+  jupiter: [
+    moon3d('io', 'Ío', 'Io', 1.45, 0.026, 1.77, 0xd9c27a, 0.4, 'Luna · 3.643 km · una vuelta en 1,8 días', 'Moon · 3,643 km · one orbit in 1.8 days',
+      'El lugar con más volcanes del Sistema Solar: tiene cientos activos y algunos lanzan material a 300 km de altura. Lo calienta el tirón de Júpiter, que la estruja como una pelota antiestrés. Galileo descubrió esta luna y las otras tres grandes en enero de 1610.',
+      'The most volcanic place in the Solar System: it has hundreds of active volcanoes, some throwing material 300 km high. It is heated by Jupiter\'s pull, which squeezes it like a stress ball. Galileo discovered this moon and the other three big ones in January 1610.'),
+    moon3d('europa', 'Europa', 'Europa', 1.75, 0.022, 3.55, 0xd8c8ad, 2.1, 'Luna · 3.122 km · una vuelta en 3,6 días', 'Moon · 3,122 km · one orbit in 3.6 days',
+      'Bajo su corteza de hielo hay un océano de agua salada con más agua que todos los océanos de la Tierra juntos. Es uno de los mejores sitios para buscar vida. La nave Europa Clipper, lanzada en 2024, llegará en 2030.',
+      'Beneath its ice crust lies a salty ocean holding more water than all of Earth\'s oceans combined. It is one of the best places to look for life. The Europa Clipper spacecraft, launched in 2024, arrives in 2030.'),
+    moon3d('ganimedes', 'Ganímedes', 'Ganymede', 2.1, 0.038, 7.15, 0xa09382, 4.0, 'Luna · 5.268 km · una vuelta en 7,2 días', 'Moon · 5,268 km · one orbit in 7.2 days',
+      'La luna más grande del Sistema Solar: es más grande que el planeta Mercurio. Es la única luna con su propio campo magnético y también esconde un océano bajo el hielo. La nave JUICE, de la ESA, llegará en 2031.',
+      'The largest moon in the Solar System: bigger than the planet Mercury. It is the only moon with its own magnetic field, and it also hides an ocean under the ice. ESA\'s JUICE spacecraft arrives in 2031.'),
+    moon3d('calisto', 'Calisto', 'Callisto', 2.5, 0.034, 16.69, 0x6e6156, 5.4, 'Luna · 4.821 km · una vuelta en 16,7 días', 'Moon · 4,821 km · one orbit in 16.7 days',
+      'La superficie con más cráteres del Sistema Solar: casi no ha cambiado en 4.000 millones de años. Su gran cráter Valhalla está rodeado de anillos de hasta 1.900 km, como las ondas de una piedra en un estanque helado.',
+      'The most cratered surface in the Solar System: it has barely changed in 4 billion years. Its great crater Valhalla is ringed by ripples up to 1,900 km across, like a stone dropped in a frozen pond.'),
+  ],
+  saturn: [
+    moon3d('titan', 'Titán', 'Titan', 2.75, 0.044, 15.95, 0xd29a4a, 1.2, 'Luna · 5.150 km · una vuelta en 16 días', 'Moon · 5,150 km · one orbit in 16 days',
+      'La única luna con una atmósfera gruesa, más densa que la de la Tierra. Llueve metano y tiene ríos, lagos y mares de metano y etano líquidos. La sonda Huygens se posó allí en 2005, el aterrizaje más lejano de la historia. En 2034 llegará el dron Dragonfly de la NASA.',
+      'The only moon with a thick atmosphere, denser than Earth\'s. It rains methane, and there are rivers, lakes and seas of liquid methane and ethane. The Huygens probe landed there in 2005, the most distant landing ever. NASA\'s Dragonfly drone arrives in 2034.'),
+  ],
+  uranus: [
+    moon3d('miranda', 'Miranda', 'Miranda', 1.45, 0.0093, 1.41, 0xb0aca6, 0.5, 'Luna · 472 km · una vuelta en 1,4 días', 'Moon · 472 km · one orbit in 1.4 days',
+      'Parece hecha de trozos pegados. Tiene Verona Rupes, el acantilado más alto conocido: unos 20 km. Con su gravedad tan débil, una piedra tardaría unos 12 minutos en caer hasta abajo.',
+      'It looks stitched together from pieces. It has Verona Rupes, the tallest cliff known: about 20 km. With its feeble gravity, a rock would take about 12 minutes to fall to the bottom.'),
+    moon3d('ariel', 'Ariel', 'Ariel', 1.75, 0.023, 2.52, 0xbdb8b0, 2.4, 'Luna · 1.158 km · una vuelta en 2,5 días', 'Moon · 1,158 km · one orbit in 2.5 days',
+      'La más brillante de las lunas de Urano, con una superficie joven llena de cañones. Las lunas de Urano llevan nombres de personajes de Shakespeare y de Alexander Pope.',
+      'The brightest of Uranus\'s moons, with a young surface full of canyons. Uranus\'s moons are named after characters by Shakespeare and Alexander Pope.'),
+    moon3d('titania', 'Titania', 'Titania', 2.15, 0.031, 8.71, 0xa69b90, 4.1, 'Luna · 1.577 km · una vuelta en 8,7 días', 'Moon · 1,577 km · one orbit in 8.7 days',
+      'La luna más grande de Urano. La recorre un cañón de unos 1.500 km, Messina Chasma. La descubrió William Herschel en 1787, seis años después de descubrir el propio Urano.',
+      'Uranus\'s largest moon. A canyon about 1,500 km long, Messina Chasma, runs across it. William Herschel discovered it in 1787, six years after discovering Uranus itself.'),
+    moon3d('oberon', 'Oberón', 'Oberon', 2.5, 0.030, 13.46, 0x8f8279, 5.6, 'Luna · 1.523 km · una vuelta en 13,5 días', 'Moon · 1,523 km · one orbit in 13.5 days',
+      'La más lejana de las cinco grandes lunas de Urano: oscura y llena de cráteres, con una montaña de unos 11 km. Herschel la descubrió la misma noche que a Titania.',
+      'The farthest of Uranus\'s five big moons: dark and cratered, with a mountain about 11 km high. Herschel discovered it the same night as Titania.'),
+  ],
+  neptune: [
+    moon3d('triton', 'Tritón', 'Triton', 2.2, 0.055, -5.88, 0xd9c6c0, 1.0, 'Luna · 2.707 km · una vuelta en 5,9 días, al revés', 'Moon · 2,707 km · one orbit in 5.9 days, backwards',
+      'Gira alrededor de Neptuno en sentido contrario al planeta: seguramente era un objeto del cinturón de Kuiper que Neptuno capturó. A −235 °C es de lo más frío del Sistema Solar, y aun así Voyager 2 vio géiseres de nitrógeno de 8 km de alto. Poco a poco se acerca a Neptuno y dentro de unos 3.600 millones de años se romperá.',
+      'It orbits Neptune in the opposite direction to the planet\'s spin: it was probably a Kuiper Belt object that Neptune captured. At −235 °C it is one of the coldest places in the Solar System, yet Voyager 2 saw nitrogen geysers 8 km high. It is slowly spiralling in and in about 3.6 billion years it will break apart.'),
+  ],
+  pluto: [
+    moon3d('caronte', 'Caronte', 'Charon', 2.3, 0.51, 6.39, 0x9c9792, 0.8, 'Luna · 1.212 km · una vuelta en 6,4 días', 'Moon · 1,212 km · one orbit in 6.4 days',
+      'Mide la mitad que Plutón: son casi un planeta doble. Los dos se miran siempre con la misma cara, porque Caronte da una vuelta en lo mismo que tarda Plutón en girar sobre sí mismo. Su polo norte es rojizo: lo tiñe el gas que se escapa de Plutón.',
+      'It is half the size of Pluto: they are almost a double planet. Both always show each other the same face, because Charon orbits in the same time Pluto takes to spin once. Its north pole is reddish, stained by gas escaping from Pluto.'),
+  ],
+};
 let OBJ = null, objPrev = null;
 function getObj() {
   OBJ ||= createObjectView({
@@ -4148,13 +4195,14 @@ function getObj() {
       earth: { material: () => planetMaterial(loadTex('img/planets/2k/2k_earth_daymap.jpg')), clouds: () => loadTex('img/planets/2k/2k_earth_clouds.jpg', false), places: 'data/tierra-lugares.json',
         face: () => [S.place.lat, S.place.lon], toggle: { es: ['☁️ Quitar nubes', '☁️ Ver nubes'], en: ['☁️ Hide clouds', '☁️ Show clouds'] },
         extraPlaces: () => [{ id: 'aqui', tipo: 'aqui', nivel: 1, lat: S.place.lat, lon: S.place.lon, es: `📍 ${S.place.name.split(',')[0]}`, en: `📍 ${S.place.name.split(',')[0]}`, txt_es: 'Estás aquí. Desde este punto calculamos todo el cielo que ves en el planetario.', txt_en: 'You are here. The whole sky in the planetarium is calculated from this spot.' }] },
-      jupiter: { material: () => planetMaterial(loadTex('img/planets/jupiter.jpg')), places: 'data/jupiter-lugares.json', face: [-15, -45], tilt: [-3.1, 0] },
-      saturn: { material: () => planetMaterial(loadTex('img/planets/2k/2k_saturn.jpg')), places: 'data/saturno-lugares.json', tilt: [-26.7, 24], extent: 2.3,
+      jupiter: { material: () => planetMaterial(loadTex('img/planets/jupiter.jpg')), places: 'data/jupiter-lugares.json', face: [-15, -45], tilt: [-3.1, 0],
+        orbiters: MOONS3D.jupiter, orbitTilt: 0.25, orbitColor: 0xcbd5e1, extent: 2.6 }, // sus órbitas casi se ven de canto: un poco inclinadas para que se distingan
+      saturn: { material: () => planetMaterial(loadTex('img/planets/2k/2k_saturn.jpg')), places: 'data/saturno-lugares.json', tilt: [-26.7, 24], extent: 2.85, orbiters: MOONS3D.saturn, orbitTilt: 0, orbitColor: 0xcbd5e1,
         rings: { inner: 1.24, outer: 2.27, map: () => loadTex('img/planets/2k/2k_saturn_ring_alpha.png') } },
-      uranus: { material: () => planetMaterial(loadTex('img/planets/2k/2k_uranus.jpg')), tilt: [-97.8, 10] },
-      neptune: { material: () => planetMaterial(loadTex('img/planets/2k/2k_neptune.jpg')), tilt: [-28.3, 0] },
-      pluto: { material: () => planetMaterial(loadTex('img/planets/pluton.jpg')), tilt: [-57.5, 0] },
-      sun: { map: () => loadTex('img/planets/sol.jpg') },
+      uranus: { material: () => planetMaterial(loadTex('img/planets/2k/2k_uranus.jpg')), places: 'data/urano-lugares.json', face: [20, -90], tilt: [-97.8, 55], orbiters: MOONS3D.uranus, orbitTilt: 0, orbitColor: 0xcbd5e1, extent: 2.6 }, // tumbado y con el polo norte hacia nosotros, como se ve hoy (solsticio en 2028); sus lunas giran en su ecuador: como una diana
+      neptune: { material: () => planetMaterial(loadTex('img/planets/2k/2k_neptune.jpg')), places: 'data/neptuno-lugares.json', face: [-18, 20], tilt: [-28.3, 0], orbiters: MOONS3D.neptune, orbitTilt: 0.4, orbitColor: 0xcbd5e1, extent: 2.3 }, // Tritón: órbita inclinada 23° y al revés
+      pluto: { material: () => planetMaterial(loadTex('img/planets/pluton.jpg')), tilt: [-57.5, 0], orbiters: MOONS3D.pluto, orbitTilt: 0, orbitColor: 0xcbd5e1, extent: 2.85 },
+      sun: { map: () => loadTex('img/planets/sol.jpg'), places: 'data/sol-lugares.json', spots: [[18, 20, 7], [22, 32, 5], [-14, -40, 6]], plage: [-14, -40, 11] }, // manchas de ejemplo en las franjas donde salen de verdad
       proxima: { star: true, red: 1, map: () => loadTex('img/planets/sol.jpg'), places: 'data/proxima-lugares.json', extent: 2.25, // enana roja: el mismo plasma del Sol, más frío, rojo y con manchas
         spots: [[70, 10, 16], [22, -28, 13], [-30, 35, 9], [-14, 150, 12]], plage: [8, 22, 9], // las manchas con nombre (data/proxima-lugares.json): latitud, longitud, tamaño
         // Sus dos planetas confirmados: tamaño real respecto a la estrella; distancias acortadas (de verdad están a 40 y 68 radios); 4 s = 1 día

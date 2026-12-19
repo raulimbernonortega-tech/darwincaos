@@ -99,18 +99,19 @@ function sunMaterial(THREE, map, red = 0) { // red = 1: enana roja (Próxima Cen
         rcol = mix(rcol, vec3(1.0, 0.36, 0.14), smoothstep(0.66, 0.92, heat));
         float spots = smoothstep(0.52, 0.66, fbm(vP * 2.2 + vec3(7.0, 0.0, t * 0.3)));   // manchas estelares grandes
         rcol *= 1.0 - 0.35 * spots;
-        vec3 nP = normalize(vP); float edgeN = fbm(vP * 7.0);
+        vec3 nP = normalize(vP); float edgeN = fbm(vP * 7.0), sk = 1.0, plS = 0.0;
         for (int i = 0; i < 4; i++) {                                                     // manchas gigantes con nombre (xyz: dirección, w: tamaño)
           if (uSpot[i].w <= 0.0) continue;
           float d = 1.0 - dot(nP, uSpot[i].xyz), r = uSpot[i].w * (0.75 + 0.5 * edgeN);
           float pen = 1.0 - smoothstep(r * 0.55, r, d), umb = 1.0 - smoothstep(r * 0.15, r * 0.4, d);
-          rcol *= 1.0 - 0.45 * pen - 0.4 * umb;
+          float k = 1.0 - 0.45 * pen - 0.4 * umb; rcol *= k; sk *= k;
         }
         if (uPlage.w > 0.0) {                                                              // región activa: más caliente y brillante, de ahí salen las llamaradas
           float d = 1.0 - dot(nP, uPlage.xyz), r = uPlage.w * (0.7 + 0.6 * edgeN);
           float pl = (1.0 - smoothstep(0.0, r, d)) * (0.6 + 0.4 * sin(uTime * 1.3 + edgeN * 6.0));
-          rcol = mix(rcol, vec3(1.0, 0.5, 0.26), 0.6 * pl);
+          rcol = mix(rcol, vec3(1.0, 0.5, 0.26), 0.6 * pl); plS = pl;
         }
+        col = mix(mix(col, vec3(1.0, 0.97, 0.85), 0.3 * plS) * sk, col, uRed); // el Sol: sus manchas y su región activa
         col = mix(col, rcol, uRed);
         col *= 0.55 + 0.6 * pow(mu, 0.45);                       // borde más oscuro y rojizo
         col += mix(vec3(1.0, 0.6, 0.2), vec3(0.9, 0.12, 0.04), uRed) * pow(1.0 - mu, 3.0) * 0.35;  // brillo del borde
@@ -202,15 +203,15 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     }
     if (cfg.orbiters) { // planetas en órbita: tamaños reales respecto a la estrella, distancias acortadas para que quepan
       const group = new THREE.Group(), list = [];
-      group.rotation.x = 0.32; // el plano de las órbitas, un poco inclinado para verlo en perspectiva
+      group.rotation.x = cfg.orbitTilt ?? 0.32; // el plano de las órbitas (lunas: el ecuador del planeta; Próxima: un poco inclinado para verlo en perspectiva)
       for (const o of cfg.orbiters) {
         const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 128 }, (_, i) => new THREE.Vector3(Math.cos(i / 128 * Math.PI * 2) * o.a, 0, Math.sin(i / 128 * Math.PI * 2) * o.a))),
-          new THREE.LineBasicMaterial({ color: 0xfca5a5, transparent: true, opacity: 0.28, depthWrite: false }));
+          new THREE.LineBasicMaterial({ color: cfg.orbitColor ?? 0xfca5a5, transparent: true, opacity: 0.28, depthWrite: false }));
         const planet = new THREE.Mesh(new THREE.SphereGeometry(o.r, 48, 24), new THREE.MeshStandardMaterial({ color: o.color, roughness: 0.95, metalness: 0 }));
         group.add(ring, planet); list.push({ ...o, mesh: planet });
       }
       pivot.add(group); orbits = { group, list };
-      starLight.intensity = 6;
+      if (isStar(b)) starLight.intensity = 6; // las lunas de los planetas ya las ilumina la luz de la escena
     }
     if (cfg.clouds) {
       clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 48), new THREE.MeshLambertMaterial({ color: 0xffffff, alphaMap: cfg.clouds(), transparent: true, depthWrite: false }));
@@ -243,7 +244,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     }).catch(() => { });
   }
   const extra = b => (bodies[b]?.extraPlaces?.() || []).map(p => ({ ...p, v: local(p.lat, p.lon) }));
-  const orbitPlaces = b => (bodies[b]?.orbiters || []).map(o => ({ ...o.label, orbit: o.id, tipo: 'planeta', nivel: 1 }));
+  const orbitPlaces = b => (bodies[b]?.orbiters || []).map(o => ({ ...o.label, orbit: o.id, tipo: o.tipo || 'planeta', nivel: 1 }));
   loadPlaces('moon');
   const LANDING = new Set(['alunizaje', 'aterrizaje']);
   const PLAIN = new Set(['mar', 'llanura', 'valle', 'polo']); // nombres de regiones: en cursiva, sin recuadro

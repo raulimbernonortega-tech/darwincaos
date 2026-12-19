@@ -1,0 +1,109 @@
+{
+ "_fuente": "Puntos de ejemplo sobre la superficie: las manchas y regiones activas cambian cada día. Datos: NASA, ESA (Solar Orbiter), NOAA, NSF (Inouye).",
+ "lugares": [
+  {
+   "id": "manchas",
+   "tipo": "tormenta",
+   "nivel": 1,
+   "lat": 18,
+   "lon": 20,
+   "es": "Manchas solares",
+   "en": "Sunspots",
+   "meta_es": "Zonas más frías · unos 3.500 °C frente a 5.500 °C",
+   "meta_en": "Cooler areas · about 3,500 °C versus 5,500 °C",
+   "txt_es": "Las manchas son zonas donde campos magnéticos muy fuertes frenan el calor que sube: están a unos 3.500 °C y por eso se ven oscuras. Un grupo puede ser más grande que la Tierra. Salen siempre en dos franjas a los lados del ecuador.",
+   "txt_en": "Sunspots are areas where very strong magnetic fields hold back the rising heat: at about 3,500 °C they look dark. A group can be bigger than Earth. They always appear in two bands either side of the equator."
+  },
+  {
+   "id": "ciclo",
+   "tipo": "tormenta",
+   "nivel": 2,
+   "lat": -14,
+   "lon": -40,
+   "es": "Región activa · llamaradas",
+   "en": "Active region · flares",
+   "meta_es": "Ciclo de 11 años · máximo en 2024–2025",
+   "meta_en": "11-year cycle · maximum in 2024–2025",
+   "txt_es": "Alrededor de las manchas estallan llamaradas y nubes de plasma que viajan hacia los planetas. El número de manchas sube y baja cada unos 11 años; el último máximo llegó en 2024–2025. En mayo de 2024 una de estas tormentas trajo auroras que se vieron hasta en España.",
+   "txt_en": "Flares and clouds of plasma that travel out to the planets erupt around sunspots. Sunspot numbers rise and fall roughly every 11 years; the latest maximum came in 2024–2025. In May 2024 one of these storms brought auroras that were seen as far south as Spain."
+  },
+  {
+   "id": "granulos",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": -48,
+   "lon": 100,
+   "es": "Hierve entero",
+   "en": "It boils all over",
+   "meta_es": "Gránulos de 1.000 a 1.500 km",
+   "meta_en": "Granules 1,000 to 1,500 km wide",
+   "txt_es": "La superficie burbujea como una olla: cada «grano» es una burbuja de gas caliente del tamaño de un país que sube, se enfría y vuelve a bajar en unos minutos. El telescopio Inouye las fotografió con un detalle nunca visto en 2020.",
+   "txt_en": "The surface bubbles like a pot: each 'granule' is a country-sized cell of hot gas that rises, cools and sinks again within minutes. The Inouye telescope photographed them in unprecedented detail in 2020."
+  },
+  {
+   "id": "ecuador_sol",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": 0,
+   "lon": -100,
+   "es": "Ecuador · una vuelta en 25 días",
+   "en": "Equator · one turn every 25 days",
+   "meta_es": "No gira como un cuerpo sólido",
+   "meta_en": "It does not spin like a solid body",
+   "txt_es": "El Sol es gas, así que no gira entero a la vez: el ecuador da una vuelta en unos 25 días y cerca de los polos tarda unos 35. Ese giro desigual retuerce sus campos magnéticos y alimenta las manchas.",
+   "txt_en": "The Sun is gas, so it does not spin all at once: the equator turns in about 25 days, while near the poles it takes about 35. That uneven spin twists its magnetic fields and feeds the sunspots."
+  },
+  {
+   "id": "polo_sol",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": -80,
+   "lon": 0,
+   "es": "Polo sur · visto por fin en 2025",
+   "en": "South pole · finally seen in 2025",
+   "meta_es": "Solar Orbiter (ESA)",
+   "meta_en": "Solar Orbiter (ESA)",
+   "txt_es": "Desde la Tierra los polos del Sol se ven siempre de canto. En 2025 la nave Solar Orbiter inclinó su órbita y tomó las primeras imágenes de un polo del Sol, donde se cuece su campo magnético.",
+   "txt_en": "From Earth the Sun's poles are always seen edge-on. In 2025 the Solar Orbiter spacecraft tilted its orbit and took the first images of one of the Sun's poles, where its magnetic field is brewed."
+  },
+  {
+   "id": "parker",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": 10,
+   "lon": 150,
+   "es": "Parker: tocar el Sol",
+   "en": "Parker: touching the Sun",
+   "meta_es": "Sonda · 24 de diciembre de 2024",
+   "meta_en": "Probe · 24 December 2024",
+   "txt_es": "El 24 de diciembre de 2024 la sonda Parker pasó a 6,1 millones de km de la superficie, dentro de la corona, a unos 690.000 km/h: lo más rápido que ha construido el ser humano.",
+   "txt_en": "On 24 December 2024 the Parker probe passed 6.1 million km from the surface, inside the corona, at about 690,000 km/h: the fastest thing humans have ever built."
+  },
+  {
+   "id": "nucleo",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 40,
+   "lon": -150,
+   "es": "El corazón del Sol",
+   "en": "The heart of the Sun",
+   "meta_es": "Unos 15 millones de °C",
+   "meta_en": "About 15 million °C",
+   "txt_es": "En el centro, a unos 15 millones de grados, el Sol convierte cada segundo unos 600 millones de toneladas de hidrógeno en helio. La luz tarda 8 minutos y 20 segundos en llegar a la Tierra, pero la energía tarda decenas de miles de años en salir desde el centro hasta la superficie.",
+   "txt_en": "At the centre, at about 15 million degrees, the Sun turns some 600 million tonnes of hydrogen into helium every second. Its light takes 8 minutes 20 seconds to reach Earth, but the energy takes tens of thousands of years to work its way from the core to the surface."
+  },
+  {
+   "id": "corona_sol",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 62,
+   "lon": -40,
+   "es": "La corona: el gran misterio",
+   "en": "The corona: the great mystery",
+   "meta_es": "Entre 1 y 3 millones de °C",
+   "meta_en": "Between 1 and 3 million °C",
+   "txt_es": "El halo que rodea al Sol, la corona, está a más de un millón de grados, cientos de veces más que la superficie. ¿Cómo puede estar más caliente lejos del fuego? Es uno de los grandes misterios que investigan Parker y Solar Orbiter.",
+   "txt_en": "The halo around the Sun, the corona, is over a million degrees, hundreds of times hotter than the surface. How can it be hotter further from the fire? It is one of the big mysteries Parker and Solar Orbiter are investigating."
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "_fuente": "Lugares aproximados para orientarse (posiciones sobre la textura).",
+ "_fuente": "Posiciones sobre la textura: en un planeta gaseoso la longitud es solo orientativa. Datos: NASA/ESA (Cassini).",
  "lugares": [
   {
    "id": "hexagono",
@@ -10,7 +10,9 @@
    "es": "Hexágono polar",
    "en": "Polar hexagon",
    "txt_es": "Una corriente de nubes con forma de hexágono perfecto alrededor del polo norte, de unos 29.000 km de lado a lado. Nadie sabe del todo por qué tiene esa forma.",
-   "txt_en": "A cloud jet in a near-perfect hexagon around the north pole, about 29,000 km across. Nobody fully knows why it has that shape."
+   "txt_en": "A cloud jet in a near-perfect hexagon around the north pole, about 29,000 km across. Nobody fully knows why it has that shape.",
+   "meta_es": "Corriente polar · unos 29.000 km",
+   "meta_en": "Polar jet stream · about 29,000 km"
   },
   {
    "id": "bandas_s",
@@ -21,7 +23,100 @@
    "es": "Bandas de nubes",
    "en": "Cloud bands",
    "txt_es": "Como en Júpiter, pero cubiertas por una neblina que les da su color suave. En el ecuador soplan vientos de 1.800 km/h.",
-   "txt_en": "Like Jupiter's, but covered by a haze that softens their colour. Equatorial winds reach 1,800 km/h."
+   "txt_en": "Like Jupiter's, but covered by a haze that softens their colour. Equatorial winds reach 1,800 km/h.",
+   "meta_es": "Bandas de nubes",
+   "meta_en": "Cloud bands"
+  },
+  {
+   "id": "vortice_n",
+   "tipo": "polo",
+   "nivel": 3,
+   "lat": 89.5,
+   "lon": 0,
+   "es": "Huracán del polo norte",
+   "en": "North polar hurricane",
+   "meta_es": "Tormenta · ojo de unos 2.000 km",
+   "meta_en": "Storm · eye about 2,000 km wide",
+   "txt_es": "Justo en el centro del hexágono hay un huracán gigante que no se mueve del polo. Su ojo mide unos 2.000 km, unas 20 veces el de un huracán de la Tierra, y sus vientos pasan de 500 km/h. Lo fotografió la nave Cassini.",
+   "txt_en": "Right in the middle of the hexagon sits a giant hurricane that never leaves the pole. Its eye is about 2,000 km across, some 20 times a terrestrial hurricane's, with winds over 500 km/h. The Cassini spacecraft photographed it."
+  },
+  {
+   "id": "polo_s_s",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": -87,
+   "lon": 0,
+   "es": "Huracán del polo sur",
+   "en": "South polar hurricane",
+   "meta_es": "Tormenta · unos 8.000 km",
+   "meta_en": "Storm · about 8,000 km",
+   "txt_es": "En 2006 Cassini vio en el polo sur una tormenta con ojo, como un huracán, de unos 8.000 km. Sus nubes forman paredes de entre 30 y 75 km de alto alrededor del ojo.",
+   "txt_en": "In 2006 Cassini saw a storm with an eye, like a hurricane, about 8,000 km across at the south pole. Its clouds form walls 30 to 75 km tall around the eye."
+  },
+  {
+   "id": "gran_mancha_blanca",
+   "tipo": "tormenta",
+   "nivel": 2,
+   "lat": 35,
+   "lon": 60,
+   "es": "Gran Mancha Blanca de 2010",
+   "en": "Great White Spot of 2010",
+   "meta_es": "Tormenta · duró de 2010 a 2011",
+   "meta_en": "Storm · lasted from 2010 to 2011",
+   "txt_es": "En diciembre de 2010 estalló aquí una tormenta que creció hasta dar la vuelta entera al planeta y duró unos ocho meses. Estas «grandes manchas blancas» aparecen más o menos una vez cada año de Saturno, que dura 29,5 años de los nuestros.",
+   "txt_en": "In December 2010 a storm erupted here that grew until it wrapped around the whole planet and lasted about eight months. These 'great white spots' appear roughly once every Saturn year, which lasts 29.5 of ours."
+  },
+  {
+   "id": "callejon",
+   "tipo": "tormenta",
+   "nivel": 2,
+   "lat": -35,
+   "lon": -60,
+   "es": "Callejón de las tormentas",
+   "en": "Storm Alley",
+   "meta_es": "Tormentas eléctricas · rayos",
+   "meta_en": "Thunderstorms · lightning",
+   "txt_es": "A esta latitud Cassini detectó tormentas con rayos miles de veces más potentes que los de la Tierra. Primero los «oyó» por radio y después llegó a verlos brillar en el lado de noche.",
+   "txt_en": "At this latitude Cassini found thunderstorms with lightning thousands of times stronger than Earth's. It first 'heard' them by radio and later saw them flash on the night side."
+  },
+  {
+   "id": "cassini_fin",
+   "tipo": "aterrizaje",
+   "nivel": 2,
+   "lat": 9.4,
+   "lon": -53,
+   "es": "Final de Cassini",
+   "en": "End of Cassini",
+   "meta_es": "Fin de la misión · 15 de septiembre de 2017",
+   "meta_en": "End of mission · 15 September 2017",
+   "txt_es": "Tras 13 años estudiando Saturno, la nave Cassini se lanzó a propósito contra su atmósfera, más o menos a esta latitud, para no contaminar lunas que podrían tener vida, como Encélado o Titán. Envió datos hasta el último segundo.",
+   "txt_en": "After 13 years studying Saturn, the Cassini spacecraft was deliberately plunged into its atmosphere, at about this latitude, so it would not contaminate moons that might hold life, such as Enceladus or Titan. It sent data until the last second."
+  },
+  {
+   "id": "densidad_s",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": -15,
+   "lon": 140,
+   "es": "Flotaría en el agua",
+   "en": "It would float in water",
+   "meta_es": "El planeta menos denso",
+   "meta_en": "The least dense planet",
+   "txt_es": "Saturno es tan ligero para su tamaño que es menos denso que el agua: en una bañera gigante, flotaría. Por eso, y porque gira en 10 horas y media, es el planeta más achatado.",
+   "txt_en": "Saturn is so light for its size that it is less dense than water: in a giant bathtub, it would float. That, plus its 10.5-hour spin, makes it the most flattened planet."
+  },
+  {
+   "id": "anillos_info",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": -28,
+   "lon": -130,
+   "es": "Los anillos",
+   "en": "The rings",
+   "meta_es": "Hielo y roca · unos 280.000 km de ancho y 10 m de grosor",
+   "meta_en": "Ice and rock · about 280,000 km wide and 10 m thick",
+   "txt_es": "Los anillos miden unos 280.000 km de lado a lado pero en muchas zonas solo tienen unos 10 metros de grosor. Son trozos de hielo, desde granitos hasta bloques como casas. Puede que sean jóvenes, de unos cientos de millones de años, y poco a poco van cayendo sobre el planeta.",
+   "txt_en": "The rings are about 280,000 km across but in many places only around 10 metres thick. They are chunks of ice, from grains to house-sized blocks. They may be young, a few hundred million years old, and they are slowly raining down onto the planet."
   }
  ]
 }

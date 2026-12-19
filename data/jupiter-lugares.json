@@ -1,5 +1,5 @@
 {
- "_fuente": "Lugares aproximados para orientarse (posiciones sobre la textura).",
+ "_fuente": "Posiciones sobre la textura (Cassini, 2000): las tormentas se mueven, la longitud de un planeta gaseoso es solo orientativa. Datos: NASA (Galileo, Juno), ESA.",
  "lugares": [
   {
    "id": "grs",
@@ -10,7 +10,9 @@
    "es": "Gran Mancha Roja",
    "en": "Great Red Spot",
    "txt_es": "Una tormenta más grande que la Tierra que lleva al menos 190 años girando. Se está encogiendo: hoy mide unos 16.000 km.",
-   "txt_en": "A storm bigger than Earth that has been spinning for at least 190 years. It is shrinking: today it is about 16,000 km across."
+   "txt_en": "A storm bigger than Earth that has been spinning for at least 190 years. It is shrinking: today it is about 16,000 km across.",
+   "meta_es": "Tormenta · unos 16.000 km",
+   "meta_en": "Storm · about 16,000 km"
   },
   {
    "id": "neb",
@@ -21,7 +23,9 @@
    "es": "Cinturón ecuatorial norte",
    "en": "North Equatorial Belt",
    "txt_es": "Las bandas oscuras («cinturones») son nubes que bajan; las claras («zonas»), nubes que suben. Vientos de más de 500 km/h las separan.",
-   "txt_en": "Dark bands ('belts') are sinking clouds; light ones ('zones') are rising clouds. Winds over 500 km/h separate them."
+   "txt_en": "Dark bands ('belts') are sinking clouds; light ones ('zones') are rising clouds. Winds over 500 km/h separate them.",
+   "meta_es": "Bandas de nubes",
+   "meta_en": "Cloud bands"
   },
   {
    "id": "seb",
@@ -32,7 +36,9 @@
    "es": "Cinturón ecuatorial sur",
    "en": "South Equatorial Belt",
    "txt_es": "El cinturón donde vive la Gran Mancha Roja. A veces «desaparece» durante meses.",
-   "txt_en": "The belt where the Great Red Spot lives. Sometimes it 'disappears' for months."
+   "txt_en": "The belt where the Great Red Spot lives. Sometimes it 'disappears' for months.",
+   "meta_es": "Bandas de nubes",
+   "meta_en": "Cloud bands"
   },
   {
    "id": "polo_j",
@@ -43,7 +49,87 @@
    "es": "Polo norte (ciclones)",
    "en": "North pole (cyclones)",
    "txt_es": "La sonda Juno descubrió en sus polos grupos de ciclones gigantes ordenados como un mosaico.",
-   "txt_en": "The Juno probe discovered clusters of giant cyclones arranged like a mosaic at its poles."
+   "txt_en": "The Juno probe discovered clusters of giant cyclones arranged like a mosaic at its poles.",
+   "meta_es": "Región polar · fotografiada por Juno",
+   "meta_en": "Polar region · imaged by Juno"
+  },
+  {
+   "id": "oval_ba",
+   "tipo": "tormenta",
+   "nivel": 2,
+   "lat": -40,
+   "lon": -75,
+   "es": "Óvalos blancos · Óvalo BA",
+   "en": "White ovals · Oval BA",
+   "meta_es": "Tormentas · franja de los óvalos blancos",
+   "meta_en": "Storms · the white-oval belt",
+   "txt_es": "En esta franja del sur giran tormentas blancas. Entre 1998 y 2000 se fusionaron tres de ellas y nació el Óvalo BA, que en 2005 se volvió rojo: le llaman «Mancha Roja Júnior». Es casi tan grande como la Tierra.",
+   "txt_en": "White storms spin in this southern belt. Between 1998 and 2000 three of them merged into Oval BA, which turned red in 2005: it is nicknamed 'Red Spot Junior'. It is almost as big as Earth."
+  },
+  {
+   "id": "hotspot",
+   "tipo": "tormenta",
+   "nivel": 2,
+   "lat": 8.8,
+   "lon": 18.3,
+   "es": "Punto caliente",
+   "en": "Hot spot",
+   "meta_es": "Hueco en las nubes · aquí entró la sonda Galileo",
+   "meta_en": "A gap in the clouds · where the Galileo probe went in",
+   "txt_es": "Las manchas azuladas al borde del ecuador son huecos en las nubes por los que se escapa el calor de dentro: en infrarrojo brillan muchísimo. En 1995 la sonda que soltó la nave Galileo cayó justo en uno y midió vientos de 650 km/h antes de que la presión la aplastara.",
+   "txt_en": "The bluish patches on the edge of the equator are gaps in the clouds where inner heat escapes: in infrared they glow brightly. In 1995 the probe released by the Galileo spacecraft fell right into one and measured 650 km/h winds before the pressure crushed it."
+  },
+  {
+   "id": "ecuador_j",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": 1,
+   "lon": -120,
+   "es": "Ecuador · un día de 10 horas",
+   "en": "Equator · a 10-hour day",
+   "meta_es": "El planeta que gira más rápido",
+   "meta_en": "The fastest-spinning planet",
+   "txt_es": "Júpiter da una vuelta sobre sí mismo en solo 9 horas y 56 minutos, el día más corto del Sistema Solar. Gira tan deprisa que está achatado: es un 7 % más ancho por el ecuador que de polo a polo.",
+   "txt_en": "Jupiter spins once in just 9 hours 56 minutes, the shortest day in the Solar System. It spins so fast that it is flattened: 7% wider at the equator than from pole to pole."
+  },
+  {
+   "id": "polo_s_j",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": -78,
+   "lon": 60,
+   "es": "Polo sur (ciclones)",
+   "en": "South pole (cyclones)",
+   "meta_es": "Región polar · fotografiada por Juno",
+   "meta_en": "Polar region · imaged by Juno",
+   "txt_es": "En el polo sur Juno encontró un ciclón central rodeado por otros cinco (después apareció un sexto), cada uno casi tan grande como Estados Unidos. Se empujan entre ellos pero no se mezclan.",
+   "txt_en": "At the south pole Juno found a central cyclone ringed by five others (a sixth appeared later), each almost as big as the United States. They push against each other but never merge."
+  },
+  {
+   "id": "auroras_j",
+   "tipo": "polo",
+   "nivel": 3,
+   "lat": 68,
+   "lon": -150,
+   "es": "Auroras",
+   "en": "Auroras",
+   "meta_es": "Auroras más potentes que las de la Tierra",
+   "meta_en": "Auroras far stronger than Earth's",
+   "txt_es": "Júpiter tiene las auroras más potentes del Sistema Solar, cientos de veces más energéticas que las nuestras. Además del viento solar, las alimenta la luna Ío, que lanza al espacio material de sus volcanes.",
+   "txt_en": "Jupiter has the most powerful auroras in the Solar System, hundreds of times more energetic than ours. Besides the solar wind, they are fed by the moon Io, which throws material from its volcanoes into space."
+  },
+  {
+   "id": "interior_j",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": -30,
+   "lon": 150,
+   "es": "Por dentro: sin suelo",
+   "en": "Inside: no ground",
+   "meta_es": "Gigante gaseoso · 318 veces la masa de la Tierra",
+   "meta_en": "Gas giant · 318 times Earth's mass",
+   "txt_es": "Júpiter no tiene superficie donde posarse: es hidrógeno y helio que se van haciendo más densos al bajar. En lo hondo, el hidrógeno se comporta como un metal líquido, y eso crea su enorme campo magnético. Tiene más masa que todos los demás planetas juntos multiplicada por dos.",
+   "txt_en": "Jupiter has no surface to land on: it is hydrogen and helium getting denser as you go down. Deep inside, hydrogen behaves like a liquid metal, which creates its huge magnetic field. It has more than twice the mass of all the other planets put together."
   }
  ]
 }

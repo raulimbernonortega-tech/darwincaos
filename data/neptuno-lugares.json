@@ -1,0 +1,96 @@
+{
+ "_fuente": "Posiciones sobre la textura (Voyager 2, 1989). Las tormentas de Neptuno aparecen y desaparecen. Datos: NASA (Voyager 2), Hubble, ESO.",
+ "lugares": [
+  {
+   "id": "gran_mancha_oscura",
+   "tipo": "tormenta",
+   "nivel": 1,
+   "lat": -18,
+   "lon": 20,
+   "es": "Gran Mancha Oscura",
+   "en": "Great Dark Spot",
+   "meta_es": "Tormenta · vista por Voyager 2 en 1989",
+   "meta_en": "Storm · seen by Voyager 2 in 1989",
+   "txt_es": "Una tormenta del tamaño de la Tierra que fotografió Voyager 2 en 1989. Cuando el Hubble miró en 1994, ya había desaparecido. Desde entonces han aparecido y desaparecido otras manchas oscuras parecidas.",
+   "txt_en": "An Earth-sized storm photographed by Voyager 2 in 1989. When Hubble looked in 1994, it was gone. Other similar dark spots have come and gone since."
+  },
+  {
+   "id": "scooter",
+   "tipo": "tormenta",
+   "nivel": 2,
+   "lat": -41,
+   "lon": 160,
+   "es": "El Scooter",
+   "en": "The Scooter",
+   "meta_es": "Nube blanca · 1989",
+   "meta_en": "White cloud · 1989",
+   "txt_es": "Una nube blanca que corría alrededor del planeta mucho más rápido que la Gran Mancha Oscura, así que los científicos de Voyager le pusieron de mote «el patinete» (scooter).",
+   "txt_en": "A white cloud that raced around the planet much faster than the Great Dark Spot, so Voyager scientists nicknamed it 'the Scooter'."
+  },
+  {
+   "id": "ojo_mago",
+   "tipo": "tormenta",
+   "nivel": 2,
+   "lat": -54,
+   "lon": 70,
+   "es": "Pequeña Mancha Oscura",
+   "en": "Small Dark Spot",
+   "meta_es": "Tormenta · 1989",
+   "meta_en": "Storm · 1989",
+   "txt_es": "Otra tormenta oscura, más pequeña y con el centro brillante. Por su aspecto la apodaron «el ojo del mago».",
+   "txt_en": "Another dark storm, smaller and with a bright centre. Its look earned it the nickname 'the Wizard's Eye'."
+  },
+  {
+   "id": "vientos_n",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": 2,
+   "lon": -60,
+   "es": "Los vientos más rápidos",
+   "en": "The fastest winds",
+   "meta_es": "Hasta unos 2.100 km/h",
+   "meta_en": "Up to about 2,100 km/h",
+   "txt_es": "Neptuno tiene los vientos más rápidos del Sistema Solar: hasta unos 2.100 km/h, casi el doble de la velocidad del sonido en la Tierra. Y es curioso, porque al estar tan lejos le llega muy poca energía del Sol.",
+   "txt_en": "Neptune has the fastest winds in the Solar System: up to about 2,100 km/h, almost twice the speed of sound on Earth. Strange, since so far out it gets very little energy from the Sun."
+  },
+  {
+   "id": "cirros_n",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": 32,
+   "lon": -95,
+   "es": "Nubes de hielo de metano",
+   "en": "Methane-ice clouds",
+   "meta_es": "Nubes altas · 1989",
+   "meta_en": "High clouds · 1989",
+   "txt_es": "Las nubes blancas son cristales de metano congelado. Voyager 2 vio que flotaban tan alto que proyectaban su sombra sobre las nubes de abajo, unos 50 km más abajo.",
+   "txt_en": "The white clouds are frozen methane crystals. Voyager 2 saw them floating so high that they cast shadows on the cloud deck about 50 km below."
+  },
+  {
+   "id": "polo_s_n",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": -82,
+   "lon": 0,
+   "es": "Polo sur templado",
+   "en": "Warm south pole",
+   "meta_es": "Unos 10 °C más que el resto",
+   "meta_en": "About 10 °C warmer than the rest",
+   "txt_es": "El telescopio VLT descubrió en 2007 que el polo sur, que lleva unos 40 años al Sol, está unos 10 °C más caliente que el resto del planeta. Sigue siendo un frío extremo: unos −200 °C.",
+   "txt_en": "In 2007 the VLT telescope found that the south pole, sunlit for about 40 years, is some 10 °C warmer than the rest of the planet. Still extremely cold: around −200 °C."
+  },
+  {
+   "id": "descubierto_n",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 15,
+   "lon": 120,
+   "es": "Encontrado con matemáticas",
+   "en": "Found with mathematics",
+   "meta_es": "Descubierto en 1846",
+   "meta_en": "Discovered in 1846",
+   "txt_es": "Neptuno es el único planeta que se encontró haciendo cuentas antes que mirando. Urbain Le Verrier calculó dónde debía estar por cómo tiraba de Urano, y Johann Galle lo vio allí la primera noche que lo buscó, en septiembre de 1846. Su año dura 165 de los nuestros.",
+   "txt_en": "Neptune is the only planet found with sums before telescopes. Urbain Le Verrier worked out where it had to be from the way it tugged on Uranus, and Johann Galle saw it there the first night he looked, in September 1846. Its year lasts 165 of ours."
+  }
+ ]
+}

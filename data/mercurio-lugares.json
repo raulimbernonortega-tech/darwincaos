@@ -16,7 +16,7 @@
   {
    "id": "borealis",
    "tipo": "llanura",
-   "nivel": 2,
+   "nivel": 1,
    "lat": 67.3,
    "lon": 32.6,
    "es": "Borealis Planitia",
@@ -52,7 +52,7 @@
   {
    "id": "rembrandt",
    "tipo": "crater",
-   "nivel": 2,
+   "nivel": 1,
    "lat": -32.89,
    "lon": 87.87,
    "es": "Rembrandt",
@@ -112,7 +112,7 @@
   {
    "id": "chaomengfu",
    "tipo": "polo",
-   "nivel": 2,
+   "nivel": 1,
    "lat": -88.42,
    "lon": -156.36,
    "es": "Chao Meng-Fu (hielo)",
