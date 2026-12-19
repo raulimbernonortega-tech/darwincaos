@@ -227,6 +227,30 @@
     .cosHead { font-size: 15.5px; font-weight: 800; } .cosHead b { color: #fde68a; } .cosmic .note b, .cosStar .note b { color: #e2e8f0; }
     .cosGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 13px; } .cosGrid div { display: flex; justify-content: space-between; gap: 6px; } .cosGrid b { color: #fff; }
     .cosNext { display: flex; flex-direction: column; gap: 6px; }
+    .cosHero { position: relative; height: 200px; border-radius: 18px; overflow: hidden; background: #000; flex: none; }
+    .cosHero img { position: absolute; left: 50%; top: 42px; width: 400px; height: 400px; margin-left: -200px; border-radius: 50%; box-shadow: 0 0 60px rgba(125,211,252,.45); }
+    .cosHero:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.78), rgba(0,0,0,.2) 60%, transparent); }
+    .cosHero div { position: absolute; z-index: 2; left: 16px; top: 12px; right: 16px; }
+    .cosHero b { display: block; font-size: 52px; font-weight: 900; color: #fde68a; line-height: 1; } .cosHero span { display: block; font-size: 15px; font-weight: 700; }
+    .cosHero small { display: block; font-size: 12px; color: #cbd5e1; margin-top: 3px; max-width: 250px; }
+    .cosSec { display: flex; flex-direction: column; gap: 8px; }
+    .cosCards { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .cosCard { position: relative; height: 172px; border-radius: 16px; overflow: hidden; background: #0f172a; border: 1px solid rgba(148,163,184,.25); padding: 0; font: inherit; color: inherit; text-align: left; }
+    .cosCard img { position: absolute; left: 50%; top: -16px; width: 144px; height: 144px; margin-left: -72px; border-radius: 50%; }
+    .cosCard:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(2,6,23,.95) 76%); }
+    .cosCard > div { position: absolute; left: 11px; right: 9px; bottom: 9px; z-index: 1; }
+    .cosCard .n { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #7dd3fc; }
+    .cosCard .a { font-size: 24px; font-weight: 900; color: #fff; line-height: 1.1; } .cosCard .c { font-size: 11px; color: #fde68a; font-weight: 700; margin-top: 2px; }
+    .cosCard.me { border-color: #fde68a; } button.cosCard:active { transform: scale(.97); }
+    .cosStarName { font-size: 14px; line-height: 1.45; } .cosStarName b { color: #fde68a; }
+    .cosTl { position: relative; padding-left: 26px; margin-left: 4px; }
+    .cosTl:before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, #fde68a, #f59e0b 50%, #38bdf8); }
+    .cosTl .tev { position: relative; padding: 0 0 13px; } .cosTl .tev:last-child { padding-bottom: 0; }
+    .cosTl .tev:before { content: ""; position: absolute; left: -26px; top: 1px; width: 13px; height: 13px; border-radius: 50%; background: #0b1430; border: 3px solid #fde68a; }
+    .cosTl .tev.now:before { border-color: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+    .cosTl .w { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fde68a; } .cosTl .tev.now .w { color: #7dd3fc; }
+    .cosTl p { font-size: 13.5px; line-height: 1.4; color: #cbd5e1; margin: 1px 0 0; } .cosTl b { color: #fff; }
+    .cosLy { border-radius: 14px; padding: 11px 13px; background: rgba(148,163,184,.1); border: 1px solid rgba(148,163,184,.25); font-size: 13.5px; line-height: 1.45; color: #cbd5e1; } .cosLy b { color: #fff; }
     .btn.seen { background: rgba(34,197,94,.18); border: 1px solid rgba(34,197,94,.5); color: #bbf7d0; } .btn.seen:disabled { opacity: .55; }
     .passBar { height: 8px; border-radius: 99px; background: rgba(148,163,184,.2); overflow: hidden; } .passBar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #a78bfa); }
     .badges { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -450,7 +474,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.36" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.37" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -703,7 +727,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.36</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.37</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -802,15 +826,15 @@
     <button id="nvClose" type="button" aria-label="Cerrar">✕</button>
   </div>
   <div id="installCard" class="pill" role="dialog" aria-labelledby="icHead" hidden>
-    <img src="img/icons/icon-192.png?v=2.9.36" alt="" width="44" height="44" />
+    <img src="img/icons/icon-192.png?v=2.9.37" alt="" width="44" height="44" />
     <span class="icText"><b id="icHead">📲 Instala Planetarium</b><span id="icBody">Ábrela como una app desde tu pantalla de inicio. Funciona sin cobertura.</span></span>
     <span class="icBtns"><button id="icYes" class="btn primary" type="button">Instalar</button><button id="icNo" type="button">Ahora no</button></span>
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.36"></script>
-  <script src="vendor/satellite.min.js?v=2.9.36"></script>
-  <script src="vendor/geomag.min.js?v=2.9.36"></script>
-  <script type="module" src="app.js?v=2.9.36"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.37"></script>
+  <script src="vendor/satellite.min.js?v=2.9.37"></script>
+  <script src="vendor/geomag.min.js?v=2.9.37"></script>
+  <script type="module" src="app.js?v=2.9.37"></script>
 </body>
 </html>
