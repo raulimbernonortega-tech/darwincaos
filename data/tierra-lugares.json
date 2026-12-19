@@ -1,5 +1,5 @@
 {
- "_fuente": "Lugares aproximados para orientarse (posiciones sobre la textura).",
+ "_fuente": "Coordenadas geográficas reales (lat/lon en grados decimales, Este positivo). Textos: DarwinCaos.",
  "lugares": [
   {
    "id": "europa",
@@ -9,8 +9,8 @@
    "lon": 15,
    "es": "Europa",
    "en": "Europe",
-   "txt_es": "Tu continente.",
-   "txt_en": "Your continent."
+   "txt_es": "Aquí están España y la cuna de la astronomía moderna: Copérnico, Galileo y Kepler trabajaron en este continente. Es de los más pequeños, pero uno de los más poblados.",
+   "txt_en": "Home to Spain and the cradle of modern astronomy: Copernicus, Galileo and Kepler all worked on this continent. It is one of the smallest, but one of the most populated."
   },
   {
    "id": "africa",
@@ -20,8 +20,8 @@
    "lon": 20,
    "es": "África",
    "en": "Africa",
-   "txt_es": "La cuna de la humanidad.",
-   "txt_en": "The cradle of humanity."
+   "txt_es": "La cuna de la humanidad: aquí aparecieron nuestros antepasados, como la famosa «Lucy», que vivió en Etiopía hace 3,2 millones de años. Es el segundo continente más grande, con unos 30 millones de km².",
+   "txt_en": "The cradle of humanity: our ancestors appeared here, like the famous “Lucy”, who lived in Ethiopia 3.2 million years ago. It is the second-largest continent, at about 30 million km²."
   },
   {
    "id": "asia",
@@ -31,8 +31,8 @@
    "lon": 90,
    "es": "Asia",
    "en": "Asia",
-   "txt_es": "El continente más grande y poblado.",
-   "txt_en": "The largest and most populated continent."
+   "txt_es": "El continente más grande (unos 44 millones de km²) y el más poblado: casi 6 de cada 10 personas del mundo viven aquí. Tiene el punto más alto (el Everest) y el más bajo en tierra firme (la orilla del mar Muerto).",
+   "txt_en": "The largest continent (about 44 million km²) and the most populated: almost 6 out of every 10 people on Earth live here. It holds both the highest point (Everest) and the lowest dry land (the shore of the Dead Sea)."
   },
   {
    "id": "namerica",
@@ -42,8 +42,8 @@
    "lon": -100,
    "es": "América del Norte",
    "en": "North America",
-   "txt_es": "",
-   "txt_en": ""
+   "txt_es": "Desde aquí despegaron todas las misiones que llevaron personas a la Luna, desde Florida. Y en México está el cráter de Chicxulub, la huella del asteroide que acabó con los dinosaurios.",
+   "txt_en": "Every mission that took people to the Moon launched from here, from Florida. And in Mexico lies the Chicxulub crater, the scar of the asteroid that wiped out the dinosaurs."
   },
   {
    "id": "samerica",
@@ -53,8 +53,8 @@
    "lon": -60,
    "es": "América del Sur",
    "en": "South America",
-   "txt_es": "",
-   "txt_en": ""
+   "txt_es": "Tiene la Amazonía, la mayor selva del mundo, y los Andes, la cordillera más larga en tierra firme (unos 7.000 km). En el desierto de Atacama, en Chile, están algunos de los telescopios más potentes del planeta.",
+   "txt_en": "It holds the Amazon, the world's largest rainforest, and the Andes, the longest mountain range on land (about 7,000 km). In Chile's Atacama Desert sit some of the most powerful telescopes on the planet."
   },
   {
    "id": "australia",
@@ -64,8 +64,8 @@
    "lon": 135,
    "es": "Australia",
    "en": "Australia",
-   "txt_es": "",
-   "txt_en": ""
+   "txt_es": "El continente más pequeño y muy seco en su interior. La Cruz del Sur, que solo se ve desde el hemisferio sur, aparece en su bandera, y su radiotelescopio de Parkes ayudó a retransmitir por televisión los primeros pasos en la Luna en 1969.",
+   "txt_en": "The smallest continent, very dry in its interior. The Southern Cross, visible only from the southern hemisphere, is on its flag, and its Parkes radio telescope helped broadcast the first steps on the Moon on TV in 1969."
   },
   {
    "id": "antartida",
@@ -75,8 +75,8 @@
    "lon": 0,
    "es": "Antártida",
    "en": "Antarctica",
-   "txt_es": "El lugar más frío de la Tierra: se han medido −89 °C.",
-   "txt_en": "The coldest place on Earth: −89 °C has been recorded."
+   "txt_es": "El lugar más frío de la Tierra: en la base rusa de Vostok se midieron −89,2 °C en 1983. Guarda la mayor parte del agua dulce del planeta en forma de hielo, y es el mejor sitio para encontrar meteoritos, porque las rocas oscuras destacan sobre el hielo blanco.",
+   "txt_en": "The coldest place on Earth: −89.2 °C was measured at Russia's Vostok base in 1983. It holds most of the planet's fresh water as ice, and it is the best place to find meteorites, because dark rocks stand out against the white ice."
   },
   {
    "id": "atlantico",
@@ -86,8 +86,8 @@
    "lon": -30,
    "es": "Océano Atlántico",
    "en": "Atlantic Ocean",
-   "txt_es": "",
-   "txt_en": ""
+   "txt_es": "El segundo océano más grande. Por su fondo corre una enorme cordillera volcánica, la dorsal atlántica, que lo ensancha unos centímetros cada año: más o menos lo que te crecen las uñas.",
+   "txt_en": "The second-largest ocean. A huge volcanic mountain range, the Mid-Atlantic Ridge, runs along its floor and widens it by a few centimetres every year: roughly as fast as your fingernails grow."
   },
   {
    "id": "pacifico",
@@ -97,8 +97,8 @@
    "lon": -150,
    "es": "Océano Pacífico",
    "en": "Pacific Ocean",
-   "txt_es": "El océano más grande: cubre un tercio del planeta.",
-   "txt_en": "The largest ocean: it covers a third of the planet."
+   "txt_es": "El océano más grande: cubre un tercio del planeta, más que todos los continentes juntos. En él están la fosa más profunda (las Marianas) y el «cementerio de naves espaciales» del Punto Nemo.",
+   "txt_en": "The largest ocean: it covers a third of the planet, more than all the continents put together. It holds the deepest trench (the Mariana Trench) and the “spacecraft cemetery” at Point Nemo."
   },
   {
    "id": "indico",
@@ -108,8 +108,8 @@
    "lon": 80,
    "es": "Océano Índico",
    "en": "Indian Ocean",
-   "txt_es": "",
-   "txt_en": ""
+   "txt_es": "El tercer océano más grande y el más cálido de todos. Sus vientos de monzón traen cada verano las lluvias de las que dependen cientos de millones de personas en Asia.",
+   "txt_en": "The third-largest ocean and the warmest of all. Its monsoon winds bring the summer rains that hundreds of millions of people in Asia depend on."
   },
   {
    "id": "sahara",
@@ -119,8 +119,8 @@
    "lon": 13,
    "es": "Sáhara",
    "en": "Sahara",
-   "txt_es": "El mayor desierto cálido del mundo, se ve desde el espacio como una gran mancha clara.",
-   "txt_en": "The world's largest hot desert, visible from space as a huge pale patch."
+   "txt_es": "El mayor desierto cálido del mundo (unos 9 millones de km²), se ve desde el espacio como una gran mancha clara. Hace unos 6.000 años era verde, con lagos e hipopótamos, y hoy su polvo viaja por el aire y abona la Amazonía.",
+   "txt_en": "The world's largest hot desert (about 9 million km²), visible from space as a huge pale patch. Some 6,000 years ago it was green, with lakes and hippos, and today its dust travels through the air and fertilises the Amazon."
   },
   {
    "id": "amazonas",
@@ -130,8 +130,8 @@
    "lon": -62,
    "es": "Amazonía",
    "en": "Amazon",
-   "txt_es": "La mayor selva tropical del planeta.",
-   "txt_en": "The planet's largest rainforest."
+   "txt_es": "La mayor selva tropical del planeta. Su río, el Amazonas, es el más caudaloso del mundo: lleva al mar más o menos la quinta parte de toda el agua que los ríos de la Tierra vierten al océano.",
+   "txt_en": "The planet's largest rainforest. Its river, the Amazon, carries more water than any other: about a fifth of all the water the Earth's rivers pour into the ocean."
   },
   {
    "id": "himalaya",
@@ -141,8 +141,700 @@
    "lon": 84,
    "es": "Himalaya",
    "en": "Himalaya",
-   "txt_es": "Las montañas más altas: el Everest mide 8.849 m.",
-   "txt_en": "The highest mountains: Everest is 8,849 m."
+   "txt_es": "Las montañas más altas: el Everest mide 8.849 m. Nacieron cuando la India chocó contra Asia hace unos 50 millones de años, y el choque sigue: todavía crecen un poco cada año.",
+   "txt_en": "The highest mountains: Everest is 8,849 m. They were born when India crashed into Asia about 50 million years ago, and the collision goes on: they still rise a little every year."
+  },
+  {
+   "id": "artico",
+   "tipo": "mar",
+   "nivel": 1,
+   "lat": 82,
+   "lon": 40,
+   "es": "Océano Ártico",
+   "en": "Arctic Ocean",
+   "txt_es": "El océano más pequeño y menos profundo, cubierto en gran parte por hielo flotante. Cada verano ese hielo ocupa menos que hace unas décadas, una de las señales más claras del calentamiento global.",
+   "txt_en": "The smallest and shallowest ocean, largely covered by floating ice. Each summer that ice covers less than it did a few decades ago, one of the clearest signs of global warming."
+  },
+  {
+   "id": "polo_norte",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": 89.5,
+   "lon": 0,
+   "es": "Polo Norte",
+   "en": "North Pole",
+   "txt_es": "Aquí no hay tierra: es hielo flotando sobre el océano Ártico, a más de 4.000 m de profundidad. Desde este punto, la Estrella Polar se ve casi justo encima de tu cabeza.",
+   "txt_en": "There is no land here: just ice floating on the Arctic Ocean, which is more than 4,000 m deep. From this spot, the North Star appears almost directly overhead."
+  },
+  {
+   "id": "polo_sur",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": -89.5,
+   "lon": 0,
+   "es": "Polo Sur",
+   "en": "South Pole",
+   "txt_es": "Roald Amundsen fue el primero en llegar, el 14 de diciembre de 1911. Hoy hay una base científica sobre casi 3 km de hielo, y bajo ella el detector IceCube caza neutrinos que llegan del espacio.",
+   "txt_en": "Roald Amundsen was the first to reach it, on 14 December 1911. Today a science base sits on almost 3 km of ice, and beneath it the IceCube detector hunts neutrinos arriving from space."
+  },
+  {
+   "id": "polo_magnetico",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": 85.8,
+   "lon": 139.3,
+   "es": "Polo norte magnético",
+   "en": "North Magnetic Pole",
+   "txt_es": "Hacia aquí apunta la aguja de tu brújula, y no es el Polo Norte geográfico. Además se mueve: en el siglo XIX estaba en Canadá y hoy está en el Ártico, camino de Siberia, avanzando decenas de kilómetros al año.",
+   "txt_en": "This is where your compass needle points, and it is not the geographic North Pole. It also moves: in the 19th century it was in Canada, and today it is in the Arctic, heading towards Siberia at tens of kilometres a year."
+  },
+  {
+   "id": "vostok",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": -78.46,
+   "lon": 106.84,
+   "es": "Base Vostok",
+   "en": "Vostok Station",
+   "txt_es": "En esta base rusa se midió el récord oficial de frío de la Tierra: −89,2 °C, el 21 de julio de 1983. Bajo casi 4 km de hielo se esconde el lago Vostok, aislado del exterior durante millones de años.",
+   "txt_en": "Earth's official cold record was measured at this Russian base: −89.2 °C, on 21 July 1983. Beneath almost 4 km of ice lies Lake Vostok, cut off from the outside world for millions of years."
+  },
+  {
+   "id": "groenlandia",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": 72,
+   "lon": -40,
+   "es": "Groenlandia",
+   "en": "Greenland",
+   "txt_es": "La isla más grande del mundo, cubierta por un casquete de hielo de hasta 3 km de grosor. Si se derritiera entero, el nivel del mar subiría unos 7 metros.",
+   "txt_en": "The world's largest island, covered by an ice sheet up to 3 km thick. If it melted completely, sea level would rise by about 7 metres."
+  },
+  {
+   "id": "everest",
+   "tipo": "monte",
+   "nivel": 3,
+   "lat": 27.99,
+   "lon": 86.93,
+   "es": "Everest",
+   "en": "Mount Everest",
+   "txt_es": "La montaña más alta sobre el nivel del mar: 8.849 m. En su cima hay rocas con fósiles marinos, porque hace millones de años fueron fondo del mar.",
+   "txt_en": "The highest mountain above sea level: 8,849 m. Its summit has rocks with marine fossils, because millions of years ago they were sea floor."
+  },
+  {
+   "id": "challenger",
+   "tipo": "valle",
+   "nivel": 2,
+   "lat": 11.37,
+   "lon": 142.59,
+   "es": "Abismo Challenger (fosa de las Marianas)",
+   "en": "Challenger Deep (Mariana Trench)",
+   "txt_es": "El punto más profundo del océano: casi 11 km bajo el agua. Si metieras el Everest dentro, su cima aún quedaría a más de 2 km de la superficie. Solo se ha bajado en submarinos especiales: la primera vez, en 1960.",
+   "txt_en": "The deepest point of the ocean: almost 11 km under water. If you dropped Everest into it, its summit would still be more than 2 km below the surface. People have only reached it in special submarines, first in 1960."
+  },
+  {
+   "id": "nilo",
+   "tipo": "valle",
+   "nivel": 2,
+   "lat": 26,
+   "lon": 32.7,
+   "km": 6650,
+   "es": "Río Nilo",
+   "en": "Nile River",
+   "txt_es": "Uno de los dos ríos más largos del mundo, con unos 6.650 km (compite con el Amazonas). Los antiguos egipcios vigilaban la estrella Sirio, porque su aparición al amanecer anunciaba la crecida del río.",
+   "txt_en": "One of the two longest rivers in the world, about 6,650 km long (it competes with the Amazon). The ancient Egyptians watched the star Sirius, because its appearance at dawn announced the river's yearly flood."
+  },
+  {
+   "id": "gran_barrera",
+   "tipo": "mar",
+   "nivel": 2,
+   "lat": -18.3,
+   "lon": 147.7,
+   "km": 2300,
+   "es": "Gran Barrera de Coral",
+   "en": "Great Barrier Reef",
+   "txt_es": "La mayor estructura construida por seres vivos: más de 2.300 km de arrecifes hechos por diminutos corales. Se ve desde el espacio.",
+   "txt_en": "The largest structure built by living things: more than 2,300 km of reefs made by tiny corals. It can be seen from space."
+  },
+  {
+   "id": "baikal",
+   "tipo": "mar",
+   "nivel": 2,
+   "lat": 53.5,
+   "lon": 108,
+   "es": "Lago Baikal",
+   "en": "Lake Baikal",
+   "txt_es": "El lago más profundo (1.642 m) y más antiguo del mundo, con unos 25 millones de años. Guarda alrededor de una quinta parte del agua dulce líquida de la superficie de la Tierra.",
+   "txt_en": "The deepest (1,642 m) and oldest lake in the world, about 25 million years old. It holds around a fifth of the liquid fresh water on the Earth's surface."
+  },
+  {
+   "id": "mar_muerto",
+   "tipo": "mar",
+   "nivel": 2,
+   "lat": 31.5,
+   "lon": 35.5,
+   "es": "Mar Muerto",
+   "en": "Dead Sea",
+   "txt_es": "Su orilla es el punto más bajo de tierra firme: más de 430 m por debajo del nivel del mar. Es tan salado que flotas sin esfuerzo, y casi ningún ser vivo puede vivir en él.",
+   "txt_en": "Its shore is the lowest point on dry land: more than 430 m below sea level. It is so salty that you float effortlessly, and almost nothing can live in it."
+  },
+  {
+   "id": "atacama",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": -23.5,
+   "lon": -69,
+   "es": "Desierto de Atacama",
+   "en": "Atacama Desert",
+   "txt_es": "El desierto no polar más seco del mundo: hay zonas donde casi nunca llueve. Por eso tiene uno de los cielos más limpios del planeta, y la NASA prueba aquí aparatos para buscar vida en Marte.",
+   "txt_en": "The driest non-polar desert in the world: in some places it almost never rains. That is why it has some of the clearest skies on the planet, and NASA tests instruments here for finding life on Mars."
+  },
+  {
+   "id": "uyuni",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": -20.13,
+   "lon": -67.49,
+   "es": "Salar de Uyuni",
+   "en": "Salar de Uyuni",
+   "txt_es": "El mayor salar del mundo, en Bolivia: unos 10.000 km² tan llanos que se usan para calibrar los satélites que miden alturas desde el espacio. Cuando llueve se convierte en un espejo gigante del cielo.",
+   "txt_en": "The world's largest salt flat, in Bolivia: about 10,000 km² so flat that it is used to calibrate satellites that measure heights from space. When it rains it becomes a giant mirror of the sky."
+  },
+  {
+   "id": "aconcagua",
+   "tipo": "monte",
+   "nivel": 3,
+   "lat": -32.65,
+   "lon": -70.01,
+   "es": "Aconcagua",
+   "en": "Aconcagua",
+   "txt_es": "Con 6.961 m, la montaña más alta de América y de todo el planeta fuera de Asia. Está en Argentina, junto a la frontera con Chile.",
+   "txt_en": "At 6,961 m, the highest mountain in the Americas and on the whole planet outside Asia. It stands in Argentina, next to the border with Chile."
+  },
+  {
+   "id": "chimborazo",
+   "tipo": "monte",
+   "nivel": 3,
+   "lat": -1.47,
+   "lon": -78.82,
+   "es": "Chimborazo",
+   "en": "Chimborazo",
+   "txt_es": "Este volcán de Ecuador es el punto de la Tierra más cercano a las estrellas. Como la Tierra está algo achatada y abultada en el ecuador, su cima está unos 2 km más lejos del centro del planeta que la del Everest.",
+   "txt_en": "This volcano in Ecuador is the point on Earth closest to the stars. Because the Earth is slightly flattened and bulges at the equator, its summit is about 2 km farther from the planet's centre than Everest's."
+  },
+  {
+   "id": "punto_nemo",
+   "tipo": "mar",
+   "nivel": 2,
+   "lat": -48.88,
+   "lon": -123.39,
+   "es": "Punto Nemo",
+   "en": "Point Nemo",
+   "txt_es": "El lugar del océano más alejado de cualquier tierra: más de 2.600 km. Por eso aquí se hunden las naves espaciales viejas: la estación Mir cayó por esta zona en 2001, y la Estación Espacial Internacional está previsto que acabe aquí.",
+   "txt_en": "The spot in the ocean farthest from any land: more than 2,600 km. That is why old spacecraft are sunk here: the Mir space station came down in this area in 2001, and the International Space Station is planned to end up here too."
+  },
+  {
+   "id": "chicxulub",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 21.4,
+   "lon": -89.5,
+   "km": 180,
+   "es": "Chicxulub",
+   "en": "Chicxulub",
+   "txt_es": "Aquí cayó hace 66 millones de años el asteroide, de unos 10 km, que acabó con los dinosaurios. El cráter, de unos 180 km, está enterrado bajo la península de Yucatán y el mar; en tierra se nota por un anillo de cenotes.",
+   "txt_en": "This is where the roughly 10 km asteroid that wiped out the dinosaurs struck, 66 million years ago. The crater, about 180 km wide, is buried under the Yucatán Peninsula and the sea; on land it shows as a ring of cenotes."
+  },
+  {
+   "id": "vredefort",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": -27,
+   "lon": 27.5,
+   "km": 300,
+   "es": "Vredefort",
+   "en": "Vredefort",
+   "txt_es": "El mayor cráter de impacto confirmado de la Tierra: se formó hace unos 2.000 millones de años y medía originalmente unos 250-300 km. La erosión lo ha ido borrando, pero aún se ven sus restos en Sudáfrica.",
+   "txt_en": "The largest confirmed impact crater on Earth: it formed about 2 billion years ago and was originally some 250-300 km across. Erosion has been wearing it away, but its remains can still be seen in South Africa."
+  },
+  {
+   "id": "sudbury",
+   "tipo": "crater",
+   "nivel": 3,
+   "lat": 46.6,
+   "lon": -81.18,
+   "km": 130,
+   "es": "Sudbury",
+   "en": "Sudbury",
+   "txt_es": "Uno de los cráteres de impacto más grandes y antiguos: unos 1.850 millones de años. El choque dejó aquí uno de los mayores yacimientos de níquel del mundo, que todavía se explota en Canadá.",
+   "txt_en": "One of the largest and oldest impact craters: about 1.85 billion years old. The impact left one of the world's biggest nickel deposits here, still mined today in Canada."
+  },
+  {
+   "id": "barringer",
+   "tipo": "crater",
+   "nivel": 3,
+   "lat": 35.03,
+   "lon": -111.02,
+   "km": 1,
+   "es": "Cráter Barringer (Meteor Crater)",
+   "en": "Barringer Crater (Meteor Crater)",
+   "txt_es": "Un agujero de 1,2 km de ancho y 170 m de hondo hecho por un meteorito de hierro hace unos 50.000 años en Arizona. Fue el primero que se demostró que era de impacto, y aquí entrenaron astronautas del programa Apolo.",
+   "txt_en": "A hole 1.2 km wide and 170 m deep made by an iron meteorite about 50,000 years ago in Arizona. It was the first crater proven to come from an impact, and Apollo astronauts trained here."
+  },
+  {
+   "id": "popigai",
+   "tipo": "crater",
+   "nivel": 3,
+   "lat": 71.65,
+   "lon": 111.18,
+   "km": 100,
+   "es": "Popigai",
+   "en": "Popigai",
+   "txt_es": "Cráter de unos 100 km en Siberia, formado hace unos 36 millones de años. El calor y la presión del choque convirtieron el grafito de las rocas en diamantes diminutos.",
+   "txt_en": "A crater about 100 km wide in Siberia, formed some 36 million years ago. The heat and pressure of the impact turned graphite in the rocks into tiny diamonds."
+  },
+  {
+   "id": "manicouagan",
+   "tipo": "crater",
+   "nivel": 3,
+   "lat": 51.38,
+   "lon": -68.7,
+   "km": 100,
+   "es": "Manicouagan",
+   "en": "Manicouagan",
+   "txt_es": "Un cráter de unos 214 millones de años en Canadá. Hoy un lago en forma de anillo lo rodea, y desde el espacio parece un ojo gigante: lo llaman «el ojo de Quebec».",
+   "txt_en": "A crater about 214 million years old in Canada. Today a ring-shaped lake surrounds it, and from space it looks like a giant eye: it is nicknamed “the Eye of Quebec”."
+  },
+  {
+   "id": "ries",
+   "tipo": "crater",
+   "nivel": 3,
+   "lat": 48.88,
+   "lon": 10.57,
+   "km": 24,
+   "es": "Cráter de Ries",
+   "en": "Ries Crater",
+   "txt_es": "Cráter de 24 km en Alemania, de hace unos 15 millones de años. Dentro está el pueblo de Nördlingen, construido con piedra fundida por el impacto, y en 1970 vinieron aquí a entrenar los astronautas del Apolo 14.",
+   "txt_en": "A 24 km crater in Germany, about 15 million years old. The town of Nördlingen sits inside it, built from stone melted by the impact, and in 1970 the Apollo 14 astronauts came here to train."
+  },
+  {
+   "id": "campo_cielo",
+   "tipo": "crater",
+   "nivel": 3,
+   "lat": -27.63,
+   "lon": -61.68,
+   "es": "Campo del Cielo",
+   "en": "Campo del Cielo",
+   "txt_es": "En el Chaco argentino cayó hace unos 4.000 años una lluvia de meteoritos de hierro que dejó varios cráteres pequeños. Aquí apareció el meteorito Gancedo, de unas 30 toneladas, uno de los más pesados del mundo.",
+   "txt_en": "In Argentina's Chaco, a shower of iron meteorites fell about 4,000 years ago and left several small craters. The Gancedo meteorite, weighing about 30 tonnes and one of the heaviest in the world, was found here."
+  },
+  {
+   "id": "hoba",
+   "tipo": "crater",
+   "nivel": 3,
+   "lat": -19.59,
+   "lon": 17.93,
+   "es": "Meteorito Hoba",
+   "en": "Hoba Meteorite",
+   "txt_es": "El meteorito más grande encontrado: un bloque de hierro de unas 60 toneladas en Namibia. Curiosamente no hizo cráter, y nunca se ha movido de donde cayó.",
+   "txt_en": "The largest meteorite ever found: an iron block of about 60 tonnes in Namibia. Curiously it left no crater, and it has never been moved from where it fell."
+  },
+  {
+   "id": "tunguska",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 60.89,
+   "lon": 101.89,
+   "es": "Tunguska (1908)",
+   "en": "Tunguska (1908)",
+   "txt_es": "El 30 de junio de 1908 un asteroide o cometa estalló en el aire sobre Siberia y tumbó unos 80 millones de árboles en más de 2.000 km². No dejó cráter. En su recuerdo, cada 30 de junio es el Día del Asteroide.",
+   "txt_en": "On 30 June 1908 an asteroid or comet exploded in the air over Siberia and flattened about 80 million trees across more than 2,000 km². It left no crater. In its memory, every 30 June is Asteroid Day."
+  },
+  {
+   "id": "cheliabinsk",
+   "tipo": "crater",
+   "nivel": 3,
+   "lat": 55.16,
+   "lon": 61.4,
+   "es": "Cheliábinsk (2013)",
+   "en": "Chelyabinsk (2013)",
+   "txt_es": "El 15 de febrero de 2013 una roca de unos 20 m estalló sobre esta ciudad rusa, más brillante que el Sol. La onda expansiva rompió miles de ventanas y hubo unos 1.500 heridos, sobre todo por cristales.",
+   "txt_en": "On 15 February 2013 a rock about 20 m across exploded over this Russian city, brighter than the Sun. The shock wave shattered thousands of windows and some 1,500 people were hurt, mostly by glass."
+  },
+  {
+   "id": "roque_muchachos",
+   "tipo": "monte",
+   "nivel": 2,
+   "lat": 28.76,
+   "lon": -17.89,
+   "es": "Observatorio del Roque de los Muchachos",
+   "en": "Roque de los Muchachos Observatory",
+   "txt_es": "En La Palma, a 2.396 m, por encima de las nubes. Aquí está el Gran Telescopio Canarias, con un espejo de 10,4 m, uno de los mayores del mundo. Una ley especial, la «Ley del Cielo», protege la isla de la contaminación lumínica.",
+   "txt_en": "On La Palma, at 2,396 m, above the clouds. It hosts the Gran Telescopio Canarias, with a 10.4 m mirror, one of the largest in the world. A special law, the “Sky Law”, protects the island from light pollution."
+  },
+  {
+   "id": "teide",
+   "tipo": "monte",
+   "nivel": 3,
+   "lat": 28.3,
+   "lon": -16.51,
+   "es": "Observatorio del Teide",
+   "en": "Teide Observatory",
+   "txt_es": "En Tenerife, a unos 2.390 m, especializado en estudiar el Sol: aquí está GREGOR, el mayor telescopio solar de Europa. Al lado se alza el volcán Teide, con 3.715 m, el pico más alto de España.",
+   "txt_en": "On Tenerife, at about 2,390 m, specialised in studying the Sun: it hosts GREGOR, Europe's largest solar telescope. Next to it rises Teide volcano, at 3,715 m, the highest peak in Spain."
+  },
+  {
+   "id": "calar_alto",
+   "tipo": "monte",
+   "nivel": 3,
+   "lat": 37.22,
+   "lon": -2.55,
+   "es": "Observatorio de Calar Alto",
+   "en": "Calar Alto Observatory",
+   "txt_es": "En la sierra de los Filabres (Almería), a 2.168 m, es el mayor observatorio de Europa continental. Su telescopio de 3,5 m busca planetas alrededor de estrellas enanas rojas con el instrumento CARMENES.",
+   "txt_en": "In the Sierra de los Filabres (Almería), at 2,168 m, it is the largest observatory in continental Europe. Its 3.5 m telescope hunts for planets around red dwarf stars with the CARMENES instrument."
+  },
+  {
+   "id": "paranal",
+   "tipo": "monte",
+   "nivel": 2,
+   "lat": -24.63,
+   "lon": -70.4,
+   "es": "Paranal (VLT)",
+   "en": "Paranal (VLT)",
+   "txt_es": "En el desierto de Atacama, a 2.635 m, está el Very Large Telescope del Observatorio Europeo Austral: cuatro telescopios con espejos de 8,2 m. Con él se tomó en 2004 la primera foto directa de un planeta fuera del sistema solar.",
+   "txt_en": "In the Atacama Desert, at 2,635 m, stands the European Southern Observatory's Very Large Telescope: four telescopes with 8.2 m mirrors. In 2004 it took the first direct picture of a planet outside the solar system."
+  },
+  {
+   "id": "elt",
+   "tipo": "monte",
+   "nivel": 3,
+   "lat": -24.59,
+   "lon": -70.19,
+   "es": "ELT (Cerro Armazones)",
+   "en": "ELT (Cerro Armazones)",
+   "txt_es": "Aquí se construye el Extremely Large Telescope, con un espejo de 39 m hecho de 798 piezas: será el mayor telescopio óptico del mundo. Se espera que empiece a observar a finales de esta década.",
+   "txt_en": "The Extremely Large Telescope is being built here, with a 39 m mirror made of 798 pieces: it will be the largest optical telescope in the world. It is expected to start observing at the end of this decade."
+  },
+  {
+   "id": "alma",
+   "tipo": "monte",
+   "nivel": 3,
+   "lat": -23.02,
+   "lon": -67.75,
+   "es": "ALMA (Chajnantor)",
+   "en": "ALMA (Chajnantor)",
+   "txt_es": "66 antenas trabajando juntas a unos 5.000 m de altura, en el altiplano chileno. Fotografió por primera vez discos donde nacen planetas y formó parte de la red que tomó la primera imagen de un agujero negro.",
+   "txt_en": "66 antennas working together at about 5,000 m altitude, on the Chilean high plateau. It took the first pictures of discs where planets are being born and was part of the network that made the first image of a black hole."
+  },
+  {
+   "id": "rubin",
+   "tipo": "monte",
+   "nivel": 3,
+   "lat": -30.24,
+   "lon": -70.74,
+   "es": "Observatorio Vera Rubin (Cerro Pachón)",
+   "en": "Vera Rubin Observatory (Cerro Pachón)",
+   "txt_es": "Lleva la mayor cámara digital jamás construida, de 3.200 megapíxeles, y mostró sus primeras imágenes en junio de 2025. Durante 10 años fotografiará todo el cielo del sur cada pocas noches. Se llama así por Vera Rubin, que encontró pruebas de la materia oscura.",
+   "txt_en": "It carries the largest digital camera ever built, 3,200 megapixels, and showed its first images in June 2025. For 10 years it will photograph the whole southern sky every few nights. It is named after Vera Rubin, who found evidence of dark matter."
+  },
+  {
+   "id": "mauna_kea",
+   "tipo": "monte",
+   "nivel": 2,
+   "lat": 19.82,
+   "lon": -155.47,
+   "es": "Mauna Kea",
+   "en": "Mauna Kea",
+   "txt_es": "Volcán de Hawái de 4.207 m con algunos de los mayores telescopios del mundo, como los dos Keck de 10 m. Medido desde el fondo del océano supera los 10.000 m: más alto que el Everest.",
+   "txt_en": "A Hawaiian volcano, 4,207 m high, home to some of the world's largest telescopes, such as the twin 10 m Keck telescopes. Measured from the ocean floor it exceeds 10,000 m: taller than Everest."
+  },
+  {
+   "id": "arecibo",
+   "tipo": "valle",
+   "nivel": 3,
+   "lat": 18.34,
+   "lon": -66.75,
+   "es": "Radiotelescopio de Arecibo",
+   "en": "Arecibo Radio Telescope",
+   "txt_es": "Este radiotelescopio de 305 m, encajado en una hondonada de Puerto Rico, fue el mayor del mundo durante más de 50 años. Desde aquí se envió en 1974 el famoso «mensaje de Arecibo» al espacio. Se derrumbó el 1 de diciembre de 2020.",
+   "txt_en": "This 305 m radio telescope, set in a natural hollow in Puerto Rico, was the largest in the world for more than 50 years. The famous “Arecibo message” was beamed into space from here in 1974. It collapsed on 1 December 2020."
+  },
+  {
+   "id": "fast",
+   "tipo": "valle",
+   "nivel": 3,
+   "lat": 25.65,
+   "lon": 106.86,
+   "es": "Radiotelescopio FAST",
+   "en": "FAST Radio Telescope",
+   "txt_es": "El mayor radiotelescopio de un solo plato: 500 m, en una hondonada natural de las montañas de Guizhou (China). Funciona desde 2016 y ya ha descubierto más de 1.000 púlsares.",
+   "txt_en": "The largest single-dish radio telescope: 500 m, set in a natural hollow in the mountains of Guizhou (China). It has been running since 2016 and has already discovered more than 1,000 pulsars."
+  },
+  {
+   "id": "ska_low",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": -26.82,
+   "lon": 116.76,
+   "es": "SKA-Low (Australia)",
+   "en": "SKA-Low (Australia)",
+   "txt_es": "Parte del Square Kilometre Array, el mayor radiotelescopio del mundo en construcción: más de 130.000 antenas con forma de arbolito de Navidad en el interior de Australia Occidental, lejos de cualquier interferencia.",
+   "txt_en": "Part of the Square Kilometre Array, the world's largest radio telescope under construction: more than 130,000 antennas shaped like little Christmas trees in the outback of Western Australia, far from any interference."
+  },
+  {
+   "id": "ska_mid",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": -30.71,
+   "lon": 21.41,
+   "es": "SKA-Mid (Sudáfrica)",
+   "en": "SKA-Mid (South Africa)",
+   "txt_es": "La otra mitad del Square Kilometre Array: unas 200 antenas parabólicas en el desierto del Karoo, incluidas las 64 del radiotelescopio MeerKAT, que ya ha cartografiado el centro de nuestra galaxia.",
+   "txt_en": "The other half of the Square Kilometre Array: about 200 dish antennas in the Karoo desert, including the 64 of the MeerKAT radio telescope, which has already mapped the centre of our galaxy."
+  },
+  {
+   "id": "robledo",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 40.43,
+   "lon": -4.25,
+   "es": "Robledo de Chavela (NASA)",
+   "en": "Robledo de Chavela (NASA)",
+   "txt_es": "Cerca de Madrid está una de las tres estaciones de la Red de Espacio Profundo de la NASA, con Goldstone (EE. UU.) y Canberra (Australia). Al estar repartidas por el globo, siempre hay una mirando a cada nave. Su gran antena de 70 m habla con sondas como las Voyager.",
+   "txt_en": "Near Madrid stands one of the three stations of NASA's Deep Space Network, along with Goldstone (USA) and Canberra (Australia). Spread around the globe, there is always one facing each spacecraft. Its big 70 m dish talks to probes such as the Voyagers."
+  },
+  {
+   "id": "cebreros",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 40.45,
+   "lon": -4.37,
+   "es": "Cebreros (ESA)",
+   "en": "Cebreros (ESA)",
+   "txt_es": "En Ávila, una antena de 35 m de la Agencia Espacial Europea que funciona desde 2005 y se comunica con sondas que viajan por el sistema solar, a cientos de millones de kilómetros.",
+   "txt_en": "In Ávila, a 35 m antenna of the European Space Agency, running since 2005, that communicates with probes travelling through the solar system, hundreds of millions of kilometres away."
+  },
+  {
+   "id": "canberra",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": -35.4,
+   "lon": 148.98,
+   "es": "Estación de Canberra (NASA)",
+   "en": "Canberra Station (NASA)",
+   "txt_es": "Otra de las tres estaciones de espacio profundo de la NASA. Como la Voyager 2 se aleja por el cielo del sur, su antena de 70 m es la única del mundo que puede enviarle órdenes.",
+   "txt_en": "Another of NASA's three deep-space stations. Because Voyager 2 is heading away through the southern sky, its 70 m dish is the only one in the world that can send it commands."
+  },
+  {
+   "id": "kennedy",
+   "tipo": "aterrizaje",
+   "nivel": 2,
+   "lat": 28.61,
+   "lon": -80.6,
+   "es": "Cabo Cañaveral (Centro Espacial Kennedy)",
+   "en": "Cape Canaveral (Kennedy Space Center)",
+   "txt_es": "Desde la plataforma 39A despegó el Apolo 11 hacia la Luna el 16 de julio de 1969. Después lanzó los transbordadores espaciales y hoy sale de aquí buena parte de los cohetes de Estados Unidos.",
+   "txt_en": "Apollo 11 lifted off for the Moon from pad 39A on 16 July 1969. Later it launched the Space Shuttles, and today a large share of America's rockets fly from here."
+  },
+  {
+   "id": "baikonur",
+   "tipo": "aterrizaje",
+   "nivel": 2,
+   "lat": 45.92,
+   "lon": 63.34,
+   "es": "Baikonur",
+   "en": "Baikonur",
+   "txt_es": "La primera base espacial del mundo, en Kazajistán. De aquí salieron el Sputnik en 1957, el primer satélite, y Yuri Gagarin en 1961, el primer ser humano en el espacio. Rusia la tiene alquilada.",
+   "txt_en": "The world's first spaceport, in Kazakhstan. Sputnik, the first satellite, left from here in 1957, and so did Yuri Gagarin, the first human in space, in 1961. Russia leases it."
+  },
+  {
+   "id": "kourou",
+   "tipo": "aterrizaje",
+   "nivel": 2,
+   "lat": 5.24,
+   "lon": -52.77,
+   "es": "Kurú (Puerto espacial europeo)",
+   "en": "Kourou (Europe's Spaceport)",
+   "txt_es": "La base de la ESA en la Guayana Francesa. Al estar cerca del ecuador, la rotación de la Tierra da un empujón extra a los cohetes. De aquí despegó el telescopio James Webb el 25 de diciembre de 2021.",
+   "txt_en": "ESA's launch base in French Guiana. Being close to the equator, the Earth's rotation gives rockets an extra push. The James Webb Space Telescope lifted off from here on 25 December 2021."
+  },
+  {
+   "id": "starbase",
+   "tipo": "aterrizaje",
+   "nivel": 3,
+   "lat": 26,
+   "lon": -97.16,
+   "es": "Starbase (Boca Chica)",
+   "en": "Starbase (Boca Chica)",
+   "txt_es": "La base de SpaceX en Texas, donde se prueba Starship, el cohete más grande jamás construido. En octubre de 2024 la torre de lanzamiento atrapó al vuelo con sus «brazos» la primera etapa que volvía.",
+   "txt_en": "SpaceX's base in Texas, where Starship, the largest rocket ever built, is tested. In October 2024 the launch tower caught the returning first stage in mid-air with its “arms”."
+  },
+  {
+   "id": "jiuquan",
+   "tipo": "aterrizaje",
+   "nivel": 3,
+   "lat": 40.96,
+   "lon": 100.29,
+   "es": "Jiuquan",
+   "en": "Jiuquan",
+   "txt_es": "En pleno desierto del Gobi. Desde aquí voló en 2003 Yang Liwei, el primer astronauta chino, y China se convirtió en el tercer país en llevar personas al espacio por sus propios medios.",
+   "txt_en": "In the middle of the Gobi Desert. Yang Liwei, the first Chinese astronaut, flew from here in 2003, making China the third country to send people into space on its own."
+  },
+  {
+   "id": "wenchang",
+   "tipo": "aterrizaje",
+   "nivel": 3,
+   "lat": 19.61,
+   "lon": 110.95,
+   "es": "Wenchang",
+   "en": "Wenchang",
+   "txt_es": "La base espacial china más al sur, en la isla de Hainan. De aquí salieron la misión Tianwen-1 a Marte (2020) y las Chang'e 5 y 6, que trajeron rocas de la Luna, las de la 6 de su cara oculta.",
+   "txt_en": "China's southernmost spaceport, on Hainan Island. The Tianwen-1 Mars mission (2020) and Chang'e 5 and 6 left from here; both brought back Moon rocks, those of Chang'e 6 from the far side."
+  },
+  {
+   "id": "tanegashima",
+   "tipo": "aterrizaje",
+   "nivel": 3,
+   "lat": 30.4,
+   "lon": 130.97,
+   "es": "Tanegashima",
+   "en": "Tanegashima",
+   "txt_es": "La principal base de Japón, en una isla del sur, junto al mar. De aquí despegó en 2014 la sonda Hayabusa2, que trajo a la Tierra muestras del asteroide Ryugu.",
+   "txt_en": "Japan's main launch site, on a southern island by the sea. The Hayabusa2 probe lifted off from here in 2014 and brought samples of the asteroid Ryugu back to Earth."
+  },
+  {
+   "id": "sriharikota",
+   "tipo": "aterrizaje",
+   "nivel": 3,
+   "lat": 13.72,
+   "lon": 80.23,
+   "es": "Sriharikota",
+   "en": "Sriharikota",
+   "txt_es": "La base de la India. De aquí salió Chandrayaan-3, que en agosto de 2023 hizo de la India el cuarto país en posarse en la Luna, el primero cerca de su polo sur. También lanzó Mangalyaan, que llegó a Marte en su primer intento.",
+   "txt_en": "India's launch base. Chandrayaan-3 left from here and in August 2023 made India the fourth country to land on the Moon, the first near its south pole. It also launched Mangalyaan, which reached Mars on its first try."
+  },
+  {
+   "id": "vostochni",
+   "tipo": "aterrizaje",
+   "nivel": 3,
+   "lat": 51.88,
+   "lon": 128.33,
+   "es": "Vostochni",
+   "en": "Vostochny",
+   "txt_es": "El cosmódromo más nuevo de Rusia, en el Lejano Oriente, con su primer lanzamiento en 2016. Desde aquí salió en 2023 la sonda Luna 25, que se estrelló contra la Luna antes de aterrizar.",
+   "txt_en": "Russia's newest cosmodrome, in the Far East, with its first launch in 2016. The Luna 25 probe left from here in 2023 and crashed into the Moon before landing."
+  },
+  {
+   "id": "arenosillo",
+   "tipo": "aterrizaje",
+   "nivel": 3,
+   "lat": 37.1,
+   "lon": -6.74,
+   "es": "El Arenosillo (Huelva)",
+   "en": "El Arenosillo (Huelva)",
+   "txt_es": "Centro de lanzamiento de cohetes del INTA, en la costa de Huelva. El 7 de octubre de 2023 despegó de aquí el Miura 1, el primer cohete privado español.",
+   "txt_en": "INTA's rocket launch centre, on the coast of Huelva. On 7 October 2023 the Miura 1, Spain's first private rocket, lifted off from here."
+  },
+  {
+   "id": "apolo11_amerizaje",
+   "tipo": "aterrizaje",
+   "nivel": 2,
+   "lat": 13.32,
+   "lon": -169.15,
+   "es": "Amerizaje del Apolo 11",
+   "en": "Apollo 11 splashdown",
+   "txt_es": "Aquí cayeron al mar, el 24 de julio de 1969, Armstrong, Aldrin y Collins al volver de la Luna, a unos 1.500 km al suroeste de Hawái. Los recogió el portaaviones USS Hornet.",
+   "txt_en": "Armstrong, Aldrin and Collins splashed down here on 24 July 1969 on their way back from the Moon, about 1,500 km southwest of Hawaii. The aircraft carrier USS Hornet picked them up."
+  },
+  {
+   "id": "houston",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 29.56,
+   "lon": -95.09,
+   "es": "Houston (Control de Misión)",
+   "en": "Houston (Mission Control)",
+   "txt_es": "Desde el Centro Espacial Johnson se dirigen las misiones tripuladas de la NASA y se entrena a sus astronautas. «Houston» fue la primera palabra dicha desde la Luna: «Houston, aquí base Tranquilidad. El Águila ha aterrizado».",
+   "txt_en": "NASA's crewed missions are run and its astronauts trained at the Johnson Space Center. “Houston” was the first word spoken from the Moon: “Houston, Tranquility Base here. The Eagle has landed.”"
+  },
+  {
+   "id": "cern",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": 46.23,
+   "lon": 6.05,
+   "km": 27,
+   "es": "CERN",
+   "en": "CERN",
+   "txt_es": "Bajo la frontera entre Suiza y Francia, a unos 100 m de profundidad, está el LHC: un anillo de 27 km donde chocan partículas casi a la velocidad de la luz. Aquí se descubrió el bosón de Higgs en 2012, y aquí nació la web en 1989.",
+   "txt_en": "Under the border between Switzerland and France, about 100 m deep, lies the LHC: a 27 km ring where particles collide at almost the speed of light. The Higgs boson was discovered here in 2012, and the web was born here in 1989."
+  },
+  {
+   "id": "rio_tinto",
+   "tipo": "valle",
+   "nivel": 3,
+   "lat": 37.69,
+   "lon": -6.59,
+   "es": "Río Tinto",
+   "en": "Río Tinto",
+   "txt_es": "Un río de Huelva de aguas rojas y muy ácidas por el hierro. Aun así está lleno de microbios, y por parecerse a lo que hubo en Marte, científicos de la NASA y del Centro de Astrobiología lo estudian como si fuera otro planeta.",
+   "txt_en": "A river in Huelva with red, very acidic water full of iron. Even so, it teems with microbes, and because it resembles what once existed on Mars, scientists from NASA and Spain's Astrobiology Centre study it as if it were another planet."
+  },
+  {
+   "id": "lanzarote",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 29.0,
+   "lon": -13.75,
+   "es": "Lanzarote (Timanfaya)",
+   "en": "Lanzarote (Timanfaya)",
+   "txt_es": "Sus campos de lava se parecen tanto a la Luna y a Marte que la Agencia Espacial Europea trae aquí a sus astronautas para aprender geología antes de explorar otros mundos.",
+   "txt_en": "Its lava fields look so much like the Moon and Mars that the European Space Agency brings its astronauts here to learn geology before exploring other worlds."
+  },
+  {
+   "id": "greenwich",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 51.48,
+   "lon": 0,
+   "es": "Greenwich (meridiano 0)",
+   "en": "Greenwich (prime meridian)",
+   "txt_es": "Por el Observatorio Real de Greenwich, en Londres, pasa el meridiano 0, elegido en 1884 como punto de partida para medir la longitud y la hora en todo el mundo.",
+   "txt_en": "The prime meridian runs through the Royal Observatory in Greenwich, London, chosen in 1884 as the starting line for measuring longitude and time around the world."
+  },
+  {
+   "id": "chichen_itza",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 20.68,
+   "lon": -88.57,
+   "es": "Chichén Itzá",
+   "en": "Chichén Itzá",
+   "txt_es": "Los mayas eran grandes astrónomos. En los equinoccios, el sol de la tarde dibuja en la escalera de la pirámide de Kukulcán una serpiente de luz que parece bajar. Y tenían un observatorio, El Caracol.",
+   "txt_en": "The Maya were great astronomers. At the equinoxes, the afternoon sun draws a serpent of light that seems to slither down the stairs of the Pyramid of Kukulcán. They also had an observatory, El Caracol."
+  },
+  {
+   "id": "tromso",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": 69.65,
+   "lon": 18.96,
+   "es": "Tromsø (auroras)",
+   "en": "Tromsø (auroras)",
+   "txt_es": "Esta ciudad noruega está justo bajo el óvalo auroral, el anillo alrededor del polo magnético donde más auroras hay. De septiembre a marzo, en noches despejadas, es fácil ver el cielo bailar en verde.",
+   "txt_en": "This Norwegian city lies right beneath the auroral oval, the ring around the magnetic pole where auroras are most frequent. From September to March, on clear nights, it is easy to see the sky dance in green."
+  },
+  {
+   "id": "laponia",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": 68,
+   "lon": 26,
+   "es": "Laponia (auroras)",
+   "en": "Lapland (auroras)",
+   "txt_es": "En el norte de Finlandia, Suecia y Noruega. Las auroras aparecen cuando partículas del Sol chocan con el aire a unos 100 km de altura: el oxígeno brilla en verde y, más arriba, en rojo.",
+   "txt_en": "In the north of Finland, Sweden and Norway. Auroras appear when particles from the Sun hit the air about 100 km up: oxygen glows green and, higher up, red."
   }
  ]
 }

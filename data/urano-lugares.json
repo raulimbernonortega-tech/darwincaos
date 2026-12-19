@@ -1,5 +1,5 @@
 {
- "_fuente": "Urano apenas muestra detalles: los puntos señalan zonas, no manchas concretas. Datos: NASA (Voyager 2), Hubble, Keck.",
+ "_fuente": "Textura realzada (como las fotos procesadas de Hubble, Keck y James Webb): casquete polar norte, collar y bandas exagerados en contraste para que se vean. Datos: NASA (Voyager 2), Hubble, Keck, JWST.",
  "lugares": [
   {
    "id": "polo_n_u",
@@ -57,7 +57,7 @@
    "id": "tormentas_u",
    "tipo": "tormenta",
    "nivel": 2,
-   "lat": 28,
+   "lat": 31,
    "lon": -150,
    "es": "Tormentas brillantes",
    "en": "Bright storms",
@@ -78,6 +78,19 @@
    "meta_en": "Magnetic field tilted 59°",
    "txt_es": "Su campo magnético está inclinado 59° respecto al eje de giro y ni siquiera pasa por el centro del planeta: está desplazado un tercio del radio. Nadie esperaba algo tan raro.",
    "txt_en": "Its magnetic field is tilted 59° from the spin axis and does not even pass through the planet's centre: it is offset by a third of the radius. Nobody expected anything so strange."
+  },
+  {
+   "id": "casquete_u",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": 66,
+   "lon": 100,
+   "es": "Casquete polar norte",
+   "en": "North polar cap",
+   "meta_es": "Neblina brillante · Hubble y James Webb",
+   "meta_en": "Bright haze · Hubble and James Webb",
+   "txt_es": "Desde que llegó la primavera al norte, sobre el polo se ha formado una neblina brillante que cubre todo el casquete, rodeada de un collar algo más oscuro. El telescopio James Webb la fotografió en 2023 con tormentas brillantes en su borde. En esta imagen las bandas y el casquete están realzados: a simple vista, Urano es casi liso.",
+   "txt_en": "Since spring reached the north, a bright haze has formed over the pole, covering the whole cap, ringed by a slightly darker collar. The James Webb telescope photographed it in 2023 with bright storms on its edge. In this image the bands and cap are enhanced: to the eye, Uranus looks almost featureless."
   }
  ]
 }
