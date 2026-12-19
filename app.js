@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.38';
-import { createPhotoId } from './foto.js?v=2.9.38';
-import { createSatellites } from './satelites.js?v=2.9.38';
-import { SkyMusic } from './musica.js?v=2.9.38';
+import { createObjectView } from './objeto.js?v=2.9.39';
+import { createPhotoId } from './foto.js?v=2.9.39';
+import { createSatellites } from './satelites.js?v=2.9.39';
+import { SkyMusic } from './musica.js?v=2.9.39';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.38';
+const APP_VERSION = '2.9.39';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -3113,7 +3113,19 @@ function passIdFor(entry) {
   if (!entry) return null;
   if (entry.id === 'moon') { const now = simDate(), il = A.Illumination('Moon', now).phase_fraction, ph = A.MoonPhase(now); return il > 0.93 ? 'moon-full' : ph < 180 ? 'moon-cre' : 'moon-men'; }
   if (entry.kind === 'sat' && entry.ref?.tipo === 'starlink') return 'starlink';
+  if (entry.id === SECRET[0] && albumDone()) return SECRET[0]; // el cromo secreto solo cuenta con el álbum completo
   return PASS_ALL.includes(entry.id) ? entry.id : null;
+}
+// Cromo secreto (nº 29): aparece al completar el álbum. M13 se ve con prismáticos desde España
+const SECRET = ['m13', '💎', 'Cúmulo de Hércules (M13)', 'Hercules Cluster (M13)'];
+const albumDone = () => PASS_ALL.every(k => ME.seen[k]);
+// Álbum completo: se apunta una sola vez por dispositivo y se avisa a Umami (anónimo: cuántos, cuándo y desde dónde, no quién)
+function checkAlbumDone(celebrate) {
+  if (!albumDone() || ME.done) return;
+  ME.done = new Date().toISOString(); saveMe();
+  const first = Math.min(...PASS_ALL.map(k => +new Date(ME.seen[k].t)));
+  track('album-completo', { dias: Math.round((Date.now() - first) / 864e5), noches: ME.nights.length, lugar: S.place.name.split(',')[0] });
+  if (celebrate) albumParty();
 }
 function passItem(id) { for (const c of PASS) for (const i of c.items) if (i[0] === id) return i; return null; }
 // Solo se puede marcar si de verdad se puede ver ahora: sobre el horizonte y con el cielo oscuro
@@ -3130,6 +3142,8 @@ function markSeen(entry) {
   const nk = nightKey(new Date()); if (!ME.nights.includes(nk)) ME.nights.push(nk);
   saveMe();
   setTimeout(() => maybeAskRate('pasaporte'), 2500);
+  if (id === SECRET[0]) track('cromo-secreto', { lugar: S.place.name.split(',')[0] });
+  checkAlbumDone(true);
   const fresh = BADGES.filter(b => b[4](ME.seen) && !before.includes(b[0]));
   const en = S.lang === 'en';
   toast(fresh.length ? `${fresh[0][1]} ${en ? 'New badge' : 'Nueva insignia'}: ${fresh[0][en ? 3 : 2]}!` : `✅ ${en ? 'Added to your passport' : 'Añadido a tu pasaporte'}`);
@@ -3258,7 +3272,7 @@ const txt = (g, s, x, y, size, color, weight = 700, align = 'left', spacing = 0)
   g.font = `${weight} ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`; g.fillStyle = color; g.textAlign = align;
   if ('letterSpacing' in g) g.letterSpacing = `${spacing}px`; g.fillText(s, x, y); if ('letterSpacing' in g) g.letterSpacing = '0px';
 };
-const fitTxt = (g, s, x, y, size, color, weight, maxW, align = 'left') => { let k = size; do { g.font = `${weight} ${k}px system-ui, -apple-system, "Segoe UI", sans-serif`; k -= 2; } while (g.measureText(s).width > maxW && k > 14); txt(g, s, x, y, k + 2, color, weight, align); };
+const fitTxt = (g, s, x, y, size, color, weight, maxW, align = 'left') => { let k = size; do { g.font = `${weight} ${k}px system-ui, -apple-system, "Segoe UI", sans-serif`; k -= 2; } while (g.measureText(s).width > maxW && k > 10); txt(g, s, x, y, k + 2, color, weight, align); };
 // Cromo: foto arriba recortada en círculo (o rellenando todo), degradado oscuro y los textos abajo
 function drawCromo(g, im, x, y, w, h, { name, big, sub, gold, locked, full, nameSize = 24, bigSize = 42 }) {
   g.save(); rrect(g, x, y, w, h, 30); g.fillStyle = '#0f172a'; g.fill(); g.clip();
@@ -3271,9 +3285,11 @@ function drawCromo(g, im, x, y, w, h, { name, big, sub, gold, locked, full, name
   g.restore();
   rrect(g, x, y, w, h, 30); g.lineWidth = gold ? 5 : 2; g.strokeStyle = gold ? '#fde68a' : 'rgba(148,163,184,.3)'; g.stroke();
   const pad = 16 * w / 238;
+  g.save(); rrect(g, x, y, w, h, 30); g.clip();
   if (sub) fitTxt(g, sub, x + pad, y + h - pad, Math.round(nameSize * 0.9), gold ? '#fde68a' : '#94a3b8', 700, w - 2 * pad);
   if (big) fitTxt(g, big, x + pad, y + h - pad - (sub ? nameSize + 8 : 0), bigSize, '#fff', 900, w - 2 * pad);
   fitTxt(g, name.toUpperCase(), x + pad, y + h - pad - (sub ? nameSize + 8 : 0) - (big ? bigSize + 6 : 0), nameSize, '#7dd3fc', 800, w - 2 * pad);
+  g.restore();
 }
 // Pie con el logo de DarwinCaos
 function cardFooter(g, W, H, line2) {
@@ -3344,20 +3360,32 @@ const PASS_IMG = {
   iss: 'fotos/iss-1.webp', 'sat:tiangong': 'fotos/sat-tiangong-1.webp', 'sat:hubble': 'fotos/sat-hubble-1.webp', starlink: 'fotos/sat-starlink-1.webp',
   's:Sirius': 'fotos/st-sirius.webp', 's:Vega': 'fotos/st-vega.webp', 's:Polaris': 'fotos/st-polaris.webp', 's:Betelgeuse': 'fotos/st-betelgeuse.webp', 's:Arcturus': 'fotos/st-arcturus.webp', 's:Aldebaran': 'fotos/st-aldebaran.webp',
   'c:Ori': 'constelaciones/orion.webp', 'c:UMa': 'constelaciones/ursa-major.webp', 'c:Cas': 'constelaciones/cassiopeia.webp', 'c:Sco': 'constelaciones/scorpius.webp', 'c:Cyg': 'constelaciones/cygnus.webp', 'c:Leo': 'constelaciones/leo.webp',
-  m45: 'fotos/m45-1.webp', m31: 'fotos/m31-1.webp', m42: 'fotos/m42-1.webp',
+  m45: 'fotos/m45-1.webp', m31: 'fotos/m31-1.webp', m42: 'fotos/m42-1.webp', m13: 'fotos/m13-1.webp',
 };
 const PASS_PHASE = { 'moon-cre': 'cre', 'moon-men': 'men' }; // la sombra de la fase se pinta encima de la foto de la Luna llena
 const shortName = s => s.replace(/\s*\(.*\)$/, '');
+const tinyName = s => ({ 'Estación Espacial (ISS)': 'ISS', 'Space Station (ISS)': 'ISS', 'Galaxia de Andrómeda': 'Andrómeda', 'Andromeda Galaxy': 'Andromeda', 'Nebulosa de Orión': 'Neb. Orión', 'Orion Nebula': 'Orion Neb.', 'Luna menguante': 'L. menguante', 'Luna creciente': 'L. creciente' }[s] || shortName(s)); // para los cromos pequeños de las tarjetas
 function renderPass(box, en) {
-  const n = PASS_ALL.filter(k => ME.seen[k]).length, st = streak();
-  const head = document.createElement('div'); head.className = 'albHead';
+  checkAlbumDone(false);
+  const n = PASS_ALL.filter(k => ME.seen[k]).length, st = streak(), done = albumDone();
+  const head = document.createElement('div'); head.className = 'albHead' + (done ? ' gold' : '');
   head.innerHTML = `<div class="albRing" style="--p:${(n / PASS_ALL.length * 100).toFixed(1)}%"><div><b>${n}</b><small>${en ? 'of' : 'de'} ${PASS_ALL.length}</small></div></div>
-    <div><div class="cosHead">${en ? 'Your sky album' : 'Tu álbum del cielo'}</div>
-    <p class="note">${en ? 'Open any object, find it in the real sky and tap «👁️ I\'ve seen it»: its card comes to life.' : 'Abre cualquier objeto, búscalo en el cielo real y pulsa «👁️ Lo he visto»: su cromo cobra vida.'}${st ? ` 🔥 ${en ? 'Streak' : 'Racha'}: ${st} ${st === 1 ? (en ? 'night' : 'noche') : (en ? 'nights' : 'noches')}.` : ''}</p>
+    <div><div class="cosHead">${done ? (en ? '👑 Album complete!' : '👑 ¡Álbum completo!') : (en ? 'Your sky album' : 'Tu álbum del cielo')}</div>
+    <p class="note">${done ? (en ? `You are a <b>Sky master</b>: you have seen all ${PASS_ALL.length} with your own eyes.` : `Eres <b>Maestro del cielo</b>: has visto los ${PASS_ALL.length} con tus propios ojos.`) : en ? 'Open any object, find it in the real sky and tap «👁️ I\'ve seen it»: its card comes to life.' : 'Abre cualquier objeto, búscalo en el cielo real y pulsa «👁️ Lo he visto»: su cromo cobra vida.'}${st ? ` 🔥 ${en ? 'Streak' : 'Racha'}: ${st} ${st === 1 ? (en ? 'night' : 'noche') : (en ? 'nights' : 'noches')}.` : ''}</p>
     <div class="albBadges"></div></div>`;
   const bgs = head.querySelector('.albBadges');
   for (const [, ico, es, en2, ok] of BADGES) { const on = ok(ME.seen), d = document.createElement('button'); d.type = 'button'; d.className = on ? 'on' : ''; d.textContent = ico; d.title = en ? en2 : es; d.onclick = () => toast(`${ico} ${en ? en2 : es}${on ? ' ✅' : (en ? ' · not yet' : ' · aún no')}`); bgs.append(d); }
   box.append(head);
+  if (done) { const dip = document.createElement('button'); dip.type = 'button'; dip.className = 'btn gold'; dip.textContent = `🏅 ${en ? 'My Sky master diploma' : 'Mi diploma de Maestro del cielo'}`; dip.onclick = () => shareDiplomaCard(); box.append(dip); }
+  // Cromo secreto: con el álbum incompleto solo se ve el hueco con interrogación
+  const sec = document.createElement('div'); sec.className = 'albSecret';
+  if (done) {
+    const seen = ME.seen[SECRET[0]];
+    sec.innerHTML = `<button type="button" class="albCard${seen ? ' ok' : ''}"><img src="img/${PASS_IMG[SECRET[0]]}" alt=""><div><b>${en ? SECRET[3] : SECRET[2]}</b><small>${seen ? `✅ ${new Date(seen.t).toLocaleDateString(S.lang, { day: 'numeric', month: 'short' })}` : `🔒 ${en ? 'to discover' : 'por descubrir'}`}</small></div></button>
+      <div><div class="mini">💎 ${en ? 'Secret card no. 29' : 'Cromo secreto nº 29'}</div><p class="note">${seen ? (en ? 'You found it too. Few people have seen it: <b>300,000 stars</b> in a ball, 25,000 light-years away.' : 'También lo has encontrado. Poca gente lo ha visto: <b>300.000 estrellas</b> en una bola, a 25.000 años luz.')
+        : (en ? 'Your prize for completing the album: a ball of <b>300,000 stars</b>, 25,000 light-years away. Find it with binoculars in Hercules (best from spring to autumn) and tap «I\'ve seen it».' : 'Tu premio por completar el álbum: una bola de <b>300.000 estrellas</b> a 25.000 años luz. Búscala con prismáticos en Hércules (mejor de primavera a otoño) y pulsa «Lo he visto».')}</p></div>`;
+    sec.querySelector('button').onclick = () => { const e = CATALOG.find(x => x.id === SECRET[0]); if (e) { closeModals(); openInfo(e); pointTo(e); } };
+  } else sec.innerHTML = `<div class="albCard mystery"><span>?</span></div><div><div class="mini">💎 ${en ? 'Secret card no. 29' : 'Cromo secreto nº 29'}</div><p class="note">${en ? `Complete the album to discover it. ${PASS_ALL.length - n} to go.` : `Completa el álbum para descubrirlo. Te faltan ${PASS_ALL.length - n}.`}</p></div>`;
   for (const c of PASS) {
     const got = c.items.filter(i => ME.seen[i[0]]).length;
     box.append(Object.assign(document.createElement('div'), { className: 'mini', textContent: `${PASS_CAT[c.cat][en ? 1 : 0]} · ${got} ${en ? 'of' : 'de'} ${c.items.length}` }));
@@ -3371,6 +3399,7 @@ function renderPass(box, en) {
     }
     box.append(grid);
   }
+  box.append(sec);
   const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'btn'; sh.textContent = `📤 ${en ? 'Share my album' : 'Compartir mi álbum'}`;
   sh.onclick = () => shareAlbumCard(); box.append(sh);
 }
@@ -3389,10 +3418,46 @@ async function shareAlbumCard() {
   const cols = 6, gx = 14, cw = (W - 72 - (cols - 1) * gx) / cols, chh = 216, y0 = 490;
   items.forEach(([id, , es, en2], i) => {
     const seen = !!ME.seen[id], x = 36 + (i % cols) * (cw + gx), y = y0 + Math.floor(i / cols) * (chh + gx);
-    drawCromo(g, ims[i], x, y, cw, chh, { name: shortName(en ? en2 : es), sub: seen ? '✅' : '🔒', gold: seen, locked: !seen, full: !PASS_IMG[id].startsWith('planets'), nameSize: 19 });
+    drawCromo(g, ims[i], x, y, cw, chh, { name: tinyName(en ? en2 : es), sub: seen ? '✅' : '🔒', gold: seen, locked: !seen, full: !PASS_IMG[id].startsWith('planets'), nameSize: 19 });
   });
   cardFooter(g, W, H, `darwincaos.com · ${en ? 'Start your own sky album' : 'Empieza tu álbum del cielo'}`);
   await shareCard(c, en ? 'my-sky-album.png' : 'mi-album-del-cielo.png', en ? 'My sky album' : 'Mi álbum del cielo', en ? 'How many have you seen with your own eyes?' : '¿Cuántos has visto tú con tus propios ojos?');
+}
+// Diploma de Maestro del cielo (1080×1920), dorado, con los 28 cromos
+async function shareDiplomaCard() {
+  track('tarjeta-diploma');
+  const en = S.lang === 'en', W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const items = PASS.flatMap(cat => cat.items), secret = !!ME.seen[SECRET[0]];
+  const ims = await Promise.all(items.map(i => loadImg(`img/${PASS_IMG[i[0]]}`)));
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#1a1405'); bg.addColorStop(0.5, '#0b1430'); bg.addColorStop(1, '#1a1405'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(253,230,138,${Math.random() * 0.5})`; g.beginPath(); g.arc(Math.random() * W, Math.random() * H, Math.random() * 2, 0, 7); g.fill(); }
+  const gold = g.createLinearGradient(0, 0, W, 0); gold.addColorStop(0, '#b45309'); gold.addColorStop(0.3, '#fde68a'); gold.addColorStop(0.5, '#fff7c2'); gold.addColorStop(0.7, '#fde68a'); gold.addColorStop(1, '#b45309');
+  rrect(g, 30, 30, W - 60, H - 60, 44); g.lineWidth = 10; g.strokeStyle = gold; g.stroke();
+  rrect(g, 52, 52, W - 104, H - 104, 32); g.lineWidth = 2; g.strokeStyle = 'rgba(253,230,138,.5)'; g.stroke();
+  txt(g, '👑', W / 2, 220, 130, '#fff', 400, 'center');
+  txt(g, en ? 'DIPLOMA' : 'DIPLOMA', W / 2, 300, 40, '#fde68a', 800, 'center', 14);
+  g.fillStyle = gold; g.font = '900 96px system-ui, -apple-system, sans-serif'; g.textAlign = 'center'; g.fillText(en ? 'Sky master' : 'Maestro del cielo', W / 2, 410);
+  fitTxt(g, ME.name || (en ? 'Sky observer' : 'Observador del cielo'), W / 2, 510, 70, '#fff', 800, W - 200, 'center');
+  txt(g, en ? `has seen with their own eyes all ${PASS_ALL.length} objects` : `ha visto con sus propios ojos los ${PASS_ALL.length} objetos`, W / 2, 580, 38, '#e2e8f0', 600, 'center');
+  txt(g, en ? 'of the Sky album' : 'del Álbum del cielo', W / 2, 628, 38, '#e2e8f0', 600, 'center');
+  const when = new Date(ME.done || Date.now()).toLocaleDateString(S.lang, { day: 'numeric', month: 'long', year: 'numeric' });
+  txt(g, `${when}${secret ? (en ? ' · 💎 + secret card' : ' · 💎 + cromo secreto') : ''}`, W / 2, 690, 34, '#fde68a', 700, 'center');
+  const cols = 7, gx = 12, cw = (W - 140 - (cols - 1) * gx) / cols, chh = 214, y0 = 760;
+  items.forEach(([id, , es, en2], i) => drawCromo(g, ims[i], 70 + (i % cols) * (cw + gx), y0 + Math.floor(i / cols) * (chh + gx), cw, chh, { name: tinyName(en ? en2 : es), gold: true, full: !PASS_IMG[id].startsWith('planets'), nameSize: 15 }));
+  cardFooter(g, W, H - 40, `darwincaos.com · ${en ? 'Can you complete it?' : '¿Te atreves a completarlo?'}`);
+  await shareCard(c, en ? 'sky-master-diploma.png' : 'diploma-maestro-del-cielo.png', en ? 'Sky master' : 'Maestro del cielo', en ? 'I have completed the Sky album of Planetarium by DarwinCaos. Can you?' : 'He completado el Álbum del cielo del Planetarium by DarwinCaos. ¿Te atreves?');
+}
+// Celebración al completar el álbum: lluvia de estrellas fugaces y el diploma
+function albumParty() {
+  const en = S.lang === 'en', d = document.createElement('div'); d.className = 'albParty';
+  d.innerHTML = `${Array.from({ length: 14 }, (_, i) => `<i style="left:${Math.round(Math.random() * 100)}%;top:${Math.round(Math.random() * 50) - 10}%;animation-delay:${(i * 0.18).toFixed(2)}s"></i>`).join('')}
+    <div class="box"><span>👑</span><b>${en ? 'Album complete!' : '¡Álbum completo!'}</b><p>${en ? `You are a <b>Sky master</b>. Your prize: the diploma and a <b>secret card</b> waiting in your album.` : `Eres <b>Maestro del cielo</b>. Tu premio: el diploma y un <b>cromo secreto</b> que te espera en el álbum.`}</p>
+    <button type="button" class="btn gold">🏅 ${en ? 'See my diploma' : 'Ver mi diploma'}</button><button type="button" class="btn ghost">${en ? 'Go to my album' : 'Ir a mi álbum'}</button></div>`;
+  const [dip, alb] = d.querySelectorAll('button');
+  dip.onclick = e => { e.stopPropagation(); shareDiplomaCard(); };
+  alb.onclick = e => { e.stopPropagation(); d.remove(); closeInfo?.(); S.meTab = 'pass'; if (!$('modalMe').classList.contains('open')) toggleModal('modalMe'); $('meBody').scrollTop = 0; renderMe(); };
+  d.onclick = () => d.remove();
+  document.body.append(d);
 }
 // Dibujo del Sol tapado por la Luna, con la proporción real del eclipse
 function eclSun(e, size) {
@@ -4620,4 +4685,4 @@ async function init() {
 init();
 
 // Exponer para depuración
-window.__planetario = { pointTo: (...a) => pointTo(...a), SATS, scene, setSensor: (...a) => setSensor(...a), sensorState: () => ({ sensorReady, usingQuatSensor, sensorBound, compassOffset }), S, CATALOG: () => CATALOG, BODIES, setOffset, setFov, openInfo, pick, camera, skyGroup, ISS, issAt, A };
+window.__planetario = { pointTo: (...a) => pointTo(...a), SATS, scene, setSensor: (...a) => setSensor(...a), sensorState: () => ({ sensorReady, usingQuatSensor, sensorBound, compassOffset }), S, CATALOG: () => CATALOG, BODIES, setOffset, setFov, openInfo, pick, camera, skyGroup, ISS, issAt, A, albumParty };
