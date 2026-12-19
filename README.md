@@ -65,7 +65,7 @@ vendor/               three.js 0.160, Astronomy Engine 2.1.19, satellite.js 5.0 
 - Ilustraciones de constelaciones: Johan Meuris, vía Stellarium — Licencia Arte Libre (Free Art License 1.3).
 - Líneas de constelaciones: Stellarium (CC BY-SA 4.0).
 - Catálogo de estrellas y nombres: d3-celestial (BSD-3), basado en Hipparcos.
-- Texturas planetarias: Solar System Scope (CC BY 4.0). Plutón: NASA/JPL.
+- Texturas planetarias: Solar System Scope (CC BY 4.0). Plutón: NASA/JHUAPL/SwRI (mosaico global de New Horizons, PIA19858, con color aproximado).
 - Efemérides: Astronomy Engine (MIT). Órbitas: satellite.js (MIT). 3D: three.js (MIT).
 
 ## Historial de versiones

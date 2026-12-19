@@ -416,6 +416,9 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     const r = (dist - 1) / (fitDist() - 1), lvl = r < 0.4 ? 3 : r < 0.75 ? 2 : 1;
     const W = innerWidth, H = innerHeight;
     if (orbits) { const tt = performance.now() / 1000; for (const o of orbits.list) { const a = tt / o.period * Math.PI * 2 + (o.phase || 0); o.mesh.position.set(Math.cos(a) * o.a, 0, -Math.sin(a) * o.a); o.mesh.rotation.y = -a; } } // giran de verdad: Próxima d da 2,2 vueltas por cada una de b
+    const covers = []; // lunas por delante: tapan los nombres del planeta que quedan detrás de ellas
+    if (orbits) for (const o of orbits.list) { o.mesh.getWorldPosition(tmp); const d = tmp.distanceTo(camera.position); const c = tmp.clone().project(camera);
+      covers.push({ x: (c.x * 0.5 + 0.5) * W, y: (-c.y * 0.5 + 0.5) * H, r: o.r / (d * Math.tan(camera.fov * Math.PI / 360)) * H / 2, d }); }
     for (const p of mode === 'moon' ? places : []) {
       if (!p.el) continue;
       if (p.orbit) { // planeta: la etiqueta va justo encima de él; se oculta si pasa por detrás de la estrella
@@ -430,8 +433,10 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
       const facing = tmp.dot(camDir.set(0, 0, dist).sub(tmp).normalize());
       const show = p.nivel <= lvl && facing > 0.25;
       if (!show) { if (p.el.style.display !== 'none') p.el.style.display = 'none'; continue; }
+      const pd = tmp.distanceTo(camera.position);
       tmp.project(camera);
       const sx = (tmp.x * 0.5 + 0.5) * W, sy = (-tmp.y * 0.5 + 0.5) * H;
+      if (covers.some(c => c.d < pd && Math.hypot(sx - c.x, sy - c.y) < c.r)) { if (p.el.style.display !== 'none') p.el.style.display = 'none'; continue; }
       if (sx < 50 || sx > W - 50 || sy < 110 || sy > H - 40) { if (p.el.style.display !== 'none') p.el.style.display = 'none'; continue; } // no cortar nombres en el borde
       p.el.style.display = '';
       p.el.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -50%)`;
