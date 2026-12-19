@@ -1,0 +1,57 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager 2 (1986). El hemisferio norte nunca se ha fotografiado.",
+ "lugares": [
+  {
+   "id": "hamlet",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": -46.1,
+   "lon": 44.4,
+   "es": "Hamlet",
+   "en": "Hamlet",
+   "meta_es": "Cráter · 206 km",
+   "meta_en": "Crater · 206 km",
+   "txt_es": "Un gran cráter con el fondo oscuro: algo más oscuro que el hielo, quizás material del interior, cubrió su suelo.",
+   "txt_en": "A large crater with a dark floor: something darker than ice, perhaps material from inside, covered its bottom."
+  },
+  {
+   "id": "mommur",
+   "tipo": "valle",
+   "nivel": 1,
+   "lat": -16.3,
+   "lon": -36.5,
+   "es": "Mommur Chasma",
+   "en": "Mommur Chasma",
+   "meta_es": "Cañón · 537 km",
+   "meta_en": "Canyon · 537 km",
+   "txt_es": "El mayor cañón de Oberón, una grieta que se abrió cuando la luna se expandió al congelarse.",
+   "txt_en": "Oberon's largest canyon, a crack that opened as the moon expanded while freezing."
+  },
+  {
+   "id": "othello",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": -66,
+   "lon": 42.9,
+   "es": "Othello",
+   "en": "Othello",
+   "meta_es": "Cráter · 114 km",
+   "meta_en": "Crater · 114 km",
+   "txt_es": "Los cráteres de Oberón llevan nombres de héroes de Shakespeare: Hamlet, Otelo, Macbeth, Falstaff…",
+   "txt_en": "Oberon's craters are named after Shakespeare's heroes: Hamlet, Othello, Macbeth, Falstaff…"
+  },
+  {
+   "id": "norte",
+   "tipo": "polo",
+   "nivel": 1,
+   "lat": 45,
+   "lon": 0,
+   "es": "Sin fotografiar",
+   "en": "Never photographed",
+   "meta_es": "Hemisferio norte · sin datos",
+   "meta_en": "Northern hemisphere · no data",
+   "txt_es": "Voyager 2, la única nave que ha visitado Urano, pasó en 1986 con el polo sur mirando al Sol. El hemisferio norte estaba en la noche de su largo invierno y nadie lo ha visto nunca de cerca: por eso en el mapa está en gris.",
+   "txt_en": "Voyager 2, the only spacecraft to visit Uranus, flew past in 1986 with the south pole facing the Sun. The northern hemisphere was in the night of its long winter and nobody has ever seen it up close, which is why it is grey on the map."
+  }
+ ]
+}

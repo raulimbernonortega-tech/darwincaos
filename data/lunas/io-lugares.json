@@ -1,0 +1,70 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapas de Voyager y Galileo.",
+ "lugares": [
+  {
+   "id": "pele",
+   "tipo": "monte",
+   "nivel": 1,
+   "lat": -18.7,
+   "lon": 104.7,
+   "es": "Pele",
+   "en": "Pele",
+   "meta_es": "Volcán · anillo rojo de 1.200 km",
+   "meta_en": "Volcano · red ring 1,200 km wide",
+   "txt_es": "Lanza gas de azufre a unos 300 km de altura, que al caer pinta en el suelo un anillo rojo de unos 1.200 km: más que la distancia de Madrid a París.",
+   "txt_en": "It blasts sulfur gas about 300 km high, which falls back and paints a red ring about 1,200 km across on the ground."
+  },
+  {
+   "id": "loki",
+   "tipo": "monte",
+   "nivel": 1,
+   "lat": 13.0,
+   "lon": 51.2,
+   "es": "Loki Patera",
+   "en": "Loki Patera",
+   "meta_es": "Lago de lava · 227 km",
+   "meta_en": "Lava lake · 227 km",
+   "txt_es": "El volcán más potente de Ío: un enorme lago de lava, más grande que la isla de Mallorca, cuya costra se hunde y se renueva cada pocos meses. Desde la Tierra se ve brillar con telescopios infrarrojos.",
+   "txt_en": "Io's most powerful volcano: a huge lava lake whose crust sinks and renews itself every few months. It can be seen glowing from Earth with infrared telescopes."
+  },
+  {
+   "id": "prometheus",
+   "tipo": "monte",
+   "nivel": 1,
+   "lat": -1.5,
+   "lon": -153.9,
+   "es": "Prometheus",
+   "en": "Prometheus",
+   "meta_es": "Volcán · penacho de unos 100 km",
+   "meta_en": "Volcano · plume about 100 km high",
+   "txt_es": "Lleva en erupción desde que lo vio Voyager 1 en 1979. Su penacho, como un paraguas de unos 100 km, ha salido en casi todas las fotos de Ío desde entonces.",
+   "txt_en": "It has been erupting ever since Voyager 1 saw it in 1979. Its umbrella-shaped plume, about 100 km high, has shown up in almost every image of Io since."
+  },
+  {
+   "id": "tvashtar",
+   "tipo": "monte",
+   "nivel": 2,
+   "lat": 62.8,
+   "lon": -123.5,
+   "es": "Tvashtar Paterae",
+   "en": "Tvashtar Paterae",
+   "meta_es": "Volcanes · 305 km",
+   "meta_en": "Volcanoes · 305 km",
+   "txt_es": "En 2007 la nave New Horizons, de camino a Plutón, fotografió aquí un penacho de unos 330 km de altura en plena erupción.",
+   "txt_en": "In 2007 the New Horizons spacecraft, on its way to Pluto, photographed a plume about 330 km high erupting here."
+  },
+  {
+   "id": "boosaule",
+   "tipo": "monte",
+   "nivel": 2,
+   "lat": -3.7,
+   "lon": 90.9,
+   "es": "Boösaule Montes",
+   "en": "Boösaule Montes",
+   "meta_es": "Montaña · unos 17 km de altura",
+   "meta_en": "Mountain · about 17 km high",
+   "txt_es": "La montaña más alta de Ío, el doble que el Everest. No es un volcán: son bloques de corteza empujados hacia arriba por el peso de la lava que se acumula encima.",
+   "txt_en": "Io's tallest mountain, twice the height of Everest. It is not a volcano: these are blocks of crust pushed up by the weight of all the lava piling on top."
+  }
+ ]
+}

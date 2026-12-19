@@ -1,0 +1,31 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager.",
+ "lugares": [
+  {
+   "id": "inktomi",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": -14.1,
+   "lon": -112.1,
+   "es": "Inktomi",
+   "en": "Inktomi",
+   "meta_es": "Cráter · 47 km",
+   "meta_en": "Crater · 47 km",
+   "txt_es": "Un cráter joven con rayos de hielo brillante que salpican la superficie: por eso en la NASA lo apodan «the Splat», el salpicón.",
+   "txt_en": "A young crater with rays of bright ice splashed across the surface, which is why it's nicknamed 'the Splat'."
+  },
+  {
+   "id": "mamaldi",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 14,
+   "lon": 176,
+   "es": "Mamaldi",
+   "en": "Mamaldi",
+   "meta_es": "Cuenca de impacto · 480 km",
+   "meta_en": "Impact basin · 480 km",
+   "txt_es": "Una de las mayores cuencas de Rea, la segunda luna más grande de Saturno, muy antigua y gastada por los impactos.",
+   "txt_en": "One of the largest basins on Rhea, Saturn's second-largest moon, very old and worn down by impacts."
+  }
+ ]
+}

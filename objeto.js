@@ -79,10 +79,10 @@ const SUN_NOISE = `
       float fbm(vec3 p){ float v = 0.0, a = 0.5; for (int k = 0; k < 5; k++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }`;
 function sunMaterial(THREE, map, red = 0) { // red = 1: enana roja (Próxima Centauri), más fría, roja y con manchas
   return new THREE.ShaderMaterial({
-    uniforms: { map: { value: map }, uTime: { value: 0 }, uRed: { value: red }, uSpot: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uPlage: { value: new THREE.Vector4() } },
+    uniforms: { map: { value: map }, uTime: { value: 0 }, uRed: { value: red }, uSpot: { value: [0, 1, 2, 3, 4, 5, 6, 7].map(() => new THREE.Vector4()) }, uPlage: { value: new THREE.Vector4() } },
     vertexShader: `varying vec2 vUv; varying vec3 vP; varying vec3 vN; varying vec3 vW;
       void main(){ vUv = uv; vP = position; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: `uniform sampler2D map; uniform float uTime; uniform float uRed; uniform vec4 uSpot[4]; uniform vec4 uPlage; varying vec2 vUv; varying vec3 vP; varying vec3 vN; varying vec3 vW;
+    fragmentShader: `uniform sampler2D map; uniform float uTime; uniform float uRed; uniform vec4 uSpot[8]; uniform vec4 uPlage; varying vec2 vUv; varying vec3 vP; varying vec3 vN; varying vec3 vW;
       ${SUN_NOISE}
       void main(){
         float t = uTime * 0.06;
@@ -99,18 +99,36 @@ function sunMaterial(THREE, map, red = 0) { // red = 1: enana roja (Próxima Cen
         rcol = mix(rcol, vec3(1.0, 0.36, 0.14), smoothstep(0.66, 0.92, heat));
         float spots = smoothstep(0.52, 0.66, fbm(vP * 2.2 + vec3(7.0, 0.0, t * 0.3)));   // manchas estelares grandes
         rcol *= 1.0 - 0.35 * spots;
-        vec3 nP = normalize(vP); float edgeN = fbm(vP * 7.0);
-        for (int i = 0; i < 4; i++) {                                                     // manchas gigantes con nombre (xyz: dirección, w: tamaño)
+        vec3 nP = normalize(vP); float edgeN = fbm(vP * 7.0), spP = 0.0, spU = 0.0, spF = 0.5, plS = 0.0;
+        for (int i = 0; i < 8; i++) {                                                     // manchas (xyz: dirección, w: tamaño): umbra oscura irregular + penumbra con filamentos
           if (uSpot[i].w <= 0.0) continue;
-          float d = 1.0 - dot(nP, uSpot[i].xyz), r = uSpot[i].w * (0.75 + 0.5 * edgeN);
-          float pen = 1.0 - smoothstep(r * 0.55, r, d), umb = 1.0 - smoothstep(r * 0.15, r * 0.4, d);
-          rcol *= 1.0 - 0.45 * pen - 0.4 * umb;
+          vec3 s = uSpot[i].xyz, e1 = normalize(cross(s, abs(s.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0))), e2 = cross(s, e1);
+          float fi = float(i) * 7.3;
+          vec2 p2 = vec2(dot(nP - s, e1), dot(nP - s, e2)) / sqrt(2.0 * uSpot[i].w);    // coordenadas en el plano de la mancha (1 = borde)
+          if (dot(p2, p2) > 4.0 || dot(nP, s) < 0.5) continue;                       // solo cerca de la mancha (y no en la cara opuesta)
+          p2 *= vec2(0.8 + 0.4 * fract(fi * 0.37), 1.15 - 0.3 * fract(fi * 0.61));       // un poco alargada, cada una a su manera
+          float ang = atan(p2.y, p2.x), rho = length(p2);
+          float shape = 1.0 + 0.55 * (fbm(vec3(cos(ang) * 0.7, sin(ang) * 0.7, fi)) - 0.45) + 0.2 * (fbm(vec3(p2 * 3.0, fi + 3.0)) - 0.5); // borde asimétrico, con lóbulos
+          float rr = rho / shape;
+          float fil = mix(0.5, noise(vec3(cos(ang) * 34.0, sin(ang) * 34.0, rr * 2.0 + fi)), 0.55 + 0.45 * noise(vec3(p2 * 3.0, fi + 5.0))); // estrías finas y desiguales
+          float pen = 1.0 - smoothstep(0.72, 1.0, rr + 0.12 * (noise(vec3(p2 * 9.0, fi)) - 0.5));
+          vec2 c2 = vec2(fract(fi * 0.13) - 0.5, fract(fi * 0.29) - 0.5) * 0.35;           // núcleo oscuro descentrado, a veces partido en dos
+          float u1 = length(p2 - c2) / (1.0 + 0.5 * (fbm(vec3(p2 * 4.0, fi + 9.0)) - 0.5)), u2 = length(p2 + c2 * 1.3) * 1.6;
+          float umb = 1.0 - smoothstep(0.2, 0.3, min(u1, mix(9.0, u2, step(0.5, fract(fi * 0.47)))));
+          float pore = smoothstep(0.64, 0.68, fbm(vec3(p2 * 4.5, fi + 2.0))) * smoothstep(1.0, 1.15, rr) * (1.0 - smoothstep(1.35, 1.6, rho)); // poros sueltos alrededor
+          umb = max(umb, pore * 0.75);
+          rcol *= clamp(1.0 - pen * 0.45 - umb * 0.4, 0.08, 1.0);
+          if (pen > spP) { spP = pen; spF = fil; } spU = max(spU, umb);
         }
         if (uPlage.w > 0.0) {                                                              // región activa: más caliente y brillante, de ahí salen las llamaradas
           float d = 1.0 - dot(nP, uPlage.xyz), r = uPlage.w * (0.7 + 0.6 * edgeN);
           float pl = (1.0 - smoothstep(0.0, r, d)) * (0.6 + 0.4 * sin(uTime * 1.3 + edgeN * 6.0));
-          rcol = mix(rcol, vec3(1.0, 0.5, 0.26), 0.6 * pl);
+          rcol = mix(rcol, vec3(1.0, 0.5, 0.26), 0.6 * pl); plS = pl;
         }
+        vec3 sc = mix(col, vec3(1.0, 0.97, 0.85), 0.3 * plS);                       // el Sol: región activa más brillante
+        sc = mix(sc, vec3(0.42, 0.19, 0.055) * (0.75 + 0.5 * spF), 0.95 * spP);          // penumbra: marrón anaranjada con estrías
+        sc = mix(sc, vec3(0.035, 0.012, 0.005), spU);                                   // umbra: casi negra
+        col = mix(sc, col, uRed);
         col = mix(col, rcol, uRed);
         col *= 0.55 + 0.6 * pow(mu, 0.45);                       // borde más oscuro y rojizo
         col += mix(vec3(1.0, 0.6, 0.2), vec3(0.9, 0.12, 0.04), uRed) * pow(1.0 - mu, 3.0) * 0.35;  // brillo del borde
@@ -148,7 +166,7 @@ function coronaMesh(THREE) {
   return mesh;
 }
 
-export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang, onExit, bodies = {} }) {
+export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang, onExit, onSub, bodies = {} }) {
   const $ = id => document.getElementById(id);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.01, 100);
@@ -178,13 +196,14 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     if (mats[b]) return mats[b];
     mats[b] = isStar(b) ? sunMaterial(THREE, bodies[b].map(), bodies[b].red || 0) : bodies[b].material();
     const cap = (lat, lon, deg) => { const v = local(lat, lon); return new THREE.Vector4(v.x, v.y, v.z, 1 - Math.cos(deg * Math.PI / 180)); };
-    (bodies[b].spots || []).slice(0, 4).forEach((sp, i) => mats[b].uniforms.uSpot.value[i].copy(cap(...sp)));
+    (bodies[b].spots || []).slice(0, 8).forEach((sp, i) => mats[b].uniforms.uSpot.value[i].copy(cap(...sp)));
     if (bodies[b].plage) mats[b].uniforms.uPlage.value.copy(cap(...bodies[b].plage));
     return mats[b];
   };
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 192, 96), mat);
   // Anillos (Saturno) y capa de nubes (Tierra): se crean al abrir ese planeta y giran con él
   let rings = null, clouds = null, alt = false, orbits = null;
+  const orbTex = {}; // mapas de las lunas en órbita (se cargan una vez)
   const starLight = new THREE.PointLight(0xff7a52, 0, 0, 0); scene.add(starLight); // luz de la estrella sobre sus planetas
   function setExtras(b) {
     if (orbits) { pivot.remove(orbits.group); orbits.group.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); orbits = null; }
@@ -202,15 +221,17 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     }
     if (cfg.orbiters) { // planetas en órbita: tamaños reales respecto a la estrella, distancias acortadas para que quepan
       const group = new THREE.Group(), list = [];
-      group.rotation.x = 0.32; // el plano de las órbitas, un poco inclinado para verlo en perspectiva
+      group.rotation.x = cfg.orbitTilt ?? 0.32; // el plano de las órbitas (lunas: el ecuador del planeta; Próxima: un poco inclinado para verlo en perspectiva)
       for (const o of cfg.orbiters) {
+        if (o.ghost) { const m = new THREE.Object3D(); group.add(m); list.push({ ...o, r: 0.02, mesh: m }); continue; } // solo una etiqueta (p. ej. un anillo), sin bola
         const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 128 }, (_, i) => new THREE.Vector3(Math.cos(i / 128 * Math.PI * 2) * o.a, 0, Math.sin(i / 128 * Math.PI * 2) * o.a))),
-          new THREE.LineBasicMaterial({ color: 0xfca5a5, transparent: true, opacity: 0.28, depthWrite: false }));
-        const planet = new THREE.Mesh(new THREE.SphereGeometry(o.r, 48, 24), new THREE.MeshStandardMaterial({ color: o.color, roughness: 0.95, metalness: 0 }));
-        group.add(ring, planet); list.push({ ...o, mesh: planet });
+          new THREE.LineBasicMaterial({ color: cfg.orbitColor ?? 0xfca5a5, transparent: true, opacity: 0.28, depthWrite: false }));
+        const planet = new THREE.Mesh(new THREE.SphereGeometry(Math.max(o.r, o.minR || 0), 48, 24), new THREE.MeshStandardMaterial({ color: o.map ? 0xffffff : o.color, map: o.map ? (orbTex[o.id] ||= o.map()) : null, roughness: 0.95, metalness: 0 })); // lunas con mapa real: su superficie
+        let holder = group; if (o.incl) { holder = new THREE.Group(); holder.rotation.x = o.incl; group.add(holder); } // órbita inclinada respecto al ecuador (Tritón)
+        holder.add(ring, planet); list.push({ ...o, mesh: planet });
       }
       pivot.add(group); orbits = { group, list };
-      starLight.intensity = 6;
+      if (isStar(b)) starLight.intensity = 6; // las lunas de los planetas ya las ilumina la luz de la escena
     }
     if (cfg.clouds) {
       clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 48), new THREE.MeshLambertMaterial({ color: 0xffffff, alphaMap: cfg.clouds(), transparent: true, depthWrite: false }));
@@ -243,18 +264,19 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     }).catch(() => { });
   }
   const extra = b => (bodies[b]?.extraPlaces?.() || []).map(p => ({ ...p, v: local(p.lat, p.lon) }));
-  const orbitPlaces = b => (bodies[b]?.orbiters || []).map(o => ({ ...o.label, orbit: o.id, tipo: 'planeta', nivel: 1 }));
+  const orbitPlaces = b => (bodies[b]?.orbiters || []).map(o => ({ ...o.label, orbit: o.id, tipo: o.tipo || 'planeta', nivel: 1 }));
   loadPlaces('moon');
   const LANDING = new Set(['alunizaje', 'aterrizaje']);
   const PLAIN = new Set(['mar', 'llanura', 'valle', 'polo']); // nombres de regiones: en cursiva, sin recuadro
   function buildLabels() {
     labelBox.replaceChildren();
+    places.sort((a, b) => (a.orbit ? 0 : a.nivel) - (b.orbit ? 0 : b.nivel)); // las lunas y lo más importante, primero: ganan sitio si dos nombres se pisan
     for (const p of places) {
       const el = document.createElement('button');
       el.type = 'button'; el.className = `objLabel ${PLAIN.has(p.tipo) ? 'mar' : LANDING.has(p.tipo) ? 'alunizaje' : p.tipo}`;
       el.textContent = (LANDING.has(p.tipo) ? '🚩 ' : '') + (lang() === 'en' ? p.en : p.es);
       el.onclick = e => { e.stopPropagation(); showPlace(p); };
-      labelBox.append(el); p.el = el;
+      labelBox.append(el); p.el = el; p.w = el.textContent.length * 6.6 + 20; // ancho aproximado, sin medir (medir cada fotograma es lento)
     }
   }
   // Enlace «Sale en el vídeo» en la ficha de un lugar (p.video = {id, t?, es, en})
@@ -270,7 +292,8 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     const kind = { mar: en ? 'Lunar sea (mare)' : 'Mar lunar', crater: en ? 'Crater' : 'Cráter', alunizaje: en ? 'Landing site' : 'Lugar de alunizaje',
       aterrizaje: en ? 'Landing site' : 'Lugar de aterrizaje', monte: en ? 'Volcano / mountain' : 'Volcán / monte', valle: en ? 'Canyon / valley' : 'Cañón / valle',
       llanura: en ? 'Region / plain' : 'Región / llanura', polo: en ? 'Polar region' : 'Región polar', tormenta: en ? 'Storm' : 'Tormenta', aqui: en ? 'Your location' : 'Tu ubicación' }[p.tipo] || '';
-    if (p.meta_es) { $('objCardMeta').textContent = en ? p.meta_en : p.meta_es; $('objCardText').textContent = (en ? p.txt_en : p.txt_es) || ''; $('objCard').hidden = false; if (p.orbit) { flight = null; targetDist = fitDist(); } else flyTo(p); return; } // planeta: alejarse para ver toda su órbita
+    const go = $('objCardGo'); go.hidden = !(p.orbit && bodies[p.orbit]); if (!go.hidden) { go.textContent = en ? `🔭 See ${p.en} up close` : `🔭 Ver ${p.es} de cerca`; go.onclick = e => { e.stopPropagation(); openMoon(p.orbit); }; }
+    if (p.meta_es) { $('objCardMeta').textContent = en ? p.meta_en : p.meta_es; $('objCardText').textContent = (en ? p.txt_en : p.txt_es) || ''; $('objCard').hidden = false; if (p.orbit) { const o = bodies[body]?.orbiters?.find(x => x.id === p.orbit); flight = null; targetDist = fitDist() * Math.max(1, ((o?.a || 0) * 1.08) / (bodies[body]?.extent || 1)); } else flyTo(p); return; } // planeta: alejarse para ver toda su órbita
     $('objCardMeta').textContent = `${kind}${p.km ? ` · ${p.km.toLocaleString(en ? 'en' : 'es')} km` : ''} · ${Math.abs(p.lat).toFixed(1)}° ${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lon).toFixed(1)}° ${p.lon >= 0 ? 'E' : (en ? 'W' : 'O')}`;
     $('objCardText').textContent = (en ? p.txt_en : p.txt_es) || '';
     $('objCard').hidden = false;
@@ -340,10 +363,18 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     musicOn ? music.start() : music.stop();
   };
 
-  let active = false;
+  let active = false, cur = null, back = null; // cur: lo que está abierto; back: el planeta al que volver desde una luna
+  function openMoon(id) {
+    const m = bodies[id], l = m.label, en = lang() === 'en';
+    back = cur; onSub?.(id);
+    enter({ body: id, name: `🌙 ${en ? l.en : l.es}`, card: { title: en ? l.en : l.es, meta: (en ? l.meta_en : l.meta_es).replace(/ · (dibujada más grande|drawn larger).*$/, ''), text: en ? l.txt_en : l.txt_es }, keepBack: true });
+  }
+  $('objBack').onclick = () => { const b = back; back = null; if (b) enter(b); };
   // opts.model: un modelo 3D ya normalizado (dimensión mayor = 1) → modo «modelo» (satélites); si no, la Luna
-  function enter({ phaseDir, name, model: m, card, body: b = 'moon' }) {
-    active = true;
+  function enter(opts) {
+    const { phaseDir, name, model: m, card, body: b = 'moon', keepBack } = opts;
+    active = true; cur = opts; if (!keepBack) back = null;
+    $('objBack').hidden = !back; if (back) $('objBack').textContent = `← ${back.name.replace(/^\S+\s/, '')}`;
     mode = m ? 'model' : 'moon'; // «moon» = un astro esférico (Luna, Marte o Sol)
     body = m ? null : b;
     alt = false;
@@ -366,7 +397,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     $('objTitle').textContent = name;
     $('objHint').textContent = lang() === 'en' ? 'Rotate with one finger · zoom with two · tap a name' : 'Gira con un dedo · acerca con dos · toca un nombre';
     if (mode === 'moon' && places.length) buildLabels();
-    $('objCard').hidden = true; placeVideo(null);
+    $('objCard').hidden = true; $('objCardGo').hidden = true; placeVideo(null);
     if (card && mode !== 'model') { $('objCardTitle').textContent = card.title; $('objCardMeta').textContent = card.meta || ''; $('objCardText').textContent = card.text || ''; $('objCard').hidden = false; }
     if (isStar(body) && !bodies[body]?.places) $('objHint').textContent = lang() === 'en' ? 'Rotate with one finger · zoom with two' : 'Gira con un dedo · acerca con dos';
     if (mode === 'model') {
@@ -379,7 +410,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     if (musicOn) music.start(); // estamos dentro de un toque del usuario: iOS deja sonar
   }
   function exit() {
-    active = false;
+    active = false; back = null;
     music.stop();
     if (model) { pivot.remove(model); model.traverse(o => { o.geometry?.dispose(); [].concat(o.material || []).forEach(mt => { mt.map?.dispose(); mt.dispose(); }); }); model = null; }
     if (hiRes && moonMat.userData.low) { const hi = moonMat.uniforms.map.value; moonMat.uniforms.map.value = moonMat.userData.low; hi.dispose(); hiRes = false; } // libera la memoria del mapa 4K
@@ -414,7 +445,11 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     // Etiquetas: solo en la cara que mira a la cámara y según lo cerca que estés
     const r = (dist - 1) / (fitDist() - 1), lvl = r < 0.4 ? 3 : r < 0.75 ? 2 : 1;
     const W = innerWidth, H = innerHeight;
-    if (orbits) { const tt = performance.now() / 1000; for (const o of orbits.list) { const a = tt / o.period * Math.PI * 2 + (o.phase || 0); o.mesh.position.set(Math.cos(a) * o.a, 0, -Math.sin(a) * o.a); o.mesh.rotation.y = -a; } } // giran de verdad: Próxima d da 2,2 vueltas por cada una de b
+    if (orbits) { const tt = performance.now() / 1000; for (const o of orbits.list) { const a = tt / o.period * Math.PI * 2 + (o.phase || 0); o.mesh.position.set(Math.cos(a) * o.a, 0, -Math.sin(a) * o.a); o.mesh.rotation.y = o.map ? a + Math.PI : -a; } } // con mapa: la misma cara (longitud 0) siempre mirando al planeta, como de verdad // giran de verdad: Próxima d da 2,2 vueltas por cada una de b
+    const taken = []; // nombres ya colocados en este fotograma
+    const covers = []; // lunas por delante: tapan los nombres del planeta que quedan detrás de ellas
+    if (orbits) for (const o of orbits.list) { o.mesh.getWorldPosition(tmp); const d = tmp.distanceTo(camera.position); const c = tmp.clone().project(camera);
+      covers.push({ x: (c.x * 0.5 + 0.5) * W, y: (-c.y * 0.5 + 0.5) * H, r: o.r / (d * Math.tan(camera.fov * Math.PI / 360)) * H / 2, d }); }
     for (const p of mode === 'moon' ? places : []) {
       if (!p.el) continue;
       if (p.orbit) { // planeta: la etiqueta va justo encima de él; se oculta si pasa por detrás de la estrella
@@ -423,15 +458,21 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
         tmp.y += o.r * 1.6; tmp.project(camera);
         const sx = (tmp.x * 0.5 + 0.5) * W, sy = (-tmp.y * 0.5 + 0.5) * H - 12;
         if (behind || sx < 40 || sx > W - 40 || sy < 100 || sy > H - 40) { p.el.style.display = 'none'; continue; }
+        if (taken.some(t => Math.abs(sx - t.x) < (p.w + t.w) / 2 + 4 && Math.abs(sy - t.y) < 21)) { p.el.style.display = 'none'; continue; } // dos lunas o anillos que se pisan: gana la primera
+        taken.push({ x: sx, y: sy, w: p.w });
         p.el.style.display = ''; p.el.style.opacity = 1; p.el.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -50%)`; continue;
       }
       tmp.copy(p.v).applyEuler(mesh.rotation).applyQuaternion(pivot.quaternion);
       const facing = tmp.dot(camDir.set(0, 0, dist).sub(tmp).normalize());
       const show = p.nivel <= lvl && facing > 0.25;
       if (!show) { if (p.el.style.display !== 'none') p.el.style.display = 'none'; continue; }
+      const pd = tmp.distanceTo(camera.position);
       tmp.project(camera);
       const sx = (tmp.x * 0.5 + 0.5) * W, sy = (-tmp.y * 0.5 + 0.5) * H;
+      if (covers.some(c => c.d < pd && Math.hypot(sx - c.x, sy - c.y) < c.r)) { if (p.el.style.display !== 'none') p.el.style.display = 'none'; continue; }
       if (sx < 50 || sx > W - 50 || sy < 110 || sy > H - 40) { if (p.el.style.display !== 'none') p.el.style.display = 'none'; continue; } // no cortar nombres en el borde
+      if (taken.some(t => Math.abs(sx - t.x) < (p.w + t.w) / 2 + 4 && Math.abs(sy - t.y) < 21)) { if (p.el.style.display !== 'none') p.el.style.display = 'none'; continue; } // se pisa con otro más importante
+      taken.push({ x: sx, y: sy, w: p.w });
       p.el.style.display = '';
       p.el.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -50%)`;
       p.el.style.opacity = Math.min(1, (facing - 0.25) * 4).toFixed(2);

@@ -1,0 +1,57 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapas de Voyager y Galileo (en gris; color aproximado).",
+ "lugares": [
+  {
+   "id": "galileo",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": 45,
+   "lon": -127,
+   "es": "Galileo Regio",
+   "en": "Galileo Regio",
+   "meta_es": "Región oscura · 4.400 km",
+   "meta_en": "Dark region · 4,400 km",
+   "txt_es": "Una de las superficies más antiguas de Ganímedes, oscura y llena de cráteres, casi tan ancha como Estados Unidos. Las zonas claras que la rodean son más jóvenes y están surcadas de estrías.",
+   "txt_en": "One of the oldest surfaces on Ganymede, dark and cratered, almost as wide as the United States. The lighter areas around it are younger and covered in grooves."
+  },
+  {
+   "id": "uruk",
+   "tipo": "valle",
+   "nivel": 1,
+   "lat": 3.4,
+   "lon": -160,
+   "es": "Uruk Sulcus",
+   "en": "Uruk Sulcus",
+   "meta_es": "Terreno estriado · 2.200 km",
+   "meta_en": "Grooved terrain · 2,200 km",
+   "txt_es": "Franjas de hielo claro con surcos paralelos de cientos de metros de alto: la corteza se estiró y se agrietó, como pasa en las fallas de la Tierra.",
+   "txt_en": "Bands of bright ice with parallel ridges hundreds of metres high: the crust stretched and cracked, like faults on Earth."
+  },
+  {
+   "id": "osiris",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": -38,
+   "lon": -166.3,
+   "es": "Osiris",
+   "en": "Osiris",
+   "meta_es": "Cráter · 107 km",
+   "meta_en": "Crater · 107 km",
+   "txt_es": "Un cráter joven con rayos de hielo brillante que se ven desde muy lejos.",
+   "txt_en": "A young crater with rays of bright ice that can be seen from far away."
+  },
+  {
+   "id": "enki",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 38.8,
+   "lon": -13.9,
+   "es": "Enki Catena",
+   "en": "Enki Catena",
+   "meta_es": "Cadena de 13 cráteres · 160 km",
+   "meta_en": "Chain of 13 craters · 160 km",
+   "txt_es": "Un cometa que pasó demasiado cerca de Júpiter, se rompió en trozos y estos chocaron uno detrás de otro. Lo mismo que vimos en 1994 con el cometa Shoemaker-Levy 9.",
+   "txt_en": "A comet that passed too close to Jupiter, broke into pieces that then hit one after another. The same thing we watched in 1994 with comet Shoemaker-Levy 9."
+  }
+ ]
+}

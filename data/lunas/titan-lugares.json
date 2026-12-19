@@ -1,0 +1,83 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), la neblina vista por Voyager. Los nombres marcan la superficie que hay debajo, cartografiada con el radar de Cassini.",
+ "lugares": [
+  {
+   "id": "kraken",
+   "tipo": "mar",
+   "nivel": 1,
+   "lat": 68,
+   "lon": 50,
+   "es": "Kraken Mare",
+   "en": "Kraken Mare",
+   "meta_es": "Mar de metano · 1.170 km",
+   "meta_en": "Methane sea · 1,170 km",
+   "txt_es": "El mayor mar de Titán, más grande que el mar Caspio. No es de agua: es metano y etano líquidos a −180 °C.",
+   "txt_en": "Titan's largest sea, bigger than the Caspian Sea. It is not water: it is liquid methane and ethane at −180 °C."
+  },
+  {
+   "id": "ligeia",
+   "tipo": "mar",
+   "nivel": 1,
+   "lat": 79.7,
+   "lon": 112.1,
+   "es": "Ligeia Mare",
+   "en": "Ligeia Mare",
+   "meta_es": "Mar de metano · 500 km",
+   "meta_en": "Methane sea · 500 km",
+   "txt_es": "El radar de Cassini atravesó este mar y midió unos 160 m de profundidad. Es casi metano puro y tan transparente que el radar llegó al fondo.",
+   "txt_en": "Cassini's radar went right through this sea and measured about 160 m of depth. It is almost pure methane and so clear that the radar reached the bottom."
+  },
+  {
+   "id": "ontario",
+   "tipo": "mar",
+   "nivel": 2,
+   "lat": -72,
+   "lon": 177,
+   "es": "Ontario Lacus",
+   "en": "Ontario Lacus",
+   "meta_es": "Lago · 235 km",
+   "meta_en": "Lake · 235 km",
+   "txt_es": "El mayor lago del hemisferio sur de Titán, del tamaño del lago Ontario, en Norteamérica. Fue el primer líquido confirmado fuera de la Tierra.",
+   "txt_en": "The largest lake in Titan's southern hemisphere, about the size of Lake Ontario. It was the first liquid confirmed beyond Earth."
+  },
+  {
+   "id": "xanadu",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": -15,
+   "lon": -100,
+   "es": "Xanadu",
+   "en": "Xanadu",
+   "meta_es": "Región brillante · 3.400 km",
+   "meta_en": "Bright region · 3,400 km",
+   "txt_es": "Una región clara del tamaño de Australia, con montañas, ríos y valles. Fue lo primero que se vio de la superficie de Titán, con el telescopio Hubble en 1994.",
+   "txt_en": "A bright region the size of Australia, with mountains, rivers and valleys. It was the first part of Titan's surface ever seen, by the Hubble telescope in 1994."
+  },
+  {
+   "id": "huygens",
+   "tipo": "aterrizaje",
+   "nivel": 1,
+   "lat": -10.6,
+   "lon": 167.7,
+   "es": "Huygens",
+   "en": "Huygens",
+   "meta_es": "Aterrizaje · 14 de enero de 2005",
+   "meta_en": "Landing · 14 January 2005",
+   "txt_es": "Aquí se posó la sonda Huygens de la ESA, llevada por Cassini: el aterrizaje más lejano de la historia. Fotografió guijarros de hielo redondeados por ríos de metano.",
+   "txt_en": "ESA's Huygens probe, carried by Cassini, landed here: the most distant landing ever. It photographed ice pebbles rounded by rivers of methane."
+  },
+  {
+   "id": "selk",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 7,
+   "lon": 161,
+   "es": "Selk",
+   "en": "Selk",
+   "meta_es": "Cráter · 80 km",
+   "meta_en": "Crater · 80 km",
+   "txt_es": "El destino del dron Dragonfly de la NASA, que llegará en 2034 y volará de un sitio a otro buscando los ingredientes de la vida.",
+   "txt_en": "The destination of NASA's Dragonfly drone, arriving in 2034 to fly from place to place looking for the ingredients of life."
+  }
+ ]
+}

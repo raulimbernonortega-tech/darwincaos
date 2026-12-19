@@ -1,0 +1,70 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: mapa global de Paul Schenk (LPI) con imágenes de Voyager 2, PIA18668, NASA/JPL-Caltech/LPI, color atenuado; solo se ha fotografiado una parte.",
+ "lugares": [
+  {
+   "id": "uhlanga",
+   "tipo": "polo",
+   "nivel": 1,
+   "lat": -37,
+   "lon": -3,
+   "es": "Uhlanga Regio",
+   "en": "Uhlanga Regio",
+   "meta_es": "Casquete polar · hielo de nitrógeno",
+   "meta_en": "Polar cap · nitrogen ice",
+   "txt_es": "El casquete del polo sur, de hielo de nitrógeno rosado. Cuando pasó Voyager 2 era verano en el sur y el Sol lo calentaba.",
+   "txt_en": "The south polar cap of pinkish nitrogen ice. When Voyager 2 flew past it was summer in the south and the Sun was warming it."
+  },
+  {
+   "id": "mahilani",
+   "tipo": "monte",
+   "nivel": 1,
+   "lat": -50.5,
+   "lon": -0.5,
+   "es": "Mahilani",
+   "en": "Mahilani",
+   "meta_es": "Géiser",
+   "meta_en": "Geyser",
+   "txt_es": "Uno de los géiseres que vio Voyager 2: chorros de nitrógeno que suben unos 8 km y el viento arrastra más de 100 km, dejando rayas oscuras en el hielo.",
+   "txt_en": "One of the geysers Voyager 2 saw: jets of nitrogen rising about 8 km that the wind carries over 100 km, leaving dark streaks on the ice."
+  },
+  {
+   "id": "hili",
+   "tipo": "monte",
+   "nivel": 2,
+   "lat": -57,
+   "lon": 35,
+   "es": "Hili",
+   "en": "Hili",
+   "meta_es": "Géiser",
+   "meta_en": "Geyser",
+   "txt_es": "El otro géiser activo que fotografió Voyager 2. Que algo tan frío tenga géiseres fue una de las grandes sorpresas de la misión.",
+   "txt_en": "The other active geyser Voyager 2 photographed. That something so cold has geysers was one of the mission's great surprises."
+  },
+  {
+   "id": "bubembe",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": 18,
+   "lon": -25,
+   "es": "Bubembe Regio",
+   "en": "Bubembe Regio",
+   "meta_es": "Terreno de melón",
+   "meta_en": "Cantaloupe terrain",
+   "txt_es": "Un terreno lleno de hoyos y crestas que parece la piel de un melón. No se ha visto nada igual en ningún otro sitio.",
+   "txt_en": "Terrain full of dimples and ridges that looks like the skin of a cantaloupe. Nothing like it has been seen anywhere else."
+  },
+  {
+   "id": "ruach",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": 28,
+   "lon": 24,
+   "es": "Ruach Planitia",
+   "en": "Ruach Planitia",
+   "meta_es": "Llanura",
+   "meta_en": "Plain",
+   "txt_es": "Una llanura lisa rodeada de terrazas: parece un lago helado de criolava, hielo fundido que salió del interior.",
+   "txt_en": "A smooth plain ringed by terraces: it looks like a frozen lake of cryolava, melted ice that welled up from inside."
+  }
+ ]
+}

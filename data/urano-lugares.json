@@ -1,0 +1,96 @@
+{
+ "_fuente": "Textura realzada (como las fotos procesadas de Hubble, Keck y James Webb): casquete polar norte, collar y bandas exagerados en contraste para que se vean. Datos: NASA (Voyager 2), Hubble, Keck, JWST.",
+ "lugares": [
+  {
+   "id": "polo_n_u",
+   "tipo": "polo",
+   "nivel": 1,
+   "lat": 80,
+   "lon": 0,
+   "es": "Polo norte · 42 años de día",
+   "en": "North pole · 42 years of daylight",
+   "meta_es": "Un planeta tumbado: eje inclinado 98°",
+   "meta_en": "A planet on its side: axis tilted 98°",
+   "txt_es": "Urano gira tumbado, casi rodando por su órbita. Por eso cada polo pasa 42 años seguidos mirando al Sol y después 42 años a oscuras. Seguramente lo tumbó un choque gigante hace miles de millones de años.",
+   "txt_en": "Uranus spins on its side, almost rolling along its orbit. So each pole spends 42 straight years facing the Sun and then 42 years in darkness. A giant impact billions of years ago probably knocked it over."
+  },
+  {
+   "id": "polo_s_u",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": -80,
+   "lon": 0,
+   "es": "Polo sur · lo que vio Voyager 2",
+   "en": "South pole · what Voyager 2 saw",
+   "meta_es": "La única visita: enero de 1986",
+   "meta_en": "The only visit: January 1986",
+   "txt_es": "Voyager 2 es la única nave que ha visitado Urano. Pasó en enero de 1986, cuando el polo sur miraba de lleno al Sol, y descubrió 10 lunas nuevas y dos anillos.",
+   "txt_en": "Voyager 2 is the only spacecraft that has visited Uranus. It flew past in January 1986, when the south pole faced the Sun head-on, and discovered 10 new moons and two rings."
+  },
+  {
+   "id": "frio_u",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": 0,
+   "lon": -90,
+   "es": "El planeta más frío",
+   "en": "The coldest planet",
+   "meta_es": "Hasta −224 °C",
+   "meta_en": "Down to −224 °C",
+   "txt_es": "Aunque Neptuno está más lejos, Urano tiene la atmósfera más fría medida en un planeta: −224 °C. Casi no suelta calor de dentro, como si se le hubiera apagado el horno.",
+   "txt_en": "Although Neptune is farther away, Uranus has the coldest atmosphere measured on any planet: −224 °C. It gives off almost no inner heat, as if its furnace had gone out."
+  },
+  {
+   "id": "color_u",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": 30,
+   "lon": 90,
+   "es": "¿Por qué es azul verdoso?",
+   "en": "Why is it blue-green?",
+   "meta_es": "Metano en la atmósfera",
+   "meta_en": "Methane in the atmosphere",
+   "txt_es": "Su atmósfera es casi todo hidrógeno y helio, pero el poquito metano que tiene se traga la luz roja y deja pasar la azul y la verde. Por dentro es un «gigante de hielo»: agua, amoniaco y metano muy calientes y apretados.",
+   "txt_en": "Its atmosphere is mostly hydrogen and helium, but the small amount of methane soaks up red light and lets blue and green through. Inside it is an 'ice giant': very hot, compressed water, ammonia and methane."
+  },
+  {
+   "id": "tormentas_u",
+   "tipo": "tormenta",
+   "nivel": 2,
+   "lat": 31,
+   "lon": -150,
+   "es": "Tormentas brillantes",
+   "en": "Bright storms",
+   "meta_es": "Vistas desde la Tierra con Keck y Hubble",
+   "meta_en": "Seen from Earth with Keck and Hubble",
+   "txt_es": "Parecía un planeta sin nada, pero al acercarse su primavera aparecieron tormentas brillantes. En 2014 el telescopio Keck vio algunas tan intensas que hasta los aficionados pudieron fotografiarlas.",
+   "txt_en": "It looked featureless, but as its spring approached bright storms appeared. In 2014 the Keck telescope saw some so intense that even amateur astronomers could photograph them."
+  },
+  {
+   "id": "magnetico_u",
+   "tipo": "llanura",
+   "nivel": 3,
+   "lat": -35,
+   "lon": 150,
+   "es": "Un imán torcido",
+   "en": "A crooked magnet",
+   "meta_es": "Campo magnético inclinado 59°",
+   "meta_en": "Magnetic field tilted 59°",
+   "txt_es": "Su campo magnético está inclinado 59° respecto al eje de giro y ni siquiera pasa por el centro del planeta: está desplazado un tercio del radio. Nadie esperaba algo tan raro.",
+   "txt_en": "Its magnetic field is tilted 59° from the spin axis and does not even pass through the planet's centre: it is offset by a third of the radius. Nobody expected anything so strange."
+  },
+  {
+   "id": "casquete_u",
+   "tipo": "polo",
+   "nivel": 2,
+   "lat": 66,
+   "lon": 100,
+   "es": "Casquete polar norte",
+   "en": "North polar cap",
+   "meta_es": "Neblina brillante · Hubble y James Webb",
+   "meta_en": "Bright haze · Hubble and James Webb",
+   "txt_es": "Desde que llegó la primavera al norte, sobre el polo se ha formado una neblina brillante que cubre todo el casquete, rodeada de un collar algo más oscuro. El telescopio James Webb la fotografió en 2023 con tormentas brillantes en su borde. En esta imagen las bandas y el casquete están realzados: a simple vista, Urano es casi liso.",
+   "txt_en": "Since spring reached the north, a bright haze has formed over the pole, covering the whole cap, ringed by a slightly darker collar. The James Webb telescope photographed it in 2023 with bright storms on its edge. In this image the bands and cap are enhanced: to the eye, Uranus looks almost featureless."
+  }
+ ]
+}

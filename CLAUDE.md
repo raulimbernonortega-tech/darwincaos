@@ -21,7 +21,8 @@ App web de planetario (three.js) del canal de YouTube DarwinCaos. Publicada en h
 - Los vídeos sí aparecen dentro de las fichas de los astros de los que hablan (`asignar` en `data/videos-asignados.json`).
 
 ## «Cuadrar con el cielo» (botón 🎯 en la cámara)
-- Solo funciona en el entorno de pruebas (y en local): en darwincaos.com y AstroHita el botón no existe (`ALIGN_ON` en app.js).
+- En darwincaos.com y AstroHita el botón no existe (`ALIGN_ON` en app.js). En el entorno de pruebas tampoco sale por defecto
+  (lo usan los probadores de Android): el dueño lo activa en su móvil con `?cuadrar` (queda recordado) y lo quita con `?cuadrar=0`. En local sale siempre.
   No se activa en producción hasta que el dueño lo pruebe en la calle y dé permiso.
 
 ## Estadísticas (Umami)

@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.29';
-import { createPhotoId } from './foto.js?v=2.9.29';
-import { createSatellites } from './satelites.js?v=2.9.29';
-import { SkyMusic } from './musica.js?v=2.9.29';
+import { createObjectView } from './objeto.js?v=2.9.36';
+import { createPhotoId } from './foto.js?v=2.9.36';
+import { createSatellites } from './satelites.js?v=2.9.36';
+import { SkyMusic } from './musica.js?v=2.9.36';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.29';
+const APP_VERSION = '2.9.36';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -263,7 +263,16 @@ function persist() {
 }
 const params = new URLSearchParams(location.search);
 // 🎯 «Cuadrar con el cielo» solo en el entorno de pruebas hasta probarlo en la calle (orden del dueño, 17 dic 2026)
-const ALIGN_ON = /^(entorno-pruebas\.darwincaos\.com|localhost|127\.0\.0\.1)$/.test(location.hostname) || params.has('fotoprueba');
+// «Cuadrar con el cielo» (🎯): sin terminar de probar. Nunca en producción; en el entorno de pruebas solo para el dueño:
+// se activa con ?cuadrar (queda recordado en ese móvil) y se quita con ?cuadrar=0. Los probadores no lo ven.
+const ALIGN_ON = (() => {
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || params.has('fotoprueba')) return true;
+  if (location.hostname !== 'entorno-pruebas.darwincaos.com') return false;
+  try {
+    if (params.has('cuadrar')) localStorage.setItem('dc_cuadrar', params.get('cuadrar') === '0' ? '0' : '1');
+    return localStorage.getItem('dc_cuadrar') === '1';
+  } catch { return params.has('cuadrar') && params.get('cuadrar') !== '0'; }
+})();
 const urlPlace = params.has('lat') && params.has('lon')
   ? { name: params.get('name') || `${(+params.get('lat')).toFixed(2)}, ${(+params.get('lon')).toFixed(2)}`, lat: +params.get('lat'), lon: +params.get('lon'), tz: params.get('tz') || undefined }
   : null;
@@ -4057,8 +4066,51 @@ document.addEventListener('click', e => {
   track('youtube', { tipo: /sub_confirmation/.test(a.href) ? 'suscribirse' : /\/watch\b/.test(a.href) ? 'video' : 'canal', desde });
 }, true);
 let installEvt = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; paintInstall(); }); // Android/Chrome: lo instalamos con nuestro botón
-addEventListener('appinstalled', () => { track('app-instalada'); installEvt = null; paintInstall(); toast(S.lang === 'en' ? 'Installed ✔' : 'Instalada ✔'); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; paintInstall(); installNudge(); }); // Android/Chrome: lo instalamos con nuestro botón
+addEventListener('appinstalled', () => { track('app-instalada'); installEvt = null; paintInstall(); hideInstallCard(); toast(S.lang === 'en' ? 'Installed ✔' : 'Instalada ✔'); });
+// Aviso «Instala Planetarium» solo en Android (Chrome, Samsung Internet…: los que instalan con un toque).
+// Desde la 2.ª visita, o tras 90 s de uso en la 1.ª; nunca encima de la pantalla de inicio, la guía, otro aviso o una ventana.
+// «Ahora no» → 14 días sin verlo; tras 3 «Ahora no», no vuelve.
+const IC_KEY = 'dc_aviso_instalar', isAndroid = /Android/i.test(navigator.userAgent);
+const icState = () => { try { return Object.assign({ no: 0, hasta: 0 }, JSON.parse(localStorage.getItem(IC_KEY) || '{}')); } catch { return { no: 0, hasta: 0 }; } };
+let icShown = false, icTimer = 0;
+const icStart = Date.now();
+function hideInstallCard() { $('installCard').hidden = true; nvSpace(); }
+// En producción y AstroHita no sale (orden del dueño: cuando la app esté publicada en Google Play pasará a ser «Descárgala en Google Play»)
+const INSTALL_NUDGE_ON = !/^(www\.)?darwincaos\.com$|^fundacionastrohita\.darwincaos\.com$/.test(location.hostname);
+function installNudge() {
+  clearTimeout(icTimer);
+  if (!INSTALL_NUDGE_ON || icShown || !isAndroid || !installEvt || isStandalone()) return;
+  const st = icState();
+  if (st.no >= 3 || Date.now() < st.hasta) return;
+  const wait = USE.visits >= 2 ? 0 : 90e3 - (Date.now() - icStart);
+  const busy = !nvSplash || (!nvDone && Date.now() - icStart < 30e3) || document.body.classList.contains('touring') || document.body.classList.contains('clean') || !$('newVideo').hidden
+    || document.querySelector('.modal.open') || $('infoCard').classList.contains('open');
+  if (wait > 0 || busy) { icTimer = setTimeout(installNudge, Math.max(wait, 4000)); return; }
+  icShown = true;
+  const en = S.lang === 'en';
+  $('icHead').textContent = en ? '📲 Install Planetarium' : '📲 Instala Planetarium';
+  $('icBody').textContent = en ? 'Open it like an app from your home screen. Works without signal.' : 'Ábrela como una app desde tu pantalla de inicio. Funciona sin cobertura.';
+  $('icYes').textContent = en ? 'Install' : 'Instalar';
+  $('icNo').textContent = en ? 'Not now' : 'Ahora no';
+  $('icYes').onclick = async () => {
+    hideInstallCard();
+    const ev = installEvt; installEvt = null;
+    if (!ev) return;
+    ev.prompt();
+    const r = await ev.userChoice.catch(() => ({ outcome: 'error' }));
+    track('aviso-instalar', { resultado: r.outcome === 'accepted' ? 'instalada' : 'cancelada' });
+    paintInstall();
+  };
+  $('icNo').onclick = () => {
+    hideInstallCard();
+    const st = icState(); st.no++; st.hasta = Date.now() + 14 * 864e5;
+    try { localStorage.setItem(IC_KEY, JSON.stringify(st)); } catch { }
+    track('aviso-instalar', { resultado: 'ahora-no' });
+  };
+  $('installCard').hidden = false; nvSpace();
+  track('aviso-instalar', { resultado: 'visto' });
+}
 function paintInstall() {
   const en = S.lang === 'en', btn = $('installBtn'), help = $('installHelp');
   help.hidden = true;
@@ -4084,13 +4136,135 @@ const canObject = e => !!e && (OBJECT_IDS.has(e.id) || (e.kind === 'sat' && !pho
 const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' && e.ref.tipo === 'basura' ? FOTOS['basura:' + SATS.debrisOrigin(e.ref.nombre)] : null) || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), // basura: fotos del suceso del que sale ...(e.kind === 'star' && STARDB ? starPhotos(e) : []),
   ...(e.kind === 'dso' && e.ref.dss ? [{ tile: starCrop((e.ref.dssAt?.[0] ?? e.ref.ra) * 15, e.ref.dssAt?.[1] ?? e.ref.dec, e.ref.dss), mark: true, credito: 'DSS2 (STScI / Caltech / Palomar) · CDS',
     es: `Foto real de telescopio: ${e.name()} es el puntito del centro del círculo. A esta distancia, hasta lo más brillante del universo se ve diminuto.`, en: `A real telescope photo: ${e.name()} is the dot in the centre of the circle. At this distance, even the brightest thing in the universe looks tiny.` }] : [])];
+// Lunas que giran alrededor de su planeta en el modo 3D: tamaño real respecto al planeta, distancias acortadas para que quepan; 4 s = 1 día (negativo = gira al revés)
+// Lunas con mapa real (NASA/JPL) y sus lugares: se pueden abrir de cerca en el modo 3D (img/planets/lunas, data/lunas)
+const MOON_TEX = new Set(['io', 'europa', 'ganimedes', 'calisto', 'mimas', 'encelado', 'tetis', 'dione', 'rea', 'titan', 'japeto', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'triton', 'caronte']);
+const moon3d = (id, es, en, a, r, days, color, phase, meta_es, meta_en, txt_es, txt_en) => ({ id, a, r, minR: 0.012, period: days * 4, phase, color, tipo: 'luna',
+  ...(MOON_TEX.has(id) ? { map: () => loadTex(`img/planets/lunas/${id}.jpg`), close: true } : {}),
+  label: { id, es, en, meta_es: r < 0.012 ? meta_es + ' · dibujada más grande para que se vea' : meta_es, meta_en: r < 0.012 ? meta_en + ' · drawn larger so you can see it' : meta_en, txt_es, txt_en } });
+// Etiqueta fija sobre un anillo (sin bola): a = radio del anillo en radios del planeta, phase = en qué punto del anillo sale
+const ring3d = (id, es, en, a, phase, meta_es, meta_en, txt_es, txt_en) => ({ id, a, phase, period: Infinity, ghost: true, tipo: 'luna', label: { id, es, en, meta_es, meta_en, txt_es, txt_en } });
+// Anillos finos (Júpiter, Urano, Neptuno): radios reales; [desde, hasta, opacidad, color]; los muy finos se dibujan de 2 px para que se vean
+const thinRingTex = (inner, outer, bands) => {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 4; const g = c.getContext('2d');
+  for (const [r0, r1, op, col = '205,200,190'] of bands) { const x0 = (r0 - inner) / (outer - inner) * 1024, x1 = Math.max(x0 + 2, (r1 - inner) / (outer - inner) * 1024); g.fillStyle = `rgba(${col},${op})`; g.fillRect(x0, 0, x1 - x0, 4); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+};
+const MOONS3D = {
+  jupiter: [
+    moon3d('io', 'Ío', 'Io', 2.05, 0.026, 1.77, 0xd9c27a, 0.4, 'Luna · 3.643 km · una vuelta en 1,8 días', 'Moon · 3,643 km · one orbit in 1.8 days',
+      'El lugar con más volcanes del Sistema Solar: tiene cientos activos y algunos lanzan material a 300 km de altura. Lo calienta el tirón de Júpiter, que la estruja como una pelota antiestrés. Galileo descubrió esta luna y las otras tres grandes en enero de 1610.',
+      'The most volcanic place in the Solar System: it has hundreds of active volcanoes, some throwing material 300 km high. It is heated by Jupiter\'s pull, which squeezes it like a stress ball. Galileo discovered this moon and the other three big ones in January 1610.'),
+    moon3d('europa', 'Europa', 'Europa', 2.35, 0.022, 3.55, 0xd8c8ad, 2.1, 'Luna · 3.122 km · una vuelta en 3,6 días', 'Moon · 3,122 km · one orbit in 3.6 days',
+      'Bajo su corteza de hielo hay un océano de agua salada con más agua que todos los océanos de la Tierra juntos. Es uno de los mejores sitios para buscar vida. La nave Europa Clipper, lanzada en 2024, llegará en 2030.',
+      'Beneath its ice crust lies a salty ocean holding more water than all of Earth\'s oceans combined. It is one of the best places to look for life. The Europa Clipper spacecraft, launched in 2024, arrives in 2030.'),
+    moon3d('ganimedes', 'Ganímedes', 'Ganymede', 2.7, 0.038, 7.15, 0xa09382, 4.0, 'Luna · 5.268 km · una vuelta en 7,2 días', 'Moon · 5,268 km · one orbit in 7.2 days',
+      'La luna más grande del Sistema Solar: es más grande que el planeta Mercurio. Es la única luna con su propio campo magnético y también esconde un océano bajo el hielo. La nave JUICE, de la ESA, llegará en 2031.',
+      'The largest moon in the Solar System: bigger than the planet Mercury. It is the only moon with its own magnetic field, and it also hides an ocean under the ice. ESA\'s JUICE spacecraft arrives in 2031.'),
+    moon3d('calisto', 'Calisto', 'Callisto', 3.1, 0.034, 16.69, 0x6e6156, 5.4, 'Luna · 4.821 km · una vuelta en 16,7 días', 'Moon · 4,821 km · one orbit in 16.7 days',
+      'La superficie con más cráteres del Sistema Solar: casi no ha cambiado en 4.000 millones de años. Su gran cráter Valhalla está rodeado de anillos de hasta 1.900 km, como las ondas de una piedra en un estanque helado.',
+      'The most cratered surface in the Solar System: it has barely changed in 4 billion years. Its great crater Valhalla is ringed by ripples up to 1,900 km across, like a stone dropped in a frozen pond.'),
+    ring3d('anillo_j', 'Anillos de Júpiter', "Jupiter's rings", 1.76, 4.3, 'Anillos de polvo · descubiertos por Voyager 1 en 1979', 'Dust rings · discovered by Voyager 1 in 1979',
+      'Júpiter también tiene anillos, pero son tan finos y oscuros que casi no se ven: no son de hielo, como los de Saturno, sino de polvo que sueltan sus lunas pequeñas (Metis, Adrastea, Amaltea y Tebe) al recibir choques de micrometeoritos. Los descubrió la Voyager 1 en 1979.',
+      "Jupiter has rings too, but they are so faint and dark they are hard to see: not ice like Saturn's, but dust knocked off its small moons (Metis, Adrastea, Amalthea and Thebe) by micrometeorite impacts. Voyager 1 discovered them in 1979."),
+  ],
+  saturn: [
+    ring3d('anillo_c', 'Anillo C', 'C Ring', 1.38, 3.75, 'Anillo interior · el más oscuro y transparente', 'Inner ring · the darkest and most transparent',
+      'El anillo C es el más interior de los principales y casi transparente: desde la Tierra se le llama «anillo de crespón» por parecer un velo.',
+      "The C Ring is the innermost of the main rings and nearly transparent: it is nicknamed the 'crepe ring' because it looks like a veil."),
+    ring3d('anillo_b', 'Anillo B', 'B Ring', 1.75, 4.15, 'El anillo más brillante y pesado · unos 25.500 km de ancho', 'The brightest, heaviest ring · about 25,500 km wide',
+      'El anillo B es el más brillante y el que más material tiene. Cassini vio en él «radios» oscuros, manchas de polvo levantado por la electricidad que aparecen y desaparecen en horas.',
+      "The B Ring is the brightest and holds the most material. Cassini saw dark 'spokes' in it: smudges of dust lifted by electric charges that come and go within hours."),
+    ring3d('cassini_div', 'División de Cassini', 'Cassini Division', 1.99, 4.55, 'Hueco de unos 4.800 km', 'A gap about 4,800 km wide',
+      'El gran hueco oscuro entre los anillos B y A. Lo vio Giovanni Cassini en 1675. No está vacío del todo: la luna Mimas, con su tirón regular, aparta de aquí la mayoría de las partículas.',
+      'The big dark gap between the B and A rings, seen by Giovanni Cassini in 1675. It is not completely empty: the moon Mimas, with its regular tug, clears most particles out of here.'),
+    ring3d('anillo_a', 'Anillo A', 'A Ring', 2.15, 4.95, 'Anillo exterior · con la división de Encke', 'Outer ring · with the Encke Gap',
+      'El anillo A es el exterior de los grandes. Dentro tiene la división de Encke, un hueco de 325 km que mantiene limpio la lunita Pan, de solo 28 km, que tiene forma de raviolo. Más allá está el fino anillo F, vigilado por dos lunas «pastoras».',
+      "The A Ring is the outermost of the big rings. Inside it is the Encke Gap, 325 km wide, kept clear by tiny Pan, just 28 km across and shaped like a ravioli. Beyond lies the thin F Ring, herded by two 'shepherd' moons."),
+    moon3d('mimas', 'Mimas', 'Mimas', 2.42, 0.0034, 0.94, 0xbfbab3, 0.3, 'Luna · 396 km · una vuelta en 23 horas', 'Moon · 396 km · one orbit in 23 hours',
+      'Tiene un cráter, Herschel, de 139 km: un tercio de toda la luna. Por eso se parece a la Estrella de la Muerte de La guerra de las galaxias. El choque que lo hizo casi la rompe.',
+      'It has a crater, Herschel, 139 km wide: a third of the whole moon. That is why it looks like the Death Star from Star Wars. The impact that made it almost broke it apart.'),
+    moon3d('encelado', 'Encélado', 'Enceladus', 2.58, 0.0043, 1.37, 0xf1f5f9, 2.0, 'Luna · 504 km · una vuelta en 1,4 días', 'Moon · 504 km · one orbit in 1.4 days',
+      'La más blanca del Sistema Solar. Cassini descubrió que por unas grietas de su polo sur, las «rayas de tigre», salen chorros de agua de un océano escondido bajo el hielo. Ese agua forma el anillo E de Saturno. Es de los mejores sitios para buscar vida.',
+      "The whitest world in the Solar System. Cassini found jets of water shooting out of cracks at its south pole, the 'tiger stripes', from an ocean hidden under the ice. That water makes up Saturn's E Ring. It is one of the best places to look for life."),
+    moon3d('tetis', 'Tetis', 'Tethys', 2.74, 0.0091, 1.89, 0xd6d3cd, 3.7, 'Luna · 1.062 km · una vuelta en 1,9 días', 'Moon · 1,062 km · one orbit in 1.9 days',
+      'Está hecha casi solo de hielo de agua. La cruza un cañón enorme, Ithaca Chasma, de unos 2.000 km de largo: tres cuartas partes de la vuelta a la luna.',
+      'It is made almost entirely of water ice. A huge canyon, Ithaca Chasma, about 2,000 km long, runs three quarters of the way around it.'),
+    moon3d('dione', 'Dione', 'Dione', 2.9, 0.0096, 2.74, 0xc9c5bf, 5.1, 'Luna · 1.123 km · una vuelta en 2,7 días', 'Moon · 1,123 km · one orbit in 2.7 days',
+      'En una de sus caras tiene líneas brillantes que parecían nubes: Cassini vio que son acantilados de hielo de cientos de metros de alto.',
+      'One side is streaked with bright lines that looked like wisps: Cassini found they are ice cliffs hundreds of metres tall.'),
+    moon3d('rea', 'Rea', 'Rhea', 3.1, 0.013, 4.52, 0xbdb8b1, 0.9, 'Luna · 1.527 km · una vuelta en 4,5 días', 'Moon · 1,527 km · one orbit in 4.5 days',
+      'La segunda luna más grande de Saturno: una bola de hielo y roca llena de cráteres, con una atmósfera finísima de oxígeno que detectó Cassini.',
+      "Saturn's second-largest moon: a cratered ball of ice and rock, with a wisp of oxygen atmosphere detected by Cassini."),
+    moon3d('titan', 'Titán', 'Titan', 3.35, 0.044, 15.95, 0xd29a4a, 1.2, 'Luna · 5.150 km · una vuelta en 16 días', 'Moon · 5,150 km · one orbit in 16 days',
+      'La única luna con una atmósfera gruesa, más densa que la de la Tierra. Llueve metano y tiene ríos, lagos y mares de metano y etano líquidos. La sonda Huygens se posó allí en 2005, el aterrizaje más lejano de la historia. En 2034 llegará el dron Dragonfly de la NASA.',
+      'The only moon with a thick atmosphere, denser than Earth\'s. It rains methane, and there are rivers, lakes and seas of liquid methane and ethane. The Huygens probe landed there in 2005, the most distant landing ever. NASA\'s Dragonfly drone arrives in 2034.'),
+    moon3d('japeto', 'Jápeto', 'Iapetus', 3.75, 0.0126, 79.3, 0x8a7a68, 2.6, 'Luna · 1.469 km · una vuelta en 79 días', 'Moon · 1,469 km · one orbit in 79 days',
+      'Tiene dos caras de colores opuestos: una casi negra como el carbón y otra blanca como la nieve. Además, una cresta de montañas de hasta unos 20 km de alto recorre su ecuador, como la costura de una nuez.',
+      'Its two sides are opposite colours: one almost coal-black, the other snow-white. And a ridge of mountains up to about 20 km high runs around its equator, like the seam of a walnut.'),
+  ],
+  uranus: [
+    ring3d('anillos_u', 'Anillos de Urano', "Uranus's rings", 1.75, 4.4, '13 anillos · descubiertos en 1977', '13 rings · discovered in 1977',
+      'Urano tiene 13 anillos finísimos y oscuros como el carbón. Se descubrieron en 1977 de forma curiosa: al pasar Urano por delante de una estrella, la estrella parpadeó varias veces antes y después, una por cada anillo.',
+      'Uranus has 13 very thin rings, dark as coal. They were found in 1977 in a curious way: as Uranus passed in front of a star, the star blinked several times before and after, once for each ring.'),
+    ring3d('epsilon', 'Anillo épsilon', 'Epsilon ring', 2.0, 5.1, 'El más brillante · hasta unos 100 km de ancho', 'The brightest · up to about 100 km wide',
+      'El anillo exterior y más brillante de los principales. Lo mantienen en su sitio dos lunitas «pastoras», Cordelia y Ofelia, que lo vigilan una por dentro y otra por fuera.',
+      "The outermost and brightest of the main rings. Two little 'shepherd' moons, Cordelia and Ophelia, keep it in place, one inside and one outside."),
+    moon3d('miranda', 'Miranda', 'Miranda', 2.25, 0.0093, 1.41, 0xb0aca6, 0.5, 'Luna · 472 km · una vuelta en 1,4 días', 'Moon · 472 km · one orbit in 1.4 days',
+      'Parece hecha de trozos pegados. Tiene Verona Rupes, el acantilado más alto conocido: unos 20 km. Con su gravedad tan débil, una piedra tardaría unos 12 minutos en caer hasta abajo.',
+      'It looks stitched together from pieces. It has Verona Rupes, the tallest cliff known: about 20 km. With its feeble gravity, a rock would take about 12 minutes to fall to the bottom.'),
+    moon3d('ariel', 'Ariel', 'Ariel', 2.5, 0.023, 2.52, 0xbdb8b0, 2.4, 'Luna · 1.158 km · una vuelta en 2,5 días', 'Moon · 1,158 km · one orbit in 2.5 days',
+      'La más brillante de las lunas de Urano, con una superficie joven llena de cañones. Las lunas de Urano llevan nombres de personajes de Shakespeare y de Alexander Pope.',
+      'The brightest of Uranus\'s moons, with a young surface full of canyons. Uranus\'s moons are named after characters by Shakespeare and Alexander Pope.'),
+    moon3d('umbriel', 'Umbriel', 'Umbriel', 2.75, 0.023, 4.14, 0x6f6a66, 3.2, 'Luna · 1.169 km · una vuelta en 4,1 días', 'Moon · 1,169 km · one orbit in 4.1 days',
+      'La más oscura de las grandes lunas de Urano. En su borde tiene un anillo brillante misterioso, en el cráter Wunda, que parece un donut de escarcha.',
+      "The darkest of Uranus's big moons. On its edge is a mysterious bright ring in the crater Wunda, which looks like a frosted doughnut."),
+    moon3d('titania', 'Titania', 'Titania', 3.05, 0.031, 8.71, 0xa69b90, 4.1, 'Luna · 1.577 km · una vuelta en 8,7 días', 'Moon · 1,577 km · one orbit in 8.7 days',
+      'La luna más grande de Urano. La recorre un cañón de unos 1.500 km, Messina Chasma. La descubrió William Herschel en 1787, seis años después de descubrir el propio Urano.',
+      'Uranus\'s largest moon. A canyon about 1,500 km long, Messina Chasma, runs across it. William Herschel discovered it in 1787, six years after discovering Uranus itself.'),
+    moon3d('oberon', 'Oberón', 'Oberon', 3.35, 0.030, 13.46, 0x8f8279, 5.6, 'Luna · 1.523 km · una vuelta en 13,5 días', 'Moon · 1,523 km · one orbit in 13.5 days',
+      'La más lejana de las cinco grandes lunas de Urano: oscura y llena de cráteres, con una montaña de unos 11 km. Herschel la descubrió la misma noche que a Titania.',
+      'The farthest of Uranus\'s five big moons: dark and cratered, with a mountain about 11 km high. Herschel discovered it the same night as Titania.'),
+  ],
+  neptune: [
+    ring3d('adams', 'Anillo Adams y sus arcos', 'Adams ring and its arcs', 2.54, 4.4, 'Anillo exterior · con arcos de polvo', 'Outer ring · with dust arcs',
+      'El anillo exterior de Neptuno tiene trozos más gruesos, como grumos, que no se reparten: son los arcos Libertad, Igualdad, Fraternidad y Valor. La lunita Galatea los mantiene juntos con su tirón.',
+      "Neptune's outer ring has thicker clumps that don't spread out: the arcs Liberty, Equality, Fraternity and Courage. The little moon Galatea holds them together with its pull."),
+    ring3d('leverrier', 'Anillo Le Verrier', 'Le Verrier ring', 2.15, 5.0, 'Anillo fino · descubierto por Voyager 2 en 1989', 'Thin ring · discovered by Voyager 2 in 1989',
+      'Neptuno tiene cinco anillos de polvo oscuro con nombres de los astrónomos de su descubrimiento: Galle, Le Verrier, Lassell, Arago y Adams. El telescopio James Webb los fotografió en 2022, la mejor imagen desde Voyager 2.',
+      'Neptune has five dark dust rings named after astronomers linked to its discovery: Galle, Le Verrier, Lassell, Arago and Adams. The James Webb telescope photographed them in 2022, the best view since Voyager 2.'),
+    moon3d('proteo', 'Proteo', 'Proteus', 2.85, 0.0085, 1.12, 0x5f5a56, 2.4, 'Luna · unos 420 km · una vuelta en 27 horas', 'Moon · about 420 km · one orbit in 27 hours',
+      'Una de las lunas más oscuras que se conocen y casi del tamaño máximo que puede tener algo sin hacerse redondo por su gravedad: tiene forma de caja abollada. No se vio hasta que llegó la Voyager 2.',
+      "One of the darkest moons known, and close to the largest size an object can have without its gravity pulling it round: it is shaped like a dented box. It was not seen until Voyager 2 arrived."),
+    moon3d('triton', 'Tritón', 'Triton', 3.25, 0.055, -5.88, 0xd9c6c0, 1.0, 'Luna · 2.707 km · una vuelta en 5,9 días, al revés', 'Moon · 2,707 km · one orbit in 5.9 days, backwards',
+      'Gira alrededor de Neptuno en sentido contrario al planeta: seguramente era un objeto del cinturón de Kuiper que Neptuno capturó. A −235 °C es de lo más frío del Sistema Solar, y aun así Voyager 2 vio géiseres de nitrógeno de 8 km de alto. Poco a poco se acerca a Neptuno y dentro de unos 3.600 millones de años se romperá.',
+      'It orbits Neptune in the opposite direction to the planet\'s spin: it was probably a Kuiper Belt object that Neptune captured. At −235 °C it is one of the coldest places in the Solar System, yet Voyager 2 saw nitrogen geysers 8 km high. It is slowly spiralling in and in about 3.6 billion years it will break apart.'),
+  ],
+  pluto: [
+    moon3d('caronte', 'Caronte', 'Charon', 2.3, 0.51, 6.39, 0x9c9792, 0, 'Luna · 1.212 km · una vuelta en 6,4 días', 'Moon · 1,212 km · one orbit in 6.4 days',
+      'Mide la mitad que Plutón: son casi un planeta doble. Los dos se miran siempre con la misma cara, porque Caronte da una vuelta en lo mismo que tarda Plutón en girar sobre sí mismo. Su polo norte es rojizo: lo tiñe el gas que se escapa de Plutón.',
+      'It is half the size of Pluto: they are almost a double planet. Both always show each other the same face, because Charon orbits in the same time Pluto takes to spin once. Its north pole is reddish, stained by gas escaping from Pluto.'),
+    moon3d('nix', 'Nix', 'Nix', 3.0, 0.017, 24.9, 0xd4d0cb, 3.4, 'Luna · unos 50 km · una vuelta en 25 días', 'Moon · about 50 km · one orbit in 25 days',
+      'Una luna pequeña y alargada que no gira de forma regular: da tumbos, empujada por Plutón y Caronte, que giran el uno alrededor del otro. En Nix, el Sol saldría por sitios distintos cada día.',
+      'A small, elongated moon that does not spin steadily: it tumbles, pushed around by Pluto and Charon circling each other. On Nix the Sun would rise in a different place each day.'),
+    moon3d('hidra', 'Hidra', 'Hydra', 3.35, 0.016, 38.2, 0xcfcbc6, 5.2, 'Luna · unos 50 km · una vuelta en 38 días', 'Moon · about 50 km · one orbit in 38 days',
+      'La más lejana de las cinco lunas de Plutón. Está cubierta de hielo de agua muy limpio. Nix e Hidra se descubrieron en 2005 con el telescopio Hubble; después aparecieron Cerbero y Estigia, aún más pequeñas.',
+      "The farthest of Pluto's five moons, covered in very clean water ice. Nix and Hydra were discovered in 2005 with the Hubble telescope; Kerberos and Styx, even smaller, came later."),
+  ],
+};
+MOONS3D.neptune.find(m => m.id === 'triton').incl = 0.4; // Tritón: órbita inclinada unos 23° y al revés (retrógrada)
 let OBJ = null, objPrev = null;
+// Cada luna con mapa, como un astro más del modo 3D: su superficie, sus lugares y su ficha. Las de Urano miran con el sur delante (lo único que fotografió Voyager 2)
+const MOON_FACE = { miranda: [-35, 0], ariel: [-35, 0], umbriel: [-35, 0], titania: [-35, 0], oberon: [-35, 0], triton: [-25, 20], encelado: [20, 20], mimas: [0, -112], tetis: [20, -128], japeto: [0, -60], caronte: [30, 30] };
+const moonBodies = () => Object.fromEntries(Object.entries(MOONS3D).flatMap(([planet, list]) => list.filter(m => m.close).map(m => [m.id,
+  { material: () => planetMaterial(m.map()), places: `data/lunas/${m.id}-lugares.json`, parent: planet, face: MOON_FACE[m.id], label: m.label }])));
 function getObj() {
   OBJ ||= createObjectView({
     THREE, renderer, lang: () => S.lang,
     makeMaterial: () => moonMaterial(loadTex('img/planets/luna.jpg')),
     hiResMap: cb => texLoader.load('img/planets/luna_4k.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); cb(t); }),
     bodies: {
+      ...moonBodies(),
       mars: { material: () => planetMaterial(loadTex('img/planets/marte.jpg')), places: 'data/marte-lugares.json', face: [5, -70], tilt: [-25.2, 0] }, // de cara: Valles Marineris y Tharsis
       mercury: { material: () => planetMaterial(loadTex('img/planets/2k/2k_mercury.jpg')), places: 'data/mercurio-lugares.json', face: [20, 120] },
       venus: { material: () => planetMaterial(loadTex('img/planets/2k/2k_venus_atmosphere.jpg')), altMaterial: () => planetMaterial(loadTex('img/planets/2k/2k_venus_surface.jpg')),
@@ -4098,13 +4272,17 @@ function getObj() {
       earth: { material: () => planetMaterial(loadTex('img/planets/2k/2k_earth_daymap.jpg')), clouds: () => loadTex('img/planets/2k/2k_earth_clouds.jpg', false), places: 'data/tierra-lugares.json',
         face: () => [S.place.lat, S.place.lon], toggle: { es: ['☁️ Quitar nubes', '☁️ Ver nubes'], en: ['☁️ Hide clouds', '☁️ Show clouds'] },
         extraPlaces: () => [{ id: 'aqui', tipo: 'aqui', nivel: 1, lat: S.place.lat, lon: S.place.lon, es: `📍 ${S.place.name.split(',')[0]}`, en: `📍 ${S.place.name.split(',')[0]}`, txt_es: 'Estás aquí. Desde este punto calculamos todo el cielo que ves en el planetario.', txt_en: 'You are here. The whole sky in the planetarium is calculated from this spot.' }] },
-      jupiter: { material: () => planetMaterial(loadTex('img/planets/jupiter.jpg')), places: 'data/jupiter-lugares.json', face: [-15, -45], tilt: [-3.1, 0] },
-      saturn: { material: () => planetMaterial(loadTex('img/planets/2k/2k_saturn.jpg')), places: 'data/saturno-lugares.json', tilt: [-26.7, 24], extent: 2.3,
+      jupiter: { material: () => planetMaterial(loadTex('img/planets/jupiter.jpg')), places: 'data/jupiter-lugares.json', face: [-15, -45], tilt: [-3.1, 14],
+        orbiters: MOONS3D.jupiter, orbitTilt: 0, orbitColor: 0xcbd5e1, extent: 2.3,
+        rings: { inner: 1.29, outer: 2.55, map: () => thinRingTex(1.29, 2.55, [[1.29, 1.71, 0.06], [1.71, 1.81, 0.4, '190,170,150'], [1.81, 2.55, 0.05]]) } }, // halo, anillo principal y anillos de gasa
+      saturn: { material: () => planetMaterial(loadTex('img/planets/2k/2k_saturn.jpg')), places: 'data/saturno-lugares.json', tilt: [-26.7, 24], extent: 2.6, orbiters: MOONS3D.saturn, orbitTilt: 0, orbitColor: 0xcbd5e1,
         rings: { inner: 1.24, outer: 2.27, map: () => loadTex('img/planets/2k/2k_saturn_ring_alpha.png') } },
-      uranus: { material: () => planetMaterial(loadTex('img/planets/2k/2k_uranus.jpg')), tilt: [-97.8, 10] },
-      neptune: { material: () => planetMaterial(loadTex('img/planets/2k/2k_neptune.jpg')), tilt: [-28.3, 0] },
-      pluto: { material: () => planetMaterial(loadTex('img/planets/pluton.jpg')), tilt: [-57.5, 0] },
-      sun: { map: () => loadTex('img/planets/sol.jpg') },
+      uranus: { material: () => planetMaterial(loadTex('img/planets/2k/urano_realce.jpg')), places: 'data/urano-lugares.json', face: [20, -90], tilt: [-97.8, 55], orbiters: MOONS3D.uranus, orbitTilt: 0, orbitColor: 0xcbd5e1, extent: 2.25,
+        rings: { inner: 1.62, outer: 2.02, map: () => thinRingTex(1.62, 2.02, [[1.637, 1.64, 0.55], [1.652, 1.655, 0.55], [1.666, 1.669, 0.55], [1.75, 1.753, 0.6], [1.787, 1.79, 0.6], [1.846, 1.848, 0.45], [1.863, 1.866, 0.6], [1.89, 1.893, 0.6], [1.957, 1.959, 0.4], [1.997, 2.003, 0.9]]) } }, // tumbado y con el polo norte hacia nosotros, como se ve hoy (solsticio en 2028); sus lunas giran en su ecuador: como una diana
+      neptune: { material: () => planetMaterial(loadTex('img/planets/2k/2k_neptune.jpg')), places: 'data/neptuno-lugares.json', face: [-18, 20], tilt: [-28.3, 18], orbiters: MOONS3D.neptune, orbitTilt: 0, orbitColor: 0xcbd5e1, extent: 2.65,
+        rings: { inner: 1.6, outer: 2.6, map: () => thinRingTex(1.6, 2.6, [[1.62, 1.77, 0.12], [2.146, 2.151, 0.55], [2.15, 2.31, 0.07], [2.31, 2.314, 0.35], [2.539, 2.543, 0.7]]) } }, // Tritón: órbita inclinada 23° y al revés
+      pluto: { material: () => planetMaterial(loadTex('img/planets/pluton.jpg')), places: 'data/pluton-lugares.json', face: [15, -3], tilt: [-57.5, 0], orbiters: MOONS3D.pluto, orbitTilt: 0, orbitColor: 0xcbd5e1, extent: 2.5 },
+      sun: { map: () => loadTex('img/planets/sol.jpg'), places: 'data/sol-lugares.json', spots: [[17, 13, 3.4], [19, 24, 2.3], [18, 20.5, 1.1], [20.5, 27.5, 1.0], [-13, -45, 2.7], [-15, -37, 1.8], [-14, -40.5, 0.8], [9, 68, 1.3]], plage: [-14, -41, 11] }, // grupos de manchas de ejemplo (una grande delante y otras detrás), en las franjas donde salen de verdad
       proxima: { star: true, red: 1, map: () => loadTex('img/planets/sol.jpg'), places: 'data/proxima-lugares.json', extent: 2.25, // enana roja: el mismo plasma del Sol, más frío, rojo y con manchas
         spots: [[70, 10, 16], [22, -28, 13], [-30, 35, 9], [-14, 150, 12]], plage: [8, 22, 9], // las manchas con nombre (data/proxima-lugares.json): latitud, longitud, tamaño
         // Sus dos planetas confirmados: tamaño real respecto a la estrella; distancias acortadas (de verdad están a 40 y 68 radios); 4 s = 1 día
@@ -4119,6 +4297,7 @@ function getObj() {
             txt_en: "A planet a little bigger than Earth (at least 1.07 times its mass) in the habitable zone, where liquid water could exist. It probably always shows the same face to its star, with one side in endless day and the other in endless night. The big problem: Proxima's flares bathe it in hundreds of times more X-rays than the Sun gives Earth." } },
         ] },
     },
+    onSub: b => track('objeto-3d', { astro: b }), // una luna abierta desde su planeta
     onExit: () => { setTimeout(syncSkyMusic, 50); USE.objeto++; saveUse(); maybeAskRate('modo-objeto'); if (objPrev) { setFov(objPrev.fov); S.viewAz = objPrev.az; S.viewAlt = objPrev.alt; S.tracking = null; S.targetAz = null; } },
   });
   return OBJ;
@@ -4209,10 +4388,10 @@ let nvSplash = false, nvFeed = false, nvTimer = 0, nvDone = false;
 const nvSeen = () => { try { return JSON.parse(localStorage.getItem(NV_KEY) || '{}'); } catch { return {}; } };
 const nvMark = (id, v) => { try { const m = nvSeen(); m[id] = v; localStorage.setItem(NV_KEY, JSON.stringify(m)); } catch { } };
 // Mientras se ve el aviso, «Vista inicial» y «Bajo el horizonte» suben por encima para que no se tapen
-function nvSpace() { const nv = $('newVideo'), on = !nv.hidden; document.body.classList.toggle('nv-on', on);
+function nvSpace() { const nv = $('newVideo').hidden ? $('installCard') : $('newVideo'), on = !nv.hidden; document.body.classList.toggle('nv-on', on); // también el aviso de instalar
   if (on) document.body.style.setProperty('--nvH', `${nv.offsetHeight + 8}px`); }
 addEventListener('resize', nvSpace);
-function hideNewVideo() { $('newVideo').hidden = true; clearTimeout(nvTimer); nvSpace(); }
+function hideNewVideo() { $('newVideo').hidden = true; clearTimeout(nvTimer); nvSpace(); if (typeof installNudge === 'function') setTimeout(installNudge, 3000); }
 function showNewVideo() {
   if (nvDone || !nvSplash || !nvFeed || !FEED?.videos) return;
   if (document.body.classList.contains('touring')) { setTimeout(showNewVideo, 2000); return; } // primero la guía de bienvenida
@@ -4225,6 +4404,7 @@ function showNewVideo() {
   $('nvLink').href = v.url;
   $('nvLink').onclick = () => { nvMark(v.id, 'x'); hideNewVideo(); };
   $('nvClose').onclick = () => { nvMark(v.id, 'x'); hideNewVideo(); };
+  if (!$('installCard').hidden) { $('installCard').hidden = true; icShown = false; } // el vídeo nuevo tiene prioridad; el de instalar vuelve después
   $('newVideo').hidden = false; nvSpace();
   track('aviso-video', { video: v.id });
 }

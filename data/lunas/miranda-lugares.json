@@ -1,0 +1,70 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager 2 (1986). El hemisferio norte nunca se ha fotografiado.",
+ "lugares": [
+  {
+   "id": "verona",
+   "tipo": "valle",
+   "nivel": 1,
+   "lat": -18.3,
+   "lon": -12.2,
+   "es": "Verona Rupes",
+   "en": "Verona Rupes",
+   "meta_es": "Acantilado · unos 20 km de alto",
+   "meta_en": "Cliff · about 20 km high",
+   "txt_es": "El acantilado más alto conocido del Sistema Solar. Con la gravedad tan débil de Miranda, una piedra tardaría unos 12 minutos en caer hasta abajo.",
+   "txt_en": "The tallest known cliff in the Solar System. With Miranda's feeble gravity, a rock would take about 12 minutes to fall to the bottom."
+  },
+  {
+   "id": "inverness",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": -66.9,
+   "lon": -34.3,
+   "es": "Inverness Corona",
+   "en": "Inverness Corona",
+   "meta_es": "Corona · 234 km",
+   "meta_en": "Corona · 234 km",
+   "txt_es": "Tiene una forma de «V» muy clara, como un galón. Las coronas de Miranda son zonas de surcos que parecen pistas de carreras: quizás hielo caliente que subió desde dentro.",
+   "txt_en": "It has a sharp 'V' shape, like a chevron. Miranda's coronae are grooved regions that look like racetracks: perhaps warm ice that rose from inside."
+  },
+  {
+   "id": "arden",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": -29.1,
+   "lon": 73.7,
+   "es": "Arden Corona",
+   "en": "Arden Corona",
+   "meta_es": "Corona · 318 km",
+   "meta_en": "Corona · 318 km",
+   "txt_es": "Bandas paralelas claras y oscuras que rodean un centro, como las curvas de una pista de atletismo.",
+   "txt_en": "Parallel light and dark bands wrapped around a centre, like the curves of a running track."
+  },
+  {
+   "id": "elsinore",
+   "tipo": "llanura",
+   "nivel": 2,
+   "lat": -24.8,
+   "lon": -102.9,
+   "es": "Elsinore Corona",
+   "en": "Elsinore Corona",
+   "meta_es": "Corona · 323 km",
+   "meta_en": "Corona · 323 km",
+   "txt_es": "La mayor de las coronas de Miranda. Lleva el nombre del castillo de Hamlet.",
+   "txt_en": "The largest of Miranda's coronae. It is named after Hamlet's castle."
+  },
+  {
+   "id": "norte",
+   "tipo": "polo",
+   "nivel": 1,
+   "lat": 45,
+   "lon": 0,
+   "es": "Sin fotografiar",
+   "en": "Never photographed",
+   "meta_es": "Hemisferio norte · sin datos",
+   "meta_en": "Northern hemisphere · no data",
+   "txt_es": "Voyager 2, la única nave que ha visitado Urano, pasó en 1986 con el polo sur mirando al Sol. El hemisferio norte estaba en la noche de su largo invierno y nadie lo ha visto nunca de cerca: por eso en el mapa está en gris.",
+   "txt_en": "Voyager 2, the only spacecraft to visit Uranus, flew past in 1986 with the south pole facing the Sun. The northern hemisphere was in the night of its long winter and nobody has ever seen it up close, which is why it is grey on the map."
+  }
+ ]
+}

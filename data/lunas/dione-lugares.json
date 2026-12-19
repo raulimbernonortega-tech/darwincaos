@@ -1,0 +1,31 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager.",
+ "lugares": [
+  {
+   "id": "padua",
+   "tipo": "valle",
+   "nivel": 1,
+   "lat": 17.7,
+   "lon": 112.8,
+   "es": "Padua Chasmata",
+   "en": "Padua Chasmata",
+   "meta_es": "Acantilados de hielo · 1.025 km",
+   "meta_en": "Ice cliffs · 1,025 km",
+   "txt_es": "Voyager vio aquí unas líneas claras que parecían nubes finas. Cassini descubrió que son acantilados de hielo brillante de cientos de metros, abiertos por grietas.",
+   "txt_en": "Voyager saw bright wisps here that looked like thin clouds. Cassini found they are bright ice cliffs hundreds of metres high, opened by fractures."
+  },
+  {
+   "id": "evander",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": -57,
+   "lon": -145,
+   "es": "Evander",
+   "en": "Evander",
+   "meta_es": "Cráter · 350 km",
+   "meta_en": "Crater · 350 km",
+   "txt_es": "El mayor cráter de Dione. Los nombres de Dione salen de la Eneida de Virgilio.",
+   "txt_en": "Dione's largest crater. Dione's names come from Virgil's Aeneid."
+  }
+ ]
+}
