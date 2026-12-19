@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.40';
-import { createPhotoId } from './foto.js?v=2.9.40';
-import { createSatellites } from './satelites.js?v=2.9.40';
-import { SkyMusic } from './musica.js?v=2.9.40';
+import { createObjectView } from './objeto.js?v=2.9.41';
+import { createPhotoId } from './foto.js?v=2.9.41';
+import { createSatellites } from './satelites.js?v=2.9.41';
+import { SkyMusic } from './musica.js?v=2.9.41';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.40';
+const APP_VERSION = '2.9.41';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -3250,7 +3250,7 @@ function renderBirth(box, en) {
     const ev = (w, t, cls = "") => `<div class="tev${cls}"><div class="w">${w}</div><p>${t}</p></div>`;
     const evLeft = ev(when, en ? 'The light you will see tonight leaves the star.' : 'Sale de la estrella la luz que verás esta noche.');
     const evBorn = ev(born, Math.abs(diff) < 1 / 12 ? (en ? 'You are born, almost at the same time.' : 'Naces, casi a la vez.') : diff < 0 ? (en ? `You are born. The light has been travelling for ${ageOn(-diff, en)}.` : `Naces. La luz lleva ${ageOn(-diff, en)} de viaje.`) : (en ? 'You are born.' : 'Naces.'));
-    const steps = diff > 1 / 12 ? [evBorn, evLeft] : [evLeft, evBorn];
+    const steps = diff > 0 ? [evBorn, evLeft] : [evLeft, evBorn]; // en orden de fechas
     steps.push(ev(en ? 'While you grow up' : 'Mientras creces', en ? 'It travels at <b>300,000 km per second</b>: seven and a half times around the Earth every second.' : 'Viaja a <b>300.000 km por segundo</b>: siete vueltas y media a la Tierra cada segundo.'));
     steps.push(ev(en ? 'Tonight' : 'Esta noche', en ? `It reaches your eyes after <b>${fmtNum(st.ly, 1)} years</b> and ${kmTxt}.` : `Llega a tus ojos después de <b>${fmtNum(st.ly, 1)} años</b> y ${kmTxt}.`, ' now'));
     sb.innerHTML = `<div class="mini">⭐ ${en ? 'The journey of your star\'s light' : 'El viaje de la luz de tu estrella'}</div>
