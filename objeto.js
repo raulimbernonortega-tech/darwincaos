@@ -79,10 +79,10 @@ const SUN_NOISE = `
       float fbm(vec3 p){ float v = 0.0, a = 0.5; for (int k = 0; k < 5; k++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }`;
 function sunMaterial(THREE, map, red = 0) { // red = 1: enana roja (Próxima Centauri), más fría, roja y con manchas
   return new THREE.ShaderMaterial({
-    uniforms: { map: { value: map }, uTime: { value: 0 }, uRed: { value: red }, uSpot: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uPlage: { value: new THREE.Vector4() } },
+    uniforms: { map: { value: map }, uTime: { value: 0 }, uRed: { value: red }, uSpot: { value: [0, 1, 2, 3, 4, 5, 6, 7].map(() => new THREE.Vector4()) }, uPlage: { value: new THREE.Vector4() } },
     vertexShader: `varying vec2 vUv; varying vec3 vP; varying vec3 vN; varying vec3 vW;
       void main(){ vUv = uv; vP = position; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: `uniform sampler2D map; uniform float uTime; uniform float uRed; uniform vec4 uSpot[4]; uniform vec4 uPlage; varying vec2 vUv; varying vec3 vP; varying vec3 vN; varying vec3 vW;
+    fragmentShader: `uniform sampler2D map; uniform float uTime; uniform float uRed; uniform vec4 uSpot[8]; uniform vec4 uPlage; varying vec2 vUv; varying vec3 vP; varying vec3 vN; varying vec3 vW;
       ${SUN_NOISE}
       void main(){
         float t = uTime * 0.06;
@@ -99,19 +99,36 @@ function sunMaterial(THREE, map, red = 0) { // red = 1: enana roja (Próxima Cen
         rcol = mix(rcol, vec3(1.0, 0.36, 0.14), smoothstep(0.66, 0.92, heat));
         float spots = smoothstep(0.52, 0.66, fbm(vP * 2.2 + vec3(7.0, 0.0, t * 0.3)));   // manchas estelares grandes
         rcol *= 1.0 - 0.35 * spots;
-        vec3 nP = normalize(vP); float edgeN = fbm(vP * 7.0), sk = 1.0, plS = 0.0;
-        for (int i = 0; i < 4; i++) {                                                     // manchas gigantes con nombre (xyz: dirección, w: tamaño)
+        vec3 nP = normalize(vP); float edgeN = fbm(vP * 7.0), spP = 0.0, spU = 0.0, spF = 0.5, plS = 0.0;
+        for (int i = 0; i < 8; i++) {                                                     // manchas (xyz: dirección, w: tamaño): umbra oscura irregular + penumbra con filamentos
           if (uSpot[i].w <= 0.0) continue;
-          float d = 1.0 - dot(nP, uSpot[i].xyz), r = uSpot[i].w * (0.75 + 0.5 * edgeN);
-          float pen = 1.0 - smoothstep(r * 0.55, r, d), umb = 1.0 - smoothstep(r * 0.15, r * 0.4, d);
-          float k = 1.0 - 0.45 * pen - 0.4 * umb; rcol *= k; sk *= k;
+          vec3 s = uSpot[i].xyz, e1 = normalize(cross(s, abs(s.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0))), e2 = cross(s, e1);
+          float fi = float(i) * 7.3;
+          vec2 p2 = vec2(dot(nP - s, e1), dot(nP - s, e2)) / sqrt(2.0 * uSpot[i].w);    // coordenadas en el plano de la mancha (1 = borde)
+          if (dot(p2, p2) > 4.0 || dot(nP, s) < 0.5) continue;                       // solo cerca de la mancha (y no en la cara opuesta)
+          p2 *= vec2(0.8 + 0.4 * fract(fi * 0.37), 1.15 - 0.3 * fract(fi * 0.61));       // un poco alargada, cada una a su manera
+          float ang = atan(p2.y, p2.x), rho = length(p2);
+          float shape = 1.0 + 0.55 * (fbm(vec3(cos(ang) * 0.7, sin(ang) * 0.7, fi)) - 0.45) + 0.2 * (fbm(vec3(p2 * 3.0, fi + 3.0)) - 0.5); // borde asimétrico, con lóbulos
+          float rr = rho / shape;
+          float fil = mix(0.5, noise(vec3(cos(ang) * 34.0, sin(ang) * 34.0, rr * 2.0 + fi)), 0.55 + 0.45 * noise(vec3(p2 * 3.0, fi + 5.0))); // estrías finas y desiguales
+          float pen = 1.0 - smoothstep(0.72, 1.0, rr + 0.12 * (noise(vec3(p2 * 9.0, fi)) - 0.5));
+          vec2 c2 = vec2(fract(fi * 0.13) - 0.5, fract(fi * 0.29) - 0.5) * 0.35;           // núcleo oscuro descentrado, a veces partido en dos
+          float u1 = length(p2 - c2) / (1.0 + 0.5 * (fbm(vec3(p2 * 4.0, fi + 9.0)) - 0.5)), u2 = length(p2 + c2 * 1.3) * 1.6;
+          float umb = 1.0 - smoothstep(0.2, 0.3, min(u1, mix(9.0, u2, step(0.5, fract(fi * 0.47)))));
+          float pore = smoothstep(0.64, 0.68, fbm(vec3(p2 * 4.5, fi + 2.0))) * smoothstep(1.0, 1.15, rr) * (1.0 - smoothstep(1.35, 1.6, rho)); // poros sueltos alrededor
+          umb = max(umb, pore * 0.75);
+          rcol *= clamp(1.0 - pen * 0.45 - umb * 0.4, 0.08, 1.0);
+          if (pen > spP) { spP = pen; spF = fil; } spU = max(spU, umb);
         }
         if (uPlage.w > 0.0) {                                                              // región activa: más caliente y brillante, de ahí salen las llamaradas
           float d = 1.0 - dot(nP, uPlage.xyz), r = uPlage.w * (0.7 + 0.6 * edgeN);
           float pl = (1.0 - smoothstep(0.0, r, d)) * (0.6 + 0.4 * sin(uTime * 1.3 + edgeN * 6.0));
           rcol = mix(rcol, vec3(1.0, 0.5, 0.26), 0.6 * pl); plS = pl;
         }
-        col = mix(mix(col, vec3(1.0, 0.97, 0.85), 0.3 * plS) * sk, col, uRed); // el Sol: sus manchas y su región activa
+        vec3 sc = mix(col, vec3(1.0, 0.97, 0.85), 0.3 * plS);                       // el Sol: región activa más brillante
+        sc = mix(sc, vec3(0.42, 0.19, 0.055) * (0.75 + 0.5 * spF), 0.95 * spP);          // penumbra: marrón anaranjada con estrías
+        sc = mix(sc, vec3(0.035, 0.012, 0.005), spU);                                   // umbra: casi negra
+        col = mix(sc, col, uRed);
         col = mix(col, rcol, uRed);
         col *= 0.55 + 0.6 * pow(mu, 0.45);                       // borde más oscuro y rojizo
         col += mix(vec3(1.0, 0.6, 0.2), vec3(0.9, 0.12, 0.04), uRed) * pow(1.0 - mu, 3.0) * 0.35;  // brillo del borde
@@ -179,7 +196,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     if (mats[b]) return mats[b];
     mats[b] = isStar(b) ? sunMaterial(THREE, bodies[b].map(), bodies[b].red || 0) : bodies[b].material();
     const cap = (lat, lon, deg) => { const v = local(lat, lon); return new THREE.Vector4(v.x, v.y, v.z, 1 - Math.cos(deg * Math.PI / 180)); };
-    (bodies[b].spots || []).slice(0, 4).forEach((sp, i) => mats[b].uniforms.uSpot.value[i].copy(cap(...sp)));
+    (bodies[b].spots || []).slice(0, 8).forEach((sp, i) => mats[b].uniforms.uSpot.value[i].copy(cap(...sp)));
     if (bodies[b].plage) mats[b].uniforms.uPlage.value.copy(cap(...bodies[b].plage));
     return mats[b];
   };
