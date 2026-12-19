@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T00:42:59.524Z",
+ "actualizado": "2026-12-19T06:30:50.774Z",
  "videos": [
   {
    "id": "X7pVf5wDEx8",
@@ -1128,6 +1128,19 @@
  ],
  "noticias": [
   {
+   "titulo": "La ESA cancela el módulo de repostaje de la estación lunar Gateway y estudia llevar el de habitación a la superficie de la Luna",
+   "resumen": "Además de suministrar propelentes a la estación, el módulo estaba diseñado para contar con seis ventanas de gran tamaño, desde las que los astronautas podrían observar la Luna y el exterior de Gateway.&nbsp;Un hábitat en la Luna o en órbita bajaLa situación es distinta para el mó",
+   "url": "https://www.infoespacial.com/texto-diario/mostrar/6137701/esa-cancela-modulo-repostaje-estacion-lunar-gateway-estudia-llevar-habitacion-superficie-luna",
+   "imagen": "https://www.infoespacial.com/images/showid/8277546",
+   "fuente": "Infoespacial",
+   "fecha": "2026-12-19T05:00:00.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": true,
+   "puntos": 9,
+   "mini": "data/miniaturas/b536c3a010969b.jpg"
+  },
+  {
    "titulo": "El telescopio espacial Nancy Grace Roman de la NASA observa crisol estelar en el complejo de la nebulosa de Carina",
    "resumen": "El telescopio espacial Nancy Grace Roman de la NASA revela la imagen de alta resolución más amplia obtenida hasta ahora del complejo de la nebulosa de Carina, una región de formación estelar. Esta nueva imagen panorámica, publicada por primera vez el 7 de diciembre, está repleta ",
    "url": "https://ciencia.nasa.gov/universo/roman-nasa-crisol-estelar-en-carina/",
@@ -1178,19 +1191,6 @@
    "espacio": true,
    "puntos": 13,
    "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
-  },
-  {
-   "titulo": "Kazajistán se adhiere a los Acuerdos Artemisa: el país que alberga Baikonur se suma a la exploración lunar liderada por EEUU",
-   "resumen": "El gobierno kazajo subrayó que la adhesión no limita su cooperación con otros países en el ámbito espacial.Entre las áreas concretas de cooperación que se abren para Kazajistán figuran la participación en proyectos de investigación lunar y de espacio profundo, el desarrollo de in",
-   "url": "https://www.infoespacial.com/texto-diario/mostrar/6131749/kazajistan-adhiere-acuerdos-artemisa-pais-alberga-baikonur-suma-exploracion-lunar-liderada-ee-uu",
-   "imagen": "https://www.infoespacial.com/images/showid/8271214",
-   "fuente": "Infoespacial",
-   "fecha": "2026-12-15T05:00:00.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 9,
-   "mini": "data/miniaturas/c915112f48afd7.jpg"
   },
   {
    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
@@ -1340,6 +1340,18 @@
   ],
   "en": [
    {
+    "titulo": "Starship Flight 16 moves to Pad 2 as Booster 24 completes first tanking test at 39A",
+    "resumen": "SpaceX has two Super Heavy boosters standing on launch mounts on two coasts, as Booster…\nThe post Starship Flight 16 moves to Pad 2 as Booster 24 completes first tanking test at 39A appeared first on NASASpaceFlight.com.",
+    "url": "https://www.nasaspaceflight.com/2026/12/starship-flight-16-pad-2-24-completes-first-tanking-39a/",
+    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/b23-pad2-b24-lead.jpg",
+    "fuente": "NASASpaceflight",
+    "fecha": "2026-12-19T06:01:22Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5,
+    "mini": "data/miniaturas/680def7fb4c1ac.jpg"
+   },
+   {
     "titulo": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
     "resumen": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct relevance to astrobiology and exoplanets. Its clouds are dominated by concentrated sulfuric acid, a solvent that may be m",
     "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
@@ -1422,18 +1434,6 @@
     "idioma": "en",
     "puntos": 6,
     "mini": "data/miniaturas/2d2be5a941d215.jpg"
-   },
-   {
-    "titulo": "NASA Data to Discovery Challenge",
-    "resumen": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars",
-    "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2022/12/iss066e084304_advanced-plant-habitat.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-14T14:44:48Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 8,
-    "mini": "data/miniaturas/89fac79da6f072.jpg"
    }
   ]
  },
