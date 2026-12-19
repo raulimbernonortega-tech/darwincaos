@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T20:41:46.691Z",
+ "actualizado": "2026-12-19T00:42:59.524Z",
  "videos": [
   {
    "id": "X7pVf5wDEx8",
@@ -617,6 +617,19 @@
    "relevante": false
   },
   {
+   "nombre": "Ariane 62 | Metop-SG B1",
+   "fecha": "2026-12-20T00:36:00Z",
+   "estado": "Go",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
    "fecha": "2026-12-20T20:45:00Z",
    "estado": "Go",
@@ -666,19 +679,6 @@
    "mision": "Details TBD.",
    "tipo": "Unknown",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Electron | LOXSAT 1",
-   "fecha": "2026-12-22T01:45:00Z",
-   "estado": "Go",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
-   "tipo": "Technology",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -748,9 +748,9 @@
    "relevante": false
   },
   {
-   "nombre": "Falcon 9 Block 5 | USSF-xxx (\"R-9\")",
+   "nombre": "Falcon 9 Block 5 | USSF-494",
    "fecha": "2026-12-28T01:48:00Z",
-   "estado": "TBC",
+   "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
    "lugar": "Vandenberg SFB, CA, USA",
@@ -774,17 +774,17 @@
    "relevante": false
   },
   {
-   "nombre": "Ariane 62 | Metop-SG B1",
+   "nombre": "Electron | LOXSAT 1",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
-   "proveedor": "Arianespace",
-   "cohete": "Ariane 62",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
+   "tipo": "Technology",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
-   "relevante": true
+   "relevante": false
   },
   {
    "nombre": "Electron | BlackSky Gen-3 7",
