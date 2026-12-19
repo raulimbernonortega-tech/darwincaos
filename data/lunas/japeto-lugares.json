@@ -1,0 +1,44 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager.",
+ "lugares": [
+  {
+   "id": "cassini",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": -28.1,
+   "lon": -92.6,
+   "es": "Cassini Regio",
+   "en": "Cassini Regio",
+   "meta_es": "Región oscura",
+   "meta_en": "Dark region",
+   "txt_es": "Jápeto tiene una cara negra como el carbón y otra blanca como la nieve. Giovanni Cassini, que la descubrió en 1671, se dio cuenta de que solo la veía a un lado de Saturno: el otro lado era la cara oscura.",
+   "txt_en": "Iapetus has one face black as coal and another white as snow. Giovanni Cassini, who discovered it in 1671, noticed he could only see it on one side of Saturn: on the other side it showed its dark face."
+  },
+  {
+   "id": "cresta",
+   "tipo": "monte",
+   "nivel": 1,
+   "lat": 0,
+   "lon": -100,
+   "es": "Cresta del ecuador",
+   "en": "Equatorial ridge",
+   "meta_es": "Cordillera · hasta unos 20 km de alto",
+   "meta_en": "Mountain ridge · up to about 20 km high",
+   "txt_es": "Una cordillera que recorre el ecuador como la costura de una nuez. Nadie sabe seguro cómo se formó.",
+   "txt_en": "A mountain ridge running along the equator like the seam of a walnut. Nobody knows for sure how it formed."
+  },
+  {
+   "id": "turgis",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 16.9,
+   "lon": -28.4,
+   "es": "Turgis",
+   "en": "Turgis",
+   "meta_es": "Cuenca de impacto · 580 km",
+   "meta_en": "Impact basin · 580 km",
+   "txt_es": "La mayor cuenca de Jápeto. Sus nombres salen del Cantar de Roldán.",
+   "txt_en": "Iapetus's largest basin. Its names come from the Song of Roland."
+  }
+ ]
+}

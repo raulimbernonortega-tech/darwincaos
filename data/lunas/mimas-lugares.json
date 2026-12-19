@@ -1,0 +1,18 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager.",
+ "lugares": [
+  {
+   "id": "herschel",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": -1.4,
+   "lon": -111.8,
+   "es": "Herschel",
+   "en": "Herschel",
+   "meta_es": "Cráter · 139 km",
+   "meta_en": "Crater · 139 km",
+   "txt_es": "Un cráter enorme para una luna tan pequeña: mide un tercio de Mimas. Por él Mimas se parece a la Estrella de la Muerte de La guerra de las galaxias. Un golpe algo más fuerte la habría partido en dos.",
+   "txt_en": "A huge crater for such a small moon: it is a third of Mimas's width. It makes Mimas look like the Death Star from Star Wars. A slightly harder hit would have split it in two."
+  }
+ ]
+}

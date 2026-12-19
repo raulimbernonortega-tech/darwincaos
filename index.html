@@ -206,6 +206,8 @@
     #objCardMeta { font-size: 11.5px; color: #93c5fd; margin-top: 2px; }
     #objCardVideo { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: #fca5a5; text-decoration: none; line-height: 1.4; }
     #objCardVideo[hidden] { display: none; }
+    #objCardGo { display: block; margin-top: 10px; padding: 8px 12px; border: 1px solid #60a5fa; border-radius: 10px; background: rgba(37,99,235,.25); color: #dbeafe; font: 700 13px system-ui, sans-serif; cursor: pointer; }
+    #objCardGo[hidden], #objBack[hidden] { display: none; }
     #objCardText { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin: 6px 0 0; }
     #newVideo a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
     #newVideo img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; }
@@ -448,7 +450,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.33" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.34" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -701,7 +703,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.33</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.34</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -711,7 +713,7 @@
         Líneas e ilustraciones de constelaciones: Stellarium, ilustraciones de Johan Meuris (<a href="https://artlibre.org/licence/lal/es/" target="_blank" rel="noopener">Licencia Arte Libre</a>) ·
         Estadísticas de uso anónimas y sin cookies con <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>: no se recoge ningún dato personal; tu fecha de nacimiento y tu pasaporte nunca salen de tu móvil ·
         Distancias de estrellas (estrella de cumpleaños): <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">HYG Database</a> (CC BY-SA 4.0) ·
-        Texturas planetarias: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0), Plutón: NASA/JHUAPL/SwRI (mosaico de New Horizons, color aproximado); Urano en 3D: contraste realzado por DarwinCaos ·
+        Texturas planetarias: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0), Plutón: NASA/JHUAPL/SwRI (mosaico de New Horizons, color aproximado); Urano en 3D: contraste realzado por DarwinCaos; lunas en 3D: NASA/JPL (Voyager y Galileo; las grises, con color aproximado), Tritón: P. Schenk (LPI), Caronte: New Horizons (USGS) ·
         Lanzamientos: <a href="https://thespacedevs.com" target="_blank" rel="noopener">The Space Devs</a> / Launch Library 2 ·
         Noticias: Spaceflight News API (The Space Devs) y <a href="https://www.agenciasinc.es" target="_blank" rel="noopener">Agencia SINC</a> ·
         Declinación magnética: modelo WMM 2025 (NOAA/BGS) ·
@@ -781,10 +783,10 @@
     <div id="objLabels"></div>
     <header class="objTop">
       <div class="objHead"><div id="objTitle">🌕 Luna</div><div class="objSub">Modo Objeto</div></div>
-      <div class="objBtns"><button id="objLight" class="pill objBtn" type="button">☀️ Iluminada</button><button id="objMusic" class="pill objBtn" type="button" aria-label="Música">🔊</button><button id="objClose" class="pill objBtn" type="button" aria-label="Cerrar">✕</button></div>
+      <div class="objBtns"><button id="objBack" class="pill objBtn" type="button" hidden></button><button id="objLight" class="pill objBtn" type="button">☀️ Iluminada</button><button id="objMusic" class="pill objBtn" type="button" aria-label="Música">🔊</button><button id="objClose" class="pill objBtn" type="button" aria-label="Cerrar">✕</button></div>
     </header>
     <div id="objHint"></div>
-    <div id="objCard" class="pill" hidden><div id="objCardTitle"></div><div id="objCardMeta"></div><p id="objCardText"></p><a id="objCardVideo" hidden target="_blank" rel="noopener"></a></div>
+    <div id="objCard" class="pill" hidden><div id="objCardTitle"></div><div id="objCardMeta"></div><p id="objCardText"></p><button id="objCardGo" type="button" hidden></button><a id="objCardVideo" hidden target="_blank" rel="noopener"></a></div>
   </section>
   <div id="tour" hidden>
     <div id="tourRing"></div>
@@ -800,15 +802,15 @@
     <button id="nvClose" type="button" aria-label="Cerrar">✕</button>
   </div>
   <div id="installCard" class="pill" role="dialog" aria-labelledby="icHead" hidden>
-    <img src="img/icons/icon-192.png?v=2.9.33" alt="" width="44" height="44" />
+    <img src="img/icons/icon-192.png?v=2.9.34" alt="" width="44" height="44" />
     <span class="icText"><b id="icHead">📲 Instala Planetarium</b><span id="icBody">Ábrela como una app desde tu pantalla de inicio. Funciona sin cobertura.</span></span>
     <span class="icBtns"><button id="icYes" class="btn primary" type="button">Instalar</button><button id="icNo" type="button">Ahora no</button></span>
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.33"></script>
-  <script src="vendor/satellite.min.js?v=2.9.33"></script>
-  <script src="vendor/geomag.min.js?v=2.9.33"></script>
-  <script type="module" src="app.js?v=2.9.33"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.34"></script>
+  <script src="vendor/satellite.min.js?v=2.9.34"></script>
+  <script src="vendor/geomag.min.js?v=2.9.34"></script>
+  <script type="module" src="app.js?v=2.9.34"></script>
 </body>
 </html>

@@ -1,0 +1,70 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapas de Voyager y Galileo (en gris; color aproximado).",
+ "lugares": [
+  {
+   "id": "conamara",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": 9.7,
+   "lon": 87.3,
+   "es": "Conamara Chaos",
+   "en": "Conamara Chaos",
+   "meta_es": "Terreno caótico · 144 km",
+   "meta_en": "Chaos terrain · 144 km",
+   "txt_es": "Bloques de hielo del tamaño de ciudades que se rompieron, se movieron y se volvieron a congelar, como icebergs atrapados en un mar helado. Es una pista de que bajo la corteza hay agua o hielo blando.",
+   "txt_en": "City-sized blocks of ice that broke apart, drifted and froze again, like icebergs trapped in a frozen sea. It is a clue that there is water or soft ice under the crust."
+  },
+  {
+   "id": "pwyll",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": -25.2,
+   "lon": 88.6,
+   "es": "Pwyll",
+   "en": "Pwyll",
+   "meta_es": "Cráter · 45 km",
+   "meta_en": "Crater · 45 km",
+   "txt_es": "Uno de los cráteres más jóvenes de Europa. Al chocar sacó hielo limpio que formó rayos brillantes de más de 1.000 km.",
+   "txt_en": "One of the youngest craters on Europa. The impact threw out clean ice that formed bright rays more than 1,000 km long."
+  },
+  {
+   "id": "thera",
+   "tipo": "llanura",
+   "nivel": 1,
+   "lat": -46.7,
+   "lon": 178.8,
+   "es": "Thera Macula",
+   "en": "Thera Macula",
+   "meta_es": "Mancha oscura · 95 km",
+   "meta_en": "Dark spot · 95 km",
+   "txt_es": "Un estudio de 2011 propuso que aquí, a solo unos 3 km bajo el hielo, hay un lago de agua líquida tan grande como los Grandes Lagos de América.",
+   "txt_en": "A 2011 study proposed that here, only about 3 km under the ice, there is a lake of liquid water as big as the Great Lakes of North America."
+  },
+  {
+   "id": "minos",
+   "tipo": "valle",
+   "nivel": 2,
+   "lat": 47.2,
+   "lon": 164.8,
+   "es": "Minos Linea",
+   "en": "Minos Linea",
+   "meta_es": "Grieta · 2.170 km",
+   "meta_en": "Crack · 2,170 km",
+   "txt_es": "Las líneas que cruzan Europa son grietas en el hielo: las abre y las cierra el tirón de Júpiter en cada vuelta. Esta mide más que la Península Ibérica de punta a punta.",
+   "txt_en": "The lines across Europa are cracks in the ice, opened and closed by Jupiter's pull on every orbit. This one is longer than the Iberian Peninsula end to end."
+  },
+  {
+   "id": "tyre",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 33.6,
+   "lon": -146.6,
+   "es": "Tyre",
+   "en": "Tyre",
+   "meta_es": "Cuenca de impacto · 149 km",
+   "meta_en": "Impact basin · 149 km",
+   "txt_es": "Un impacto que dejó anillos en lugar de un cráter hondo: el hielo de debajo estaba blando y se llevó la huella, como al tirar una piedra en barro.",
+   "txt_en": "An impact that left rings instead of a deep crater: the ice below was soft and swallowed the mark, like a stone thrown into mud."
+  }
+ ]
+}

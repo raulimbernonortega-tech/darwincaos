@@ -1,0 +1,57 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: mosaico global de New Horizons (NASA/JHUAPL/SwRI/LPI, USGS, 2017), en gris con color aproximado. El sur no se vio: era de noche.",
+ "lugares": [
+  {
+   "id": "polonorte",
+   "tipo": "polo",
+   "nivel": 1,
+   "lat": 80,
+   "lon": 0,
+   "es": "Polo norte rojizo",
+   "en": "Reddish north pole",
+   "meta_es": "Mancha polar rojiza",
+   "meta_en": "Reddish polar spot",
+   "txt_es": "El gas que se escapa de Plutón queda atrapado en el polo frío de Caronte y la luz del Sol lo convierte en una capa rojiza. Plutón le pinta el gorro a su luna.",
+   "txt_en": "Gas escaping from Pluto gets trapped at Charon's cold pole, and sunlight turns it into a reddish layer. Pluto paints its moon's cap."
+  },
+  {
+   "id": "argo",
+   "tipo": "valle",
+   "nivel": 1,
+   "lat": 27.8,
+   "lon": 80.4,
+   "es": "Argo Chasma",
+   "en": "Argo Chasma",
+   "meta_es": "Cañón · 355 km",
+   "meta_en": "Canyon · 355 km",
+   "txt_es": "Una fosa enorme que llega a unos 14 km de profundidad: más de siete veces el Gran Cañón del Colorado. Forma parte de un cinturón de cañones de más de 1.600 km.",
+   "txt_en": "A huge trough reaching about 14 km deep: more than seven times the Grand Canyon. It is part of a belt of canyons more than 1,600 km long."
+  },
+  {
+   "id": "kubrick",
+   "tipo": "monte",
+   "nivel": 1,
+   "lat": 3.6,
+   "lon": 30.8,
+   "es": "Kubrick Mons",
+   "en": "Kubrick Mons",
+   "meta_es": "Montaña · 40 km de ancho",
+   "meta_en": "Mountain · 40 km wide",
+   "txt_es": "Una montaña dentro de un foso: el peso del monte hundió el suelo a su alrededor. Los nombres de Caronte vienen de la ciencia ficción.",
+   "txt_en": "A mountain in a moat: the mountain's weight pushed down the ground around it. Charon's names come from science fiction."
+  },
+  {
+   "id": "dorothy",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 58.5,
+   "lon": 40.6,
+   "es": "Dorothy",
+   "en": "Dorothy",
+   "meta_es": "Cráter · 261 km",
+   "meta_en": "Crater · 261 km",
+   "txt_es": "El mayor cráter de Caronte, junto a la mancha roja del polo. Lleva el nombre de la protagonista de El mago de Oz.",
+   "txt_en": "Charon's largest crater, next to the red polar spot. It is named after the heroine of The Wizard of Oz."
+  }
+ ]
+}

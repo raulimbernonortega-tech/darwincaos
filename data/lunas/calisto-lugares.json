@@ -1,0 +1,44 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapas de Voyager y Galileo (en gris; color aproximado). Las zonas lisas son de menor resolución.",
+ "lugares": [
+  {
+   "id": "valhalla",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": 14.7,
+   "lon": -56,
+   "es": "Valhalla",
+   "en": "Valhalla",
+   "meta_es": "Cuenca de anillos · centro de 600 km",
+   "meta_en": "Ringed basin · 600 km centre",
+   "txt_es": "La mayor cuenca de anillos del Sistema Solar: un centro claro de unos 600 km rodeado de anillos que llegan a unos 1.800 km. Se formó por un impacto gigante hace miles de millones de años.",
+   "txt_en": "The largest ringed basin in the Solar System: a bright centre about 600 km across, surrounded by rings reaching about 1,800 km out. It was made by a giant impact billions of years ago."
+  },
+  {
+   "id": "asgard",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": 32.2,
+   "lon": -139.9,
+   "es": "Asgard",
+   "en": "Asgard",
+   "meta_es": "Cuenca de anillos · 1.400 km",
+   "meta_en": "Ringed basin · 1,400 km",
+   "txt_es": "La segunda gran diana de Calisto. Como Valhalla, sus anillos son las ondas que dejó el impacto en la corteza helada.",
+   "txt_en": "Callisto's second great bullseye. Like Valhalla, its rings are the ripples the impact left in the icy crust."
+  },
+  {
+   "id": "gipul",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 68.5,
+   "lon": -54.2,
+   "es": "Gipul Catena",
+   "en": "Gipul Catena",
+   "meta_es": "Cadena de cráteres · 641 km",
+   "meta_en": "Crater chain · 641 km",
+   "txt_es": "Una fila de cráteres hecha por un cometa que Júpiter partió en pedazos antes de que chocaran.",
+   "txt_en": "A line of craters made by a comet that Jupiter tore into pieces before they hit."
+  }
+ ]
+}

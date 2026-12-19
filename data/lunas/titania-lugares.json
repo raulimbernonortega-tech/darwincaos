@@ -1,0 +1,57 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager 2 (1986). El hemisferio norte nunca se ha fotografiado.",
+ "lugares": [
+  {
+   "id": "messina",
+   "tipo": "valle",
+   "nivel": 1,
+   "lat": -33.3,
+   "lon": -25,
+   "es": "Messina Chasmata",
+   "en": "Messina Chasmata",
+   "meta_es": "Cañón · 1.492 km",
+   "meta_en": "Canyon · 1,492 km",
+   "txt_es": "Un cañón de casi 1.500 km: casi tan largo como el diámetro de la propia Titania. Se abrió cuando la luna se congeló por dentro y se hinchó.",
+   "txt_en": "A canyon almost 1,500 km long: nearly as long as Titania is wide. It opened when the moon froze inside and swelled."
+  },
+  {
+   "id": "gertrude",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": -15.8,
+   "lon": -72.9,
+   "es": "Gertrude",
+   "en": "Gertrude",
+   "meta_es": "Cráter · 326 km",
+   "meta_en": "Crater · 326 km",
+   "txt_es": "El mayor cráter de Titania, con una elevación en el centro. Lleva el nombre de la madre de Hamlet.",
+   "txt_en": "Titania's largest crater, with a central dome. It is named after Hamlet's mother."
+  },
+  {
+   "id": "rousillon",
+   "tipo": "valle",
+   "nivel": 2,
+   "lat": -14.7,
+   "lon": 26.5,
+   "es": "Rousillon Rupes",
+   "en": "Rousillon Rupes",
+   "meta_es": "Escarpe · 402 km",
+   "meta_en": "Scarp · 402 km",
+   "txt_es": "Un gran escalón en la corteza, como una falla de la Tierra que se quedó a la vista.",
+   "txt_en": "A great step in the crust, like a fault on Earth left out in the open."
+  },
+  {
+   "id": "norte",
+   "tipo": "polo",
+   "nivel": 1,
+   "lat": 45,
+   "lon": 0,
+   "es": "Sin fotografiar",
+   "en": "Never photographed",
+   "meta_es": "Hemisferio norte · sin datos",
+   "meta_en": "Northern hemisphere · no data",
+   "txt_es": "Voyager 2, la única nave que ha visitado Urano, pasó en 1986 con el polo sur mirando al Sol. El hemisferio norte estaba en la noche de su largo invierno y nadie lo ha visto nunca de cerca: por eso en el mapa está en gris.",
+   "txt_en": "Voyager 2, the only spacecraft to visit Uranus, flew past in 1986 with the south pole facing the Sun. The northern hemisphere was in the night of its long winter and nobody has ever seen it up close, which is why it is grey on the map."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager (el hemisferio sur, con las rayas de tigre, se fotografió después con Cassini y no está en este mapa).",
+ "lugares": [
+  {
+   "id": "tigre",
+   "tipo": "valle",
+   "nivel": 1,
+   "lat": -86.9,
+   "lon": 129.5,
+   "es": "Rayas de tigre",
+   "en": "Tiger stripes",
+   "meta_es": "Grietas del polo sur · unos 130 km",
+   "meta_en": "South polar cracks · about 130 km",
+   "txt_es": "Cuatro grietas paralelas (Baghdad, Damascus, Cairo y Alexandria Sulcus) que expulsan chorros de vapor de agua y hielo al espacio. Vienen de un océano bajo el hielo, y la nave Cassini llegó a atravesarlos. Con ese hielo se forma el anillo E de Saturno.",
+   "txt_en": "Four parallel cracks (Baghdad, Damascus, Cairo and Alexandria Sulcus) that blast jets of water vapour and ice into space. They come from an ocean under the ice, and the Cassini spacecraft flew right through them. That ice feeds Saturn's E ring."
+  },
+  {
+   "id": "samarkand",
+   "tipo": "valle",
+   "nivel": 2,
+   "lat": 30,
+   "lon": 32.5,
+   "es": "Samarkand Sulci",
+   "en": "Samarkand Sulci",
+   "meta_es": "Surcos · 360 km",
+   "meta_en": "Grooves · 360 km",
+   "txt_es": "Zonas lisas cruzadas por surcos: el hielo se ha renovado y casi no tiene cráteres. Encélado es el objeto más blanco del Sistema Solar: refleja casi toda la luz que le llega.",
+   "txt_en": "Smooth areas crossed by grooves: the ice has been renewed and has hardly any craters. Enceladus is the whitest object in the Solar System: it reflects almost all the light that hits it."
+  },
+  {
+   "id": "alibaba",
+   "tipo": "crater",
+   "nivel": 2,
+   "lat": 56.8,
+   "lon": -17.5,
+   "es": "Ali Baba",
+   "en": "Ali Baba",
+   "meta_es": "Cráter · 34 km",
+   "meta_en": "Crater · 34 km",
+   "txt_es": "Los nombres de Encélado salen de Las mil y una noches: Ali Babá, Aladino, Simbad…",
+   "txt_en": "Enceladus's names come from the Arabian Nights: Ali Baba, Aladdin, Sinbad…"
+  }
+ ]
+}

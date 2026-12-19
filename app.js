@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.33';
-import { createPhotoId } from './foto.js?v=2.9.33';
-import { createSatellites } from './satelites.js?v=2.9.33';
-import { SkyMusic } from './musica.js?v=2.9.33';
+import { createObjectView } from './objeto.js?v=2.9.34';
+import { createPhotoId } from './foto.js?v=2.9.34';
+import { createSatellites } from './satelites.js?v=2.9.34';
+import { SkyMusic } from './musica.js?v=2.9.34';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.33';
+const APP_VERSION = '2.9.34';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -4135,7 +4135,10 @@ const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' && e.ref.tipo === '
   ...(e.kind === 'dso' && e.ref.dss ? [{ tile: starCrop((e.ref.dssAt?.[0] ?? e.ref.ra) * 15, e.ref.dssAt?.[1] ?? e.ref.dec, e.ref.dss), mark: true, credito: 'DSS2 (STScI / Caltech / Palomar) · CDS',
     es: `Foto real de telescopio: ${e.name()} es el puntito del centro del círculo. A esta distancia, hasta lo más brillante del universo se ve diminuto.`, en: `A real telescope photo: ${e.name()} is the dot in the centre of the circle. At this distance, even the brightest thing in the universe looks tiny.` }] : [])];
 // Lunas que giran alrededor de su planeta en el modo 3D: tamaño real respecto al planeta, distancias acortadas para que quepan; 4 s = 1 día (negativo = gira al revés)
+// Lunas con mapa real (NASA/JPL) y sus lugares: se pueden abrir de cerca en el modo 3D (img/planets/lunas, data/lunas)
+const MOON_TEX = new Set(['io', 'europa', 'ganimedes', 'calisto', 'mimas', 'encelado', 'tetis', 'dione', 'rea', 'titan', 'japeto', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'triton', 'caronte']);
 const moon3d = (id, es, en, a, r, days, color, phase, meta_es, meta_en, txt_es, txt_en) => ({ id, a, r, minR: 0.012, period: days * 4, phase, color, tipo: 'luna',
+  ...(MOON_TEX.has(id) ? { map: () => loadTex(`img/planets/lunas/${id}.jpg`), close: true } : {}),
   label: { id, es, en, meta_es: r < 0.012 ? meta_es + ' · dibujada más grande para que se vea' : meta_es, meta_en: r < 0.012 ? meta_en + ' · drawn larger so you can see it' : meta_en, txt_es, txt_en } });
 // Etiqueta fija sobre un anillo (sin bola): a = radio del anillo en radios del planeta, phase = en qué punto del anillo sale
 const ring3d = (id, es, en, a, phase, meta_es, meta_en, txt_es, txt_en) => ({ id, a, phase, period: Infinity, ghost: true, tipo: 'luna', label: { id, es, en, meta_es, meta_en, txt_es, txt_en } });
@@ -4249,12 +4252,17 @@ const MOONS3D = {
 };
 MOONS3D.neptune.find(m => m.id === 'triton').incl = 0.4; // Tritón: órbita inclinada unos 23° y al revés (retrógrada)
 let OBJ = null, objPrev = null;
+// Cada luna con mapa, como un astro más del modo 3D: su superficie, sus lugares y su ficha. Las de Urano miran con el sur delante (lo único que fotografió Voyager 2)
+const MOON_FACE = { miranda: [-35, 0], ariel: [-35, 0], umbriel: [-35, 0], titania: [-35, 0], oberon: [-35, 0], triton: [-25, 20], encelado: [20, 20], mimas: [0, -112], tetis: [20, -128], japeto: [0, -60], caronte: [30, 30] };
+const moonBodies = () => Object.fromEntries(Object.entries(MOONS3D).flatMap(([planet, list]) => list.filter(m => m.close).map(m => [m.id,
+  { material: () => planetMaterial(m.map()), places: `data/lunas/${m.id}-lugares.json`, parent: planet, face: MOON_FACE[m.id], label: m.label }])));
 function getObj() {
   OBJ ||= createObjectView({
     THREE, renderer, lang: () => S.lang,
     makeMaterial: () => moonMaterial(loadTex('img/planets/luna.jpg')),
     hiResMap: cb => texLoader.load('img/planets/luna_4k.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); cb(t); }),
     bodies: {
+      ...moonBodies(),
       mars: { material: () => planetMaterial(loadTex('img/planets/marte.jpg')), places: 'data/marte-lugares.json', face: [5, -70], tilt: [-25.2, 0] }, // de cara: Valles Marineris y Tharsis
       mercury: { material: () => planetMaterial(loadTex('img/planets/2k/2k_mercury.jpg')), places: 'data/mercurio-lugares.json', face: [20, 120] },
       venus: { material: () => planetMaterial(loadTex('img/planets/2k/2k_venus_atmosphere.jpg')), altMaterial: () => planetMaterial(loadTex('img/planets/2k/2k_venus_surface.jpg')),
@@ -4287,6 +4295,7 @@ function getObj() {
             txt_en: "A planet a little bigger than Earth (at least 1.07 times its mass) in the habitable zone, where liquid water could exist. It probably always shows the same face to its star, with one side in endless day and the other in endless night. The big problem: Proxima's flares bathe it in hundreds of times more X-rays than the Sun gives Earth." } },
         ] },
     },
+    onSub: b => track('objeto-3d', { astro: b }), // una luna abierta desde su planeta
     onExit: () => { setTimeout(syncSkyMusic, 50); USE.objeto++; saveUse(); maybeAskRate('modo-objeto'); if (objPrev) { setFov(objPrev.fov); S.viewAz = objPrev.az; S.viewAlt = objPrev.alt; S.tracking = null; S.targetAz = null; } },
   });
   return OBJ;

@@ -1,0 +1,31 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager 2 (1986). El hemisferio norte nunca se ha fotografiado.",
+ "lugares": [
+  {
+   "id": "wunda",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": -7.9,
+   "lon": -86.4,
+   "es": "Wunda",
+   "en": "Wunda",
+   "meta_es": "Cráter · 131 km",
+   "meta_en": "Crater · 131 km",
+   "txt_es": "Un anillo brillante en el fondo de un cráter, en la luna más oscura de Urano. Nadie sabe qué es ese material claro.",
+   "txt_en": "A bright ring on the floor of a crater, on Uranus's darkest moon. Nobody knows what that bright material is."
+  },
+  {
+   "id": "norte",
+   "tipo": "polo",
+   "nivel": 1,
+   "lat": 45,
+   "lon": 0,
+   "es": "Sin fotografiar",
+   "en": "Never photographed",
+   "meta_es": "Hemisferio norte · sin datos",
+   "meta_en": "Northern hemisphere · no data",
+   "txt_es": "Voyager 2, la única nave que ha visitado Urano, pasó en 1986 con el polo sur mirando al Sol. El hemisferio norte estaba en la noche de su largo invierno y nadie lo ha visto nunca de cerca: por eso en el mapa está en gris.",
+   "txt_en": "Voyager 2, the only spacecraft to visit Uranus, flew past in 1986 with the south pole facing the Sun. The northern hemisphere was in the night of its long winter and nobody has ever seen it up close, which is why it is grey on the map."
+  }
+ ]
+}

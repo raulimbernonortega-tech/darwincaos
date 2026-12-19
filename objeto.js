@@ -149,7 +149,7 @@ function coronaMesh(THREE) {
   return mesh;
 }
 
-export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang, onExit, bodies = {} }) {
+export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang, onExit, onSub, bodies = {} }) {
   const $ = id => document.getElementById(id);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.01, 100);
@@ -186,6 +186,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 192, 96), mat);
   // Anillos (Saturno) y capa de nubes (Tierra): se crean al abrir ese planeta y giran con él
   let rings = null, clouds = null, alt = false, orbits = null;
+  const orbTex = {}; // mapas de las lunas en órbita (se cargan una vez)
   const starLight = new THREE.PointLight(0xff7a52, 0, 0, 0); scene.add(starLight); // luz de la estrella sobre sus planetas
   function setExtras(b) {
     if (orbits) { pivot.remove(orbits.group); orbits.group.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); orbits = null; }
@@ -208,7 +209,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
         if (o.ghost) { const m = new THREE.Object3D(); group.add(m); list.push({ ...o, r: 0.02, mesh: m }); continue; } // solo una etiqueta (p. ej. un anillo), sin bola
         const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 128 }, (_, i) => new THREE.Vector3(Math.cos(i / 128 * Math.PI * 2) * o.a, 0, Math.sin(i / 128 * Math.PI * 2) * o.a))),
           new THREE.LineBasicMaterial({ color: cfg.orbitColor ?? 0xfca5a5, transparent: true, opacity: 0.28, depthWrite: false }));
-        const planet = new THREE.Mesh(new THREE.SphereGeometry(Math.max(o.r, o.minR || 0), 48, 24), new THREE.MeshStandardMaterial({ color: o.color, roughness: 0.95, metalness: 0 }));
+        const planet = new THREE.Mesh(new THREE.SphereGeometry(Math.max(o.r, o.minR || 0), 48, 24), new THREE.MeshStandardMaterial({ color: o.map ? 0xffffff : o.color, map: o.map ? (orbTex[o.id] ||= o.map()) : null, roughness: 0.95, metalness: 0 })); // lunas con mapa real: su superficie
         let holder = group; if (o.incl) { holder = new THREE.Group(); holder.rotation.x = o.incl; group.add(holder); } // órbita inclinada respecto al ecuador (Tritón)
         holder.add(ring, planet); list.push({ ...o, mesh: planet });
       }
@@ -274,6 +275,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     const kind = { mar: en ? 'Lunar sea (mare)' : 'Mar lunar', crater: en ? 'Crater' : 'Cráter', alunizaje: en ? 'Landing site' : 'Lugar de alunizaje',
       aterrizaje: en ? 'Landing site' : 'Lugar de aterrizaje', monte: en ? 'Volcano / mountain' : 'Volcán / monte', valle: en ? 'Canyon / valley' : 'Cañón / valle',
       llanura: en ? 'Region / plain' : 'Región / llanura', polo: en ? 'Polar region' : 'Región polar', tormenta: en ? 'Storm' : 'Tormenta', aqui: en ? 'Your location' : 'Tu ubicación' }[p.tipo] || '';
+    const go = $('objCardGo'); go.hidden = !(p.orbit && bodies[p.orbit]); if (!go.hidden) { go.textContent = en ? `🔭 See ${p.en} up close` : `🔭 Ver ${p.es} de cerca`; go.onclick = e => { e.stopPropagation(); openMoon(p.orbit); }; }
     if (p.meta_es) { $('objCardMeta').textContent = en ? p.meta_en : p.meta_es; $('objCardText').textContent = (en ? p.txt_en : p.txt_es) || ''; $('objCard').hidden = false; if (p.orbit) { const o = bodies[body]?.orbiters?.find(x => x.id === p.orbit); flight = null; targetDist = fitDist() * Math.max(1, ((o?.a || 0) * 1.08) / (bodies[body]?.extent || 1)); } else flyTo(p); return; } // planeta: alejarse para ver toda su órbita
     $('objCardMeta').textContent = `${kind}${p.km ? ` · ${p.km.toLocaleString(en ? 'en' : 'es')} km` : ''} · ${Math.abs(p.lat).toFixed(1)}° ${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lon).toFixed(1)}° ${p.lon >= 0 ? 'E' : (en ? 'W' : 'O')}`;
     $('objCardText').textContent = (en ? p.txt_en : p.txt_es) || '';
@@ -344,10 +346,18 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     musicOn ? music.start() : music.stop();
   };
 
-  let active = false;
+  let active = false, cur = null, back = null; // cur: lo que está abierto; back: el planeta al que volver desde una luna
+  function openMoon(id) {
+    const m = bodies[id], l = m.label, en = lang() === 'en';
+    back = cur; onSub?.(id);
+    enter({ body: id, name: `🌙 ${en ? l.en : l.es}`, card: { title: en ? l.en : l.es, meta: (en ? l.meta_en : l.meta_es).replace(/ · (dibujada más grande|drawn larger).*$/, ''), text: en ? l.txt_en : l.txt_es }, keepBack: true });
+  }
+  $('objBack').onclick = () => { const b = back; back = null; if (b) enter(b); };
   // opts.model: un modelo 3D ya normalizado (dimensión mayor = 1) → modo «modelo» (satélites); si no, la Luna
-  function enter({ phaseDir, name, model: m, card, body: b = 'moon' }) {
-    active = true;
+  function enter(opts) {
+    const { phaseDir, name, model: m, card, body: b = 'moon', keepBack } = opts;
+    active = true; cur = opts; if (!keepBack) back = null;
+    $('objBack').hidden = !back; if (back) $('objBack').textContent = `← ${back.name.replace(/^\S+\s/, '')}`;
     mode = m ? 'model' : 'moon'; // «moon» = un astro esférico (Luna, Marte o Sol)
     body = m ? null : b;
     alt = false;
@@ -370,7 +380,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     $('objTitle').textContent = name;
     $('objHint').textContent = lang() === 'en' ? 'Rotate with one finger · zoom with two · tap a name' : 'Gira con un dedo · acerca con dos · toca un nombre';
     if (mode === 'moon' && places.length) buildLabels();
-    $('objCard').hidden = true; placeVideo(null);
+    $('objCard').hidden = true; $('objCardGo').hidden = true; placeVideo(null);
     if (card && mode !== 'model') { $('objCardTitle').textContent = card.title; $('objCardMeta').textContent = card.meta || ''; $('objCardText').textContent = card.text || ''; $('objCard').hidden = false; }
     if (isStar(body) && !bodies[body]?.places) $('objHint').textContent = lang() === 'en' ? 'Rotate with one finger · zoom with two' : 'Gira con un dedo · acerca con dos';
     if (mode === 'model') {
@@ -383,7 +393,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     if (musicOn) music.start(); // estamos dentro de un toque del usuario: iOS deja sonar
   }
   function exit() {
-    active = false;
+    active = false; back = null;
     music.stop();
     if (model) { pivot.remove(model); model.traverse(o => { o.geometry?.dispose(); [].concat(o.material || []).forEach(mt => { mt.map?.dispose(); mt.dispose(); }); }); model = null; }
     if (hiRes && moonMat.userData.low) { const hi = moonMat.uniforms.map.value; moonMat.uniforms.map.value = moonMat.userData.low; hi.dispose(); hiRes = false; } // libera la memoria del mapa 4K
@@ -418,7 +428,7 @@ export function createObjectView({ THREE, renderer, makeMaterial, hiResMap, lang
     // Etiquetas: solo en la cara que mira a la cámara y según lo cerca que estés
     const r = (dist - 1) / (fitDist() - 1), lvl = r < 0.4 ? 3 : r < 0.75 ? 2 : 1;
     const W = innerWidth, H = innerHeight;
-    if (orbits) { const tt = performance.now() / 1000; for (const o of orbits.list) { const a = tt / o.period * Math.PI * 2 + (o.phase || 0); o.mesh.position.set(Math.cos(a) * o.a, 0, -Math.sin(a) * o.a); o.mesh.rotation.y = -a; } } // giran de verdad: Próxima d da 2,2 vueltas por cada una de b
+    if (orbits) { const tt = performance.now() / 1000; for (const o of orbits.list) { const a = tt / o.period * Math.PI * 2 + (o.phase || 0); o.mesh.position.set(Math.cos(a) * o.a, 0, -Math.sin(a) * o.a); o.mesh.rotation.y = o.map ? a + Math.PI : -a; } } // con mapa: la misma cara (longitud 0) siempre mirando al planeta, como de verdad // giran de verdad: Próxima d da 2,2 vueltas por cada una de b
     const taken = []; // nombres ya colocados en este fotograma
     const covers = []; // lunas por delante: tapan los nombres del planeta que quedan detrás de ellas
     if (orbits) for (const o of orbits.list) { o.mesh.getWorldPosition(tmp); const d = tmp.distanceTo(camera.position); const c = tmp.clone().project(camera);

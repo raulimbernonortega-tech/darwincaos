@@ -1,0 +1,31 @@
+{
+ "_fuente": "Nombres y coordenadas: Unión Astronómica Internacional (Gazetteer of Planetary Nomenclature, USGS). Textura: NASA/JPL (Solar System Simulator), mapa de Voyager.",
+ "lugares": [
+  {
+   "id": "odysseus",
+   "tipo": "crater",
+   "nivel": 1,
+   "lat": 32.8,
+   "lon": -128.9,
+   "es": "Odysseus",
+   "en": "Odysseus",
+   "meta_es": "Cráter · 445 km",
+   "meta_en": "Crater · 445 km",
+   "txt_es": "Un cráter de 445 km en una luna de 1.062 km: casi la mitad de su ancho. Con los años el hielo se ha ido aplanando y el cráter es poco profundo.",
+   "txt_en": "A 445 km crater on a moon 1,062 km across: almost half its width. Over time the ice has slumped and the crater is now shallow."
+  },
+  {
+   "id": "ithaca",
+   "tipo": "valle",
+   "nivel": 1,
+   "lat": -14,
+   "lon": -6.1,
+   "es": "Ithaca Chasma",
+   "en": "Ithaca Chasma",
+   "meta_es": "Cañón · unos 2.000 km",
+   "meta_en": "Canyon · about 2,000 km",
+   "txt_es": "Un cañón de unos 100 km de ancho que da tres cuartas partes de la vuelta a Tetis. Puede que se abriera cuando el interior se congeló.",
+   "txt_en": "A canyon about 100 km wide that runs three quarters of the way around Tethys. It may have opened when the interior froze."
+  }
+ ]
+}
