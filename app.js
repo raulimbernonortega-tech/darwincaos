@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.37';
-import { createPhotoId } from './foto.js?v=2.9.37';
-import { createSatellites } from './satelites.js?v=2.9.37';
-import { SkyMusic } from './musica.js?v=2.9.37';
+import { createObjectView } from './objeto.js?v=2.9.38';
+import { createPhotoId } from './foto.js?v=2.9.38';
+import { createSatellites } from './satelites.js?v=2.9.38';
+import { SkyMusic } from './musica.js?v=2.9.38';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.37';
+const APP_VERSION = '2.9.38';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -3247,84 +3247,197 @@ function renderBirth(box, en) {
   edit.onclick = () => { S.meEdit = true; renderMe(); };
   row.append(share, edit); box.append(row);
 }
-// Tarjeta para redes (formato historia 1080×1920) dibujada en el propio móvil
+// ── Tarjetas para redes (formato historia 1080×1920) dibujadas en el propio móvil ──
+const loadImg = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+function cardBase(g, W, H) {
+  g.fillStyle = '#050a1c'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 380; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.6})`; g.beginPath(); g.arc(Math.random() * W, Math.random() * H, Math.random() * 2, 0, 7); g.fill(); }
+}
+const rrect = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+const txt = (g, s, x, y, size, color, weight = 700, align = 'left', spacing = 0) => {
+  g.font = `${weight} ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`; g.fillStyle = color; g.textAlign = align;
+  if ('letterSpacing' in g) g.letterSpacing = `${spacing}px`; g.fillText(s, x, y); if ('letterSpacing' in g) g.letterSpacing = '0px';
+};
+const fitTxt = (g, s, x, y, size, color, weight, maxW, align = 'left') => { let k = size; do { g.font = `${weight} ${k}px system-ui, -apple-system, "Segoe UI", sans-serif`; k -= 2; } while (g.measureText(s).width > maxW && k > 14); txt(g, s, x, y, k + 2, color, weight, align); };
+// Cromo: foto arriba recortada en círculo (o rellenando todo), degradado oscuro y los textos abajo
+function drawCromo(g, im, x, y, w, h, { name, big, sub, gold, locked, full, nameSize = 24, bigSize = 42 }) {
+  g.save(); rrect(g, x, y, w, h, 30); g.fillStyle = '#0f172a'; g.fill(); g.clip();
+  if (im) {
+    if (full) { const k = Math.max(w / im.width, h / im.height); g.drawImage(im, x + (w - im.width * k) / 2, y + (h - im.height * k) / 2, im.width * k, im.height * k); }
+    else { const d = w * 1.06; g.save(); g.beginPath(); g.arc(x + w / 2, y + d / 2 - 18, d / 2, 0, 7); g.clip(); g.drawImage(im, x + w / 2 - d / 2, y - 18, d, d); g.restore(); }
+  }
+  if (locked) { g.fillStyle = 'rgba(5,10,28,.72)'; g.fillRect(x, y, w, h); }
+  const gr = g.createLinearGradient(0, y + h * 0.4, 0, y + h * 0.82); gr.addColorStop(0, 'rgba(2,6,23,0)'); gr.addColorStop(1, 'rgba(2,6,23,.95)'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+  g.restore();
+  rrect(g, x, y, w, h, 30); g.lineWidth = gold ? 5 : 2; g.strokeStyle = gold ? '#fde68a' : 'rgba(148,163,184,.3)'; g.stroke();
+  const pad = 16 * w / 238;
+  if (sub) fitTxt(g, sub, x + pad, y + h - pad, Math.round(nameSize * 0.9), gold ? '#fde68a' : '#94a3b8', 700, w - 2 * pad);
+  if (big) fitTxt(g, big, x + pad, y + h - pad - (sub ? nameSize + 8 : 0), bigSize, '#fff', 900, w - 2 * pad);
+  fitTxt(g, name.toUpperCase(), x + pad, y + h - pad - (sub ? nameSize + 8 : 0) - (big ? bigSize + 6 : 0), nameSize, '#7dd3fc', 800, w - 2 * pad);
+}
+// Pie con el logo de DarwinCaos
+function cardFooter(g, W, H, line2) {
+  const cx = 110, cy = H - 110, R = 62;
+  if (logoImg.complete && logoImg.naturalWidth) { g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip(); const k = (2 * R) / (LOGO_CIRCLE * Math.min(logoImg.naturalWidth, logoImg.naturalHeight)); g.drawImage(logoImg, cx - logoImg.naturalWidth * k / 2, cy - logoImg.naturalHeight * k / 2, logoImg.naturalWidth * k, logoImg.naturalHeight * k); g.restore(); }
+  g.strokeStyle = '#38bdf8'; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+  txt(g, 'Planetarium by DarwinCaos', cx + R + 30, cy - 6, 42, '#fff', 800);
+  fitTxt(g, line2, cx + R + 30, cy + 42, 30, '#38bdf8', 700, W - cx - R - 70);
+}
+async function shareCard(c, file, title, text) {
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const f = new File([blob], file, { type: 'image/png' });
+  try { if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title, text }); return; } } catch { return; }
+  const u = URL.createObjectURL(blob); const l = Object.assign(document.createElement('a'), { href: u, download: file }); document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 15000);
+}
+const PLANET_CROMOS = [['mercury', 'mercurio'], ['venus', 'venus'], ['earth', 'tierra'], ['mars', 'marte'], ['jupiter', 'jupiter'], ['saturn', 'saturno'], ['uranus', 'urano'], ['neptune', 'neptuno']];
 async function shareCosmicCard() {
   track('tarjeta-cosmica');
   const en = S.lang === 'en', a = cosmicAge(), W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
-  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0b1430'); bg.addColorStop(0.6, '#060b1d'); bg.addColorStop(1, '#02040c'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  for (let i = 0; i < 420; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.7})`; g.beginPath(); g.arc(Math.random() * W, Math.random() * H, Math.random() * 2.2, 0, 7); g.fill(); }
-  const logo = await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = 'img/logo.png'; });
-  if (logo) { g.save(); g.beginPath(); g.arc(W / 2, 200, 110, 0, 7); g.clip(); g.drawImage(logo, W / 2 - 137, 63, 274, 274); g.restore(); }
-  const t = (txt, y, size, color = '#e2e8f0', weight = 700) => { g.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`; g.fillStyle = color; g.textAlign = 'center'; g.fillText(txt, W / 2, y); };
-  t(en ? 'MY COSMIC AGE' : 'MI EDAD CÓSMICA', 400, 44, '#93c5fd', 800);
-  if (ME.name) t(ME.name, 470, 60, '#fff', 800);
-  t(`${fmtNum(a.orbits, 1)}`, 640, 170, '#fde68a', 900);
-  t(en ? 'trips around the Sun' : 'vueltas al Sol', 720, 50, '#e2e8f0', 600);
-  t(en ? `${bigNum(a.km, en)} km travelled` : `${bigNum(a.km, en)} km recorridos`, 800, 46, '#bae6fd', 600);
-  const rows = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'neptune'];
-  rows.forEach((p, i) => { const y = 930 + i * 92; g.font = '600 46px system-ui, sans-serif'; g.textAlign = 'left'; g.fillStyle = '#cbd5e1'; g.fillText(`${PL_ICON[p]}  ${bodyName(BODIES.find(x => x.id === p))}`, 170, y); g.textAlign = 'right'; g.fillStyle = '#fff'; g.font = '800 50px system-ui, sans-serif'; g.fillText(ageOn(a.planets[p], en), W - 170, y); });
-  if (ME._star) { t(`⭐ ${en ? 'My birthday star' : 'Mi estrella de cumpleaños'}: ${ME._star.name}`, 1560, 44, '#fde68a', 700); t(en ? `its light left it in ${ME._star.when}` : `su luz salió de ella en ${ME._star.when}`, 1620, 38, '#cbd5e1', 500); }
-  t('Planetarium by DarwinCaos', 1790, 40, '#93c5fd', 700);
-  t(location.host + location.pathname, 1845, 30, '#64748b', 500);
-  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-  const file = new File([blob], 'mi-edad-cosmica.png', { type: 'image/png' });
-  try {
-    if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: en ? 'My cosmic age' : 'Mi edad cósmica', text: en ? 'How old are you on Mars? Find out:' : '¿Cuántos años tienes en Marte? Descúbrelo:' }); return; }
-  } catch { return; }
-  const u = URL.createObjectURL(blob); const l = Object.assign(document.createElement('a'), { href: u, download: 'mi-edad-cosmica.png' }); document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 15000);
+  if (!ME._star) { try { await loadNear(); const st = birthdayStar(a.years); ME._star = { name: nearName(st).name, ly: st.ly, when: new Date(+simDate() - st.ly * 365.2422 * 864e5).toLocaleDateString(S.lang, { month: 'long', year: 'numeric' }) }; } catch { } }
+  const ims = await Promise.all(PLANET_CROMOS.map(([, f]) => loadImg(`img/planets/retratos/${f}.webp`)));
+  cardBase(g, W, H);
+  // Portada: la Tierra asomando y tus vueltas al Sol
+  const earth = ims[2];
+  g.save(); g.beginPath(); g.rect(0, 0, W, 610); g.clip();
+  g.shadowColor = 'rgba(125,211,252,.55)'; g.shadowBlur = 110;
+  if (earth) { g.beginPath(); g.arc(W / 2, 220 + 540, 540, 0, 7); g.fillStyle = '#000'; g.fill(); g.shadowBlur = 0; g.save(); g.clip(); g.drawImage(earth, 0, 220, 1080, 1080); g.restore(); }
+  g.shadowBlur = 0; const gr = g.createLinearGradient(0, 0, 0, 610); gr.addColorStop(0.1, '#050a1c'); gr.addColorStop(0.62, 'rgba(5,10,28,0)'); gr.addColorStop(0.86, 'rgba(5,10,28,0)'); gr.addColorStop(1, '#050a1c'); g.fillStyle = gr; g.fillRect(0, 0, W, 610);
+  g.restore();
+  txt(g, `${ME.name ? ME.name.toUpperCase() + ' · ' : ''}${en ? 'COSMIC AGE' : 'EDAD CÓSMICA'}`, 56, 96, 32, '#7dd3fc', 800, 'left', 4);
+  txt(g, fmtNum(a.orbits, 1), 50, 270, 186, '#fde68a', 900);
+  fitTxt(g, `${en ? 'trips around the Sun' : 'vueltas al Sol'} · ${bigNum(a.km, en)} km`, 56, 345, 44, '#fff', 700, W - 112);
+  // Cromos de los 8 planetas
+  const cw = 237, ch = 312, gx = 18, x0 = (W - 4 * cw - 3 * gx) / 2, y0 = 640;
+  PLANET_CROMOS.forEach(([p], i) => {
+    const age = p === 'earth' ? a.years : a.planets[p];
+    drawCromo(g, ims[i], x0 + (i % 4) * (cw + gx), y0 + Math.floor(i / 4) * (ch + gx), cw, ch, { name: p === 'earth' ? (en ? 'Earth · me' : 'Tierra · yo') : bodyName(BODIES.find(x => x.id === p)), big: ageOn(age, en), gold: p === 'earth' });
+  });
+  // Tu estrella y el viaje de su luz
+  if (ME._star) {
+    const y = 1320, h = 330; g.save(); rrect(g, 36, y, W - 72, h, 40);
+    g.fillStyle = '#0b1430'; g.fill(); g.clip();
+    const sg = g.createRadialGradient(W - 110, y + 20, 0, W - 110, y + 20, 340); sg.addColorStop(0, 'rgba(253,230,138,.3)'); sg.addColorStop(1, 'rgba(253,230,138,0)'); g.fillStyle = sg; g.fillRect(36, y, W - 72, h);
+    rrect(g, 36, y, W - 72, h, 40);
+    g.lineWidth = 3; g.strokeStyle = 'rgba(253,230,138,.4)'; g.stroke(); g.restore();
+    txt(g, `⭐ ${en ? 'MY BIRTHDAY STAR' : 'MI ESTRELLA DE CUMPLEAÑOS'}`, 80, y + 66, 28, '#fde68a', 800, 'left', 3);
+    fitTxt(g, ME._star.name, 80, y + 130, 54, '#fff', 800, W - 160);
+    const ly = y + 180, xs = [210, 540, 870];
+    const lg = g.createLinearGradient(xs[0], 0, xs[2], 0); lg.addColorStop(0, '#fde68a'); lg.addColorStop(1, '#38bdf8'); g.fillStyle = lg; g.fillRect(xs[0], ly - 3, xs[2] - xs[0], 6);
+    const b = birthDate(), km = ME._star.ly * 9.4607e12;
+    const pts = [[ME._star.when, en ? 'its light leaves' : 'sale su luz'], [b.toLocaleDateString(S.lang, { month: 'long', year: 'numeric' }), en ? 'I am born' : 'nazco'], [en ? 'today' : 'hoy', en ? `it reaches me, ${fmtNum(Math.round(km / 1e12))} trillion km later` : `me llega, tras ${fmtNum(Math.round(km / 1e12))} billones de km`]];
+    if (b < new Date(+simDate() - ME._star.ly * 365.2422 * 864e5)) [pts[0], pts[1]] = [pts[1], pts[0]];
+    pts.forEach(([w, t], i) => {
+      g.beginPath(); g.arc(xs[i], ly, 17, 0, 7); g.fillStyle = '#0b1430'; g.fill(); g.lineWidth = 6; g.strokeStyle = i === 2 ? '#38bdf8' : '#fde68a'; g.stroke();
+      fitTxt(g, w, xs[i], ly + 62, 32, '#fde68a', 800, 300, 'center');
+      const words = t.split(' '), lines = []; let cur = ''; for (const wd of words) { if ((cur + ' ' + wd).trim().length > 20) { lines.push(cur.trim()); cur = wd; } else cur += ' ' + wd; } lines.push(cur.trim());
+      lines.slice(0, 2).forEach((l, k) => txt(g, l, xs[i], ly + 100 + k * 34, 28, '#cbd5e1', 600, 'center'));
+    });
+  }
+  cardFooter(g, W, H, `darwincaos.com · ${en ? 'How old are you on Mars?' : '¿Cuántos años tienes en Marte?'}`);
+  await shareCard(c, en ? 'my-cosmic-age.png' : 'mi-edad-cosmica.png', en ? 'My cosmic age' : 'Mi edad cósmica', en ? 'How old are you on Mars? Find out:' : '¿Cuántos años tienes en Marte? Descúbrelo:');
 }
+// Fotos reales de cada cromo del pasaporte
+const PASS_IMG = {
+  'moon-cre': 'fotos/moon-1.webp', 'moon-full': 'fotos/moon-1.webp', 'moon-men': 'fotos/moon-1.webp',
+  mercury: 'planets/retratos/mercurio.webp', venus: 'planets/retratos/venus.webp', mars: 'planets/retratos/marte.webp', jupiter: 'planets/retratos/jupiter.webp', saturn: 'planets/retratos/saturno.webp', uranus: 'planets/retratos/urano.webp',
+  iss: 'fotos/iss-1.webp', 'sat:tiangong': 'fotos/sat-tiangong-1.webp', 'sat:hubble': 'fotos/sat-hubble-1.webp', starlink: 'fotos/sat-starlink-1.webp',
+  's:Sirius': 'fotos/st-sirius.webp', 's:Vega': 'fotos/st-vega.webp', 's:Polaris': 'fotos/st-polaris.webp', 's:Betelgeuse': 'fotos/st-betelgeuse.webp', 's:Arcturus': 'fotos/st-arcturus.webp', 's:Aldebaran': 'fotos/st-aldebaran.webp',
+  'c:Ori': 'constelaciones/orion.webp', 'c:UMa': 'constelaciones/ursa-major.webp', 'c:Cas': 'constelaciones/cassiopeia.webp', 'c:Sco': 'constelaciones/scorpius.webp', 'c:Cyg': 'constelaciones/cygnus.webp', 'c:Leo': 'constelaciones/leo.webp',
+  m45: 'fotos/m45-1.webp', m31: 'fotos/m31-1.webp', m42: 'fotos/m42-1.webp',
+};
+const PASS_PHASE = { 'moon-cre': 'cre', 'moon-men': 'men' }; // la sombra de la fase se pinta encima de la foto de la Luna llena
+const shortName = s => s.replace(/\s*\(.*\)$/, '');
 function renderPass(box, en) {
-  const n = PASS_ALL.filter(k => ME.seen[k]).length;
-  const head = document.createElement('div'); head.className = 'passHead';
-  head.innerHTML = `<div class="cosHead">🛂 ${en ? 'Your observing passport' : 'Tu pasaporte de observación'}</div>
-    <div class="passBar"><i style="width:${(n / PASS_ALL.length * 100).toFixed(0)}%"></i></div>
-    <p class="note">${n} / ${PASS_ALL.length} ${en ? 'seen with your own eyes' : 'vistos con tus propios ojos'} · 🔥 ${en ? 'streak' : 'racha'}: ${streak()} ${streak() === 1 ? (en ? 'night' : 'noche') : (en ? 'nights' : 'noches')}</p>
-    <p class="note">${en ? 'Open any object, look for it in the real sky and tap «👁️ I\'ve seen it» (only possible when it is really visible).' : 'Abre cualquier objeto, búscalo en el cielo real y pulsa «👁️ Lo he visto» (solo se puede cuando de verdad se ve).'}</p>`;
+  const n = PASS_ALL.filter(k => ME.seen[k]).length, st = streak();
+  const head = document.createElement('div'); head.className = 'albHead';
+  head.innerHTML = `<div class="albRing" style="--p:${(n / PASS_ALL.length * 100).toFixed(1)}%"><div><b>${n}</b><small>${en ? 'of' : 'de'} ${PASS_ALL.length}</small></div></div>
+    <div><div class="cosHead">${en ? 'Your sky album' : 'Tu álbum del cielo'}</div>
+    <p class="note">${en ? 'Open any object, find it in the real sky and tap «👁️ I\'ve seen it»: its card comes to life.' : 'Abre cualquier objeto, búscalo en el cielo real y pulsa «👁️ Lo he visto»: su cromo cobra vida.'}${st ? ` 🔥 ${en ? 'Streak' : 'Racha'}: ${st} ${st === 1 ? (en ? 'night' : 'noche') : (en ? 'nights' : 'noches')}.` : ''}</p>
+    <div class="albBadges"></div></div>`;
+  const bgs = head.querySelector('.albBadges');
+  for (const [, ico, es, en2, ok] of BADGES) { const on = ok(ME.seen), d = document.createElement('button'); d.type = 'button'; d.className = on ? 'on' : ''; d.textContent = ico; d.title = en ? en2 : es; d.onclick = () => toast(`${ico} ${en ? en2 : es}${on ? ' ✅' : (en ? ' · not yet' : ' · aún no')}`); bgs.append(d); }
   box.append(head);
-  const bg = document.createElement('div'); bg.className = 'badges';
-  for (const [id, ico, es, en2, ok] of BADGES) { const d = document.createElement('div'); d.className = 'badge' + (ok(ME.seen) ? ' on' : ''); d.innerHTML = `<span>${ico}</span><small>${en ? en2 : es}</small>`; bg.append(d); }
-  box.append(bg);
   for (const c of PASS) {
-    box.append(Object.assign(document.createElement('div'), { className: 'mini', textContent: PASS_CAT[c.cat][en ? 1 : 0] }));
+    const got = c.items.filter(i => ME.seen[i[0]]).length;
+    box.append(Object.assign(document.createElement('div'), { className: 'mini', textContent: `${PASS_CAT[c.cat][en ? 1 : 0]} · ${got} ${en ? 'of' : 'de'} ${c.items.length}` }));
+    const grid = document.createElement('div'); grid.className = 'albGrid';
     for (const [id, ico, es, en2] of c.items) {
       const seen = ME.seen[id];
-      const r = document.createElement('button'); r.type = 'button'; r.className = 'ev passRow' + (seen ? ' hl' : '');
-      r.innerHTML = `<span class="ico">${seen ? '✅' : ico}</span><div><div class="what">${en ? en2 : es}</div><div class="more">${seen ? `${new Date(seen.t).toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric' })} · ${seen.place}` : (en ? 'Not seen yet · tap to find it' : 'Aún no · toca para buscarlo')}</div></div>`;
+      const r = document.createElement('button'); r.type = 'button'; r.className = 'albCard' + (seen ? ' ok' : '') + (PASS_PHASE[id] ? ' ' + PASS_PHASE[id] : '') + (PASS_IMG[id]?.startsWith('planets') ? ' disc' : '');
+      r.innerHTML = `<img src="img/${PASS_IMG[id]}" alt="" loading="lazy"><i class="sh"></i><div><b>${shortName(en ? en2 : es)}</b><small>${seen ? `✅ ${new Date(seen.t).toLocaleDateString(S.lang, { day: 'numeric', month: 'short' })}${seen.place ? ` · ${seen.place}` : ''}` : `🔒 ${en ? 'to discover' : 'por descubrir'}`}</small></div>`;
       r.onclick = () => { const key = id.startsWith('moon') ? 'moon' : id === 'starlink' ? null : id; const e = key && CATALOG.find(x => x.id === key); if (e) { closeModals(); openInfo(e); pointTo(e); } else if (id === 'starlink') { S.layers.starlink = true; applyLayers(); closeModals(); toast(en ? 'Starlink layer on: tap a moving dot' : 'Capa Starlink activada: toca un punto que se mueva'); } };
-      box.append(r);
+      grid.append(r);
     }
+    box.append(grid);
   }
+  const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'btn'; sh.textContent = `📤 ${en ? 'Share my album' : 'Compartir mi álbum'}`;
+  sh.onclick = () => shareAlbumCard(); box.append(sh);
+}
+async function shareAlbumCard() {
+  track('tarjeta-album');
+  const en = S.lang === 'en', W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const items = PASS.flatMap(cat => cat.items), n = PASS_ALL.filter(k => ME.seen[k]).length;
+  const ims = await Promise.all(items.map(i => loadImg(`img/${PASS_IMG[i[0]]}`)));
+  cardBase(g, W, H);
+  txt(g, `${ME.name ? ME.name.toUpperCase() + ' · ' : ''}${en ? 'MY SKY ALBUM' : 'MI ÁLBUM DEL CIELO'}`, 56, 110, 32, '#7dd3fc', 800, 'left', 4);
+  txt(g, `${n}`, 50, 300, 190, '#fde68a', 900); g.font = '900 190px system-ui, sans-serif'; const wN = g.measureText(`${n}`).width;
+  txt(g, `/ ${PASS_ALL.length}`, 70 + wN, 300, 80, '#fff', 800);
+  txt(g, en ? 'seen with my own eyes' : 'vistos con mis propios ojos', 56, 370, 44, '#fff', 700);
+  const on = BADGES.filter(b => b[4](ME.seen)).map(b => b[1]).join(' ');
+  if (on) txt(g, on, 56, 440, 48, '#fff', 400);
+  const cols = 6, gx = 14, cw = (W - 72 - (cols - 1) * gx) / cols, chh = 216, y0 = 490;
+  items.forEach(([id, , es, en2], i) => {
+    const seen = !!ME.seen[id], x = 36 + (i % cols) * (cw + gx), y = y0 + Math.floor(i / cols) * (chh + gx);
+    drawCromo(g, ims[i], x, y, cw, chh, { name: shortName(en ? en2 : es), sub: seen ? '✅' : '🔒', gold: seen, locked: !seen, full: !PASS_IMG[id].startsWith('planets'), nameSize: 19 });
+  });
+  cardFooter(g, W, H, `darwincaos.com · ${en ? 'Start your own sky album' : 'Empieza tu álbum del cielo'}`);
+  await shareCard(c, en ? 'my-sky-album.png' : 'mi-album-del-cielo.png', en ? 'My sky album' : 'Mi álbum del cielo', en ? 'How many have you seen with your own eyes?' : '¿Cuántos has visto tú con tus propios ojos?');
+}
+// Dibujo del Sol tapado por la Luna, con la proporción real del eclipse
+function eclSun(e, size) {
+  const ob = Math.max(0, Math.min(1, e.obscuration)), r = size / 2;
+  let moon;
+  if (e.kind === 'total') moon = `<i style="left:0;top:0;width:${size}px;height:${size}px"></i>`;
+  else if (e.kind === 'annular') { const k = Math.sqrt(ob); moon = `<i style="left:${r * (1 - k)}px;top:${r * (1 - k)}px;width:${size * k}px;height:${size * k}px"></i>`; }
+  else { let lo = 0, hi = 2; for (let i = 0; i < 40; i++) { const d = (lo + hi) / 2, f = (2 * Math.acos(d / 2) - d / 2 * Math.sqrt(4 - d * d)) / Math.PI; if (f > ob) lo = d; else hi = d; } const d = lo * r; moon = `<i style="left:${(d * 0.8).toFixed(1)}px;top:${(-d * 0.6).toFixed(1)}px;width:${size}px;height:${size}px"></i>`; }
+  return `<div class="eSun${e.kind === 'total' ? ' total' : ''}" style="width:${size}px;height:${size}px">${moon}</div>`;
 }
 function renderEclipses(box, en) {
-  const list = solarEclipses(6), now = simDate();
+  const list = solarEclipses(6), now = simDate(), city = S.place.name.split(',')[0];
+  const KIND = { total: en ? 'Total' : 'Total', annular: en ? 'Annular' : 'Anular', partial: en ? 'Partial' : 'Parcial' };
+  const vis = list.filter(e => e.peak.altitude > 0);
   const big = list.find(e => e.peak.altitude > 0 && e.obscuration > 0.5);
-  box.append(Object.assign(document.createElement('div'), { className: 'cosHead', textContent: `🌑 ${en ? 'Solar eclipses from' : 'Eclipses de Sol desde'} ${S.place.name.split(',')[0]}` }));
   if (big) {
     const d = big.peak.time.date, days = Math.ceil((d - now) / 864e5);
-    const kind = { total: en ? 'TOTAL' : 'TOTAL', annular: en ? 'ANNULAR' : 'ANULAR', partial: en ? 'PARTIAL' : 'PARCIAL' }[big.kind];
-    const card = document.createElement('div'); card.className = 'eclCard';
-    card.innerHTML = `<div class="eclDays"><b>${fmtNum(days)}</b><span>${en ? 'days to go' : 'días'}</span></div>
-      <div class="eclInfo"><div class="eclKind">${kind}${big.kind === 'partial' ? ` · ${fmtNum(big.obscuration * 100)} % ${en ? 'of the Sun covered' : 'del Sol cubierto'}` : ''}</div>
-      <div>${d.toLocaleDateString(S.lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', ...tzOpt() })}</div>
-      <div class="note">${en ? 'Maximum at' : 'Máximo a las'} ${fmtHM(d)} · ${en ? 'Sun' : 'Sol'} ${fmtNum(big.peak.altitude)}° ${en ? 'high' : 'de altura'}</div></div>`;
+    const card = document.createElement('div'); card.className = 'eclHero';
+    card.innerHTML = `${eclSun(big, 96)}<div class="k">${en ? `NEXT BIG SOLAR ECLIPSE FROM ${city.toUpperCase()}` : `PRÓXIMO GRAN ECLIPSE DE SOL DESDE ${city.toUpperCase()}`}</div>
+      <b class="d">${d.toLocaleDateString(S.lang, { day: 'numeric', month: 'long', year: 'numeric', ...tzOpt() })}</b>
+      <p>${big.kind === 'total' ? (en ? 'The Moon will cover the <b>whole Sun</b>: a total eclipse!' : 'La Luna tapará <b>todo el Sol</b>: ¡eclipse total!') : big.kind === 'annular' ? (en ? `Annular: a ring of fire, <b>${fmtNum(big.obscuration * 100)} %</b> covered.` : `Anular: un anillo de fuego, <b>${fmtNum(big.obscuration * 100)} %</b> tapado.`) : (en ? `The Moon will cover <b>${fmtNum(big.obscuration * 100)} %</b> of the Sun.` : `La Luna tapará el <b>${fmtNum(big.obscuration * 100)} %</b> del Sol.`)}</p>
+      <div class="cd"><div>${fmtNum(days)}<small>${en ? 'days' : 'días'}</small></div><div>${fmtHM(d)}<small>${en ? 'maximum' : 'máximo'}</small></div><div>${fmtNum(big.peak.altitude)}°<small>${en ? 'Sun height' : 'altura'}</small></div></div>
+      <p class="where note">${en ? 'Checking where it will be total…' : 'Comprobando dónde será total…'}</p>`;
     box.append(card);
-    const where = document.createElement('p'); where.className = 'note'; where.textContent = en ? 'Checking where it will be total…' : 'Comprobando dónde será total…'; box.append(where);
+    const where = card.querySelector('.where');
     setTimeout(() => { const tc = totalityCities(d); where.textContent = big.kind === 'total' ? (en ? '🎉 It will be TOTAL where you are!' : '🎉 ¡Desde donde estás será TOTAL!') : tc.length ? (en ? `To see it total, travel to: ${tc.join(', ')}.` : `Para verlo total, viaja a: ${tc.join(', ')}.`) : (en ? 'It will not be total in any of our reference cities.' : 'No será total en ninguna de nuestras ciudades de referencia.'); }, 60);
     const row = document.createElement('div'); row.className = 'btn-row';
+    const kind = KIND[big.kind].toUpperCase();
     const cal = document.createElement('button'); cal.type = 'button'; cal.className = 'btn'; cal.textContent = `📅 ${en ? 'Add to calendar' : 'Añadir al calendario'}`;
     cal.onclick = () => addToCalendar({ title: `🌑 ${en ? 'Solar eclipse' : 'Eclipse de Sol'} (${kind})`, start: big.partial_begin?.time.date || d, end: big.partial_end?.time.date || new Date(+d + 3600e3), alarm: 60 * 24, desc: en ? 'Never look at the Sun without certified eclipse glasses.' : 'Nunca mires al Sol sin gafas de eclipse homologadas.', link: deepLink('sun', d) });
     const sky = document.createElement('button'); sky.type = 'button'; sky.className = 'btn ghost'; sky.textContent = `🔭 ${en ? 'See it in the sky' : 'Verlo en el cielo'}`;
     sky.onclick = () => goToEvent('sun', d);
     row.append(cal, sky); box.append(row);
     const v = topicVideo('eclipse-solar'); if (v) { const a = Object.assign(document.createElement('a'), { className: 'btn yt', href: v.url, target: '_blank', rel: 'noopener', textContent: `▶ ${v.titulo}` }); a.style.textDecoration = 'none'; box.append(a); }
-    box.append(Object.assign(document.createElement('p'), { className: 'note eclWarn', textContent: en ? '⚠️ Never look at the Sun without certified eclipse glasses (ISO 12312-2), not even during a partial eclipse.' : '⚠️ Nunca mires al Sol sin gafas de eclipse homologadas (ISO 12312-2), ni siquiera durante un eclipse parcial.' }));
   }
-  box.append(Object.assign(document.createElement('div'), { className: 'mini', textContent: en ? 'Next solar eclipses visible here' : 'Próximos eclipses de Sol visibles aquí' }));
-  const vis = list.filter(e => e.peak.altitude > 0);
+  box.append(Object.assign(document.createElement('div'), { className: 'mini', textContent: en ? `☀️ Upcoming solar eclipses, as seen from ${city}` : `☀️ Próximos eclipses de Sol, tal como se verán desde ${city}` }));
   if (!vis.length) box.append(Object.assign(document.createElement('p'), { className: 'note', textContent: en ? 'None in the coming years.' : 'Ninguno en los próximos años.' }));
-  vis.forEach(e => { const d = e.peak.time.date; box.append(evRow({ ico: '🌑', when: `${d.toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric', ...tzOpt() })} · ${fmtHM(d)}`,
-    what: `${{ total: en ? 'Total' : 'Total', annular: en ? 'Annular' : 'Anular', partial: en ? 'Partial' : 'Parcial' }[e.kind]} · ${fmtNum(e.obscuration * 100)} % ${en ? 'covered' : 'cubierto'}`, more: `${en ? 'Sun' : 'Sol'} ${fmtNum(e.peak.altitude)}°`, onClick: () => goToEvent('sun', d) })); });
+  vis.forEach(e => {
+    const d = e.peak.time.date, r = document.createElement('button'); r.type = 'button'; r.className = 'eclRow';
+    const alt = e.peak.altitude, hint = alt < 10 ? (en ? 'very low: find a clear horizon' : 'muy bajo: busca horizonte despejado') : '';
+    r.innerHTML = `${eclSun(e, 52)}<div><div class="w">${d.toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric', ...tzOpt() })} · ${fmtHM(d)}</div>
+      <b>${KIND[e.kind]} · ${fmtNum(e.obscuration * 100)} % ${en ? 'covered' : 'tapado'}</b><small>☀️ ${en ? `Sun ${fmtNum(alt)}° high` : `Sol a ${fmtNum(alt)}° de altura`}${hint ? ` · ${hint}` : ''}</small></div>`;
+    r.onclick = () => goToEvent('sun', d); box.append(r);
+  });
+  box.append(Object.assign(document.createElement('p'), { className: 'note eclWarn', textContent: en ? '⚠️ Never look at the Sun without certified eclipse glasses (ISO 12312-2), not even during a partial eclipse.' : '⚠️ Nunca mires al Sol sin gafas de eclipse homologadas (ISO 12312-2), ni siquiera durante un eclipse parcial.' }));
 }
 
 // ───────────── Guía de bienvenida (4 tarjetas, solo la primera vez) ─────────────
@@ -4355,9 +4468,9 @@ function enterObject(entry) {
 }
 $('infoObject').onclick = () => S.selected && (photoOnly(S.selected) ? setFull(true) : enterObject(S.selected));
 $('infoSeen').onclick = () => S.selected && markSeen(S.selected);
-$('meTabBirth').onclick = () => { S.meTab = 'birth'; renderMe(); };
-$('meTabPass').onclick = () => { S.meTab = 'pass'; renderMe(); };
-$('meTabEcl').onclick = () => { S.meTab = 'ecl'; renderMe(); };
+$('meTabBirth').onclick = () => { S.meTab = 'birth'; $('meBody').scrollTop = 0; renderMe(); };
+$('meTabPass').onclick = () => { S.meTab = 'pass'; $('meBody').scrollTop = 0; renderMe(); };
+$('meTabEcl').onclick = () => { S.meTab = 'ecl'; $('meBody').scrollTop = 0; renderMe(); };
 // «📅 Avisarme»: el próximo paso VISIBLE de la ISS o del satélite, al calendario del móvil
 $('infoCal').onclick = () => {
   const e = S.selected; if (!e) return;

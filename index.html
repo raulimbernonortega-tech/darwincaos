@@ -259,6 +259,35 @@
     .eclCard { flex-direction: row; align-items: center; gap: 14px; }
     .eclDays { display: flex; flex-direction: column; align-items: center; min-width: 84px; } .eclDays b { font-size: 38px; color: #fde68a; line-height: 1; } .eclDays span { font-size: 11px; color: var(--muted); }
     .eclKind { font-weight: 800; color: #fca5a5; } .eclWarn { color: #fcd34d; }
+    .albHead { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: linear-gradient(135deg, #1e3a8a, #0b1430); border: 1px solid rgba(56,189,248,.35); flex: none; }
+    .albRing { --p: 0%; width: 78px; height: 78px; flex: none; border-radius: 50%; background: conic-gradient(#fde68a var(--p), rgba(148,163,184,.2) 0); display: grid; place-items: center; }
+    .albRing > div { width: 62px; height: 62px; border-radius: 50%; background: #0b1430; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+    .albRing b { font-size: 22px; font-weight: 900; color: #fde68a; } .albRing small { font-size: 10px; color: #94a3b8; font-weight: 700; margin-top: 2px; }
+    .albHead .note { margin: 3px 0 0; }
+    .albBadges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .albBadges button { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; font-size: 16px; background: rgba(148,163,184,.12); filter: grayscale(1); opacity: .4; }
+    .albBadges button.on { filter: none; opacity: 1; background: rgba(253,230,138,.2); box-shadow: 0 0 0 1.5px #fde68a; }
+    .albGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .albCard { position: relative; height: 124px; border-radius: 14px; overflow: hidden; background: #0f172a; border: 1px dashed rgba(148,163,184,.4); padding: 0; font: inherit; color: inherit; text-align: left; }
+    .albCard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.35); }
+    .albCard.disc img { inset: auto; left: 50%; top: -6px; width: 104px; height: 104px; margin-left: -52px; border-radius: 50%; object-fit: cover; }
+    .albCard.ok { border: 1.5px solid #fde68a; } .albCard.ok img { filter: none; }
+    .albCard:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(2,6,23,.93)); }
+    .albCard > div { position: absolute; left: 7px; right: 5px; bottom: 6px; z-index: 1; } .albCard b { display: block; font-size: 12px; color: #fff; line-height: 1.15; }
+    .albCard small { display: block; font-size: 9.5px; color: #94a3b8; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .albCard.ok small { color: #fde68a; }
+    .albCard.ok:before { content: "✓"; position: absolute; right: 6px; top: 6px; z-index: 2; width: 20px; height: 20px; border-radius: 50%; background: #fde68a; color: #0b1430; font-size: 12px; font-weight: 900; display: grid; place-items: center; }
+    .albCard .sh { display: none; position: absolute; left: 50%; top: 50%; width: 100%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; }
+    .albCard.cre .sh { display: block; background: linear-gradient(90deg, rgba(0,0,0,.88) 50%, transparent 72%); } .albCard.men .sh { display: block; background: linear-gradient(270deg, rgba(0,0,0,.88) 50%, transparent 72%); }
+    .eSun { position: relative; flex: none; border-radius: 50%; overflow: hidden; background: radial-gradient(circle, #fff7c2, #fbbf24 55%, #f97316); box-shadow: 0 0 14px rgba(245,158,11,.55); }
+    .eSun i { position: absolute; border-radius: 50%; background: #0b1430; } .eSun.total { overflow: visible; box-shadow: 0 0 6px 3px #fff, 0 0 26px 10px rgba(191,219,254,.7); }
+    .eclHero { position: relative; overflow: hidden; padding: 14px; border-radius: 18px; background: radial-gradient(circle at 85% 20%, rgba(245,158,11,.22), transparent 55%), #0b1430; border: 1px solid rgba(253,230,138,.35); flex: none; }
+    .eclHero > .eSun { position: absolute; right: 12px; top: 12px; }
+    .eclHero .k { font-size: 10.5px; letter-spacing: .1em; color: #fde68a; font-weight: 800; max-width: calc(100% - 112px); }
+    .eclHero .d { display: block; font-size: 22px; color: #fff; margin: 4px 0 2px; max-width: calc(100% - 104px); line-height: 1.15; } .eclHero p { font-size: 13.5px; margin: 4px 0 0; } .eclHero p b { color: #fde68a; }
+    .eclHero .cd { display: flex; gap: 8px; margin-top: 10px; } .eclHero .cd div { background: rgba(2,6,24,.6); border-radius: 10px; padding: 5px 10px; text-align: center; font-size: 18px; font-weight: 900; color: #fde68a; line-height: 1.1; }
+    .eclHero .cd small { display: block; font-size: 9.5px; color: #94a3b8; font-weight: 700; }
+    .eclRow { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(15,25,46,.7); border: 1px solid rgba(56,189,248,.22); font: inherit; color: inherit; text-align: left; width: 100%; }
+    .eclRow .w { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7dd3fc; } .eclRow b { display: block; font-size: 14px; color: #fff; } .eclRow small { font-size: 11.5px; color: #94a3b8; }
     @media (max-width: 560px) { #modalCal { width: calc(100vw - 24px); max-height: 78vh; } }
     .tabs { display: flex; gap: 6px; }
     .tab { flex: 1; padding: 8px 4px; white-space: nowrap; border-radius: 10px; border: 1px solid rgba(56,189,248,.28); background: var(--card); color: var(--muted); font-size: 13px; font-weight: 700; }
@@ -474,7 +503,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.37" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.38" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -727,7 +756,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.37</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.38</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -826,15 +855,15 @@
     <button id="nvClose" type="button" aria-label="Cerrar">✕</button>
   </div>
   <div id="installCard" class="pill" role="dialog" aria-labelledby="icHead" hidden>
-    <img src="img/icons/icon-192.png?v=2.9.37" alt="" width="44" height="44" />
+    <img src="img/icons/icon-192.png?v=2.9.38" alt="" width="44" height="44" />
     <span class="icText"><b id="icHead">📲 Instala Planetarium</b><span id="icBody">Ábrela como una app desde tu pantalla de inicio. Funciona sin cobertura.</span></span>
     <span class="icBtns"><button id="icYes" class="btn primary" type="button">Instalar</button><button id="icNo" type="button">Ahora no</button></span>
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.37"></script>
-  <script src="vendor/satellite.min.js?v=2.9.37"></script>
-  <script src="vendor/geomag.min.js?v=2.9.37"></script>
-  <script type="module" src="app.js?v=2.9.37"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.38"></script>
+  <script src="vendor/satellite.min.js?v=2.9.38"></script>
+  <script src="vendor/geomag.min.js?v=2.9.38"></script>
+  <script type="module" src="app.js?v=2.9.38"></script>
 </body>
 </html>
