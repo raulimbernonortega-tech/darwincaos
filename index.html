@@ -157,6 +157,18 @@
     body.camera #idSnap { display: block; }
     body.idview #idSnap, body.clean #idSnap { display: none; }
     body.no-align #idSnap { left: calc(50% - 24px); } /* sin «Cuadrar»: el botón de la foto va en el centro */
+    #idTap { display: none; position: fixed; left: calc(50% - 126px); bottom: calc(max(12px, env(safe-area-inset-bottom)) + 92px); z-index: 16; width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); background: rgba(2,6,18,.6); color: #fff; font-size: 22px; padding: 0; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
+    body.camera #idTap { display: block; }
+    body.idview #idTap, body.clean #idTap { display: none; }
+    body.tapping #idTap { background: #0284c7; }
+    #tapLayer { display: none; position: fixed; inset: 0; z-index: 14; }
+    body.camera.tapping #tapLayer { display: block; }
+    #tapRing { position: fixed; left: 0; top: 0; z-index: 15; pointer-events: none; border-radius: 50%; border: 2px dashed #fde047; box-shadow: 0 0 14px rgba(253,224,71,.5); }
+    #tapAlign { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translateX(-50%); z-index: 17; width: min(92vw, 420px); padding: 12px 14px; border-radius: 16px; color: #fff; }
+    #tapAlign p { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+    #tapWarn { color: #fde047; font-weight: 700; }
+    #tapAlign .tapBtns { display: flex; gap: 8px; justify-content: flex-end; }
+    #tapAlign .btn { width: auto; margin: 0; padding: 6px 14px; }
     #alignMarks { position: fixed; inset: 0; pointer-events: none; z-index: 15; }
     #alignMarks i { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fde047; box-shadow: 0 0 12px #fde047; animation: alignPulse .65s ease-in-out infinite alternate; }
     @keyframes alignPulse { from { opacity: 1; scale: 1; } to { opacity: .35; scale: 1.35; } }
@@ -519,7 +531,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.43" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.44" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -772,7 +784,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.43</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.44</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -838,6 +850,10 @@
   <button id="idShutter" type="button" aria-label="Cuadrar con el cielo"><i></i><span data-i18n="idShutter">Cuadrar con el cielo</span></button>
   <button id="idSnap" type="button" aria-label="Foto con nombres" title="Foto con nombres">📸</button>
   <div id="alignMarks" hidden></div>
+  <button id="idTap" type="button" aria-label="Cuadrar tocando un astro" title="Cuadrar tocando un astro">👆</button>
+  <div id="tapLayer"></div>
+  <div id="tapRing" hidden></div>
+  <div id="tapAlign" class="pill" hidden><p id="tapText"></p><p id="tapWarn" hidden>☀️ No mires el Sol directamente: tócalo en la pantalla del móvil.</p><div class="tapBtns"><button id="tapNext" class="btn ghost" type="button">No lo veo</button><button id="tapCancel" class="btn ghost" type="button">✕</button></div></div>
   <section id="idView" hidden>
     <div id="idStage"><canvas id="idCanvas"></canvas>
       <header class="idTop"><button id="idClose" type="button" aria-label="Cerrar">✕</button><div id="idLevels"></div></header>
@@ -871,15 +887,15 @@
     <button id="nvClose" type="button" aria-label="Cerrar">✕</button>
   </div>
   <div id="installCard" class="pill" role="dialog" aria-labelledby="icHead" hidden>
-    <img src="img/icons/icon-192.png?v=2.9.43" alt="" width="44" height="44" />
+    <img src="img/icons/icon-192.png?v=2.9.44" alt="" width="44" height="44" />
     <span class="icText"><b id="icHead">📲 Instala Planetarium</b><span id="icBody">Ábrela como una app desde tu pantalla de inicio. Funciona sin cobertura.</span></span>
     <span class="icBtns"><button id="icYes" class="btn primary" type="button">Instalar</button><button id="icNo" type="button">Ahora no</button></span>
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.43"></script>
-  <script src="vendor/satellite.min.js?v=2.9.43"></script>
-  <script src="vendor/geomag.min.js?v=2.9.43"></script>
-  <script type="module" src="app.js?v=2.9.43"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.44"></script>
+  <script src="vendor/satellite.min.js?v=2.9.44"></script>
+  <script src="vendor/geomag.min.js?v=2.9.44"></script>
+  <script type="module" src="app.js?v=2.9.44"></script>
 </body>
 </html>

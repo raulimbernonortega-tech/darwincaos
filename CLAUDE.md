@@ -34,6 +34,7 @@ App web de planetario (three.js) del canal de YouTube DarwinCaos. Publicada en h
 - En darwincaos.com y AstroHita el botón no existe (`ALIGN_ON` en app.js). En el entorno de pruebas tampoco sale por defecto
   (lo usan los probadores de Android): el dueño lo activa en su móvil con `?cuadrar` (queda recordado) y lo quita con `?cuadrar=0`. En local sale siempre.
   No se activa en producción hasta que el dueño lo pruebe en la calle y dé permiso.
+- El botón 👆 «Cuadrar con un toque» (Luna, planeta, estrella brillante o Sol: el usuario lo toca donde lo ve) va junto al 🎯 y sigue la misma regla (`ALIGN_ON`).
 
 ## Estadísticas (Umami)
 - `darwincaos.com/?no-contar` → ese dispositivo deja de contar en Umami (para el dueño y su equipo); `?contar` lo vuelve a activar.

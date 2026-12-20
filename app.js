@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.43';
-import { createPhotoId } from './foto.js?v=2.9.43';
-import { createSatellites } from './satelites.js?v=2.9.43';
-import { SkyMusic } from './musica.js?v=2.9.43';
+import { createObjectView } from './objeto.js?v=2.9.44';
+import { createPhotoId } from './foto.js?v=2.9.44';
+import { createSatellites } from './satelites.js?v=2.9.44';
+import { SkyMusic } from './musica.js?v=2.9.44';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.43';
+const APP_VERSION = '2.9.44';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -3902,7 +3902,7 @@ function frame(now) {
     camera.lookAt(altAzVec(S.viewAz, S.viewAlt));
   }
   camera.getWorldDirection(camDir);
-  updateAlignMarks();
+  updateAlignMarks(); if (tapAlign) updateTapRing();
   const view = vecToAltAz(camDir);
   { // al bajar la vista, el suelo se aclara poco a poco (y vuelve a ser sólido al subirla)
     const target = THREE.MathUtils.smoothstep(-view.alt, 2, 14) * (S.camera ? 0 : 1);
@@ -4301,8 +4301,89 @@ function updateAlignMarks() {
     if (ok) el.style.transform = `translate(${(markV.x + 1) / 2 * innerWidth}px, ${(1 - markV.y) / 2 * innerHeight}px)`;
   });
 }
-if (ALIGN_ON) $('idShutter').onclick = () => { seccion('cuadrar'); alignSky(); };
-else { $('idShutter').remove(); document.body.classList.add('no-align'); }
+// 👆 «Cuadrar con un toque»: la app propone lo más brillante que hay en el cielo (Luna, un planeta, una estrella brillante
+// o, de día, el Sol); el usuario toca dónde lo ve en la imagen de la cámara y se corrige el desvío de la brújula.
+// Si no lo ve, «No lo veo» pasa al siguiente. Plan B del 🎯 automático, que en ciudad puede no encontrar estrellas.
+let tapAlign = null; // { list, i }
+const TAP_MAX_DEG = 35; // más lejos que esto, seguramente ha tocado otra cosa
+function tapCandidates() {
+  const d = simDate(), en = S.lang === 'en', out = [];
+  const sunAlt = entryAltAz(CATALOG.find(e => e.id === 'sun'))?.alt ?? -90, day = sunAlt > -4;
+  for (const e of CATALOG) {
+    const aa = (e.kind === 'body' || e.kind === 'star') && entryAltAz(e);
+    if (!aa) continue;
+    let mag;
+    if (e.kind === 'body') { if (e.id === 'sun') mag = -26.7; else try { mag = A.Illumination(e.ref.body, d).mag; } catch { continue; } }
+    else mag = DATA.stars[e.idx][2];
+    const ok = e.id === 'sun' ? aa.alt > 2 : e.id === 'moon' ? aa.alt > 3 : day ? false : e.kind === 'body' ? mag < 1.6 && aa.alt > 5 && e.id !== 'mercury' : mag < 1.3 && aa.alt > 10;
+    if (ok) out.push({ e, mag, aa });
+  }
+  return out.sort((a, b) => a.mag - b.mag).slice(0, 8);
+}
+const inView = w => { markV.copy(w).project(camera); return markV.z < 1 && Math.abs(markV.x) < 0.95 && Math.abs(markV.y) < 0.9; };
+const tapName = e => S.lang === 'en' ? (['moon', 'sun'].includes(e.id) ? 'the ' + e.name() : e.name()) : ({ moon: 'la Luna', sun: 'el Sol' }[e.id] || e.name());
+function tapPaint() {
+  const c = tapAlign?.list[tapAlign.i], en = S.lang === 'en', box = $('tapAlign');
+  if (!c) return;
+  const DIR = en ? ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'] : ['el norte', 'el noreste', 'el este', 'el sureste', 'el sur', 'el suroeste', 'el oeste', 'el noroeste'];
+  const aa = entryAltAz(c.e), dir = DIR[Math.round(aa.az / 45) % 8], h = aa.alt < 20 ? (en ? 'low in the sky' : 'bajo, cerca del horizonte') : aa.alt < 55 ? (en ? 'halfway up' : 'a media altura') : (en ? 'high up' : 'alto');
+  const what = c.e.id === 'moon' ? '' : c.e.id === 'sun' ? '' : c.e.kind === 'body' ? (en ? ', a bright steady dot' : ', un punto brillante que no parpadea') : (en ? ', one of the brightest stars' : ', una de las estrellas más brillantes');
+  const seen = inView(c.e.world()), nm = tapName(c.e);
+  $('tapText').textContent = seen
+    ? (en ? `Tap where you see ${nm} in the camera image${what}. It should be inside the circle.` : `Toca donde ves ${nm} en la imagen de la cámara${what}. Debería estar dentro del círculo.`)
+    : (en ? `Look for ${nm} towards the ${dir}, ${h}${what}. Turn until it appears on screen and tap it.` : `Busca ${nm} hacia ${dir}, ${h}${what}. Gira hasta que salga en la pantalla y tócalo.`);
+  $('tapWarn').hidden = c.e.id !== 'sun';
+  $('tapNext').textContent = en ? "I can't see it" : 'No lo veo';
+  box.hidden = false;
+}
+function startTapAlign() {
+  const list = tapCandidates();
+  if (!list.length) return toast(S.lang === 'en' ? 'There is nothing bright enough above the horizon right now to line up with.' : 'Ahora no hay nada brillante sobre el horizonte para cuadrar.');
+  // primero lo que ya sale en pantalla
+  list.sort((a, b) => (inView(b.e.world()) - inView(a.e.world())) || a.mag - b.mag);
+  tapAlign = { list, i: 0 };
+  document.body.classList.add('tapping');
+  track('cuadrar-toque', { paso: 'empezar', astro: list[0].e.id });
+  tapPaint();
+}
+function stopTapAlign() { tapAlign = null; document.body.classList.remove('tapping'); $('tapAlign').hidden = true; $('tapRing').hidden = true; }
+$('tapNext').onclick = () => {
+  if (!tapAlign) return;
+  if (++tapAlign.i >= tapAlign.list.length) { stopTapAlign(); toast(S.lang === 'en' ? 'Nothing visible to line up with right now (clouds or too much light?). The compass may be off by a few degrees.' : 'Ahora no se ve nada para cuadrar (¿nubes o mucha luz?). La brújula puede desviarse unos grados.'); return; }
+  tapPaint();
+};
+$('tapCancel').onclick = stopTapAlign;
+$('tapLayer').addEventListener('pointerdown', ev => {
+  const c = tapAlign?.list[tapAlign.i];
+  if (!c) return;
+  ev.preventDefault();
+  camera.updateMatrixWorld();
+  const t = new THREE.Vector3(ev.clientX / innerWidth * 2 - 1, 1 - ev.clientY / innerHeight * 2, 0.5).unproject(camera).sub(camera.position).normalize();
+  const w = c.e.world().clone().normalize(), deg = t.angleTo(w) * R2D, en = S.lang === 'en';
+  if (deg > TAP_MAX_DEG) { toast(en ? `That is ${Math.round(deg)}° from where ${tapName(c.e)} should be. Is it really ${tapName(c.e)}? Try again or tap «I can't see it».` : `Eso está a ${Math.round(deg)}° de donde debería estar ${tapName(c.e)}. ¿Seguro que es? Prueba otra vez o pulsa «No lo veo».`); return; }
+  const q = new THREE.Quaternion().setFromUnitVectors(t, w); // gira la vista para que el astro dibujado caiga donde lo ves
+  qFix.premultiply(q); compassLocked = true;
+  if (!S.sensor) camera.quaternion.premultiply(q);
+  track('cuadrar-toque', { paso: 'hecho', astro: c.e.id, grados: Math.round(deg) });
+  stopTapAlign();
+  toast(en ? `✓ Lined up with ${tapName(c.e)}${deg >= 1 ? ` (corrected ${Math.round(deg)}°)` : ''}` : `✓ Cuadrado con ${tapName(c.e)}${deg >= 1 ? ` (corregidos ${Math.round(deg)}°)` : ''}`);
+  navigator.vibrate?.(40);
+  showAlignMarks([c.e.world().clone()]);
+});
+// Círculo de «debería estar por aquí» (~11°, lo que suele desviarse una brújula de móvil) alrededor del astro propuesto
+function updateTapRing() {
+  const ring = $('tapRing'), c = tapAlign?.list[tapAlign.i];
+  if (!c || !S.camera) { if (tapAlign && !S.camera) stopTapAlign(); return; }
+  camera.updateMatrixWorld();
+  const seen = inView(c.e.world());
+  if (seen !== tapAlign.seen) { tapAlign.seen = seen; tapPaint(); }
+  ring.hidden = !seen; if (!seen) return;
+  const r = Math.min(innerHeight * 0.3, 11 / S.fov * innerHeight);
+  ring.style.width = ring.style.height = `${2 * r}px`;
+  ring.style.transform = `translate(${(markV.x + 1) / 2 * innerWidth - r}px, ${(1 - markV.y) / 2 * innerHeight - r}px)`;
+}
+if (ALIGN_ON) { $('idShutter').onclick = () => { seccion('cuadrar'); alignSky(); }; $('idTap').onclick = () => (tapAlign ? stopTapAlign() : (seccion('cuadrar-toque'), startTapAlign())); }
+else { $('idShutter').remove(); $('idTap').remove(); document.body.classList.add('no-align'); }
 $('idSnap').onclick = () => { seccion('foto-nombres'); PHOTO.capture(); };
 if (params.has('fotoprueba')) Object.assign(window, { alignSky, qFix, PHOTO, __app: { S, setFov, camera, renderer, SATS, pick, scene } }); // pruebas automáticas
 
