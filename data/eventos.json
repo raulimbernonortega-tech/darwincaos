@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-19T22:21:13.929Z",
+ "actualizado": "2026-12-20T01:13:52.146Z",
  "videos": [
+  {
+   "id": "LK9YNq1ht2U",
+   "titulo": "Aterrizó en mitad de la TAIGA a −25 °C (y nadie sabía dónde estaba)",
+   "fecha": "2026-12-20T01:00:19+00:00",
+   "corto": true,
+   "url": "https://www.youtube.com/shorts/LK9YNq1ht2U",
+   "miniatura": "https://i1.ytimg.com/vi/LK9YNq1ht2U/hqdefault.jpg"
+  },
   {
    "id": "X7pVf5wDEx8",
    "titulo": "Su traje se HINCHÓ en el espacio y no podía volver a entrar",
@@ -604,19 +612,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Ariane 62 | Metop-SG B1",
-   "fecha": "2026-12-20T00:36:00Z",
-   "estado": "Go",
-   "proveedor": "Arianespace",
-   "cohete": "Ariane 62",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
-   "enlace": null,
-   "relevante": true
-  },
-  {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
    "fecha": "2026-12-20T20:45:00Z",
    "estado": "Go",
@@ -666,6 +661,32 @@
    "mision": "Details TBD.",
    "tipo": "Unknown",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Ariane 62 | Metop-SG B1",
+   "fecha": "2026-12-22T00:36:00Z",
+   "estado": "Go",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Electron | LOX'd & Loaded (LOXSAT 1)",
+   "fecha": "2026-12-22T01:45:00Z",
+   "estado": "Go",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
+   "tipo": "Technology",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -761,19 +782,6 @@
    "relevante": false
   },
   {
-   "nombre": "Electron | LOXSAT 1",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
-   "tipo": "Technology",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Electron | BlackSky Gen-3 7",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
@@ -796,19 +804,6 @@
    "mision": "Second test launch of CASC/SAST’s Long March 12A rocket. Payload identities are TBD.",
    "tipo": "Test Flight",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_12a__image_thumbnail_20251224005750.jpeg",
-   "enlace": null,
-   "relevante": true
-  },
-  {
-   "nombre": "Mir | Demo Flight",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Agency for Defense Development",
-   "cohete": "Mir",
-   "lugar": "Sea Launch",
-   "mision": "Note: Launch vehicle name is provisional.\r\n\r\nFirst orbital full version launch of the South Korean military small satellite launch vehicle, after 2 sub-orbital tests of individual stages on 30 March and 30 December 2022, and 1 orbital test flight without the 2nd stage on 4 December 2023. Details TBD.",
-   "tipo": "Test Flight",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192440.png",
    "enlace": null,
    "relevante": true
   },
@@ -1124,6 +1119,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
    "enlace": null,
    "relevante": false
+  },
+  {
+   "nombre": "Soyuz 2.1a | Soyuz MS-30",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Russian Federal Space Agency (ROSCOSMOS)",
+   "cohete": "Soyuz 2.1a",
+   "lugar": "Baikonur Cosmodrome, Republic of Kazakhstan",
+   "mision": "Soyuz MS-30 will carry two cosmonauts and one astronaut to the International Space Station aboard the Soyuz spacecraft from the Baikonur Cosmodrome in Kazakhstan. The crew consists of Roscosmos cosmonauts Dmitri Petelin and Konstantin Borisov, as well as NASA astronaut Deniz Burnham.",
+   "tipo": "Human Exploration",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193857.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
@@ -1193,17 +1201,17 @@
    "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
   },
   {
-   "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
-   "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
-   "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
-   "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
-   "fuente": "Eureka (Daniel Marín)",
-   "fecha": "2026-12-14T20:01:08.000Z",
+   "titulo": "Kazajistán se adhiere a los Acuerdos Artemisa: el país que alberga Baikonur se suma a la exploración lunar liderada por EEUU",
+   "resumen": "El gobierno kazajo subrayó que la adhesión no limita su cooperación con otros países en el ámbito espacial.Entre las áreas concretas de cooperación que se abren para Kazajistán figuran la participación en proyectos de investigación lunar y de espacio profundo, el desarrollo de in",
+   "url": "https://www.infoespacial.com/texto-diario/mostrar/6131749/kazajistan-adhiere-acuerdos-artemisa-pais-alberga-baikonur-suma-exploracion-lunar-liderada-ee-uu",
+   "imagen": "https://www.infoespacial.com/images/showid/8271214",
+   "fuente": "Infoespacial",
+   "fecha": "2026-12-15T05:00:00.000Z",
    "destacado": false,
    "idioma": "es",
    "espacio": true,
-   "puntos": 12,
-   "mini": "data/miniaturas/9a9874357a8ac4.jpg"
+   "puntos": 9,
+   "mini": "data/miniaturas/c915112f48afd7.jpg"
   },
   {
    "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1234,6 +1242,32 @@
  "noticiasPorIdioma": {
   "es": [
    {
+    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
+    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
+    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
+    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
+    "fuente": "El País",
+    "fecha": "2026-12-18T10:53:42.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 10,
+    "mini": "data/miniaturas/83a3e46361acd4.jpg"
+   },
+   {
+    "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
+    "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
+    "url": "https://www.xataka.com/espacio/llevamos-siglos-buscando-estrella-belen-cielo-cientifico-mit-529-millones-simulaciones-acaban-cerrar-caso",
+    "imagen": "https://i.blogs.es/220d8f/estrella-reyes/1024_2000.jpeg",
+    "fuente": "Xataka",
+    "fecha": "2026-12-18T07:26:04.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 10,
+    "mini": "data/miniaturas/ec86a4efe8779b.jpg"
+   },
+   {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
@@ -1245,19 +1279,6 @@
     "espacio": true,
     "puntos": 13,
     "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
-   },
-   {
-    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
-    "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
-    "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-14T20:01:08.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 12,
-    "mini": "data/miniaturas/9a9874357a8ac4.jpg"
    },
    {
     "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1273,6 +1294,18 @@
     "mini": "data/miniaturas/7cd5d841c82937.jpg"
    },
    {
+    "titulo": "Una estrella antigua revela nuevas pistas sobre las primeras estrellas del universo",
+    "resumen": "Un equipo de investigación del IAC descubre una estrella excepcionalmente pobre en hierro que contiene elementos pesados inesperados, lo que ofrece nuevas pistas sobre el enriquecimiento químico más primitivo del cosmos. El estudio se publica en la revista&nbsp; The Astrophysical",
+    "url": "https://www.iac.es/es/divulgacion/noticias/una-estrella-antigua-revela-nuevas-pistas-sobre-las-primeras-estrellas-del-universo",
+    "imagen": null,
+    "fuente": "IAC",
+    "fecha": "2026-12-14T00:00:00.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 10
+   },
+   {
     "titulo": "BepiColombo ya tiene dos naves en Mercurio: ESA y JAXA separan sus orbitadores a 8.847 kilómetros del planeta en la primera misión de dos satélites en su órbita",
     "resumen": "Es la primera misión de Europa y de Japón a Mercurio y la segunda en la historia en entrar en su órbita. ",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6126765/bepicolombo-tiene-naves-mercurio-esa-jaxa-separan-orbitadores-8847-kilometros-planeta-primera-mision-satelites-orbita",
@@ -1284,19 +1317,6 @@
     "espacio": true,
     "puntos": 15,
     "mini": "data/miniaturas/3710082728da86.jpg"
-   },
-   {
-    "titulo": "La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte",
-    "resumen": "La NASA ha perdido dos orbitadores marcianos en seis meses. Si en junio se daba por finalizada la misión de la sonda MAVEN, ahora le ha tocado el turno a […] La entrada La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte fue escrita en Eureka . Astronáutica M",
-    "url": "https://danielmarin.naukas.com/2026/12/10/la-sonda-mars-odyssey-finaliza-su-mision-tras-25-anos-alrededor-de-marte/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/imagesmars20141019odyssey-16-9-580x326.jpg",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-09T23:27:48.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/cc9a25e975bad9.jpg"
    },
    {
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
@@ -1323,19 +1343,6 @@
     "espacio": true,
     "puntos": 11,
     "mini": "data/miniaturas/ee903150df975e.jpg"
-   },
-   {
-    "titulo": "La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa",
-    "resumen": "China se ha convertido en el tercer país en recoger muestras de un asteroide tras Japón y Estados Unidos el 5 de diciembre de 2026 al completar la sonda Tianwen […] La entrada La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa fue escrita en Eureka . Astronáutica ",
-    "url": "https://danielmarin.naukas.com/2026/12/05/la-sonda-china-tianwen-2-recoge-muestras-del-asteroide-kamooalewa/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/Captura-de-pantalla-2026-12-05-a-las-23.22.59-580x579.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-05T21:28:22.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/6391d1759a0c43.jpg"
    }
   ],
   "en": [
