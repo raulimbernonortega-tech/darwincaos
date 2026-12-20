@@ -71,6 +71,7 @@
    "2qhO5yR7dL8"
   ],
   "sgra": [
+   "9BejPZHGp5c",
    "2qhO5yR7dL8"
   ],
   "fornaxa": [
@@ -81,6 +82,12 @@
   ],
   "s:Miaplacidus": [
    "2qhO5yR7dL8"
+  ],
+  "cygx1": [
+   "9BejPZHGp5c"
+  ],
+  "ton618": [
+   "9BejPZHGp5c"
   ]
  },
  "quitar": {},
@@ -115,7 +122,8 @@
   "2qhO5yR7dL8": "roman-imagenes",
   "ZbpIXmMuSeQ": "china-luna",
   "UaDeTTlu3wc": "magnetar",
-    "FWp6xUhXOHw": "paseo-espacial"
+  "FWp6xUhXOHw": "paseo-espacial",
+  "9BejPZHGp5c": "agujeros-negros"
  },
  "minutos": {
   "r-MgtOW4ugI": {
@@ -140,6 +148,11 @@
    "abell3128": 696,
    "s:Miaplacidus": 838,
    "s:HR 8799": 838
+  },
+  "9BejPZHGp5c": {
+   "cygx1": 75,
+   "sgra": 319,
+   "ton618": 580
   }
  }
 }
