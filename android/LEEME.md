@@ -15,3 +15,8 @@ Antes de cada nueva subida, aumentar `appVersionCode` (twa-manifest.json y app/b
 ## Icono (v1.0.1)
 Observatorio con la Vía Láctea y la cabeza de DarwinCaos recortada por el aro. Fuentes en `android/icono/`
 (`icon-512.png` = icono de la tienda; `maskable-512.png` = icono adaptable de Android). La web conserva su icono.
+
+## Pendiente para la próxima versión de Android (cuando haya que subir una por otro motivo)
+- Arranque unificado: la pantalla de Android (`res/drawable-*/splash.png`) debe mostrar el mismo logo que la portada
+  de la web (`img/logo.png`, redondo, pequeño y centrado como en la portada) sobre el fondo `#030712`, sin el cuadrado
+  más claro que tiene ahora. Así el paso a la portada parece una sola pantalla.
