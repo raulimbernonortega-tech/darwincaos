@@ -10,6 +10,16 @@ App web de planetario (three.js) del canal de YouTube DarwinCaos. Publicada en h
 - Nombre de la app en todas partes: «Planetarium by DarwinCaos».
 - **Los arreglos de errores (fix) se suben SIEMPRE en modo urgente**: directos a `main` (producción), solo el arreglo, sin esperar al resto de cambios. Después se lleva también a `wip/fotos`.
 
+## Revisión antes de cada subida (norma del dueño)
+- **Antes de subir cualquier versión** (a pruebas, producción o AstroHita, también los arreglos urgentes) hay que pasar
+  `scripts/revision/revisar.sh`. Hace una «foto» de toda la app (las 512 fichas con sus fotos, textos, datos, curiosidades
+  y botones; el modo 3D; menús y paneles; Mi cielo; buscador; inglés; archivos) y la compara con `scripts/revision/foto-referencia.json`.
+- La versión nueva tiene que tener **todo lo de la anterior más lo nuevo**. Si sale ❌ (falta algo) o falla alguna de las
+  40 pruebas, **no se sube** hasta arreglarlo. Los ⚠️ se revisan uno a uno y se explican al dueño.
+- Cuando el dueño aprueba la versión y se sube a producción, se guarda la foto nueva como referencia:
+  `scripts/revision/revisar.sh --aceptar` (y se sube `foto-referencia.json` con el resto).
+- Si algo se quita a propósito, se dice al dueño antes y se acepta la nueva referencia.
+
 ## Enlaces de los vídeos (norma del dueño)
 - **Quien llega desde un vídeo entra SIEMPRE por la pantalla de inicio de la app**, nunca directo a un astro o una estrella.
   Las UTM (`utm_source=youtube&utm_medium=video&utm_campaign=<vídeo>&utm_content=descripcion|comentario`) son las que
