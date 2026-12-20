@@ -55,8 +55,9 @@ async function main() {
       for (const [k, t] of list.entries()) {
         let cat = {};
         try { cat = JSON.parse(await get(`https://celestrak.org/satcat/records.php?CATNR=${t.norad}&FORMAT=JSON`))[0] || {}; } catch { }
-        sats.push({ id: list.length > 1 ? `${s.id}${k + 1}` : s.id, tipo: s.id, nombre: t.nombre, norad: t.norad, l1: t.l1, l2: t.l2,
-          lanzamiento: cat.LAUNCH_DATE || prevById[s.id]?.lanzamiento || null, propietario: cat.OWNER || null, cospar: cat.OBJECT_ID || null });
+        const id = list.length > 1 ? `${s.id}${k + 1}` : s.id, old = prevById[id]?.norad === t.norad ? prevById[id] : {}; // si el catálogo no responde, se conservan los datos de antes
+        sats.push({ id, tipo: s.id, nombre: t.nombre, norad: t.norad, l1: t.l1, l2: t.l2,
+          lanzamiento: cat.LAUNCH_DATE || old.lanzamiento || null, propietario: cat.OWNER || old.propietario || null, cospar: cat.OBJECT_ID || old.cospar || null });
       }
       console.log(`✔ ${s.id}: ${list.map(t => `${t.nombre} (${t.norad})`).join(', ')}`);
     } catch (e) {
