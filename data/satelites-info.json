@@ -64,6 +64,7 @@
       "agencia": "NASA / USGS",
       "modelo": "landsat.glb",
       "modeloNota": "modelo de Landsat 8, su gemelo",
+      "modeloNota_en": "model of Landsat 8, its twin",
       "tam": 9,
       "mag": 4.5,
       "orbita": "baja",

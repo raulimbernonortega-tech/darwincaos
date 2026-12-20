@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.42';
-import { createPhotoId } from './foto.js?v=2.9.42';
-import { createSatellites } from './satelites.js?v=2.9.42';
-import { SkyMusic } from './musica.js?v=2.9.42';
+import { createObjectView } from './objeto.js?v=2.9.43';
+import { createPhotoId } from './foto.js?v=2.9.43';
+import { createSatellites } from './satelites.js?v=2.9.43';
+import { SkyMusic } from './musica.js?v=2.9.43';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.42';
+const APP_VERSION = '2.9.43';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -1468,7 +1468,7 @@ function addMythology(MYTH) {
       const t = my[lg], mg = DATA.stars[bright][2].toLocaleString(lg, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
       const star = nm ? `${lg === 'en' ? nm[2] : nm[1]} (mag ${mg})` : `mag ${mg}`;
       const mon = new Date(2026, month, 15).toLocaleDateString(lg, { month: 'long' });
-      entry[lg] = { datos: [[L[lg][0], t.origen], [L[lg][1], star], [L[lg][2], `${mon} · ${L[lg][3]}`]], texto: [t.mito, '✨ ' + t.curiosidad] };
+      entry[lg] = { datos: [[L[lg][0], t.origen], [L[lg][1], star], [L[lg][2], `${mon} · ${L[lg][3]}`]], texto: [t.mito], curiosidades: [t.curiosidad] };
     }
     DESC['c:' + con.id] = entry;
   }
@@ -1484,6 +1484,12 @@ function renderHero(entry) {
   const strip = $('heroTrack'), token = ++heroToken;
   const drop = el => { if (token !== heroToken) return; el.remove(); if (!strip.children.length) { $('infoHero').hidden = true; card.classList.remove('hero'); } else paint(); };
   strip.replaceChildren(...list.map((f, i) => {
+    if (f.draw) { // dibujo hecho en la app (mapa de una constelación): se ve entero, sin recortar
+      const box = document.createElement('div'); box.className = 'heroTile loading'; box.dataset.i = i;
+      const cv = Object.assign(document.createElement('canvas'), { className: 'fit', width: 1000, height: 540 }); box.append(cv);
+      f.draw(cv.getContext('2d'), 1000, 540).then(() => box.classList.remove('loading'), () => drop(box));
+      return box;
+    }
     if (f.tile) { // teselas del cielo pintadas en un lienzo, centradas en la estrella; si falla la principal, la diapositiva desaparece
       const box = document.createElement('div'); box.className = 'heroTile loading'; box.dataset.i = i;
       if (f.tile.local) { // foto ya guardada en la app
@@ -1534,7 +1540,21 @@ function setFull(on) {
 }
 $('infoExpand').onclick = () => setFull(!$('infoCard').classList.contains('full'));
 $('heroClose').onclick = () => closeInfo();
+// Datos clave fijos de un satélite, con lo que ya sabemos de él (ficha, CelesTrak): quién lo opera, tamaño, órbita e identificadores
+function satKeyData(s) {
+  const en = S.lang === 'en', i = s.info || {}, out = [];
+  if (i.agencia) out.push([en ? 'Operated by' : 'Lo opera', i.agencia]);
+  const pais = { US: ['Estados Unidos', 'United States'], PRC: ['China', 'China'], ESA: ['Europa (ESA)', 'Europe (ESA)'], EUME: ['Europa (EUMETSAT)', 'Europe (EUMETSAT)'] }[s.propietario];
+  if (pais) out.push([en ? 'Country' : 'País', pais[en ? 1 : 0]]);
+  if (i.tam && s.tipo !== 'basura') out.push([en ? 'Size' : 'Tamaño', `${fmtNum(i.tam, i.tam % 1 ? 1 : 0)} m`]);
+  const orb = { baja: ['Órbita baja (LEO)', 'Low Earth orbit (LEO)'], media: ['Órbita media (MEO)', 'Medium Earth orbit (MEO)'], geo: ['Geoestacionaria, a 35.786 km', 'Geostationary, at 35,786 km'], eliptica: ['Muy alargada (elíptica)', 'Highly elliptical'] }[i.orbita];
+  if (orb) out.push([en ? 'Orbit' : 'Órbita', orb[en ? 1 : 0]]);
+  if (s.cospar) out.push([en ? 'International ID' : 'Identificador internacional', s.cospar]);
+  if (s.norad) out.push([en ? 'NORAD catalogue number' : 'Número del catálogo NORAD', String(s.norad)]);
+  return out;
+}
 function descFor(entry) {
+  if (entry.kind === 'sat') { const datos = satKeyData(entry.ref); return datos.length ? { datos } : DESC[entry.id]?.[S.lang]; }
   const d = DESC[entry.id]?.[S.lang];
   if (entry.kind !== 'star' || !STARDB) return d;
   const g = starTexts(entry);
@@ -1845,6 +1865,56 @@ function starPhotos(entry) {
   const saved = STAR_SAVED.has(entry.idx) ? n => ({ local: `img/estrellas/${entry.idx}-${n}.webp` }) : null;
   return [{ tile: saved ? saved(1) : starCrop(ra * 15, dec, fov), es: `Foto real de ${entry.name()} tomada con telescopio (Digitized Sky Survey). Los destellos alrededor son efecto de la óptica.`, en: `A real telescope photo of ${entry.name()} (Digitized Sky Survey). The spikes and glow come from the optics.`, credito: cred },
     { tile: saved ? saved(2) : starCrop(ra * 15, dec, Math.min(fov * 5, 5)), es: 'Su vecindario: la estrella está en el centro del círculo.', en: 'Its neighbourhood: the star is in the centre of the circle.', credito: cred, mark: true }];
+}
+// Cabecera de las constelaciones: mapa de sus estrellas en sus posiciones reales (Hipparcos, líneas de Stellarium)
+// y, si la tiene, la ilustración mitológica de Johan Meuris colocada encima con sus 3 estrellas ancla, como en el cielo.
+function conCharts(con) {
+  const c = con.center, e0 = new THREE.Vector3(0, 1, 0).cross(c);
+  const e = (e0.lengthSq() < 1e-6 ? new THREE.Vector3(1, 0, 0) : e0).normalize(), n = c.clone().cross(e).normalize();
+  const tan = v => { const d = v.dot(c); if (d < 0.25) return null; const p = v.clone().divideScalar(d); return [-p.dot(e), -p.dot(n)]; }; // visto desde dentro: el este a la izquierda, el norte arriba
+  const ids = [...new Set(con.l.flat())], P = ids.map(i => tan(DATA.starVec[i])).filter(Boolean);
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const span = [Math.max(0.16, Math.max(...xs) - Math.min(...xs)), Math.max(0.12, Math.max(...ys) - Math.min(...ys))];
+  const name = S.lang === 'en' ? con.en : con.es;
+  const chart = withArt => (ctx, W, H) => new Promise((ok, fail) => {
+    const s = Math.min(W * 0.86 / span[0], H * 0.66 / span[1]), at = v => { const p = tan(v); return p && [W / 2 + (p[0] - cx) * s, H * 0.42 + (p[1] - cy) * s]; }; // algo subido: abajo va el pie de foto
+    const paint = img => {
+      const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W * 0.7); g.addColorStop(0, '#0b1630'); g.addColorStop(1, '#02040a');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (img) { // imagen (px) → lienzo con la misma transformación afín que en el cielo
+        const A = con.art.a, Q = A.map(a => at(DATA.starVec[a[2]]));
+        if (Q.every(Boolean)) {
+          const M = new THREE.Matrix3().set(A[0][0], A[0][1], 1, A[1][0], A[1][1], 1, A[2][0], A[2][1], 1).invert();
+          const X = new THREE.Vector3(Q[0][0], Q[1][0], Q[2][0]).applyMatrix3(M), Y = new THREE.Vector3(Q[0][1], Q[1][1], Q[2][1]).applyMatrix3(M);
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.75;
+          ctx.setTransform(X.x, Y.x, X.y, Y.y, X.z, Y.z); ctx.drawImage(img, 0, 0, con.art.w, con.art.h); ctx.restore();
+        }
+      }
+      DATA.stars.forEach(([, , m], i) => { // estrellas de fondo hasta magnitud 5,5
+        if (m > 5.5) return; const q = at(DATA.starVec[i]); if (!q || q[0] < 0 || q[1] < 0 || q[0] > W || q[1] > H) return;
+        ctx.fillStyle = `rgba(203,213,225,${Math.max(0.25, 0.8 - m * 0.1)})`; ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(0.9, 3.2 - 0.5 * m) * W / 1000, 0, 7); ctx.fill();
+      });
+      ctx.strokeStyle = 'rgba(125,195,240,.75)'; ctx.lineWidth = 2.2 * W / 1000; ctx.lineCap = 'round';
+      for (const poly of con.l) { ctx.beginPath(); poly.forEach((i, k) => { const q = at(DATA.starVec[i]); if (q) k ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke(); }
+      for (const i of ids) { // estrellas de la figura: tamaño según su brillo y color según su temperatura (índice B-V)
+        const q = at(DATA.starVec[i]); if (!q) continue;
+        const [, , m, bv] = DATA.stars[i], r = Math.max(2.2, 9 - 1.5 * m) * W / 1000, [R1, G1, B1] = bvToRgb(bv).map(v => Math.round(Math.min(1, v) * 255));
+        const gl = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * 3); gl.addColorStop(0, `rgba(${R1},${G1},${B1},.55)`); gl.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(q[0], q[1], r * 3, 0, 7); ctx.fill();
+        ctx.fillStyle = `rgb(${R1},${G1},${B1})`; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 7); ctx.fill();
+      }
+      ctx.font = `600 ${Math.round(W / 42)}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4;
+      for (const [i, es, en] of DATA.names) { // nombres propios de sus estrellas brillantes
+        if (!ids.includes(i) || DATA.stars[i][2] > 3.6) continue; const q = at(DATA.starVec[i]); if (q) ctx.fillText(S.lang === 'en' ? en : es, q[0] + 12 * W / 1000, q[1] - 10 * W / 1000);
+      }
+      ctx.shadowBlur = 0; ok();
+    };
+    if (!withArt) return paint(null);
+    const img = new Image(); img.onload = () => paint(img); img.onerror = fail; img.src = `img/constelaciones/${con.art.f}`;
+  });
+  const plain = { draw: chart(false), es: `Las estrellas de ${name} en sus posiciones reales. Las más grandes son las más brillantes y el color es el de cada estrella.`, en: `The stars of ${name} in their real positions. Bigger dots are brighter stars, coloured as each star really is.`, credito: 'Mapa DarwinCaos · estrellas: Hipparcos (ESA) · líneas: Stellarium' };
+  return [...(con.art ? [{ draw: chart(true), es: `${name} con su figura mitológica, colocada sobre sus estrellas como en el cielo de la app.`, en: `${name} with its mythological figure, placed over its stars as in the app's sky.`, credito: 'Ilustración: Johan Meuris (Stellarium) · Licencia Arte Libre' }] : []), plain]; // primero la figura, que es la más vistosa
 }
 
 // ───────────── Selección por toque ─────────────
@@ -4340,7 +4410,7 @@ const OBJECT_IDS = new Set(['proxima', 'moon', 'mars', 'sun', 'mercury', 'venus'
 const OBJ_ICON = { proxima: '🔴', moon: '🌕', mars: '🔴', sun: '☀️', mercury: '🌑', venus: '🟡', earth: '🌍', jupiter: '🟠', saturn: '🪐', uranus: '🔵', neptune: '🔵', pluto: '⚪' };
 const photoOnly = e => e?.kind === 'sat' && !e.ref.info.modelo; // satélites sin modelo 3D fiel: en vez de una maqueta, sus fotos a pantalla completa
 const canObject = e => !!e && (OBJECT_IDS.has(e.id) || (e.kind === 'sat' && !photoOnly(e)) || e.kind === 'iss');
-const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' && e.ref.tipo === 'basura' ? FOTOS['basura:' + SATS.debrisOrigin(e.ref.nombre)] : null) || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), ...(e.kind === 'star' && STARDB ? starPhotos(e) : []), // basura: fotos del suceso del que sale
+const photosFor = e => [...(FOTOS[e.id] || (e.kind === 'sat' && e.ref.tipo === 'basura' ? FOTOS['basura:' + SATS.debrisOrigin(e.ref.nombre)] : null) || (e.kind === 'sat' ? FOTOS['sat:' + e.ref.tipo] : null) || []), ...(e.kind === 'star' && STARDB ? starPhotos(e) : []), ...(e.kind === 'con' ? conCharts(e.ref) : []), // basura: fotos del suceso del que sale
   ...(e.kind === 'dso' && e.ref.dss ? [{ tile: starCrop((e.ref.dssAt?.[0] ?? e.ref.ra) * 15, e.ref.dssAt?.[1] ?? e.ref.dec, e.ref.dss), mark: true, credito: 'DSS2 (STScI / Caltech / Palomar) · CDS',
     es: `Foto real de telescopio: ${e.name()} es el puntito del centro del círculo. A esta distancia, hasta lo más brillante del universo se ve diminuto.`, en: `A real telescope photo: ${e.name()} is the dot in the centre of the circle. At this distance, even the brightest thing in the universe looks tiny.` }] : [])];
 // Lunas que giran alrededor de su planeta en el modo 3D: tamaño real respecto al planeta, distancias acortadas para que quepan; 4 s = 1 día (negativo = gira al revés)

@@ -420,6 +420,7 @@
     .heroBtn { position: absolute; top: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font-size: 16px; line-height: 1; }
     #infoExpand { right: 52px; } #heroClose { right: 10px; }
     .heroTile { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; overflow: hidden; background: #02040a; }
+    .heroTile .fit { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .heroTile .sq { position: absolute; left: 0; top: 50%; width: 100%; height: auto; aspect-ratio: 1; transform: translateY(-50%); animation: kenburns2 18s ease-in-out infinite alternate; }
     @keyframes kenburns2 { from { transform: translateY(-50%) scale(1); } to { transform: translateY(-50%) scale(1.08); } }
     .heroTile.loading::before { content: ''; position: absolute; left: 50%; top: 45%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid rgba(148,163,184,.25); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.9s linear infinite; }
@@ -518,7 +519,7 @@
   <div id="splash" role="dialog" aria-label="Planetarium by DarwinCaos">
     <canvas id="splashSky"></canvas>
     <div class="splash-content">
-      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.42" alt="" /></span>
+      <span class="splash-logo"><img id="splashLogo" src="img/logo.png?v=2.9.43" alt="" /></span>
       <h1 class="splash-title">Planetarium</h1>
       <div class="splash-by">by <strong>DarwinCaos</strong></div>
       <div class="splash-line"></div>
@@ -771,7 +772,7 @@
         <button id="installBtn" class="btn" type="button">📲 Instalar como app</button>
         <p id="installHelp" class="note" hidden></p>
       </div>
-      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.42</p>
+      <p class="note" id="appVersion" style="opacity:.8">Versión 2.9.43</p>
       <a id="subscribeBtn" class="btn yt" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="subscribe">▶ Suscríbete al canal</a>
       <div class="mini" data-i18n="credits">Créditos</div>
       <p class="note">
@@ -870,15 +871,15 @@
     <button id="nvClose" type="button" aria-label="Cerrar">✕</button>
   </div>
   <div id="installCard" class="pill" role="dialog" aria-labelledby="icHead" hidden>
-    <img src="img/icons/icon-192.png?v=2.9.42" alt="" width="44" height="44" />
+    <img src="img/icons/icon-192.png?v=2.9.43" alt="" width="44" height="44" />
     <span class="icText"><b id="icHead">📲 Instala Planetarium</b><span id="icBody">Ábrela como una app desde tu pantalla de inicio. Funciona sin cobertura.</span></span>
     <span class="icBtns"><button id="icYes" class="btn primary" type="button">Instalar</button><button id="icNo" type="button">Ahora no</button></span>
   </div>
   <div id="toast" class="pill"></div>
 
-  <script src="vendor/astronomy.browser.min.js?v=2.9.42"></script>
-  <script src="vendor/satellite.min.js?v=2.9.42"></script>
-  <script src="vendor/geomag.min.js?v=2.9.42"></script>
-  <script type="module" src="app.js?v=2.9.42"></script>
+  <script src="vendor/astronomy.browser.min.js?v=2.9.43"></script>
+  <script src="vendor/satellite.min.js?v=2.9.43"></script>
+  <script src="vendor/geomag.min.js?v=2.9.43"></script>
+  <script type="module" src="app.js?v=2.9.43"></script>
 </body>
 </html>
