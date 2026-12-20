@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T13:34:47.850Z",
+ "actualizado": "2026-12-20T18:38:53.365Z",
  "videos": [
   {
    "id": "LK9YNq1ht2U",
@@ -612,21 +612,8 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fecha": "2026-12-20T20:59:29Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "fecha": "2026-12-20T21:00:00Z",
+   "fecha": "2026-12-20T21:01:29Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Starship V3",
@@ -704,7 +691,7 @@
    "relevante": true
   },
   {
-   "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
    "fecha": "2026-12-23T20:02:00Z",
    "estado": "Go",
    "proveedor": "SpaceX",
@@ -778,6 +765,19 @@
    "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
    "tipo": "Communications",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_thumbnail_20241128132937.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "fecha": "2026-12-30T18:21:00Z",
+   "estado": "Go",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
    "enlace": null,
    "relevante": false
   },
