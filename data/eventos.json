@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T22:35:11.419Z",
+ "actualizado": "2026-12-21T02:22:16.204Z",
  "videos": [
   {
    "id": "9BejPZHGp5c",
@@ -620,19 +620,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Long March 8A | SatNet LEO Group TBD?",
-   "fecha": "2026-12-21T00:40:00Z",
-   "estado": "Go",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 8A",
-   "lugar": "Wenchang Space Launch Site, People's Republic of China",
-   "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-8a_launch_2_image_thumbnail_20251206093108.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Kuaizhou 11 | Unknown Payload",
    "fecha": "2026-12-21T18:35:00Z",
    "estado": "Go",
@@ -674,7 +661,7 @@
   },
   {
    "nombre": "Electron | LOX'd & Loaded (LOXSAT 1)",
-   "fecha": "2026-12-22T01:45:00Z",
+   "fecha": "2026-12-23T01:45:00Z",
    "estado": "Go",
    "proveedor": "Rocket Lab",
    "cohete": "Electron",
@@ -1140,6 +1127,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193857.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Ariane 62 | Galileo L16 (FOC FM29 & FM30)",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Payload consists of two satellites for Europe's Galileo navigation system.",
+   "tipo": "Navigation",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
@@ -1209,6 +1209,19 @@
    "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
   },
   {
+   "titulo": "Kazajistán se adhiere a los Acuerdos Artemisa: el país que alberga Baikonur se suma a la exploración lunar liderada por EEUU",
+   "resumen": "El gobierno kazajo subrayó que la adhesión no limita su cooperación con otros países en el ámbito espacial.Entre las áreas concretas de cooperación que se abren para Kazajistán figuran la participación en proyectos de investigación lunar y de espacio profundo, el desarrollo de in",
+   "url": "https://www.infoespacial.com/texto-diario/mostrar/6131749/kazajistan-adhiere-acuerdos-artemisa-pais-alberga-baikonur-suma-exploracion-lunar-liderada-ee-uu",
+   "imagen": "https://www.infoespacial.com/images/showid/8271214",
+   "fuente": "Infoespacial",
+   "fecha": "2026-12-15T05:00:00.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": true,
+   "puntos": 9,
+   "mini": "data/miniaturas/c915112f48afd7.jpg"
+  },
+  {
    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
    "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
    "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
@@ -1233,18 +1246,6 @@
    "espacio": true,
    "puntos": 12,
    "mini": "data/miniaturas/7cd5d841c82937.jpg"
-  },
-  {
-   "titulo": "Una estrella antigua revela nuevas pistas sobre las primeras estrellas del universo",
-   "resumen": "Un equipo de investigación del IAC descubre una estrella excepcionalmente pobre en hierro que contiene elementos pesados inesperados, lo que ofrece nuevas pistas sobre el enriquecimiento químico más primitivo del cosmos. El estudio se publica en la revista&nbsp; The Astrophysical",
-   "url": "https://www.iac.es/es/divulgacion/noticias/una-estrella-antigua-revela-nuevas-pistas-sobre-las-primeras-estrellas-del-universo",
-   "imagen": null,
-   "fuente": "IAC",
-   "fecha": "2026-12-14T00:00:00.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 10
   }
  ],
  "noticiasPorIdioma": {
