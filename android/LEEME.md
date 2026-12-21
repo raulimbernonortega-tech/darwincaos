@@ -12,9 +12,14 @@ Las novedades de la web y del robot llegan solas; solo hay que volver a subir la
 Compilar: `ANDROID_HOME=… ./gradlew bundleRelease` y firmar el .aab con `jarsigner` y la llave de subida.
 Antes de cada nueva subida, aumentar `appVersionCode` (twa-manifest.json y app/build.gradle).
 
-## Icono (v1.0.1)
-Observatorio con la Vía Láctea y la cabeza de DarwinCaos recortada por el aro. Fuentes en `android/icono/`
-(`icon-512.png` = icono de la tienda; `maskable-512.png` = icono adaptable de Android). La web conserva su icono.
+## Icono (desde la próxima versión, 1.0.3)
+Logo de DarwinCaos en negativo (cabeza blanca) mirando a Saturno, con el aro en blanco, sobre azul noche.
+Pocas cosas a propósito para que se distinga en pequeño. Fuentes en `android/icono/`:
+`icono-1024.png` (original), `icon-512.png` = icono de la tienda (igual que `store_icon.png`),
+`maskable-512.png` = icono adaptable de Android (aro dentro de la zona segura). Ya copiado a `app/src/main/res/mipmap-*`.
+Saturno sale de un fondo hecho con IA (Recreación artística (IA) · DarwinCaos). Scripts: `cabeza-negativo.py`,
+`recortar-saturno.py`, `hacer-icono-saturno.py`. La web conserva su icono.
+En Play Console hay que subir también `icon-512.png` como «Icono de la aplicación» de la ficha.
 
 ## Pendiente para la próxima versión de Android (cuando haya que subir una por otro motivo)
 - Arranque unificado: la pantalla de Android (`res/drawable-*/splash.png`) debe mostrar el mismo logo que la portada
