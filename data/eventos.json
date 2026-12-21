@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T09:19:58.906Z",
+ "actualizado": "2026-12-21T19:15:20.563Z",
  "videos": [
   {
    "id": "9BejPZHGp5c",
@@ -620,21 +620,8 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Kuaizhou 11 | Unknown Payload",
-   "fecha": "2026-12-21T18:35:00Z",
-   "estado": "Go",
-   "proveedor": "ExPace",
-   "cohete": "Kuaizhou 11",
-   "lugar": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "fecha": "2026-12-21T21:00:00Z",
+   "fecha": "2026-12-21T21:10:35Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Starship V3",
@@ -1140,9 +1127,35 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Electron | TSIS-2",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "The Total and Spectral Solar Irradiance Sensor 2 (TSIS-2) is a satellite designed by NASA to measure the Sun's energy input to Earth. TSIS-2 comprises two instruments, the Total Irradiance Monitor (TIM), and the spectral Irradiance Monitor (SIM). TIM measures total brightness and SIM measures spectral irradiance over a wavelength range that includes 96% of the energy in the solar spectrum. Both instruments are similar to those used for the TSIS-1 mission onboard the International Space Station.",
+   "tipo": "Astrophysics",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
+  {
+   "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
+   "resumen": "Un equipo internacional ha seguido durante siete años a TOI-2535 b, un júpiter caliente cuyos tránsitos ante su estrella han ido menguando hasta desaparecer, probablemente por la atracción de otro planeta cercano. Ciencia Astronomía Estrellas Exoplanetas NASA Planetas Telescopios",
+   "url": "https://muyinteresante.okdiario.com/ciencia/toi-2535-b-exoplaneta-transitos-tess.html",
+   "imagen": "https://muyinteresante.okdiario.com/wp-content/uploads/sites/5/2026/12/a26121804-toi-2535-b-exoplaneta-transitos-tess-portada-og.jpg",
+   "fuente": "Muy Interesante",
+   "fecha": "2026-12-21T17:10:00.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 11,
+   "mini": "data/miniaturas/7732b155684903.jpg"
+  },
   {
    "titulo": "La ESA cancela el módulo de repostaje de la estación lunar Gateway y estudia llevar el de habitación a la superficie de la Luna",
    "resumen": "Además de suministrar propelentes a la estación, el módulo estaba diseñado para contar con seis ventanas de gran tamaño, desde las que los astronautas podrían observar la Luna y el exterior de Gateway.&nbsp;Un hábitat en la Luna o en órbita bajaLa situación es distinta para el mó",
@@ -1233,23 +1246,23 @@
    "espacio": true,
    "puntos": 12,
    "mini": "data/miniaturas/9a9874357a8ac4.jpg"
-  },
-  {
-   "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
-   "resumen": "Esta semana, en Astrobitácora 8x09, hablamos del telescopio Nancy Grace Roman y, también, del misterio de los júpiteres calientes. ¿Qué hace que un gigante gaseoso termine cerca de su estrella? Además, en YouTube, hablamos del asteroide Kamo'oalewa, del que la misión Tianwen-2, d",
-   "url": "https://www.astrobitacora.com/el-asteroide-kamooalewa-y-astrobitacora-8x09/?utm_source=rss&utm_medium=rss&utm_campaign=el-asteroide-kamooalewa-y-astrobitacora-8x09",
-   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/miniatura-video-tianwen2-kamooalewa.jpg",
-   "fuente": "Astrobitácora",
-   "fecha": "2026-12-14T17:28:45.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 12,
-   "mini": "data/miniaturas/7cd5d841c82937.jpg"
   }
  ],
  "noticiasPorIdioma": {
   "es": [
+   {
+    "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
+    "resumen": "Un equipo internacional ha seguido durante siete años a TOI-2535 b, un júpiter caliente cuyos tránsitos ante su estrella han ido menguando hasta desaparecer, probablemente por la atracción de otro planeta cercano. Ciencia Astronomía Estrellas Exoplanetas NASA Planetas Telescopios",
+    "url": "https://muyinteresante.okdiario.com/ciencia/toi-2535-b-exoplaneta-transitos-tess.html",
+    "imagen": "https://muyinteresante.okdiario.com/wp-content/uploads/sites/5/2026/12/a26121804-toi-2535-b-exoplaneta-transitos-tess-portada-og.jpg",
+    "fuente": "Muy Interesante",
+    "fecha": "2026-12-21T17:10:00.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 11,
+    "mini": "data/miniaturas/7732b155684903.jpg"
+   },
    {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
@@ -1340,33 +1353,20 @@
     "espacio": true,
     "puntos": 11,
     "mini": "data/miniaturas/ee903150df975e.jpg"
-   },
-   {
-    "titulo": "La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa",
-    "resumen": "China se ha convertido en el tercer país en recoger muestras de un asteroide tras Japón y Estados Unidos el 5 de diciembre de 2026 al completar la sonda Tianwen […] La entrada La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa fue escrita en Eureka . Astronáutica ",
-    "url": "https://danielmarin.naukas.com/2026/12/05/la-sonda-china-tianwen-2-recoge-muestras-del-asteroide-kamooalewa/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/Captura-de-pantalla-2026-12-05-a-las-23.22.59-580x579.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-05T21:28:22.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/6391d1759a0c43.jpg"
    }
   ],
   "en": [
    {
-    "titulo": "Starship Flight 16 moves to Pad 2 as Booster 24 completes first tanking test at 39A",
-    "resumen": "SpaceX has two Super Heavy boosters standing on launch mounts on two coasts, as Booster…\nThe post Starship Flight 16 moves to Pad 2 as Booster 24 completes first tanking test at 39A appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/12/starship-flight-16-pad-2-24-completes-first-tanking-39a/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/b23-pad2-b24-lead.jpg",
-    "fuente": "NASASpaceflight",
-    "fecha": "2026-12-19T06:01:22Z",
+    "titulo": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
+    "resumen": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
+    "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M9ZSM10K0Q3HS7Q1QBWN955D.tif",
+    "fuente": "NASA",
+    "fecha": "2026-12-21T15:00:28Z",
     "destacado": false,
     "idioma": "en",
     "puntos": 5,
-    "mini": "data/miniaturas/680def7fb4c1ac.jpg"
+    "mini": "data/miniaturas/112030f3404911.jpg"
    },
    {
     "titulo": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
