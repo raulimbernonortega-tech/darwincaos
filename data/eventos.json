@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T01:39:08.084Z",
+ "actualizado": "2026-12-22T09:13:35.425Z",
  "videos": [
   {
    "id": "ebtPNdXCZE0",
@@ -688,6 +688,19 @@
    "relevante": false
   },
   {
+   "nombre": "Electron | BlackSky Gen-3 7",
+   "fecha": "2026-12-26T05:15:00Z",
+   "estado": "TBC",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Vega-C | IRIDE 1",
    "fecha": "2026-12-26T09:44:25Z",
    "estado": "TBC",
@@ -714,14 +727,14 @@
    "relevante": false
   },
   {
-   "nombre": "Smart Dragon 3 | Unknown Payload",
-   "fecha": "2026-12-27T00:00:00Z",
-   "estado": "TBC",
+   "nombre": "Smart Dragon 3 | Geely Constellation Group 07?",
+   "fecha": "2026-12-27T00:50:00Z",
+   "estado": "Go",
    "proveedor": "China Rocket Co. Ltd.",
    "cohete": "Smart Dragon 3",
    "lugar": "Haiyang Oriental Spaceport",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
+   "mision": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation.",
+   "tipo": "Communications",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_thumbnail_20240925074607.jpeg",
    "enlace": null,
    "relevante": false
@@ -762,19 +775,6 @@
    "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
    "tipo": "Communications",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Electron | BlackSky Gen-3 7",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "BlackSky Gen-3 Earth-imaging satellites",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -1002,8 +1002,8 @@
   },
   {
    "nombre": "H3-22 | JSDF SDA satellite",
-   "fecha": "2027-02-27T00:00:00Z",
-   "estado": "TBD",
+   "fecha": "2027-02-27T06:50:00Z",
+   "estado": "Go",
    "proveedor": "Mitsubishi Heavy Industries",
    "cohete": "H3-22",
    "lugar": "Tanegashima Space Center, Japan",
@@ -1172,6 +1172,19 @@
    "mini": "data/miniaturas/15a82a719c93c8.jpg"
   },
   {
+   "titulo": "El intrigante caso de Hebe: ¿Contiene estrellas primordiales?",
+   "resumen": "Un grupo de investigadores ha anunciado el descubrimiento de estrellas de población III en Hebe. Una intrigante galaxia que podría contener algunas de las estrellas más antiguas del universo. De hecho, hay motivos para pensar que podríamos estar observando una galaxia que contien",
+   "url": "https://www.astrobitacora.com/el-intrigante-caso-de-hebe-contiene-estrellas-primordiales/?utm_source=rss&utm_medium=rss&utm_campaign=el-intrigante-caso-de-hebe-contiene-estrellas-primordiales",
+   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/imagen-hebe-webb.jpg",
+   "fuente": "Astrobitácora",
+   "fecha": "2026-12-21T20:34:43.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": true,
+   "puntos": 8,
+   "mini": "data/miniaturas/fe6d3513552a37.jpg"
+  },
+  {
    "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
    "resumen": "Un equipo internacional ha seguido durante siete años a TOI-2535 b, un júpiter caliente cuyos tránsitos ante su estrella han ido menguando hasta desaparecer, probablemente por la atracción de otro planeta cercano. Ciencia Astronomía Estrellas Exoplanetas NASA Planetas Telescopios",
    "url": "https://muyinteresante.okdiario.com/ciencia/toi-2535-b-exoplaneta-transitos-tess.html",
@@ -1248,19 +1261,6 @@
    "espacio": true,
    "puntos": 13,
    "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
-  },
-  {
-   "titulo": "Kazajistán se adhiere a los Acuerdos Artemisa: el país que alberga Baikonur se suma a la exploración lunar liderada por EEUU",
-   "resumen": "El gobierno kazajo subrayó que la adhesión no limita su cooperación con otros países en el ámbito espacial.Entre las áreas concretas de cooperación que se abren para Kazajistán figuran la participación en proyectos de investigación lunar y de espacio profundo, el desarrollo de in",
-   "url": "https://www.infoespacial.com/texto-diario/mostrar/6131749/kazajistan-adhiere-acuerdos-artemisa-pais-alberga-baikonur-suma-exploracion-lunar-liderada-ee-uu",
-   "imagen": "https://www.infoespacial.com/images/showid/8271214",
-   "fuente": "Infoespacial",
-   "fecha": "2026-12-15T05:00:00.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 9,
-   "mini": "data/miniaturas/c915112f48afd7.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1279,6 +1279,32 @@
     "mini": "data/miniaturas/7732b155684903.jpg"
    },
    {
+    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
+    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
+    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
+    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
+    "fuente": "El País",
+    "fecha": "2026-12-18T10:53:42.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 10,
+    "mini": "data/miniaturas/83a3e46361acd4.jpg"
+   },
+   {
+    "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
+    "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
+    "url": "https://www.xataka.com/espacio/llevamos-siglos-buscando-estrella-belen-cielo-cientifico-mit-529-millones-simulaciones-acaban-cerrar-caso",
+    "imagen": "https://i.blogs.es/220d8f/estrella-reyes/1024_2000.jpeg",
+    "fuente": "Xataka",
+    "fecha": "2026-12-18T07:26:04.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 10,
+    "mini": "data/miniaturas/ec86a4efe8779b.jpg"
+   },
+   {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
@@ -1290,19 +1316,6 @@
     "espacio": true,
     "puntos": 13,
     "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
-   },
-   {
-    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
-    "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
-    "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-14T20:01:08.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 12,
-    "mini": "data/miniaturas/9a9874357a8ac4.jpg"
    },
    {
     "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1329,19 +1342,6 @@
     "espacio": true,
     "puntos": 15,
     "mini": "data/miniaturas/3710082728da86.jpg"
-   },
-   {
-    "titulo": "La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte",
-    "resumen": "La NASA ha perdido dos orbitadores marcianos en seis meses. Si en junio se daba por finalizada la misión de la sonda MAVEN, ahora le ha tocado el turno a […] La entrada La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte fue escrita en Eureka . Astronáutica M",
-    "url": "https://danielmarin.naukas.com/2026/12/10/la-sonda-mars-odyssey-finaliza-su-mision-tras-25-anos-alrededor-de-marte/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/imagesmars20141019odyssey-16-9-580x326.jpg",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-09T23:27:48.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/cc9a25e975bad9.jpg"
    },
    {
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
@@ -1371,6 +1371,17 @@
    }
   ],
   "en": [
+   {
+    "titulo": "International Space Station down to one coolant loop after failure",
+    "resumen": "The International Space Station (ISS) lost one of its two coolant loops on Monday, Dec.…\nThe post International Space Station down to one coolant loop after failure appeared first on NASASpaceFlight.com.",
+    "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/",
+    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/55504634643_d04a4efcc1_k.jpg",
+    "fuente": "NASASpaceflight",
+    "fecha": "2026-12-22T05:26:53Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 5
+   },
    {
     "titulo": "NASA Awards Contracts to Expand Moon Base Development",
     "resumen": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at ",
@@ -1406,18 +1417,6 @@
     "idioma": "en",
     "puntos": 6,
     "mini": "data/miniaturas/f360b568d6a5b5.jpg"
-   },
-   {
-    "titulo": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
-    "resumen": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
-    "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M9ZSM10K0Q3HS7Q1QBWN955D.tif",
-    "fuente": "NASA",
-    "fecha": "2026-12-21T15:00:28Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/112030f3404911.jpg"
    },
    {
     "titulo": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
