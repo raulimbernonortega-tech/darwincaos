@@ -1,6 +1,22 @@
 {
- "actualizado": "2026-12-21T19:15:20.563Z",
+ "actualizado": "2026-12-22T01:39:08.084Z",
  "videos": [
+  {
+   "id": "ebtPNdXCZE0",
+   "titulo": "La URSS CORTÓ la emisión del primer paseo espacial",
+   "fecha": "2026-12-22T01:00:03+00:00",
+   "corto": true,
+   "url": "https://www.youtube.com/shorts/ebtPNdXCZE0",
+   "miniatura": "https://i2.ytimg.com/vi/ebtPNdXCZE0/hqdefault.jpg"
+  },
+  {
+   "id": "3ZMnh4PvII0",
+   "titulo": "Así Verías Caer el METEORITO de los Dinosaurios desde 5 Ciudades",
+   "fecha": "2026-12-21T23:11:57+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=3ZMnh4PvII0",
+   "miniatura": "https://i4.ytimg.com/vi/3ZMnh4PvII0/hqdefault.jpg"
+  },
   {
    "id": "9BejPZHGp5c",
    "titulo": "Saltamos DENTRO de 3 Agujeros Negros REALES: en uno te DESINTEGRAS",
@@ -620,22 +636,8 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "fecha": "2026-12-21T21:10:35Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Starship V3",
-   "lugar": "SpaceX Starbase, TX, USA",
-   "mision": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
-   "enlace": null,
-   "relevante": false,
-   "tema": "starship"
-  },
-  {
    "nombre": "Ariane 62 | Metop-SG B1",
-   "fecha": "2026-12-22T00:36:00Z",
+   "fecha": "2026-12-23T00:36:00Z",
    "estado": "Go",
    "proveedor": "Arianespace",
    "cohete": "Ariane 62",
@@ -658,19 +660,6 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
-  },
-  {
-   "nombre": "Vega-C | IRIDE 1",
-   "fecha": "2026-12-23T09:44:25Z",
-   "estado": "Go",
-   "proveedor": "Avio S.p.A",
-   "cohete": "Vega-C",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
-   "enlace": null,
-   "relevante": true
   },
   {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
@@ -697,6 +686,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193713.jpeg",
    "enlace": null,
    "relevante": false
+  },
+  {
+   "nombre": "Vega-C | IRIDE 1",
+   "fecha": "2026-12-26T09:44:25Z",
+   "estado": "TBC",
+   "proveedor": "Avio S.p.A",
+   "cohete": "Vega-C",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
+   "enlace": null,
+   "relevante": true
   },
   {
    "nombre": "Long March 4B | Unknown Payload",
@@ -999,6 +1001,19 @@
    "relevante": false
   },
   {
+   "nombre": "H3-22 | JSDF SDA satellite",
+   "fecha": "2027-02-27T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Mitsubishi Heavy Industries",
+   "cohete": "H3-22",
+   "lugar": "Tanegashima Space Center, Japan",
+   "mision": "Dedicated Space Domain Awareness (SDA) satellite for the Japan Self-Defense Forces (JSDF) for monitoring other in-orbit spacecraft, developed in collaboration with JAXA.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/h3-22_liftoff__image_thumbnail_20251028183835.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Ariane 62 | Galileo L15 (FOC FM28 & FM31)",
    "fecha": "2027-02-28T00:00:00Z",
    "estado": "TBD",
@@ -1144,6 +1159,19 @@
  ],
  "noticias": [
   {
+   "titulo": "SpaceX atrapa el propulsor de Starship y pone en órbita la nave: Musk acaricia su gran hito espacial",
+   "resumen": "La decisiva misión de prueba del mayor cohete de la historia tiene como meta capturar también el vehículo este martes, tras 22 horas y media de vuelo Space X Elon Musk Exploración espacial Starship NASA Ciencia Programa Artemis La Luna Cohetes espaciales Naves espaciales Starlink",
+   "url": "https://elpais.com/ciencia/2026-12-21/lanzamiento-de-starship-de-spacex-el-reto-de-elon-musk.html",
+   "imagen": "https://imagenes.elpais.com/resizer/v2/UN63ED3QPRAONMTXNFASVIL36Q.png?auth=b8f236efa1fe21e9a84e57facef386164f8850057a0f24f8a80ffc08587ac765",
+   "fuente": "El País",
+   "fecha": "2026-12-21T22:46:23.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 8,
+   "mini": "data/miniaturas/15a82a719c93c8.jpg"
+  },
+  {
    "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
    "resumen": "Un equipo internacional ha seguido durante siete años a TOI-2535 b, un júpiter caliente cuyos tránsitos ante su estrella han ido menguando hasta desaparecer, probablemente por la atracción de otro planeta cercano. Ciencia Astronomía Estrellas Exoplanetas NASA Planetas Telescopios",
    "url": "https://muyinteresante.okdiario.com/ciencia/toi-2535-b-exoplaneta-transitos-tess.html",
@@ -1233,19 +1261,6 @@
    "espacio": true,
    "puntos": 9,
    "mini": "data/miniaturas/c915112f48afd7.jpg"
-  },
-  {
-   "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
-   "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
-   "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
-   "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
-   "fuente": "Eureka (Daniel Marín)",
-   "fecha": "2026-12-14T20:01:08.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 12,
-   "mini": "data/miniaturas/9a9874357a8ac4.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1357,6 +1372,42 @@
   ],
   "en": [
    {
+    "titulo": "NASA Awards Contracts to Expand Moon Base Development",
+    "resumen": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at ",
+    "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2022/02/nasa_meatball_large.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-21T22:06:50Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 7,
+    "mini": "data/miniaturas/12841c22eba6b3.jpg"
+   },
+   {
+    "titulo": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
+    "resumen": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA photography exhibit featuring images selected by the crew and accompanied by their personal reflections. NASA astronauts Reid Wisem",
+    "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/original-bd5248a0-b286-4945-b85d-57d5fce5cb6e.jpeg",
+    "fuente": "NASA",
+    "fecha": "2026-12-21T21:27:20Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 7,
+    "mini": "data/miniaturas/01a42ba4a4dc00.jpg"
+   },
+   {
+    "titulo": "Private companies will land astronauts on the Moon. But who's calling the shots?",
+    "resumen": "Agency chief highlights the need for NASA to maintain \"command and control\" of lunar operations.",
+    "url": "https://arstechnica.com/space/2026/12/private-companies-will-land-astronauts-on-the-moon-but-whos-calling-the-shots/",
+    "imagen": "https://cdn.arstechnica.net/wp-content/uploads/2017/04/13-230.jpg",
+    "fuente": "Arstechnica",
+    "fecha": "2026-12-21T19:11:18Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/f360b568d6a5b5.jpg"
+   },
+   {
     "titulo": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
     "resumen": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
     "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
@@ -1415,42 +1466,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/05863e70332dea.jpg"
-   },
-   {
-    "titulo": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
-    "resumen": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcoming spacecraft operations. Port relocation coverage will stream live beginning at 6 a",
-    "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/relocation.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-15T18:21:41Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/9782860edbaf47.jpg"
-   },
-   {
-    "titulo": "Multimedia: NASA Finds New Structures at Solar System’s Edge",
-    "resumen": "During the first six months of its mission, NASA’s IMAP (Interstellar Mapping and Acceleration Probe) found new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from the dangerous DNA-d",
-    "url": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/imap/IMAP_Ribbon_Still.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-15T14:49:30Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/4dac46a0440221.jpg"
-   },
-   {
-    "titulo": "Hubble Reveals the Darker Side of Star Formation",
-    "resumen": "This Hubble image features a rarely seen site of star formation, the Coalsack Nebula.",
-    "url": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/nebulae/absorption/Hubble_NorthernCoalsack_potm2612a.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-15T13:25:33Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/2d2be5a941d215.jpg"
    }
   ]
  },
