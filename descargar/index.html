@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planetarium by DarwinCaos</title><meta name="robots" content="noindex"><link rel="canonical" href="https://darwincaos.com/">
+<script>
+// Enlace del QR del aviso del ordenador (y de cualquier sitio donde queramos «descárgala»): cada móvil va a lo suyo.
+// Android → Google Play (cuando la app sea pública: PLAY_PUBLICA, igual que en app.js); iPhone y el resto → la web.
+var PLAY_PUBLICA = false;
+var PLAY = 'https://play.google.com/store/apps/details?id=com.darwincaos.planetarium&referrer=utm_source%3Dqr%26utm_medium%3Ddescargar';
+var WEB = '/?utm_source=qr&utm_medium=descargar';
+var ua = navigator.userAgent;
+location.replace(PLAY_PUBLICA && /Android/i.test(ua) ? PLAY : WEB);
+</script>
+<meta http-equiv="refresh" content="1; url=/?utm_source=qr&amp;utm_medium=descargar">
+<style>body{background:#030712;color:#94a3b8;font:15px system-ui;display:grid;place-items:center;height:100vh;margin:0}</style>
+</head><body><a href="/?utm_source=qr&amp;utm_medium=descargar" style="color:#38bdf8">Abriendo Planetarium by DarwinCaos…</a></body></html>

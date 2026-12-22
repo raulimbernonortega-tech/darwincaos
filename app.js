@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.46';
-import { createPhotoId } from './foto.js?v=2.9.46';
-import { createSatellites } from './satelites.js?v=2.9.46';
-import { SkyMusic } from './musica.js?v=2.9.46';
+import { createObjectView } from './objeto.js?v=2.9.47';
+import { createPhotoId } from './foto.js?v=2.9.47';
+import { createSatellites } from './satelites.js?v=2.9.47';
+import { SkyMusic } from './musica.js?v=2.9.47';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.46';
+const APP_VERSION = '2.9.47';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -4436,9 +4436,19 @@ const icStart = Date.now();
 function hideInstallCard() { $('installCard').hidden = true; nvSpace(); }
 // En producción y AstroHita no sale (orden del dueño: cuando la app esté publicada en Google Play pasará a ser «Descárgala en Google Play»)
 const INSTALL_NUDGE_ON = !/^(www\.)?darwincaos\.com$|^fundacionastrohita\.darwincaos\.com$/.test(location.hostname);
+// «Descárgala en Google Play» (Android 1.0.3): sustituye al aviso de instalar. En pruebas sale ya; en producción y AstroHita,
+// cuando la app sea pública en Google Play: poner PLAY_PUBLICA = true aquí y en descargar/index.html.
+const PLAY_PUBLICA = false;
+const PLAY_ON = PLAY_PUBLICA || INSTALL_NUDGE_ON;
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.darwincaos.planetarium&referrer=utm_source%3Dweb%26utm_medium%3Daviso';
+// Dentro de la app de Google Play (carcasa TWA) no se ofrece descargarla: entra con ?app=1 y Chrome pone android-app:// como origen
+const inPlayApp = (() => {
+  const es = params.get('app') === '1' || /^android-app:\/\/com\.darwincaos\.planetarium/.test(document.referrer);
+  try { if (es) sessionStorage.setItem('dc_en_app', '1'); return es || sessionStorage.getItem('dc_en_app') === '1'; } catch { return es; }
+})();
 function installNudge() {
   clearTimeout(icTimer);
-  if (!INSTALL_NUDGE_ON || icShown || !isAndroid || !installEvt || isStandalone()) return;
+  if (!PLAY_ON || icShown || !isAndroid || inPlayApp || isStandalone()) return;
   const st = icState();
   if (st.no >= 3 || Date.now() < st.hasta) return;
   const wait = USE.visits >= 2 ? 0 : 90e3 - (Date.now() - icStart);
@@ -4447,18 +4457,14 @@ function installNudge() {
   if (wait > 0 || busy) { icTimer = setTimeout(installNudge, Math.max(wait, 4000)); return; }
   icShown = true;
   const en = S.lang === 'en';
-  $('icHead').textContent = en ? '📲 Install Planetarium' : '📲 Instala Planetarium';
-  $('icBody').textContent = en ? 'Open it like an app from your home screen. Works without signal.' : 'Ábrela como una app desde tu pantalla de inicio. Funciona sin cobertura.';
-  $('icYes').textContent = en ? 'Install' : 'Instalar';
+  $('icHead').textContent = en ? '▶️ Get it on Google Play' : '▶️ Descárgala en Google Play';
+  $('icBody').textContent = en ? 'The Android app opens full screen, without the browser bar.' : 'La app de Android se ve a pantalla completa, sin la barra del navegador.';
+  $('icYes').textContent = en ? 'Download' : 'Descargar';
   $('icNo').textContent = en ? 'Not now' : 'Ahora no';
-  $('icYes').onclick = async () => {
+  $('icYes').onclick = () => {
     hideInstallCard();
-    const ev = installEvt; installEvt = null;
-    if (!ev) return;
-    ev.prompt();
-    const r = await ev.userChoice.catch(() => ({ outcome: 'error' }));
-    track('aviso-instalar', { resultado: r.outcome === 'accepted' ? 'instalada' : 'cancelada' });
-    paintInstall();
+    track('aviso-instalar', { resultado: 'google-play' });
+    window.open(PLAY_URL, '_blank', 'noopener');
   };
   $('icNo').onclick = () => {
     hideInstallCard();
@@ -4469,6 +4475,29 @@ function installNudge() {
   $('installCard').hidden = false; nvSpace();
   track('aviso-instalar', { resultado: 'visto' });
 }
+// Aviso del ordenador (Android 1.0.3): la app está pensada para el móvil (brújula, giroscopio y cámara).
+// Solo en equipos con ratón y sin pantalla táctil, después de «Empezar», hasta que se pulse «Entendido».
+const PC_KEY = 'dc_aviso_ordenador';
+const isDesktop = !isAndroid && !isIOS && matchMedia('(pointer: fine)').matches && !matchMedia('(any-pointer: coarse)').matches;
+let pcTimer = 0;
+function pcNudge() {
+  clearTimeout(pcTimer);
+  try { if (localStorage.getItem(PC_KEY)) return; } catch { }
+  if (!isDesktop || !$('pcCard').hidden) return;
+  const busy = !nvSplash || document.body.classList.contains('touring') || document.querySelector('.modal.open') || $('infoCard').classList.contains('open');
+  if (busy) { pcTimer = setTimeout(pcNudge, 4000); return; }
+  const en = S.lang === 'en';
+  $('pcHead').textContent = en ? '📱 Made for your phone' : '📱 Pensada para el móvil';
+  $('pcBody').textContent = en ? 'Point your phone at the sky and it tells you what you are seeing, with compass and camera. On a computer it works with the mouse, without those features.'
+    : 'Apunta el móvil al cielo y te dirá qué estás viendo, con brújula y cámara. En el ordenador funciona con el ratón, pero sin esas funciones.';
+  $('pcScan').textContent = en ? 'Scan the code with your phone to open it there.' : 'Escanea el código con tu móvil para abrirla allí.';
+  $('pcOk').textContent = en ? 'Got it' : 'Entendido';
+  $('pcOk').onclick = () => { $('pcCard').hidden = true; try { localStorage.setItem(PC_KEY, '1'); } catch { } track('aviso-ordenador', { resultado: 'entendido' }); };
+  $('pcCard').hidden = false;
+  track('aviso-ordenador', { resultado: 'visto' });
+}
+if (isDesktop) pcTimer = setTimeout(pcNudge, 6000);
+if (isAndroid && PLAY_ON && !inPlayApp) icTimer = setTimeout(installNudge, 6000);
 function paintInstall() {
   const en = S.lang === 'en', btn = $('installBtn'), help = $('installHelp');
   help.hidden = true;

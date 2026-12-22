@@ -21,7 +21,15 @@ Saturno sale de un fondo hecho con IA (Recreación artística (IA) · DarwinCaos
 `recortar-saturno.py`, `hacer-icono-saturno.py`. La web conserva su icono.
 En Play Console hay que subir también `icon-512.png` como «Icono de la aplicación» de la ficha.
 
-## Pendiente para la próxima versión de Android (cuando haya que subir una por otro motivo)
-- Arranque unificado: la pantalla de Android (`res/drawable-*/splash.png`) debe mostrar el mismo logo que la portada
-  de la web (`img/logo.png`, redondo, pequeño y centrado como en la portada) sobre el fondo `#030712`, sin el cuadrado
-  más claro que tiene ahora. Así el paso a la portada parece una sola pantalla.
+## Versión 1.0.3
+- Icono nuevo (arriba).
+- Arranque unificado: `res/drawable-*/splash.png` es el logo redondo de la portada de la web (`img/logo.png`, 96 dp,
+  con su aro y brillo azul) centrado sobre el mismo fondo que la portada, `#01030a` (`backgroundColor`).
+  Script: `icono/hacer-splash.py` (vuelve a crear las cinco densidades).
+- Barra de botones de Android en lila/blanco en vez de negro (Android 15+ con tres botones): es un fallo de Chrome
+  (versiones 153–155) que afecta a todas las apps TWA; Google lo arregló en Chrome 156. La app ya pide `#030712`
+  (`navigationColor`), así que no hay nada que cambiar aquí: basta con tener Chrome actualizado.
+  Referencia: https://github.com/GoogleChrome/android-browser-helper/issues/636
+- En la web (no en esta carpeta): aviso «Descárgala en Google Play» para quien abre la web en un Android y aviso del
+  ordenador con QR a `darwincaos.com/descargar`. Cuando la app sea pública, poner `PLAY_PUBLICA = true` en `app.js`
+  y en `descargar/index.html`.

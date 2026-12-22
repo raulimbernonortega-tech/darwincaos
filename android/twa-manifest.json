@@ -10,7 +10,7 @@
   "navigationColorDark": "#030712",
   "navigationDividerColor": "#030712",
   "navigationDividerColorDark": "#030712",
-  "backgroundColor": "#030712",
+  "backgroundColor": "#01030a",
   "enableNotifications": false,
   "startUrl": "/?app=1&utm_source=google-play&utm_medium=app",
   "iconUrl": "https://darwincaos.com/img/icons/icon-512.png",
@@ -20,7 +20,7 @@
     "path": "./subida.keystore",
     "alias": "subida"
   },
-  "appVersionCode": 3,
+  "appVersionCode": 4,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://darwincaos.com/manifest.webmanifest",
@@ -39,5 +39,5 @@
   "additionalTrustedOrigins": [],
   "retainedBundles": [],
   "displayOverride": [],
-  "appVersion": "1.0.2"
+  "appVersion": "1.0.3"
 }
