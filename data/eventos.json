@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T09:13:35.425Z",
+ "actualizado": "2026-12-22T16:59:24.444Z",
  "videos": [
   {
    "id": "ebtPNdXCZE0",
@@ -636,17 +636,17 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Ariane 62 | Metop-SG B1",
-   "fecha": "2026-12-23T00:36:00Z",
+   "nombre": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+   "fecha": "2026-12-22T21:00:00Z",
    "estado": "Go",
-   "proveedor": "Arianespace",
-   "cohete": "Ariane 62",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "proveedor": "Russian Space Forces",
+   "cohete": "Soyuz 2.1b Fregat",
+   "lugar": "Plesetsk Cosmodrome, Russian Federation",
+   "mision": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193901.jpeg",
    "enlace": null,
-   "relevante": true
+   "relevante": false
   },
   {
    "nombre": "Electron | LOX'd & Loaded (LOXSAT 1)",
@@ -699,19 +699,6 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
-  },
-  {
-   "nombre": "Vega-C | IRIDE 1",
-   "fecha": "2026-12-26T09:44:25Z",
-   "estado": "TBC",
-   "proveedor": "Avio S.p.A",
-   "cohete": "Vega-C",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
-   "enlace": null,
-   "relevante": true
   },
   {
    "nombre": "Long March 4B | Unknown Payload",
@@ -777,6 +764,32 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
    "enlace": null,
    "relevante": false
+  },
+  {
+   "nombre": "Ariane 62 | Metop-SG B1",
+   "fecha": "2026-12-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Vega-C | IRIDE 1",
+   "fecha": "2026-12-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Avio S.p.A",
+   "cohete": "Vega-C",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
+   "enlace": null,
+   "relevante": true
   },
   {
    "nombre": "Long March 12A | Flight 2",
@@ -1142,19 +1155,6 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
    "enlace": null,
    "relevante": true
-  },
-  {
-   "nombre": "Electron | TSIS-2",
-   "fecha": "2027-03-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "The Total and Spectral Solar Irradiance Sensor 2 (TSIS-2) is a satellite designed by NASA to measure the Sun's energy input to Earth. TSIS-2 comprises two instruments, the Total Irradiance Monitor (TIM), and the spectral Irradiance Monitor (SIM). TIM measures total brightness and SIM measures spectral irradiance over a wavelength range that includes 96% of the energy in the solar spectrum. Both instruments are similar to those used for the TSIS-1 mission onboard the International Space Station.",
-   "tipo": "Astrophysics",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": true
   }
  ],
  "noticias": [
@@ -1183,6 +1183,19 @@
    "espacio": true,
    "puntos": 8,
    "mini": "data/miniaturas/fe6d3513552a37.jpg"
+  },
+  {
+   "titulo": "El descubrimiento de Hebe y Nómadas de las estrellas 1×09",
+   "resumen": "Esta semana, en Nómadas de las estrellas 1x09, hablamos de cómo podría ser la primera base marciana. Repasamos algunos aspectos que se han planteado hasta el momento y muchos detalles que todavía están por resolver. En YouTube, además, hablamos del descubrimiento de Hebe, una gal",
+   "url": "https://www.astrobitacora.com/el-descubrimiento-de-hebe-y-nomadas-de-las-estrellas-1x09/?utm_source=rss&utm_medium=rss&utm_campaign=el-descubrimiento-de-hebe-y-nomadas-de-las-estrellas-1x09",
+   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/miniatura-video-hebe.jpg",
+   "fuente": "Astrobitácora",
+   "fecha": "2026-12-21T18:20:19.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": true,
+   "puntos": 8,
+   "mini": "data/miniaturas/4dc516fd12627b.jpg"
   },
   {
    "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
@@ -1237,19 +1250,6 @@
    "mini": "data/miniaturas/83a3e46361acd4.jpg"
   },
   {
-   "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
-   "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
-   "url": "https://www.xataka.com/espacio/llevamos-siglos-buscando-estrella-belen-cielo-cientifico-mit-529-millones-simulaciones-acaban-cerrar-caso",
-   "imagen": "https://i.blogs.es/220d8f/estrella-reyes/1024_2000.jpeg",
-   "fuente": "Xataka",
-   "fecha": "2026-12-18T07:26:04.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": false,
-   "puntos": 10,
-   "mini": "data/miniaturas/ec86a4efe8779b.jpg"
-  },
-  {
    "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
    "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
    "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
@@ -1279,32 +1279,6 @@
     "mini": "data/miniaturas/7732b155684903.jpg"
    },
    {
-    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
-    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
-    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
-    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
-    "fuente": "El País",
-    "fecha": "2026-12-18T10:53:42.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": false,
-    "puntos": 10,
-    "mini": "data/miniaturas/83a3e46361acd4.jpg"
-   },
-   {
-    "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
-    "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
-    "url": "https://www.xataka.com/espacio/llevamos-siglos-buscando-estrella-belen-cielo-cientifico-mit-529-millones-simulaciones-acaban-cerrar-caso",
-    "imagen": "https://i.blogs.es/220d8f/estrella-reyes/1024_2000.jpeg",
-    "fuente": "Xataka",
-    "fecha": "2026-12-18T07:26:04.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": false,
-    "puntos": 10,
-    "mini": "data/miniaturas/ec86a4efe8779b.jpg"
-   },
-   {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
@@ -1316,6 +1290,19 @@
     "espacio": true,
     "puntos": 13,
     "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
+   },
+   {
+    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
+    "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
+    "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
+    "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
+    "fuente": "Eureka (Daniel Marín)",
+    "fecha": "2026-12-14T20:01:08.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 12,
+    "mini": "data/miniaturas/9a9874357a8ac4.jpg"
    },
    {
     "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1342,6 +1329,19 @@
     "espacio": true,
     "puntos": 15,
     "mini": "data/miniaturas/3710082728da86.jpg"
+   },
+   {
+    "titulo": "La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte",
+    "resumen": "La NASA ha perdido dos orbitadores marcianos en seis meses. Si en junio se daba por finalizada la misión de la sonda MAVEN, ahora le ha tocado el turno a […] La entrada La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte fue escrita en Eureka . Astronáutica M",
+    "url": "https://danielmarin.naukas.com/2026/12/10/la-sonda-mars-odyssey-finaliza-su-mision-tras-25-anos-alrededor-de-marte/",
+    "imagen": "https://danielmarin.naukas.com/files/2026/12/imagesmars20141019odyssey-16-9-580x326.jpg",
+    "fuente": "Eureka (Daniel Marín)",
+    "fecha": "2026-12-09T23:27:48.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 11,
+    "mini": "data/miniaturas/cc9a25e975bad9.jpg"
    },
    {
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
@@ -1380,7 +1380,8 @@
     "fecha": "2026-12-22T05:26:53Z",
     "destacado": false,
     "idioma": "en",
-    "puntos": 5
+    "puntos": 5,
+    "mini": "data/miniaturas/893a10c8ddc1da.jpg"
    },
    {
     "titulo": "NASA Awards Contracts to Expand Moon Base Development",
