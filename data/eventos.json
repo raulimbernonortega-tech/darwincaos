@@ -1,6 +1,30 @@
 {
- "actualizado": "2026-12-20T18:38:53.365Z",
+ "actualizado": "2026-12-22T16:59:24.444Z",
  "videos": [
+  {
+   "id": "ebtPNdXCZE0",
+   "titulo": "La URSS CORTÓ la emisión del primer paseo espacial",
+   "fecha": "2026-12-22T01:00:03+00:00",
+   "corto": true,
+   "url": "https://www.youtube.com/shorts/ebtPNdXCZE0",
+   "miniatura": "https://i2.ytimg.com/vi/ebtPNdXCZE0/hqdefault.jpg"
+  },
+  {
+   "id": "3ZMnh4PvII0",
+   "titulo": "Así Verías Caer el METEORITO de los Dinosaurios desde 5 Ciudades",
+   "fecha": "2026-12-21T23:11:57+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=3ZMnh4PvII0",
+   "miniatura": "https://i4.ytimg.com/vi/3ZMnh4PvII0/hqdefault.jpg"
+  },
+  {
+   "id": "9BejPZHGp5c",
+   "titulo": "Saltamos DENTRO de 3 Agujeros Negros REALES: en uno te DESINTEGRAS",
+   "fecha": "2026-12-20T21:12:26+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=9BejPZHGp5c",
+   "miniatura": "https://i2.ytimg.com/vi/9BejPZHGp5c/hqdefault.jpg"
+  },
   {
    "id": "LK9YNq1ht2U",
    "titulo": "Aterrizó en mitad de la TAIGA a −25 °C (y nadie sabía dónde estaba)",
@@ -612,61 +636,21 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "fecha": "2026-12-20T21:01:29Z",
+   "nombre": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+   "fecha": "2026-12-22T21:00:00Z",
    "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Starship V3",
-   "lugar": "SpaceX Starbase, TX, USA",
-   "mision": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
-   "enlace": null,
-   "relevante": false,
-   "tema": "starship"
-  },
-  {
-   "nombre": "Long March 8A | SatNet LEO Group TBD?",
-   "fecha": "2026-12-21T00:40:00Z",
-   "estado": "Go",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 8A",
-   "lugar": "Wenchang Space Launch Site, People's Republic of China",
-   "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-8a_launch_2_image_thumbnail_20251206093108.jpeg",
+   "proveedor": "Russian Space Forces",
+   "cohete": "Soyuz 2.1b Fregat",
+   "lugar": "Plesetsk Cosmodrome, Russian Federation",
+   "mision": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193901.jpeg",
    "enlace": null,
    "relevante": false
-  },
-  {
-   "nombre": "Kuaizhou 11 | Unknown Payload",
-   "fecha": "2026-12-21T18:35:00Z",
-   "estado": "Go",
-   "proveedor": "ExPace",
-   "cohete": "Kuaizhou 11",
-   "lugar": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Ariane 62 | Metop-SG B1",
-   "fecha": "2026-12-22T00:36:00Z",
-   "estado": "Go",
-   "proveedor": "Arianespace",
-   "cohete": "Ariane 62",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
-   "enlace": null,
-   "relevante": true
   },
   {
    "nombre": "Electron | LOX'd & Loaded (LOXSAT 1)",
-   "fecha": "2026-12-22T01:45:00Z",
+   "fecha": "2026-12-23T01:45:00Z",
    "estado": "Go",
    "proveedor": "Rocket Lab",
    "cohete": "Electron",
@@ -676,19 +660,6 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
-  },
-  {
-   "nombre": "Vega-C | IRIDE 1",
-   "fecha": "2026-12-23T09:44:25Z",
-   "estado": "Go",
-   "proveedor": "Avio S.p.A",
-   "cohete": "Vega-C",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
-   "enlace": null,
-   "relevante": true
   },
   {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
@@ -717,6 +688,19 @@
    "relevante": false
   },
   {
+   "nombre": "Electron | BlackSky Gen-3 7",
+   "fecha": "2026-12-26T05:15:00Z",
+   "estado": "TBC",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Long March 4B | Unknown Payload",
    "fecha": "2026-12-26T11:40:00Z",
    "estado": "Go",
@@ -730,14 +714,14 @@
    "relevante": false
   },
   {
-   "nombre": "Smart Dragon 3 | Unknown Payload",
-   "fecha": "2026-12-27T00:00:00Z",
-   "estado": "TBC",
+   "nombre": "Smart Dragon 3 | Geely Constellation Group 07?",
+   "fecha": "2026-12-27T00:50:00Z",
+   "estado": "Go",
    "proveedor": "China Rocket Co. Ltd.",
    "cohete": "Smart Dragon 3",
    "lugar": "Haiyang Oriental Spaceport",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
+   "mision": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation.",
+   "tipo": "Communications",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_thumbnail_20240925074607.jpeg",
    "enlace": null,
    "relevante": false
@@ -782,17 +766,30 @@
    "relevante": false
   },
   {
-   "nombre": "Electron | BlackSky Gen-3 7",
+   "nombre": "Ariane 62 | Metop-SG B1",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "BlackSky Gen-3 Earth-imaging satellites",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
    "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
    "enlace": null,
-   "relevante": false
+   "relevante": true
+  },
+  {
+   "nombre": "Vega-C | IRIDE 1",
+   "fecha": "2026-12-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Avio S.p.A",
+   "cohete": "Vega-C",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
+   "enlace": null,
+   "relevante": true
   },
   {
    "nombre": "Long March 12A | Flight 2",
@@ -1017,6 +1014,19 @@
    "relevante": false
   },
   {
+   "nombre": "H3-22 | JSDF SDA satellite",
+   "fecha": "2027-02-27T06:50:00Z",
+   "estado": "Go",
+   "proveedor": "Mitsubishi Heavy Industries",
+   "cohete": "H3-22",
+   "lugar": "Tanegashima Space Center, Japan",
+   "mision": "Dedicated Space Domain Awareness (SDA) satellite for the Japan Self-Defense Forces (JSDF) for monitoring other in-orbit spacecraft, developed in collaboration with JAXA.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/h3-22_liftoff__image_thumbnail_20251028183835.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
    "nombre": "Ariane 62 | Galileo L15 (FOC FM28 & FM31)",
    "fecha": "2027-02-28T00:00:00Z",
    "estado": "TBD",
@@ -1132,9 +1142,74 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193857.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Ariane 62 | Galileo L16 (FOC FM29 & FM30)",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Payload consists of two satellites for Europe's Galileo navigation system.",
+   "tipo": "Navigation",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
+  {
+   "titulo": "SpaceX atrapa el propulsor de Starship y pone en órbita la nave: Musk acaricia su gran hito espacial",
+   "resumen": "La decisiva misión de prueba del mayor cohete de la historia tiene como meta capturar también el vehículo este martes, tras 22 horas y media de vuelo Space X Elon Musk Exploración espacial Starship NASA Ciencia Programa Artemis La Luna Cohetes espaciales Naves espaciales Starlink",
+   "url": "https://elpais.com/ciencia/2026-12-21/lanzamiento-de-starship-de-spacex-el-reto-de-elon-musk.html",
+   "imagen": "https://imagenes.elpais.com/resizer/v2/UN63ED3QPRAONMTXNFASVIL36Q.png?auth=b8f236efa1fe21e9a84e57facef386164f8850057a0f24f8a80ffc08587ac765",
+   "fuente": "El País",
+   "fecha": "2026-12-21T22:46:23.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 8,
+   "mini": "data/miniaturas/15a82a719c93c8.jpg"
+  },
+  {
+   "titulo": "El intrigante caso de Hebe: ¿Contiene estrellas primordiales?",
+   "resumen": "Un grupo de investigadores ha anunciado el descubrimiento de estrellas de población III en Hebe. Una intrigante galaxia que podría contener algunas de las estrellas más antiguas del universo. De hecho, hay motivos para pensar que podríamos estar observando una galaxia que contien",
+   "url": "https://www.astrobitacora.com/el-intrigante-caso-de-hebe-contiene-estrellas-primordiales/?utm_source=rss&utm_medium=rss&utm_campaign=el-intrigante-caso-de-hebe-contiene-estrellas-primordiales",
+   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/imagen-hebe-webb.jpg",
+   "fuente": "Astrobitácora",
+   "fecha": "2026-12-21T20:34:43.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": true,
+   "puntos": 8,
+   "mini": "data/miniaturas/fe6d3513552a37.jpg"
+  },
+  {
+   "titulo": "El descubrimiento de Hebe y Nómadas de las estrellas 1×09",
+   "resumen": "Esta semana, en Nómadas de las estrellas 1x09, hablamos de cómo podría ser la primera base marciana. Repasamos algunos aspectos que se han planteado hasta el momento y muchos detalles que todavía están por resolver. En YouTube, además, hablamos del descubrimiento de Hebe, una gal",
+   "url": "https://www.astrobitacora.com/el-descubrimiento-de-hebe-y-nomadas-de-las-estrellas-1x09/?utm_source=rss&utm_medium=rss&utm_campaign=el-descubrimiento-de-hebe-y-nomadas-de-las-estrellas-1x09",
+   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/miniatura-video-hebe.jpg",
+   "fuente": "Astrobitácora",
+   "fecha": "2026-12-21T18:20:19.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": true,
+   "puntos": 8,
+   "mini": "data/miniaturas/4dc516fd12627b.jpg"
+  },
+  {
+   "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
+   "resumen": "Un equipo internacional ha seguido durante siete años a TOI-2535 b, un júpiter caliente cuyos tránsitos ante su estrella han ido menguando hasta desaparecer, probablemente por la atracción de otro planeta cercano. Ciencia Astronomía Estrellas Exoplanetas NASA Planetas Telescopios",
+   "url": "https://muyinteresante.okdiario.com/ciencia/toi-2535-b-exoplaneta-transitos-tess.html",
+   "imagen": "https://muyinteresante.okdiario.com/wp-content/uploads/sites/5/2026/12/a26121804-toi-2535-b-exoplaneta-transitos-tess-portada-og.jpg",
+   "fuente": "Muy Interesante",
+   "fecha": "2026-12-21T17:10:00.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 11,
+   "mini": "data/miniaturas/7732b155684903.jpg"
+  },
   {
    "titulo": "La ESA cancela el módulo de repostaje de la estación lunar Gateway y estudia llevar el de habitación a la superficie de la Luna",
    "resumen": "Además de suministrar propelentes a la estación, el módulo estaba diseñado para contar con seis ventanas de gran tamaño, desde las que los astronautas podrían observar la Luna y el exterior de Gateway.&nbsp;Un hábitat en la Luna o en órbita bajaLa situación es distinta para el mó",
@@ -1175,19 +1250,6 @@
    "mini": "data/miniaturas/83a3e46361acd4.jpg"
   },
   {
-   "titulo": "Llevamos siglos buscando la Estrella de Belén en el cielo. Un científico del MIT y 529 millones de simulaciones acaban de cerrar el caso",
-   "resumen": "Cada mes de diciembre la ciencia intenta resolver uno de los grandes clásicos de la historia: ¿qué demonios vieron los Reyes Magos en el cielo? Durante décadas, los astrónomos del mundo han propuesto cometas, supernovas y conjunciones planetarias para que el relato bíblico tenga ",
-   "url": "https://www.xataka.com/espacio/llevamos-siglos-buscando-estrella-belen-cielo-cientifico-mit-529-millones-simulaciones-acaban-cerrar-caso",
-   "imagen": "https://i.blogs.es/220d8f/estrella-reyes/1024_2000.jpeg",
-   "fuente": "Xataka",
-   "fecha": "2026-12-18T07:26:04.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": false,
-   "puntos": 10,
-   "mini": "data/miniaturas/ec86a4efe8779b.jpg"
-  },
-  {
    "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
    "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
    "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
@@ -1199,48 +1261,23 @@
    "espacio": true,
    "puntos": 13,
    "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
-  },
-  {
-   "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
-   "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
-   "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
-   "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
-   "fuente": "Eureka (Daniel Marín)",
-   "fecha": "2026-12-14T20:01:08.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 12,
-   "mini": "data/miniaturas/9a9874357a8ac4.jpg"
-  },
-  {
-   "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
-   "resumen": "Esta semana, en Astrobitácora 8x09, hablamos del telescopio Nancy Grace Roman y, también, del misterio de los júpiteres calientes. ¿Qué hace que un gigante gaseoso termine cerca de su estrella? Además, en YouTube, hablamos del asteroide Kamo'oalewa, del que la misión Tianwen-2, d",
-   "url": "https://www.astrobitacora.com/el-asteroide-kamooalewa-y-astrobitacora-8x09/?utm_source=rss&utm_medium=rss&utm_campaign=el-asteroide-kamooalewa-y-astrobitacora-8x09",
-   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/miniatura-video-tianwen2-kamooalewa.jpg",
-   "fuente": "Astrobitácora",
-   "fecha": "2026-12-14T17:28:45.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 12,
-   "mini": "data/miniaturas/7cd5d841c82937.jpg"
-  },
-  {
-   "titulo": "Una estrella antigua revela nuevas pistas sobre las primeras estrellas del universo",
-   "resumen": "Un equipo de investigación del IAC descubre una estrella excepcionalmente pobre en hierro que contiene elementos pesados inesperados, lo que ofrece nuevas pistas sobre el enriquecimiento químico más primitivo del cosmos. El estudio se publica en la revista&nbsp; The Astrophysical",
-   "url": "https://www.iac.es/es/divulgacion/noticias/una-estrella-antigua-revela-nuevas-pistas-sobre-las-primeras-estrellas-del-universo",
-   "imagen": null,
-   "fuente": "IAC",
-   "fecha": "2026-12-14T00:00:00.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 10
   }
  ],
  "noticiasPorIdioma": {
   "es": [
+   {
+    "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
+    "resumen": "Un equipo internacional ha seguido durante siete años a TOI-2535 b, un júpiter caliente cuyos tránsitos ante su estrella han ido menguando hasta desaparecer, probablemente por la atracción de otro planeta cercano. Ciencia Astronomía Estrellas Exoplanetas NASA Planetas Telescopios",
+    "url": "https://muyinteresante.okdiario.com/ciencia/toi-2535-b-exoplaneta-transitos-tess.html",
+    "imagen": "https://muyinteresante.okdiario.com/wp-content/uploads/sites/5/2026/12/a26121804-toi-2535-b-exoplaneta-transitos-tess-portada-og.jpg",
+    "fuente": "Muy Interesante",
+    "fecha": "2026-12-21T17:10:00.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 11,
+    "mini": "data/miniaturas/7732b155684903.jpg"
+   },
    {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
@@ -1331,33 +1368,56 @@
     "espacio": true,
     "puntos": 11,
     "mini": "data/miniaturas/ee903150df975e.jpg"
-   },
-   {
-    "titulo": "La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa",
-    "resumen": "China se ha convertido en el tercer país en recoger muestras de un asteroide tras Japón y Estados Unidos el 5 de diciembre de 2026 al completar la sonda Tianwen […] La entrada La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa fue escrita en Eureka . Astronáutica ",
-    "url": "https://danielmarin.naukas.com/2026/12/05/la-sonda-china-tianwen-2-recoge-muestras-del-asteroide-kamooalewa/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/Captura-de-pantalla-2026-12-05-a-las-23.22.59-580x579.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-05T21:28:22.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/6391d1759a0c43.jpg"
    }
   ],
   "en": [
    {
-    "titulo": "Starship Flight 16 moves to Pad 2 as Booster 24 completes first tanking test at 39A",
-    "resumen": "SpaceX has two Super Heavy boosters standing on launch mounts on two coasts, as Booster…\nThe post Starship Flight 16 moves to Pad 2 as Booster 24 completes first tanking test at 39A appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/12/starship-flight-16-pad-2-24-completes-first-tanking-39a/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/b23-pad2-b24-lead.jpg",
+    "titulo": "International Space Station down to one coolant loop after failure",
+    "resumen": "The International Space Station (ISS) lost one of its two coolant loops on Monday, Dec.…\nThe post International Space Station down to one coolant loop after failure appeared first on NASASpaceFlight.com.",
+    "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/",
+    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/55504634643_d04a4efcc1_k.jpg",
     "fuente": "NASASpaceflight",
-    "fecha": "2026-12-19T06:01:22Z",
+    "fecha": "2026-12-22T05:26:53Z",
     "destacado": false,
     "idioma": "en",
     "puntos": 5,
-    "mini": "data/miniaturas/680def7fb4c1ac.jpg"
+    "mini": "data/miniaturas/893a10c8ddc1da.jpg"
+   },
+   {
+    "titulo": "NASA Awards Contracts to Expand Moon Base Development",
+    "resumen": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at ",
+    "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2022/02/nasa_meatball_large.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-21T22:06:50Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 7,
+    "mini": "data/miniaturas/12841c22eba6b3.jpg"
+   },
+   {
+    "titulo": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
+    "resumen": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA photography exhibit featuring images selected by the crew and accompanied by their personal reflections. NASA astronauts Reid Wisem",
+    "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/original-bd5248a0-b286-4945-b85d-57d5fce5cb6e.jpeg",
+    "fuente": "NASA",
+    "fecha": "2026-12-21T21:27:20Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 7,
+    "mini": "data/miniaturas/01a42ba4a4dc00.jpg"
+   },
+   {
+    "titulo": "Private companies will land astronauts on the Moon. But who's calling the shots?",
+    "resumen": "Agency chief highlights the need for NASA to maintain \"command and control\" of lunar operations.",
+    "url": "https://arstechnica.com/space/2026/12/private-companies-will-land-astronauts-on-the-moon-but-whos-calling-the-shots/",
+    "imagen": "https://cdn.arstechnica.net/wp-content/uploads/2017/04/13-230.jpg",
+    "fuente": "Arstechnica",
+    "fecha": "2026-12-21T19:11:18Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/f360b568d6a5b5.jpg"
    },
    {
     "titulo": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
@@ -1406,42 +1466,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/05863e70332dea.jpg"
-   },
-   {
-    "titulo": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
-    "resumen": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcoming spacecraft operations. Port relocation coverage will stream live beginning at 6 a",
-    "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/relocation.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-15T18:21:41Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/9782860edbaf47.jpg"
-   },
-   {
-    "titulo": "Multimedia: NASA Finds New Structures at Solar System’s Edge",
-    "resumen": "During the first six months of its mission, NASA’s IMAP (Interstellar Mapping and Acceleration Probe) found new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from the dangerous DNA-d",
-    "url": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/imap/IMAP_Ribbon_Still.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-15T14:49:30Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/4dac46a0440221.jpg"
-   },
-   {
-    "titulo": "Hubble Reveals the Darker Side of Star Formation",
-    "resumen": "This Hubble image features a rarely seen site of star formation, the Coalsack Nebula.",
-    "url": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/nebulae/absorption/Hubble_NorthernCoalsack_potm2612a.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-15T13:25:33Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/2d2be5a941d215.jpg"
    }
   ]
  },
@@ -1533,9 +1557,9 @@
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=202s"
   },
   "sgra": {
-   "id": "2qhO5yR7dL8",
-   "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
-   "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=301s"
+   "id": "9BejPZHGp5c",
+   "titulo": "Saltamos DENTRO de 3 Agujeros Negros REALES: en uno te DESINTEGRAS",
+   "url": "https://www.youtube.com/watch?v=9BejPZHGp5c&t=319s"
   },
   "fornaxa": {
    "id": "2qhO5yR7dL8",
@@ -1551,6 +1575,16 @@
    "id": "2qhO5yR7dL8",
    "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
    "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=838s"
+  },
+  "cygx1": {
+   "id": "9BejPZHGp5c",
+   "titulo": "Saltamos DENTRO de 3 Agujeros Negros REALES: en uno te DESINTEGRAS",
+   "url": "https://www.youtube.com/watch?v=9BejPZHGp5c&t=75s"
+  },
+  "ton618": {
+   "id": "9BejPZHGp5c",
+   "titulo": "Saltamos DENTRO de 3 Agujeros Negros REALES: en uno te DESINTEGRAS",
+   "url": "https://www.youtube.com/watch?v=9BejPZHGp5c&t=580s"
   },
   "sun": {
    "id": "CUFfrBolg38",
@@ -1581,11 +1615,6 @@
    "id": "OlS6aP6FC54",
    "titulo": "Los Anillos de Saturno Están Muriendo (Nadie te Dijo Por Qué)",
    "url": "https://www.youtube.com/watch?v=OlS6aP6FC54"
-  },
-  "ton618": {
-   "id": "KOuJwiETSY0",
-   "titulo": "TON 618: el agujero negro que la Voyager tardaría 450 años en cruzar",
-   "url": "https://www.youtube.com/watch?v=KOuJwiETSY0"
   }
  },
  "videosRelacionados": {
@@ -1847,6 +1876,16 @@
   ],
   "sgra": [
    {
+    "id": "9BejPZHGp5c",
+    "titulo": "Saltamos DENTRO de 3 Agujeros Negros REALES: en uno te DESINTEGRAS",
+    "url": "https://www.youtube.com/watch?v=9BejPZHGp5c&t=319s",
+    "miniatura": "https://i2.ytimg.com/vi/9BejPZHGp5c/hqdefault.jpg",
+    "fecha": "2026-12-20T21:12:26+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 319
+   },
+   {
     "id": "2qhO5yR7dL8",
     "titulo": "Roman: PRIMERAS IMÁGENES Explicadas (Caza un Agujero Negro)",
     "url": "https://www.youtube.com/watch?v=2qhO5yR7dL8&t=301s",
@@ -1900,6 +1939,39 @@
     "corto": false,
     "puntos": 100,
     "t": 838
+   }
+  ],
+  "cygx1": [
+   {
+    "id": "9BejPZHGp5c",
+    "titulo": "Saltamos DENTRO de 3 Agujeros Negros REALES: en uno te DESINTEGRAS",
+    "url": "https://www.youtube.com/watch?v=9BejPZHGp5c&t=75s",
+    "miniatura": "https://i2.ytimg.com/vi/9BejPZHGp5c/hqdefault.jpg",
+    "fecha": "2026-12-20T21:12:26+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 75
+   }
+  ],
+  "ton618": [
+   {
+    "id": "9BejPZHGp5c",
+    "titulo": "Saltamos DENTRO de 3 Agujeros Negros REALES: en uno te DESINTEGRAS",
+    "url": "https://www.youtube.com/watch?v=9BejPZHGp5c&t=580s",
+    "miniatura": "https://i2.ytimg.com/vi/9BejPZHGp5c/hqdefault.jpg",
+    "fecha": "2026-12-20T21:12:26+00:00",
+    "corto": false,
+    "puntos": 100,
+    "t": 580
+   },
+   {
+    "id": "KOuJwiETSY0",
+    "titulo": "TON 618: el agujero negro que la Voyager tardaría 450 años en cruzar",
+    "url": "https://www.youtube.com/watch?v=KOuJwiETSY0",
+    "miniatura": "https://i4.ytimg.com/vi/KOuJwiETSY0/hqdefault.jpg",
+    "fecha": "2026-12-04T18:00:30+00:00",
+    "corto": false,
+    "puntos": 7
    }
   ],
   "sun": [
@@ -1973,17 +2045,6 @@
     "url": "https://www.youtube.com/watch?v=OlS6aP6FC54",
     "miniatura": "https://i.ytimg.com/vi/OlS6aP6FC54/mqdefault.jpg",
     "fecha": "2026-08-26T17:19:08Z",
-    "corto": false,
-    "puntos": 7
-   }
-  ],
-  "ton618": [
-   {
-    "id": "KOuJwiETSY0",
-    "titulo": "TON 618: el agujero negro que la Voyager tardaría 450 años en cruzar",
-    "url": "https://www.youtube.com/watch?v=KOuJwiETSY0",
-    "miniatura": "https://i4.ytimg.com/vi/KOuJwiETSY0/hqdefault.jpg",
-    "fecha": "2026-12-04T18:00:30+00:00",
     "corto": false,
     "puntos": 7
    }
