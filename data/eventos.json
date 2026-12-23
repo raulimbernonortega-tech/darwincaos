@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T16:59:24.444Z",
+ "actualizado": "2026-12-23T02:37:56.084Z",
  "videos": [
   {
    "id": "ebtPNdXCZE0",
@@ -636,21 +636,8 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-   "fecha": "2026-12-22T21:00:00Z",
-   "estado": "Go",
-   "proveedor": "Russian Space Forces",
-   "cohete": "Soyuz 2.1b Fregat",
-   "lugar": "Plesetsk Cosmodrome, Russian Federation",
-   "mision": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193901.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Electron | LOX'd & Loaded (LOXSAT 1)",
-   "fecha": "2026-12-23T01:45:00Z",
+   "fecha": "2026-12-23T04:45:00Z",
    "estado": "Go",
    "proveedor": "Rocket Lab",
    "cohete": "Electron",
@@ -766,19 +753,6 @@
    "relevante": false
   },
   {
-   "nombre": "Ariane 62 | Metop-SG B1",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Arianespace",
-   "cohete": "Ariane 62",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
-   "enlace": null,
-   "relevante": true
-  },
-  {
    "nombre": "Vega-C | IRIDE 1",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
@@ -866,6 +840,19 @@
    "mision": "Aspera houses an ultraviolet telescope and will examine hot gas in the  intergalactic medium, thought to be contributing to the birth of stars and planets. Aspera will be the first NASA astrophysics mission to gather and map these ultraviolet light signatures, potentially unlocking a deeper understanding of the origins of stars, planets, and life in the universe.",
    "tipo": "Astrophysics",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
+   "nombre": "Ariane 62 | Metop-SG B1",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Arianespace",
+   "cohete": "Ariane 62",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "Second of EUMETSAT's second generation of Metop weather satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
    "enlace": null,
    "relevante": true
   },
@@ -1155,9 +1142,34 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Electron | TSIS-2",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "The Total and Spectral Solar Irradiance Sensor 2 (TSIS-2) is a satellite designed by NASA to measure the Sun's energy input to Earth. TSIS-2 comprises two instruments, the Total Irradiance Monitor (TIM), and the spectral Irradiance Monitor (SIM). TIM measures total brightness and SIM measures spectral irradiance over a wavelength range that includes 96% of the energy in the solar spectrum. Both instruments are similar to those used for the TSIS-1 mission onboard the International Space Station.",
+   "tipo": "Astrophysics",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
+  {
+   "titulo": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+   "resumen": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launc",
+   "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20260828-admin-0036large.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-22T20:29:55Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 8,
+   "mini": "data/miniaturas/78346dbedc70b1.jpg"
+  },
   {
    "titulo": "SpaceX atrapa el propulsor de Starship y pone en órbita la nave: Musk acaricia su gran hito espacial",
    "resumen": "La decisiva misión de prueba del mayor cohete de la historia tiene como meta capturar también el vehículo este martes, tras 22 horas y media de vuelo Space X Elon Musk Exploración espacial Starship NASA Ciencia Programa Artemis La Luna Cohetes espaciales Naves espaciales Starlink",
@@ -1248,19 +1260,6 @@
    "espacio": false,
    "puntos": 10,
    "mini": "data/miniaturas/83a3e46361acd4.jpg"
-  },
-  {
-   "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
-   "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
-   "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
-   "imagen": "https://www.infoespacial.com/images/showid/8272805",
-   "fuente": "Infoespacial",
-   "fecha": "2026-12-15T17:05:02.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 13,
-   "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
   }
  ],
  "noticiasPorIdioma": {
@@ -1372,16 +1371,16 @@
   ],
   "en": [
    {
-    "titulo": "International Space Station down to one coolant loop after failure",
-    "resumen": "The International Space Station (ISS) lost one of its two coolant loops on Monday, Dec.…\nThe post International Space Station down to one coolant loop after failure appeared first on NASASpaceFlight.com.",
-    "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/",
-    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/55504634643_d04a4efcc1_k.jpg",
-    "fuente": "NASASpaceflight",
-    "fecha": "2026-12-22T05:26:53Z",
+    "titulo": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+    "resumen": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launc",
+    "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20260828-admin-0036large.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-22T20:29:55Z",
     "destacado": false,
     "idioma": "en",
-    "puntos": 5,
-    "mini": "data/miniaturas/893a10c8ddc1da.jpg"
+    "puntos": 8,
+    "mini": "data/miniaturas/78346dbedc70b1.jpg"
    },
    {
     "titulo": "NASA Awards Contracts to Expand Moon Base Development",

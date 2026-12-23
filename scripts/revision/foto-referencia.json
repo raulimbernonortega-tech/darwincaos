@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-20T16:51:14.490Z",
- "version": "2.9.45",
+ "fecha": "2026-12-23T10:16:01.681Z",
+ "version": "2.9.48",
  "fichas": {
   "sun": {
    "tipo": "body",
@@ -854,7 +854,7 @@
     "infoShot",
     "infoVideo"
    ],
-   "videos": 3
+   "videos": 4
   },
   "cygx1": {
    "tipo": "dso",
@@ -888,7 +888,7 @@
     "infoShot",
     "infoVideo"
    ],
-   "videos": 0
+   "videos": 2
   },
   "3c273": {
    "tipo": "dso",
@@ -1286,7 +1286,7 @@
     "infoShot",
     "infoVideo"
    ],
-   "videos": 2
+   "videos": 3
   },
   "s:Sirius": {
    "tipo": "star",
@@ -19265,8 +19265,8 @@
     "🌑mié, # dic · #:#Luna nueva",
     "☄️lun, # dic · #:#Pico de las Gemínidas~# meteoros/h en cielo oscuro",
     "🌓jue, # dic · #:#Cuarto creciente",
-    "📅 Añadir al calendario",
     "🌕jue, # dic · #:#Superluna · Luna llena📅 Añadir al calendario",
+    "📅 Añadir al calendario",
     "🌙dom, # dic · #:#La Luna pasa junto a Júpiterseparación #°📅 Añadir al calendario",
     "🌙dom, # dic · #:#La Luna pasa junto a Réguloseparación #°📅 Añadir al calendario",
     "🌗mié, # dic · #:#Cuarto menguante📅 Añadir al calendario",
@@ -19294,26 +19294,26 @@
     "div.mini": 5,
     "a.ev": 11,
     "span.ico.thumb": 3,
-    "div.when": 34,
-    "div.what": 34,
-    "div.more": 21,
+    "div.when": 33,
+    "div.what": 33,
+    "div.more": 20,
     "button.ev": 15,
-    "span.ico": 23,
+    "span.ico": 22,
     "button.ev.hl": 4,
-    "div.ev": 4,
-    "button.calchip.vchip": 14,
+    "div.ev": 3,
+    "button.calchip.vchip": 12,
     "p.evempty.note": 1,
     "p.note": 1
    },
    "imagenes": [
+    "data/miniaturas/7732b155684903.jpg",
     "data/miniaturas/3db2ad2d562f2a.jpg",
     "data/miniaturas/9a9874357a8ac4.jpg",
     "data/miniaturas/7cd5d841c82937.jpg",
     "data/miniaturas/3710082728da86.jpg",
     "data/miniaturas/cc9a25e975bad9.jpg",
     "data/miniaturas/7615cfd2ae2660.jpg",
-    "data/miniaturas/ee903150df975e.jpg",
-    "data/miniaturas/6391d1759a0c43.jpg"
+    "data/miniaturas/ee903150df975e.jpg"
    ]
   },
   "Mi cielo › meTabBirth": {
@@ -20259,26 +20259,28 @@
   "data/lunas/umbriel-lugares.json",
   "data/marte-lugares.json",
   "data/mercurio-lugares.json",
+  "data/miniaturas/01a42ba4a4dc00.jpg",
   "data/miniaturas/05863e70332dea.jpg",
-  "data/miniaturas/2d2be5a941d215.jpg",
+  "data/miniaturas/12841c22eba6b3.jpg",
+  "data/miniaturas/15a82a719c93c8.jpg",
   "data/miniaturas/3710082728da86.jpg",
   "data/miniaturas/3b9580602e3a99.jpg",
   "data/miniaturas/3db2ad2d562f2a.jpg",
-  "data/miniaturas/4dac46a0440221.jpg",
-  "data/miniaturas/6391d1759a0c43.jpg",
-  "data/miniaturas/680def7fb4c1ac.jpg",
+  "data/miniaturas/4dc516fd12627b.jpg",
   "data/miniaturas/7615cfd2ae2660.jpg",
+  "data/miniaturas/7732b155684903.jpg",
+  "data/miniaturas/78346dbedc70b1.jpg",
   "data/miniaturas/7cd5d841c82937.jpg",
   "data/miniaturas/83a3e46361acd4.jpg",
   "data/miniaturas/93cc0bf4a726da.jpg",
-  "data/miniaturas/9782860edbaf47.jpg",
   "data/miniaturas/9a9874357a8ac4.jpg",
   "data/miniaturas/b239d0cffdf6ee.jpg",
   "data/miniaturas/b536c3a010969b.jpg",
   "data/miniaturas/c0ac5eedbe44b9.jpg",
   "data/miniaturas/cc9a25e975bad9.jpg",
-  "data/miniaturas/ec86a4efe8779b.jpg",
   "data/miniaturas/ee903150df975e.jpg",
+  "data/miniaturas/f360b568d6a5b5.jpg",
+  "data/miniaturas/fe6d3513552a37.jpg",
   "data/mitologia.json",
   "data/neptuno-lugares.json",
   "data/pluton-lugares.json",
