@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.45';
-import { createPhotoId } from './foto.js?v=2.9.45';
-import { createSatellites } from './satelites.js?v=2.9.45';
-import { SkyMusic } from './musica.js?v=2.9.45';
+import { createObjectView } from './objeto.js?v=2.9.48';
+import { createPhotoId } from './foto.js?v=2.9.48';
+import { createSatellites } from './satelites.js?v=2.9.48';
+import { SkyMusic } from './musica.js?v=2.9.48';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.45';
+const APP_VERSION = '2.9.48';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
