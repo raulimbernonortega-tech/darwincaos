@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T17:59:24.681Z",
+ "actualizado": "2026-12-23T23:16:56.791Z",
  "videos": [
   {
    "id": "Vh52J-wLhRo",
@@ -644,19 +644,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fecha": "2026-12-23T22:49:25Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Long March 2C | Unknown Payload",
    "fecha": "2026-12-24T14:25:00Z",
    "estado": "Go",
@@ -670,19 +657,6 @@
    "relevante": false
   },
   {
-   "nombre": "Electron | BlackSky Gen-3 7",
-   "fecha": "2026-12-26T05:15:00Z",
-   "estado": "TBC",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Long March 4B | Unknown Payload",
    "fecha": "2026-12-26T11:40:00Z",
    "estado": "Go",
@@ -692,6 +666,19 @@
    "mision": "Details TBD.",
    "tipo": "Unknown",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_thumbnail_20251209044052.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Electron | BlackSky Gen-3 7",
+   "fecha": "2026-12-26T12:45:00Z",
+   "estado": "Go",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -1163,6 +1150,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/eris_on_the_lau_image_thumbnail_20250227073032.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | 5x Astranis MicroGEO",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots.\r\n\r\nThe 5 satellites include:\r\n\r\n* Apco 1 & Apco 2 (Mexico)\r\n\r\n* Thaicom-9 (Thailand)\r\n\r\n* 1x for Chunghwa Telecom (Taiwan)\r\n\r\n* 1x for MB Group (Oman)",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241221043404.jpeg",
+   "enlace": null,
+   "relevante": false
   }
  ],
  "noticias": [
@@ -1272,6 +1272,19 @@
  "noticiasPorIdioma": {
   "es": [
    {
+    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
+    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
+    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
+    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
+    "fuente": "El País",
+    "fecha": "2026-12-18T10:53:42.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 10,
+    "mini": "data/miniaturas/83a3e46361acd4.jpg"
+   },
+   {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
@@ -1283,19 +1296,6 @@
     "espacio": true,
     "puntos": 13,
     "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
-   },
-   {
-    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
-    "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
-    "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-14T20:01:08.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 12,
-    "mini": "data/miniaturas/9a9874357a8ac4.jpg"
    },
    {
     "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1311,6 +1311,31 @@
     "mini": "data/miniaturas/7cd5d841c82937.jpg"
    },
    {
+    "titulo": "Una estrella antigua revela nuevas pistas sobre las primeras estrellas del universo",
+    "resumen": "Un equipo de investigación del IAC descubre una estrella excepcionalmente pobre en hierro que contiene elementos pesados inesperados, lo que ofrece nuevas pistas sobre el enriquecimiento químico más primitivo del cosmos. El estudio se publica en la revista&nbsp; The Astrophysical",
+    "url": "https://www.iac.es/es/divulgacion/noticias/una-estrella-antigua-revela-nuevas-pistas-sobre-las-primeras-estrellas-del-universo",
+    "imagen": null,
+    "fuente": "IAC",
+    "fecha": "2026-12-14T00:00:00.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 10
+   },
+   {
+    "titulo": "Descubren tres posibles exolunas en la nebulosa de Orión",
+    "resumen": "Un grupo de investigadores han anunciado el descubrimiento de tres posibles exolunas en la nebulosa de Orión. Serían tres satélites de un mismo planeta, mucho más masivo que Júpiter. A lo largo de los años, ha habido diferentes intentos de detección de satélites alrededor de plan",
+    "url": "https://www.astrobitacora.com/descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion/?utm_source=rss&utm_medium=rss&utm_campaign=descubren-tres-posibles-exolunas-en-la-nebulosa-de-orion",
+    "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/concepto-tres-exolunas-orion.jpg",
+    "fuente": "Astrobitácora",
+    "fecha": "2026-12-10T16:57:11.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 10,
+    "mini": "data/miniaturas/4ff067069f9dd7.jpg"
+   },
+   {
     "titulo": "BepiColombo ya tiene dos naves en Mercurio: ESA y JAXA separan sus orbitadores a 8.847 kilómetros del planeta en la primera misión de dos satélites en su órbita",
     "resumen": "Es la primera misión de Europa y de Japón a Mercurio y la segunda en la historia en entrar en su órbita. ",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6126765/bepicolombo-tiene-naves-mercurio-esa-jaxa-separan-orbitadores-8847-kilometros-planeta-primera-mision-satelites-orbita",
@@ -1322,19 +1347,6 @@
     "espacio": true,
     "puntos": 15,
     "mini": "data/miniaturas/3710082728da86.jpg"
-   },
-   {
-    "titulo": "La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte",
-    "resumen": "La NASA ha perdido dos orbitadores marcianos en seis meses. Si en junio se daba por finalizada la misión de la sonda MAVEN, ahora le ha tocado el turno a […] La entrada La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte fue escrita en Eureka . Astronáutica M",
-    "url": "https://danielmarin.naukas.com/2026/12/10/la-sonda-mars-odyssey-finaliza-su-mision-tras-25-anos-alrededor-de-marte/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/imagesmars20141019odyssey-16-9-580x326.jpg",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-09T23:27:48.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/cc9a25e975bad9.jpg"
    },
    {
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
@@ -1361,19 +1373,6 @@
     "espacio": true,
     "puntos": 11,
     "mini": "data/miniaturas/ee903150df975e.jpg"
-   },
-   {
-    "titulo": "La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa",
-    "resumen": "China se ha convertido en el tercer país en recoger muestras de un asteroide tras Japón y Estados Unidos el 5 de diciembre de 2026 al completar la sonda Tianwen […] La entrada La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa fue escrita en Eureka . Astronáutica ",
-    "url": "https://danielmarin.naukas.com/2026/12/05/la-sonda-china-tianwen-2-recoge-muestras-del-asteroide-kamooalewa/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/Captura-de-pantalla-2026-12-05-a-las-23.22.59-580x579.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-05T21:28:22.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/6391d1759a0c43.jpg"
    }
   ],
   "en": [
@@ -1450,6 +1449,18 @@
     "mini": "data/miniaturas/f360b568d6a5b5.jpg"
    },
    {
+    "titulo": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
+    "resumen": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct relevance to astrobiology and exoplanets. Its clouds are dominated by concentrated sulfuric acid, a solvent that may be m",
+    "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/niac-2026-phase-2-carr.png",
+    "fuente": "NASA",
+    "fecha": "2026-12-18T15:27:54Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/93cc0bf4a726da.jpg"
+   },
+   {
     "titulo": "A Lunar Long-Baseline Optical Imaging Interferometer: Artemis-enabled Stellar Imager (AeSI)",
     "resumen": "Kenneth CarpenterNASA Goddard Space Flight Center The Artemis-enabled Stellar Imager (AeSI) represents a transformative opportunity to advance astrophysical imaging through the unique advantages of a lunar-based UV/optical interferometer. Building on the findings of our NIAC Phas",
     "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/a-lunar-long-baseline-optical-imaging-interferometer-artemis-enabled-stellar-imager-aesi/",
@@ -1460,18 +1471,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/c0ac5eedbe44b9.jpg"
-   },
-   {
-    "titulo": "Northern Coalsack Nebula",
-    "resumen": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation. First identified in images from Hubble, this dark and dusty scene is in the constellation Cygnus (The Swan) and is inhabited by two remarkable concentra",
-    "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/55708937897-df7c818d76-o.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-17T17:13:58Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 7,
-    "mini": "data/miniaturas/05863e70332dea.jpg"
    }
   ]
  },
