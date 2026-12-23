@@ -2,17 +2,17 @@
 // Cielo real: efemérides (Astronomy Engine), catálogo Hipparcos, ISS por TLE (satellite.js),
 // 88 constelaciones IAU con ilustraciones de Stellarium y texturas planetarias fotográficas.
 import * as THREE from './vendor/three.module.min.js';
-import { createObjectView } from './objeto.js?v=2.9.49';
-import { createPhotoId } from './foto.js?v=2.9.49';
-import { createSatellites } from './satelites.js?v=2.9.49';
-import { SkyMusic } from './musica.js?v=2.9.49';
+import { createObjectView } from './objeto.js?v=2.9.50';
+import { createPhotoId } from './foto.js?v=2.9.50';
+import { createSatellites } from './satelites.js?v=2.9.50';
+import { SkyMusic } from './musica.js?v=2.9.50';
 
 const A = window.Astronomy;
 const SAT = window.satellite;
 
 // ───────────── Configuración del canal ─────────────
 // Versión de la app. Al publicar cambios, súbela aquí y en index.html (?v=) para que los móviles no usen archivos viejos.
-const APP_VERSION = '2.9.49';
+const APP_VERSION = '2.9.50';
 // Estadísticas anónimas (Umami, sin cookies): qué funciones se usan y cuántos clics van al canal.
 // Solo cuentan en la web publicada (data-domains del script en index.html); en pruebas no se envía nada.
 const track = (name, data) => { try { window.umami?.track(name, /^fundacionastrohita\./.test(location.hostname) ? { ...data, sitio: 'astrohita' } : data); } catch { } };
@@ -1988,6 +1988,12 @@ canvas.addEventListener('pointermove', e => {
       if (S.sensor) setSensor(false); else $('btnSensor').classList.remove('active');
       Object.assign(gesture, { x: e.clientX, y: e.clientY, az: S.viewAz, alt: S.viewAlt });
       if (!wasPending) toast(T().manualMode);
+      return;
+    }
+    if (gesture.moved && S.camera && S.sensor && ALIGN_ON) { // ✋ afinar la realidad aumentada con el dedo
+      if (!gesture.fixing) { gesture.fixing = true; track('cuadrar-mano'); }
+      dragFix(e.clientX - (gesture.lx ?? gesture.x), e.clientY - (gesture.ly ?? gesture.y));
+      gesture.lx = e.clientX; gesture.ly = e.clientY;
       return;
     }
     if (!S.sensor && gesture.moved) {
@@ -4330,10 +4336,11 @@ function tapPaint() {
   const what = c.e.id === 'moon' ? '' : c.e.id === 'sun' ? '' : c.e.kind === 'body' ? (en ? ', a bright steady dot' : ', un punto brillante que no parpadea') : (en ? ', one of the brightest stars' : ', una de las estrellas más brillantes');
   const seen = inView(c.e.world()), nm = tapName(c.e);
   $('tapText').textContent = seen
-    ? (en ? `Tap where you see ${nm} in the camera image${what}. It should be inside the circle.` : `Toca donde ves ${nm} en la imagen de la cámara${what}. Debería estar dentro del círculo.`)
+    ? (en ? `Put ${nm}${what}${what ? ',' : ''} in the centre of the crosshair and press «It's in the centre» (or tap it on the screen). It should be inside the yellow circle.` : `Pon ${nm}${what}${what ? ',' : ''} en el centro de la mirilla y pulsa «Ya está en el centro» (o tócalo en la pantalla). Debería estar dentro del círculo amarillo.`)
     : (en ? `Look for ${nm} towards the ${dir}, ${h}${what}. Turn until it appears on screen and tap it.` : `Busca ${nm} hacia ${dir}, ${h}${what}. Gira hasta que salga en la pantalla y tócalo.`);
   $('tapWarn').hidden = c.e.id !== 'sun';
   $('tapNext').textContent = en ? "I can't see it" : 'No lo veo';
+  $('tapCenter').textContent = en ? "🎯 It's in the centre" : '🎯 Ya está en el centro';
   box.hidden = false;
 }
 function startTapAlign() {
@@ -4353,23 +4360,39 @@ $('tapNext').onclick = () => {
   tapPaint();
 };
 $('tapCancel').onclick = stopTapAlign;
-$('tapLayer').addEventListener('pointerdown', ev => {
+// t = dirección (en el mundo) donde el usuario ve el astro: donde lo ha tocado o el centro de la mirilla
+function tapApply(t, how) {
   const c = tapAlign?.list[tapAlign.i];
   if (!c) return;
-  ev.preventDefault();
-  camera.updateMatrixWorld();
-  const t = new THREE.Vector3(ev.clientX / innerWidth * 2 - 1, 1 - ev.clientY / innerHeight * 2, 0.5).unproject(camera).sub(camera.position).normalize();
   const w = c.e.world().clone().normalize(), deg = t.angleTo(w) * R2D, en = S.lang === 'en';
   if (deg > TAP_MAX_DEG) { toast(en ? `That is ${Math.round(deg)}° from where ${tapName(c.e)} should be. Is it really ${tapName(c.e)}? Try again or tap «I can't see it».` : `Eso está a ${Math.round(deg)}° de donde debería estar ${tapName(c.e)}. ¿Seguro que es? Prueba otra vez o pulsa «No lo veo».`); return; }
   const q = new THREE.Quaternion().setFromUnitVectors(t, w); // gira la vista para que el astro dibujado caiga donde lo ves
   qFix.premultiply(q); compassLocked = true;
   if (!S.sensor) camera.quaternion.premultiply(q);
-  track('cuadrar-toque', { paso: 'hecho', astro: c.e.id, grados: Math.round(deg) });
+  track('cuadrar-toque', { paso: 'hecho', astro: c.e.id, grados: Math.round(deg), como: how });
   stopTapAlign();
   toast(en ? `✓ Lined up with ${tapName(c.e)}${deg >= 1 ? ` (corrected ${Math.round(deg)}°)` : ''}` : `✓ Cuadrado con ${tapName(c.e)}${deg >= 1 ? ` (corregidos ${Math.round(deg)}°)` : ''}`);
   navigator.vibrate?.(40);
   showAlignMarks([c.e.world().clone()]);
+  if (!S.dragHinted) { S.dragHinted = true; setTimeout(() => toast(en ? 'If it is still a little off, drag the sky with your finger to fine-tune it.' : 'Si aún queda un poco desviado, arrastra el cielo con el dedo para afinarlo.'), 2600); }
+}
+$('tapLayer').addEventListener('pointerdown', ev => {
+  if (!tapAlign) return;
+  ev.preventDefault();
+  camera.updateMatrixWorld();
+  tapApply(new THREE.Vector3(ev.clientX / innerWidth * 2 - 1, 1 - ev.clientY / innerHeight * 2, 0.5).unproject(camera).sub(camera.position).normalize(), 'toque');
 });
+$('tapCenter').onclick = () => { camera.updateMatrixWorld(); tapApply(new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion), 'mirilla'); };
+// ✋ Ajuste a mano en la realidad aumentada: arrastrar el cielo dibujado hasta que encaje con el real.
+// El giro se suma a la corrección de la brújula (qFix), igual que el 🎯 y el 👆. Solo donde está el cuadrar (ALIGN_ON).
+const qDrag = new THREE.Quaternion(), vRight = new THREE.Vector3(), Y_UP = new THREE.Vector3(0, 1, 0);
+function dragFix(dx, dy) {
+  const k = S.fov / innerHeight * Math.PI / 180;
+  qDrag.setFromAxisAngle(Y_UP, dx * k); qFix.premultiply(qDrag); // horizontal: el cielo sigue al dedo
+  vRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
+  qDrag.setFromAxisAngle(vRight, dy * k); qFix.premultiply(qDrag); // vertical
+  compassLocked = true;
+}
 // Círculo de «debería estar por aquí» (~11°, lo que suele desviarse una brújula de móvil) alrededor del astro propuesto
 function updateTapRing() {
   const ring = $('tapRing'), c = tapAlign?.list[tapAlign.i];
