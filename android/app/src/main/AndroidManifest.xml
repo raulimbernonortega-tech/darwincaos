@@ -128,6 +128,11 @@
 
             
 
+            <!-- Pantalla completa (1.0.4): esconde la barra de arriba y la de los botones; al deslizar desde el borde
+                 salen un momento y se vuelven a esconder solas -->
+            <meta-data android:name="android.support.customtabs.trusted.DISPLAY_MODE"
+                android:value="sticky-immersive" />
+
             <meta-data android:name="android.support.customtabs.trusted.SCREEN_ORIENTATION"
                 android:value="@string/orientation"/>
 

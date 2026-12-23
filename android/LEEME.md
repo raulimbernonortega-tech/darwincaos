@@ -33,3 +33,9 @@ En Play Console hay que subir también `icon-512.png` como «Icono de la aplicac
 - En la web (no en esta carpeta): aviso «Descárgala en Google Play» para quien abre la web en un Android y aviso del
   ordenador con QR a `darwincaos.com/descargar`. Cuando la app sea pública, poner `PLAY_PUBLICA = true` en `app.js`
   y en `descargar/index.html`.
+
+## Versión 1.0.4
+- Se abre siempre a pantalla completa («modo inmersivo» que vuelve solo): sin la barra de arriba (hora, batería)
+  ni la de los botones de Android. Deslizando desde arriba o desde abajo salen un momento y se esconden solas.
+  Ajuste: `DISPLAY_MODE = sticky-immersive` en `AndroidManifest.xml` y `"display": "fullscreen"` en `twa-manifest.json`.
+  Sustituye a la 1.0.3 en la prueba cerrada (lleva también todo lo de la 1.0.3).

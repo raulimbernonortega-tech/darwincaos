@@ -3,7 +3,7 @@
   "host": "darwincaos.com",
   "name": "Planetarium by DarwinCaos",
   "launcherName": "Planetarium",
-  "display": "standalone",
+  "display": "fullscreen",
   "themeColor": "#030712",
   "themeColorDark": "#030712",
   "navigationColor": "#030712",
@@ -20,7 +20,7 @@
     "path": "./subida.keystore",
     "alias": "subida"
   },
-  "appVersionCode": 4,
+  "appVersionCode": 5,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://darwincaos.com/manifest.webmanifest",
@@ -39,5 +39,5 @@
   "additionalTrustedOrigins": [],
   "retainedBundles": [],
   "displayOverride": [],
-  "appVersion": "1.0.3"
+  "appVersion": "1.0.4"
 }
