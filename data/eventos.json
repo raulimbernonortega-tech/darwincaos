@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T10:29:37.120Z",
+ "actualizado": "2026-12-23T17:59:24.681Z",
  "videos": [
   {
    "id": "Vh52J-wLhRo",
@@ -645,7 +645,7 @@
  "lanzamientos": [
   {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fecha": "2026-12-23T20:02:00Z",
+   "fecha": "2026-12-23T22:49:25Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -722,17 +722,17 @@
    "relevante": false
   },
   {
-   "nombre": "Long March 12 | SatNet LEO Group TBD?",
-   "fecha": "2026-12-28T20:00:00Z",
-   "estado": "TBC",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 12",
-   "lugar": "Wenchang Space Launch Site, People's Republic of China",
-   "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_thumbnail_20241128132937.jpeg",
+   "nombre": "Vega-C | IRIDE 1",
+   "fecha": "2026-12-28T09:44:25Z",
+   "estado": "Go",
+   "proveedor": "Avio S.p.A",
+   "cohete": "Vega-C",
+   "lugar": "Guiana Space Centre, French Guiana",
+   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
    "enlace": null,
-   "relevante": false
+   "relevante": true
   },
   {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
@@ -748,30 +748,17 @@
    "relevante": false
   },
   {
-   "nombre": "Vega-C | IRIDE 1",
+   "nombre": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
    "fecha": "2026-12-31T00:00:00Z",
    "estado": "TBD",
-   "proveedor": "Avio S.p.A",
-   "cohete": "Vega-C",
-   "lugar": "Guiana Space Centre, French Guiana",
-   "mision": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
+   "proveedor": "Russian Space Forces",
+   "cohete": "Soyuz 2.1b Fregat",
+   "lugar": "Plesetsk Cosmodrome, Russian Federation",
+   "mision": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193901.jpeg",
    "enlace": null,
-   "relevante": true
-  },
-  {
-   "nombre": "Long March 12A | Flight 2",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 12A",
-   "lugar": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "mision": "Second test launch of CASC/SAST’s Long March 12A rocket. Payload identities are TBD.",
-   "tipo": "Test Flight",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_12a__image_thumbnail_20251224005750.jpeg",
-   "enlace": null,
-   "relevante": true
+   "relevante": false
   },
   {
    "nombre": "Falcon 9 Block 5 | NROL-195",
@@ -796,6 +783,19 @@
    "mision": "The IGS Optical Time Diversification 1 is a Japanese optical reconnaissance satellite. The satellite is operated by the Cabinet Satellite Information Center. The satellite serves both Japan's national defense and civil natural disaster monitoring.\r\n\r\nThe Time Diversification series include reconnaissance satellites in medium inclination LEO to improve revisiting time for specific locations.",
    "tipo": "Government/Top Secret",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/h3-30_f6_liftof_image_thumbnail_20261120032630.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Long March 12 | SatNet LEO Group TBD?",
+   "fecha": "2027-01-16T14:00:00Z",
+   "estado": "TBC",
+   "proveedor": "China Aerospace Science and Technology Corporation",
+   "cohete": "Long March 12",
+   "lugar": "Wenchang Space Launch Site, People's Republic of China",
+   "mision": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_thumbnail_20241128132937.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -1167,6 +1167,31 @@
  ],
  "noticias": [
   {
+   "titulo": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+   "resumen": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, M",
+   "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26786-moonfall-artwork-scouting.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-23T17:00:09Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 9,
+   "mini": "data/miniaturas/225f0d54960a42.jpg"
+  },
+  {
+   "titulo": "Los astronautas de la Estación Espacial Internacional esperaban una Nochebuena tranquila. Hasta que algo se volvió a romper",
+   "resumen": "A la tripulación de la Estación Espacial Internacional (EEI) le esperan unas navidades moviditas . El fallo de uno de los circuitos externos de refrigeración de las instalaciones les ha llevado a tomar medidas de seguridad y a planificar tres paseos espaciales para repararlo ante",
+   "url": "https://www.xataka.com/espacio/estacion-espacial-internacional-tiene-problema-su-refrigeracion-dos-astronautas-tendran-que-trabajar-nochebuena-para-solucionarlo",
+   "imagen": "https://i.blogs.es/f6d95a/caminatas-estacion-espacial-internacional/1024_2000.jpeg",
+   "fuente": "Xataka",
+   "fecha": "2026-12-23T16:30:26.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 8,
+   "mini": "data/miniaturas/23fa4493b48a10.jpg"
+  },
+  {
    "titulo": "La NASA improvisa una reparación navideña de emergencia: los astronautas intentarán arreglar la avería desde el exterior de la Estación Espacial",
    "resumen": "La caída del sistema de refrigeración obliga a poner en marcha un paseo espacial que normalmente se prepara con semanas de antelación Ciencia Accidentes espaciales NASA Estación Espacial Internacional Astronautas Astronáutica Agencias espaciales Espacio exterior Exploración espac",
    "url": "https://elpais.com/ciencia/2026-12-23/la-nasa-improvisa-una-reparacion-navidena-de-emergencia-los-astronautas-intentaran-arreglar-la-averia-desde-el-exterior-de-la-estacion-espacial.html",
@@ -1203,32 +1228,6 @@
    "espacio": false,
    "puntos": 8,
    "mini": "data/miniaturas/15a82a719c93c8.jpg"
-  },
-  {
-   "titulo": "El intrigante caso de Hebe: ¿Contiene estrellas primordiales?",
-   "resumen": "Un grupo de investigadores ha anunciado el descubrimiento de estrellas de población III en Hebe. Una intrigante galaxia que podría contener algunas de las estrellas más antiguas del universo. De hecho, hay motivos para pensar que podríamos estar observando una galaxia que contien",
-   "url": "https://www.astrobitacora.com/el-intrigante-caso-de-hebe-contiene-estrellas-primordiales/?utm_source=rss&utm_medium=rss&utm_campaign=el-intrigante-caso-de-hebe-contiene-estrellas-primordiales",
-   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/imagen-hebe-webb.jpg",
-   "fuente": "Astrobitácora",
-   "fecha": "2026-12-21T20:34:43.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 8,
-   "mini": "data/miniaturas/fe6d3513552a37.jpg"
-  },
-  {
-   "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
-   "resumen": "Un equipo internacional ha seguido durante siete años a TOI-2535 b, un júpiter caliente cuyos tránsitos ante su estrella han ido menguando hasta desaparecer, probablemente por la atracción de otro planeta cercano. Ciencia Astronomía Estrellas Exoplanetas NASA Planetas Telescopios",
-   "url": "https://muyinteresante.okdiario.com/ciencia/toi-2535-b-exoplaneta-transitos-tess.html",
-   "imagen": "https://muyinteresante.okdiario.com/wp-content/uploads/sites/5/2026/12/a26121804-toi-2535-b-exoplaneta-transitos-tess-portada-og.jpg",
-   "fuente": "Muy Interesante",
-   "fecha": "2026-12-21T17:10:00.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": false,
-   "puntos": 11,
-   "mini": "data/miniaturas/7732b155684903.jpg"
   },
   {
    "titulo": "La ESA cancela el módulo de repostaje de la estación lunar Gateway y estudia llevar el de habitación a la superficie de la Luna",
@@ -1272,19 +1271,6 @@
  ],
  "noticiasPorIdioma": {
   "es": [
-   {
-    "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
-    "resumen": "Un equipo internacional ha seguido durante siete años a TOI-2535 b, un júpiter caliente cuyos tránsitos ante su estrella han ido menguando hasta desaparecer, probablemente por la atracción de otro planeta cercano. Ciencia Astronomía Estrellas Exoplanetas NASA Planetas Telescopios",
-    "url": "https://muyinteresante.okdiario.com/ciencia/toi-2535-b-exoplaneta-transitos-tess.html",
-    "imagen": "https://muyinteresante.okdiario.com/wp-content/uploads/sites/5/2026/12/a26121804-toi-2535-b-exoplaneta-transitos-tess-portada-og.jpg",
-    "fuente": "Muy Interesante",
-    "fecha": "2026-12-21T17:10:00.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": false,
-    "puntos": 11,
-    "mini": "data/miniaturas/7732b155684903.jpg"
-   },
    {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
@@ -1375,9 +1361,46 @@
     "espacio": true,
     "puntos": 11,
     "mini": "data/miniaturas/ee903150df975e.jpg"
+   },
+   {
+    "titulo": "La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa",
+    "resumen": "China se ha convertido en el tercer país en recoger muestras de un asteroide tras Japón y Estados Unidos el 5 de diciembre de 2026 al completar la sonda Tianwen […] La entrada La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa fue escrita en Eureka . Astronáutica ",
+    "url": "https://danielmarin.naukas.com/2026/12/05/la-sonda-china-tianwen-2-recoge-muestras-del-asteroide-kamooalewa/",
+    "imagen": "https://danielmarin.naukas.com/files/2026/12/Captura-de-pantalla-2026-12-05-a-las-23.22.59-580x579.png",
+    "fuente": "Eureka (Daniel Marín)",
+    "fecha": "2026-12-05T21:28:22.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 11,
+    "mini": "data/miniaturas/6391d1759a0c43.jpg"
    }
   ],
   "en": [
+   {
+    "titulo": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+    "resumen": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, M",
+    "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26786-moonfall-artwork-scouting.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-23T17:00:09Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 9,
+    "mini": "data/miniaturas/225f0d54960a42.jpg"
+   },
+   {
+    "titulo": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+    "resumen": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover has operated for 5,112 Martian days, or sols (a Martian day is 24",
+    "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26844-curiosity-selfie-.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-23T16:02:41Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/5d8b8901632f92.jpg"
+   },
    {
     "titulo": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
     "resumen": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launc",
@@ -1427,18 +1450,6 @@
     "mini": "data/miniaturas/f360b568d6a5b5.jpg"
    },
    {
-    "titulo": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
-    "resumen": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct relevance to astrobiology and exoplanets. Its clouds are dominated by concentrated sulfuric acid, a solvent that may be m",
-    "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/niac-2026-phase-2-carr.png",
-    "fuente": "NASA",
-    "fecha": "2026-12-18T15:27:54Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/93cc0bf4a726da.jpg"
-   },
-   {
     "titulo": "A Lunar Long-Baseline Optical Imaging Interferometer: Artemis-enabled Stellar Imager (AeSI)",
     "resumen": "Kenneth CarpenterNASA Goddard Space Flight Center The Artemis-enabled Stellar Imager (AeSI) represents a transformative opportunity to advance astrophysical imaging through the unique advantages of a lunar-based UV/optical interferometer. Building on the findings of our NIAC Phas",
     "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/a-lunar-long-baseline-optical-imaging-interferometer-artemis-enabled-stellar-imager-aesi/",
@@ -1449,18 +1460,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/c0ac5eedbe44b9.jpg"
-   },
-   {
-    "titulo": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form",
-    "resumen": "NASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars without elements heavier than hydrogen and helium. Researchers have long waited for direct evidence about the universe’s oldest stars, becau",
-    "url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
-    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2026/12/STScI-01M4RGRNK1RM91ZMJHWVPRT7C6.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-18T13:00:00Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/3b9580602e3a99.jpg"
    },
    {
     "titulo": "Northern Coalsack Nebula",
