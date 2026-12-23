@@ -1,6 +1,13 @@
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8766/';
-const TLE = 'ISS (ZARYA)\n1 25544U 98067A   26327.50000000  .00016717  00000-0  30413-3 0  9990\n2 25544  51.6416 247.4627 0006703 130.5360 325.0288 15.49815350432389\n';
+// TLE simulado con la fecha de hoy: la app descarta órbitas de más de 30 días (con una fecha fija la prueba caducaba)
+const TLE = (() => {
+  const d = new Date(), y0 = Date.UTC(d.getUTCFullYear(), 0, 1), doy = (Date.now() - y0) / 864e5 + 1;
+  const sum = l => (l.split('').reduce((a, c) => a + (c === '-' ? 1 : /\d/.test(c) ? +c : 0), 0)) % 10;
+  const l1 = `1 25544U 98067A   ${String(d.getUTCFullYear() % 100).padStart(2, '0')}${doy.toFixed(8).padStart(12, '0')}  .00016717  00000-0  30413-3 0  999`;
+  const l2 = '2 25544  51.6416 247.4627 0006703 130.5360 325.0288 15.4981535043238';
+  return `ISS (ZARYA)\n${l1}${sum(l1)}\n${l2}${sum(l2)}\n`;
+})();
 const results = [];
 const check = (name, ok, extra = '') => results.push(`${ok ? '✅' : '❌'} ${name}${extra ? ' — ' + extra : ''}`);
 async function open(b, url, opts = {}) {
