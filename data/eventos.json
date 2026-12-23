@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-23T02:37:56.084Z",
+ "actualizado": "2026-12-23T10:29:37.120Z",
  "videos": [
+  {
+   "id": "Vh52J-wLhRo",
+   "titulo": "La TIERRA se TAMBALEA: por qué el Sol ya no está en tu signo",
+   "fecha": "2026-12-23T07:54:51+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=Vh52J-wLhRo",
+   "miniatura": "https://i3.ytimg.com/vi/Vh52J-wLhRo/hqdefault.jpg"
+  },
   {
    "id": "ebtPNdXCZE0",
    "titulo": "La URSS CORTÓ la emisión del primer paseo espacial",
@@ -636,19 +644,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Electron | LOX'd & Loaded (LOXSAT 1)",
-   "fecha": "2026-12-23T04:45:00Z",
-   "estado": "Go",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
-   "tipo": "Technology",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
    "fecha": "2026-12-23T20:02:00Z",
    "estado": "Go",
@@ -1155,9 +1150,35 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Eris-1 | Flight Two",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "Gilmour Space Technologies",
+   "cohete": "Eris Block 1",
+   "lugar": "Bowen Orbital Spaceport",
+   "mision": "Second test flight of Gilmour Space's orbital launch vehicle Eris.",
+   "tipo": "Test Flight",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/eris_on_the_lau_image_thumbnail_20250227073032.jpeg",
+   "enlace": null,
+   "relevante": true
   }
  ],
  "noticias": [
+  {
+   "titulo": "La NASA improvisa una reparación navideña de emergencia: los astronautas intentarán arreglar la avería desde el exterior de la Estación Espacial",
+   "resumen": "La caída del sistema de refrigeración obliga a poner en marcha un paseo espacial que normalmente se prepara con semanas de antelación Ciencia Accidentes espaciales NASA Estación Espacial Internacional Astronautas Astronáutica Agencias espaciales Espacio exterior Exploración espac",
+   "url": "https://elpais.com/ciencia/2026-12-23/la-nasa-improvisa-una-reparacion-navidena-de-emergencia-los-astronautas-intentaran-arreglar-la-averia-desde-el-exterior-de-la-estacion-espacial.html",
+   "imagen": "https://imagenes.elpais.com/resizer/v2/LQJIMESMVZCZTBUJ66LQQ7EF3E.jpg?auth=d7266cf830c1129dd72c802fbaff8bdc1a26e5717077074418112730316f09d8",
+   "fuente": "El País",
+   "fecha": "2026-12-23T10:25:07.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 8,
+   "mini": "data/miniaturas/8922c1d1a77de1.jpg"
+  },
   {
    "titulo": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
    "resumen": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launc",
@@ -1195,19 +1216,6 @@
    "espacio": true,
    "puntos": 8,
    "mini": "data/miniaturas/fe6d3513552a37.jpg"
-  },
-  {
-   "titulo": "El descubrimiento de Hebe y Nómadas de las estrellas 1×09",
-   "resumen": "Esta semana, en Nómadas de las estrellas 1x09, hablamos de cómo podría ser la primera base marciana. Repasamos algunos aspectos que se han planteado hasta el momento y muchos detalles que todavía están por resolver. En YouTube, además, hablamos del descubrimiento de Hebe, una gal",
-   "url": "https://www.astrobitacora.com/el-descubrimiento-de-hebe-y-nomadas-de-las-estrellas-1x09/?utm_source=rss&utm_medium=rss&utm_campaign=el-descubrimiento-de-hebe-y-nomadas-de-las-estrellas-1x09",
-   "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/miniatura-video-hebe.jpg",
-   "fuente": "Astrobitácora",
-   "fecha": "2026-12-21T18:20:19.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 8,
-   "mini": "data/miniaturas/4dc516fd12627b.jpg"
   },
   {
    "titulo": "TOI-2535 b: el exoplaneta que desapareció por sorpresa",
@@ -1982,6 +1990,15 @@
     "fecha": "2026-09-25T16:38:17Z",
     "corto": false,
     "puntos": 7
+   },
+   {
+    "id": "Vh52J-wLhRo",
+    "titulo": "La TIERRA se TAMBALEA: por qué el Sol ya no está en tu signo",
+    "url": "https://www.youtube.com/watch?v=Vh52J-wLhRo",
+    "miniatura": "https://i3.ytimg.com/vi/Vh52J-wLhRo/hqdefault.jpg",
+    "fecha": "2026-12-23T07:54:51+00:00",
+    "corto": false,
+    "puntos": 5
    }
   ],
   "mercury": [
