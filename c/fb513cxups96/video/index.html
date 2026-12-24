@@ -57,8 +57,8 @@ const LINEAS = {
 // ── La carta (texto de la familia, sin cambiar) ──
 const CARTA = [
   'Queridos Ángel y Mari Carmen:',                                                                                       // 0
-  'Este cuadro no es un dibujo cualquiera.',                                                                              // 1
-  'El cielo que veis en este lienzo es el cielo REAL que había sobre Puertollano la noche del 26 de septiembre de 1976, la noche de vuestra boda.', // 2
+  'Este cielo no es un dibujo cualquiera.',                                                                              // 1
+  'El cielo que estáis viendo es el cielo REAL que había sobre Puertollano la noche del 26 de septiembre de 1976, la noche de vuestra boda.', // 2
   'Cada estrella está en el sitio exacto donde brillaba aquella noche, a las nueve menos cuarto, mirando hacia donde se acababa de poner el sol.', // 3
   'Y entre todas ellas, hay dos que son vuestras ❤️',                                                                    // 4
   'La luz de una estrella tarda muchos años en llegar hasta nosotros,',                                                   // 5
@@ -76,7 +76,7 @@ const CARTA = [
   'Entre vuestras dos estrellas, aquella noche, brillaba una constelación pequeña en forma de corona: la “Corona Boreal”.', // 17
   'Los antiguos griegos contaban que era la corona de boda que Dioniso regaló a Ariadna al casarse con ella,',             // 18
   'y que la lanzó al cielo para que ese símbolo de amor nunca se perdiera.',                                              // 19
-  'El hilo dorado del cuadro une vuestras estrellas pasando por ella.',                                                   // 20
+  'Este hilo dorado une vuestras estrellas pasando por ella.',                                                   // 20
   'Todo esto es real.',                                                                                                   // 21
   'Las estrellas, las distancias, los años y la historia.',                                                               // 22
   'Lo único que hemos hecho es mirar hacia atrás para darnos cuenta de que, mucho antes de conoceros, ya veníais de camino el uno hacia el otro.', // 23
@@ -315,10 +315,10 @@ function pintar(t) {
       g.beginPath(); g.arc(x, y, (20 + 70 * f) * k, 0, 7); g.stroke(); g.restore();
     });
     // su luz viaja hacia Puertollano: la de él sale antes (1949), la de ella después (1954), y llegan a la vez la noche de la boda
-    const T_LLEGA = E(15) + DURF[15] * 0.62, meta = [Ec.zx + Ec.zW * 0.36, Ec.zH * 0.95];
+    const T_LLEGA = E(15) + DURF[15] * 0.62, PUERTO = [0.515, 0.805], meta = [X(PUERTO), Y(PUERTO)];   // un punto fijo del cielo: se mueve con él en los acercamientos
     for (const [p, t0] of [[EL, E(11) + 0.4], [ELLA, E(13) + 0.4]]) {
       const u = ent(t, t0, T_LLEGA), fuera = 1 - suave(ent(t, T_LLEGA, T_LLEGA + 2)); if (u <= 0 || fuera <= 0) continue;
-      const x0 = X(p), y0 = Y(p), hx = mezcla(x0, meta[0], u), hy = mezcla(y0, meta[1], u);
+      const x0 = X(p), y0 = Y(p), hx = X([mezcla(p[0], PUERTO[0], u), 0]), hy = Y([0, mezcla(p[1], PUERTO[1], u)]);
       const gl = g.createLinearGradient(x0, y0, hx, hy); gl.addColorStop(0, 'rgba(255,230,170,0)'); gl.addColorStop(0.5, `rgba(255,230,170,${0.25 * fuera})`); gl.addColorStop(1, `rgba(255,235,180,${0.9 * fuera})`);
       g.save(); g.strokeStyle = gl; g.lineWidth = Math.max(2, 2.4 * k); g.beginPath(); g.moveTo(x0, y0); g.lineTo(hx, hy); g.stroke(); g.restore();
       brillo(hx, hy, Math.max(16, 30 * k), '255,240,200', fuera);
@@ -403,7 +403,6 @@ function pintar(t) {
     g.fillStyle = `rgba(0,0,0,${0.55 * aFin})`; g.fillRect(0, 0, W, H);
     texto(['El cielo de vuestra boda'], W / 2, H * 0.34, W * 0.9, m * 0.07, '#f6dfa4', aFin);
     texto(['Puertollano · 26 de septiembre de 1976'], W / 2, H * 0.34 + m * 0.1, W * 0.9, m * 0.036, '#e9e4d8', aFin, 'center', 'italic');
-    if (grabar) texto(['Vuestro cielo os espera en:', qs.get('url') || location.host + '/c/fb513cxups96'], W / 2, H * 0.34 + m * 0.2, W * 0.9, m * 0.032, '#cbbf9f', aFin);
     texto(['Ortofoto: PNOA © Instituto Geográfico Nacional (CC BY 4.0) · Luces de noche: NASA Black Marble · Cielo: NASA SVS Deep Star Maps 2020 (Hipparcos, Tycho-2, Gaia). La luz de las calles es una recreación.',
       PRIV ? 'Música: «O tú o nada», Pablo Abraira · Planetarium by DarwinCaos' : 'Música: «Home Was You», Scott Buckley (CC BY 4.0) · Planetarium by DarwinCaos'], W / 2, H * 0.85, W * 0.86, Math.max(10, m * 0.018), '#8a8476', aFin);
   }
