@@ -100,6 +100,16 @@ const NIV = [ // ortofoto PNOA (IGN) a varias escalas; centro = la Fuente Agria
 const NOCHE = [{ f: 'bm6.jpg', z: 6, px: 1792, cx: 0.46712, cy: 0.50439 }, { f: 'bm8.jpg', z: 8, px: 1792, cx: 0.43991, cy: 0.44614 }]; // NASA Black Marble
 const [FOTO, CIELO, ...TEX] = await Promise.all([carga('fuente.jpg'), carga('../cielo.webp'), ...[...NIV, ...NOCHE].map(n => carga(n.f))]);
 // fotos y canción de la familia: solo existen en la copia privada (no están en el repositorio público)
+// figuras mitológicas de la app (Johan Meuris, Stellarium · Licencia Arte Libre), teñidas y en modo aditivo: nunca tapan estrellas
+const FIG = await Promise.all([['../../../img/constelaciones/hercules.webp', '170,195,255', [[44, 115, 0.47188, 0.41608], [254, 477, 0.72814, 0.22171], [441, 102, 0.43543, 0.00845]]],
+  ['../../../img/constelaciones/bootes.webp', '255,205,150', [[225, 222, 0.65928, 0.60543], [365, 184, 0.76416, 0.54284], [207, 401, 0.66202, 0.79627]]]].map(async ([f, col, a]) => {
+  const im = await carga(f), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = `rgb(${col})`; x.fillRect(0, 0, c.width, c.height);
+  // afín píxel de la ilustración → coordenadas del cielo, a partir de 3 estrellas ancla
+  const [[x0, y0, u0, v0], [x1, y1, u1, v1], [x2, y2, u2, v2]] = a, d = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+  const res = (q0, q1, q2) => { const A = ((q1 - q0) * (y2 - y0) - (q2 - q0) * (y1 - y0)) / d, B = ((x1 - x0) * (q2 - q0) - (x2 - x0) * (q1 - q0)) / d; return [A, B, q0 - A * x0 - B * y0]; };
+  return { c, u: res(u0, u1, u2), v: res(v0, v1, v2) };
+}));
 const PRIV = await Promise.all([carga('privado/antes.jpg'), carga('privado/ahora.jpg')]).catch(() => null);
 audio.src = PRIV ? 'privado/musica.mp3' : 'musica.mp3';
 const T_FIN = PRIV ? T_FOTOS + 18.5 : T_FOTOS + 0.5;        // tarjeta final
@@ -272,6 +282,17 @@ function pintar(t) {
     const base = 0.22 * suave(ent(t, 45, 49));
     const her = base + 0.35 * suave(ent(t, E(10), E(10) + 1.5)) * (1 - suave(ent(t, E(12), E(12) + 1.5)));
     const boo = base + 0.35 * suave(ent(t, E(12), E(12) + 1.5)) * (1 - suave(ent(t, E(14), E(14) + 1.5)));
+    // sus figuras: aparecen cuando la carta habla de cada uno y luego quedan muy suaves
+    const fHer = 0.07 * suave(ent(t, 45, 49)) + 0.24 * suave(ent(t, E(10), E(10) + 2.5)) * (1 - suave(ent(t, E(12), E(12) + 2)));
+    const fBoo = 0.07 * suave(ent(t, 45, 49)) + 0.24 * suave(ent(t, E(12), E(12) + 2.5)) * (1 - suave(ent(t, E(14), E(14) + 2)));
+    for (const [F, a] of [[FIG[0], fHer], [FIG[1], fBoo]]) {
+      if (a <= 0) continue;
+      const iw = CIELO.width * Ec.s, ih = CIELO.height * Ec.s;
+      g.save(); g.globalCompositeOperation = 'lighter';
+      g.transform(F.u[0] * iw, F.v[0] * ih, F.u[1] * iw, F.v[1] * ih, Ec.ox + F.u[2] * iw, Ec.oy + F.v[2] * ih);
+      g.globalAlpha = a * aCielo * 0.9; g.filter = `blur(${Math.max(3, 9 * k)}px)`; g.drawImage(F.c, 0, 0);
+      g.filter = 'none'; g.globalAlpha = a * aCielo; g.drawImage(F.c, 0, 0); g.restore();
+    }
     for (const [id, a, nom, pn] of [['Her', her, 'HÉRCULES', [0.60, 0.17]], ['Boo', boo, 'BOYERO', [0.72, 0.69]]]) {
       if (a <= 0) continue;
       g.save(); g.strokeStyle = `rgba(180,200,235,${a * aCielo})`; g.lineWidth = Math.max(1, 1.4 * k); g.lineCap = 'round';
