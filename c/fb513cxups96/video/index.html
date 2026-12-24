@@ -43,7 +43,7 @@ const grabar = qs.has('grabar');
 if (grabar) document.body.classList.add('grabando');
 const $ = id => document.getElementById(id);
 const cv = $('lienzo'), g = cv.getContext('2d');
-const audio = new Audio('musica.mp3'); audio.preload = 'auto';
+const audio = new Audio(); audio.preload = 'auto';
 const FUENTE = "Georgia, 'Times New Roman', serif, 'Apple Color Emoji', 'Noto Color Emoji'";
 
 // ── Datos reales de esa noche (posiciones en la imagen del cielo, 0–1) ──
@@ -88,8 +88,7 @@ const CARTA = [
 const T_CARTA = 50;
 const INI = [], DURF = [];
 { let t = T_CARTA; CARTA.forEach((f, i) => { const d = 2.6 + 0.31 * f.split(' ').length + (i === 0 || i === 16 || i === 21 ? 0.8 : 0) + (i >= 24 ? 1.5 : 0); INI.push(t); DURF.push(d); t += d; }); }
-const T_FIN = INI.at(-1) + DURF.at(-1) + 1.5;     // tarjeta final
-const DUR = T_FIN + 11;
+const T_FOTOS = INI.at(-1) + DURF.at(-1) + 1.0;  // el antes y el después (solo en la versión privada, con sus fotos)
 const E = i => INI[i];
 
 const carga = src => new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = x; i.src = src; });
@@ -100,6 +99,11 @@ const NIV = [ // ortofoto PNOA (IGN) a varias escalas; centro = la Fuente Agria
 ];
 const NOCHE = [{ f: 'bm6.jpg', z: 6, px: 1792, cx: 0.46712, cy: 0.50439 }, { f: 'bm8.jpg', z: 8, px: 1792, cx: 0.43991, cy: 0.44614 }]; // NASA Black Marble
 const [FOTO, CIELO, ...TEX] = await Promise.all([carga('fuente.jpg'), carga('../cielo.webp'), ...[...NIV, ...NOCHE].map(n => carga(n.f))]);
+// fotos y canción de la familia: solo existen en la copia privada (no están en el repositorio público)
+const PRIV = await Promise.all([carga('privado/antes.jpg'), carga('privado/ahora.jpg')]).catch(() => null);
+audio.src = PRIV ? 'privado/musica.mp3' : 'musica.mp3';
+const T_FIN = PRIV ? T_FOTOS + 18.5 : T_FOTOS + 0.5;        // tarjeta final
+const DUR = PRIV ? 277.0 : T_FIN + 11;                       // con «O tú o nada» dura lo que la canción
 
 // ── El vuelo: planos con la ortofoto real, uno dentro de otro (como un mapa al alejarse) ──
 const LAT0 = 38.68770, LON0 = -4.10710, COS0 = Math.cos(LAT0 * Math.PI / 180);
@@ -348,7 +352,7 @@ function pintar(t) {
   }
 
   // 4. La carta
-  const aCarta = suave(ent(t, T_CARTA - 4, T_CARTA)) * (1 - suave(ent(t, T_FIN - 1, T_FIN + 1.5)));
+  const aCarta = suave(ent(t, T_CARTA - 4, T_CARTA)) * (1 - suave(ent(t, T_FOTOS - 0.5, T_FOTOS + 1.5)));
   if (aCarta > 0) {
     const Z = zonaCarta();
     const gr = V ? g.createLinearGradient(0, Z.y - H * 0.07, 0, H) : g.createLinearGradient(Z.w + W * 0.06, 0, 0, 0);
@@ -366,6 +370,33 @@ function pintar(t) {
       texto([CARTA[i]], Z.x + Z.w / 2, Z.y + Z.h * (V ? 0.55 : 0.5), Z.w * 0.86, tam, color, a * aCarta, 'center', estilo, true);
     }
   }
+  // 4b. El antes y el después: 1976 → una franja de luz dorada → 2026
+  if (PRIV && t > T_FOTOS - 1) {
+    const [A1, A2] = PRIV, tf = t - T_FOTOS;
+    const osc = suave(ent(tf, -1, 1.5)) * (1 - suave(ent(t, T_FIN, T_FIN + 2)));
+    g.fillStyle = `rgba(0,0,0,${0.82 * osc})`; g.fillRect(0, 0, W, H);
+    const aF = suave(ent(tf, 0.5, 3)) * (1 - suave(ent(t, T_FIN - 0.5, T_FIN + 1.5)));
+    if (aF > 0) {
+      const ph = V ? Math.min(H * 0.58, W * 0.84 * 4 / 3) : H * 0.74, pw = ph * 0.75;
+      const z = 1 + 0.035 * ent(tf, 0, 18.5), dw = pw * z, dh = ph * z, px = W / 2 - dw / 2, py = H * (V ? 0.40 : 0.44) - dh / 2;
+      const dib = (img) => { const r = img.width / img.height, k2 = r > 0.75 ? dh / img.height : dw / img.width; const iw = img.width * k2, ih = img.height * k2; g.drawImage(img, px + (dw - iw) / 2, py + (dh - ih) * 0.3, iw, ih); };
+      g.save(); g.globalAlpha = aF; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 40; g.fillStyle = '#000'; g.fillRect(px, py, dw, dh); g.restore();
+      const xb = px + (dw + dw * 0.4) * suave(ent(tf, 6.5, 11.5)) - dw * 0.2;   // la franja de luz cruza de izquierda a derecha
+      g.save(); g.globalAlpha = aF; g.beginPath(); g.rect(px, py, dw, dh); g.clip();
+      dib(A1);
+      g.save(); g.beginPath(); g.rect(px, py, Math.max(0, xb - px), dh); g.clip(); dib(A2); g.restore();
+      const bw = dw * 0.16, gl = g.createLinearGradient(xb - bw, 0, xb + bw, 0), ab = Math.sin(Math.PI * ent(tf, 6.5, 11.5));
+      gl.addColorStop(0, 'rgba(255,215,140,0)'); gl.addColorStop(0.5, `rgba(255,235,185,${0.85 * ab})`); gl.addColorStop(1, 'rgba(255,215,140,0)');
+      g.fillStyle = gl; g.fillRect(xb - bw, py, bw * 2, dh); g.restore();
+      g.save(); g.globalAlpha = aF * 0.9; g.strokeStyle = '#d9b46a'; g.lineWidth = Math.max(1.5, m * 0.003); g.strokeRect(px, py, dw, dh); g.restore();
+      brillo(xb, py + dh / 2, dh * 0.6, '255,220,150', 0.25 * ab * aF);
+      const c1 = 1 - suave(ent(tf, 8.5, 10)), c2 = suave(ent(tf, 10, 11.5));
+      const ty = py + dh + m * 0.035, tm = m * 0.05;
+      texto(['26 de septiembre de 1976'], W / 2, ty, W * 0.9, tm, '#f6dfa4', aF * c1 * suave(ent(tf, 1.5, 3.5)), 'center', 'italic');
+      texto(['2026'], W / 2, ty, W * 0.9, tm, '#f6dfa4', aF * c2, 'center', 'italic');
+      texto(['50 años después, la misma luz'], W / 2, ty + tm * 1.5, W * 0.9, tm * 0.7, '#e9e4d8', aF * suave(ent(tf, 12.5, 14.5)), 'center', 'italic');
+    }
+  }
   // 5. Final
   const aFin = suave(ent(t, T_FIN, T_FIN + 2.5));
   if (aFin > 0) {
@@ -374,7 +405,7 @@ function pintar(t) {
     texto(['Puertollano · 26 de septiembre de 1976'], W / 2, H * 0.34 + m * 0.1, W * 0.9, m * 0.036, '#e9e4d8', aFin, 'center', 'italic');
     if (grabar) texto(['Vuestro cielo os espera en:', qs.get('url') || location.host + '/c/fb513cxups96'], W / 2, H * 0.34 + m * 0.2, W * 0.9, m * 0.032, '#cbbf9f', aFin);
     texto(['Ortofoto: PNOA © Instituto Geográfico Nacional (CC BY 4.0) · Luces de noche: NASA Black Marble · Cielo: NASA SVS Deep Star Maps 2020 (Hipparcos, Tycho-2, Gaia). La luz de las calles es una recreación.',
-      'Música: «Home Was You», Scott Buckley (CC BY 4.0) · Planetarium by DarwinCaos'], W / 2, H * 0.85, W * 0.86, Math.max(10, m * 0.018), '#8a8476', aFin);
+      PRIV ? 'Música: «O tú o nada», Pablo Abraira · Planetarium by DarwinCaos' : 'Música: «Home Was You», Scott Buckley (CC BY 4.0) · Planetarium by DarwinCaos'], W / 2, H * 0.85, W * 0.86, Math.max(10, m * 0.018), '#8a8476', aFin);
   }
   const negro = 1 - suave(ent(t, 0, 1.5)) + suave(ent(t, DUR - 2, DUR));
   if (negro > 0) { g.fillStyle = `rgba(0,0,0,${cl(negro)})`; g.fillRect(0, 0, W, H); }
