@@ -102,7 +102,8 @@ const [FOTO, CIELO, ...TEX] = await Promise.all([carga('fuente.jpg'), carga('../
 // fotos y canción de la familia: solo existen en la copia privada (no están en el repositorio público)
 // figuras mitológicas de la app (Johan Meuris, Stellarium · Licencia Arte Libre), teñidas y en modo aditivo: nunca tapan estrellas
 const FIG = await Promise.all([['../../../img/constelaciones/hercules.webp', '170,195,255', [[44, 115, 0.47188, 0.41608], [254, 477, 0.72814, 0.22171], [441, 102, 0.43543, 0.00845]]],
-  ['../../../img/constelaciones/bootes.webp', '255,205,150', [[225, 222, 0.65928, 0.60543], [365, 184, 0.76416, 0.54284], [207, 401, 0.66202, 0.79627]]]].map(async ([f, col, a]) => {
+  ['../../../img/constelaciones/bootes.webp', '255,205,150', [[225, 222, 0.65928, 0.60543], [365, 184, 0.76416, 0.54284], [207, 401, 0.66202, 0.79627]]],
+  ['../../../img/constelaciones/corona-borealis.webp', '255,215,140', [[16, 186, 0.58889, 0.38966], [201, 203, 0.58107, 0.46651], [157, 20, 0.63513, 0.45264]]]].map(async ([f, col, a]) => {
   const im = await carga(f), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
   const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = `rgb(${col})`; x.fillRect(0, 0, c.width, c.height);
   // afín píxel de la ilustración → coordenadas del cielo, a partir de 3 estrellas ancla
@@ -285,7 +286,9 @@ function pintar(t) {
     // sus figuras: aparecen cuando la carta habla de cada uno y luego quedan muy suaves
     const fHer = 0.07 * suave(ent(t, 45, 49)) + 0.24 * suave(ent(t, E(10), E(10) + 2.5)) * (1 - suave(ent(t, E(12), E(12) + 2)));
     const fBoo = 0.07 * suave(ent(t, 45, 49)) + 0.24 * suave(ent(t, E(12), E(12) + 2.5)) * (1 - suave(ent(t, E(14), E(14) + 2)));
-    for (const [F, a] of [[FIG[0], fHer], [FIG[1], fBoo]]) {
+    // la Corona: aparece al encenderse sus estrellas y se queda, para que se vea que existe de verdad
+    const fCor = 0.07 * suave(ent(t, 45, 49)) + 0.26 * suave(ent(t, E(17) + 1.5, E(17) + 5)) * (1 - 0.45 * suave(ent(t, E(20) + 1, E(20) + 4)));
+    for (const [F, a] of [[FIG[0], fHer], [FIG[1], fBoo], [FIG[2], fCor]]) {
       if (a <= 0) continue;
       const iw = CIELO.width * Ec.s, ih = CIELO.height * Ec.s;
       g.save(); g.globalCompositeOperation = 'lighter';
