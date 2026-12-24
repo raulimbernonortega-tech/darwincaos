@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<title>El cielo de vuestra boda · Planetarium by DarwinCaos</title>
+<!-- Página privada (solo con el enlace). Vídeo animado en directo: se adapta al móvil en vertical y en horizontal. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #efe8d8; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #inicio { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #000; z-index: 5; text-align: center; padding: 24px; }
+  #inicio h1 { margin: 0; font-weight: normal; font-size: clamp(26px, 6vw, 44px); color: #f6dfa4; }
+  #inicio p { margin: 0; color: #b9b2a2; font-style: italic; }
+  #play { font: inherit; font-size: 19px; color: #f6dfa4; background: none; border: 1px solid rgba(232,196,110,.6); border-radius: 999px; padding: 14px 30px; cursor: pointer; }
+  #fin { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 8%); text-align: center; z-index: 4; opacity: 0; pointer-events: none; transition: opacity 1.5s; }
+  #fin.on { opacity: 1; pointer-events: auto; }
+  #fin a { display: inline-block; color: #f6dfa4; text-decoration: none; border: 1px solid rgba(232,196,110,.6); border-radius: 999px; padding: 12px 24px; font-size: 17px; background: rgba(0,0,0,.35); }
+  #fin button { margin-left: 8px; font: inherit; font-size: 15px; color: #b9b2a2; background: none; border: 1px solid rgba(185,178,162,.4); border-radius: 999px; padding: 11px 18px; }
+  .grabando #inicio, .grabando #fin { display: none; }
+</style>
+</head>
+<body>
+<canvas id="tierra"></canvas>
+<canvas id="lienzo"></canvas>
+<div id="inicio">
+  <h1>El cielo de vuestra boda</h1>
+  <p>Puertollano · 26 de septiembre de 1976</p>
+  <button id="play" type="button">▶ Ver</button>
+  <p style="font-size:13px">Con sonido · se puede ver con el móvil en vertical o en horizontal</p>
+</div>
+<div id="fin"><a href="../">✦ Ver el cielo de la boda</a><button id="otra" type="button">↺ Otra vez</button></div>
+
+<script type="module">
+import * as THREE from '../../../vendor/three.module.min.js';
+
+const DUR = 112;                       // segundos (lo que dura la música)
+const grabar = new URLSearchParams(location.search).has('grabar');
+if (grabar) document.body.classList.add('grabando');
+const $ = id => document.getElementById(id);
+const cv = $('lienzo'), g = cv.getContext('2d');
+const audio = new Audio('musica.mp3'); audio.preload = 'auto';
+
+// ── Datos reales de esa noche (calculados con el catálogo de estrellas; posiciones en la imagen del cielo, 0–1) ──
+const EL = [0.4475, 0.09067], ELLA = [0.59102, 0.65362], LUNA = [0.34165, 0.93229];
+const CORONA = [[0.63513, 0.45264], [0.6224, 0.48316], [0.59442, 0.4842], [0.58107, 0.46651], [0.57077, 0.45024], [0.56783, 0.42272], [0.58889, 0.38966]];
+const LINEAS = {
+  Her: [[[0.66674, 0.00002], [0.54714, -0.00705], [0.57428, 0.09994], [0.58135, 0.11768], [0.57851, 0.1289], [0.63085, 0.20945], [0.67524, 0.20999], [0.72814, 0.22171], [0.71373, 0.31806]], [[0.63085, 0.20945], [0.55981, 0.26578], [0.48094, 0.37424], [0.47188, 0.41608]], [[0.55981, 0.26578], [0.53237, 0.21457], [0.44885, 0.15436], [0.45517, 0.21436]], [[0.44744, 0.08993], [0.45175, 0.03982], [0.43543, 0.00845]], [[0.53237, 0.21457], [0.57851, 0.1289]], [[0.44744, 0.08993], [0.44885, 0.15436]]],
+  Boo: [[[0.56531, 0.72121], [0.63909, 0.7398], [0.65928, 0.60543], [0.67194, 0.48102], [0.74752, 0.45678], [0.76416, 0.54284], [0.70137, 0.60999], [0.63909, 0.7398], [0.66202, 0.79627], [0.65077, 0.82973]]],
+};
+const CARTA = [
+  'Aquella noche, en Puertollano, el cielo del oeste era este.',
+  'La luz de las estrellas tarda años en llegar hasta nosotros.',
+  'Busqué una estrella para cada uno: una cuya luz llevaba viajando casi los mismos años que teníais vosotros.',
+  'La de él, μ Herculis. Su luz salió en el verano de 1949, cuando él tenía ocho meses.',
+  'La de ella, ξ Boötis. Su luz salió en 1954, poco antes de que ella naciera.',
+  'Y entre las dos, la Corona Boreal: la corona de bodas de Ariadna, puesta en el cielo para siempre.',
+  'La luz que salió de vuestras estrellas aquella noche llegó a la Tierra en 1998 y en 2003.',
+  'Esa noche sigue viajando por el espacio. Y sigue siendo vuestra.',
+];
+const T_CARTA = 50, PASO = 6.6;        // la carta empieza a los 50 s, una frase cada 6,6 s
+
+const carga = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+const [FOTO, CIELO, ALT] = await Promise.all([carga('fuente.jpg'), carga('../cielo.webp'), carga('terreno.png')]);
+
+// ── Escena 3D: el relieve real alrededor de Puertollano (Terrarium / Mapzen, 60 m por píxel, 53 km de lado) ──
+const tv = $('tierra');
+const R3 = new THREE.WebGLRenderer({ canvas: tv, antialias: true, preserveDrawingBuffer: true });
+R3.setClearColor(0x0d0f18);
+const esc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, 10, 80000);
+esc.fog = new THREE.FogExp2(0x0d0f18, 0.00007);
+{
+  const c = document.createElement('canvas'); c.width = c.height = 896; const x = c.getContext('2d'); x.drawImage(ALT, 0, 0);
+  const d = x.getImageData(0, 0, 896, 896).data, N = 448, LADO = 53480, MPX = LADO / 896;
+  const geo = new THREE.PlaneGeometry(LADO, LADO, N - 1, N - 1); geo.rotateX(-Math.PI / 2);
+  const p = geo.attributes.position;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const k = ((j * 2) * 896 + i * 2) * 4, h = d[k] * 256 + d[k + 1] + d[k + 2] / 256 - 32768;
+    p.setY(j * N + i, h - 670);   // 0 = altura del pueblo (relieve real, sin exagerar)
+  }
+  geo.computeVertexNormals();
+  const mat = new THREE.ShaderMaterial({
+    fog: true, uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog]),
+    vertexShader: `varying vec3 vN; varying vec3 vP; #include <fog_pars_vertex>
+      void main(){ vN = normal; vP = (modelMatrix * vec4(position, 1.)).xyz; vec4 mvPosition = modelViewMatrix * vec4(position,1.); gl_Position = projectionMatrix * mvPosition; #include <fog_vertex> }`.replace(/#include <(\w+)>/g, '\n#include <$1>\n'),
+    fragmentShader: `varying vec3 vN; varying vec3 vP; #include <fog_pars_fragment>
+      void main(){
+        vec3 n = normalize(vN); float luz = clamp(dot(n, normalize(vec3(-0.75, 0.45, 0.35))), 0., 1.);
+        vec3 col = vec3(0.018, 0.024, 0.048) + vec3(0.16, 0.19, 0.28) * pow(luz, 1.6);   // la tierra de noche, solo luz de estrellas
+        float d = length(vP.xz * vec2(1.0, 1.25)) / 1500.;                     // el pueblo: luces y resplandor (recreación)
+        vec2 c = floor(vP.xz / 28.); float h = fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453);
+        vec2 j = vec2(fract(h * 17.31), fract(h * 91.7)) - 0.5;
+        vec2 f = fract(vP.xz / 28.) - 0.5 - j * 0.6; float punto = smoothstep(0.075, 0.0, length(f));
+        float dens = exp(-d * d * 1.6);
+        col += vec3(1.0, 0.70, 0.38) * punto * step(1.0 - 0.55 * dens, h) * 1.4 * dens;
+        col += vec3(1.0, 0.58, 0.28) * (0.16 * exp(-d * d) + 0.05 * exp(-d * 0.7));
+        gl_FragColor = vec4(col, 1.);
+        #include <fog_fragment>
+      }`.replace(/#include <(\w+)>/g, '\n#include <$1>\n'),
+  });
+  const malla = new THREE.Mesh(geo, mat); malla.position.set(-(414.37 - 448) * MPX, 0, -(508.29 - 448) * MPX); esc.add(malla);  // el pueblo en el centro
+  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(400000, 400000).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x05060a, fog: true }));
+  suelo.position.y = -120; esc.add(suelo);
+}
+
+// ── Utilidades ──
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ent = (t, a, b) => cl((t - a) / (b - a));                         // 0→1 entre a y b
+const suave = x => x * x * (3 - 2 * x);
+let W = 0, H = 0, DPR = 1;
+function medir() {
+  DPR = grabar ? 1 : Math.min(2, devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  R3.setPixelRatio(DPR); R3.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+}
+addEventListener('resize', () => { medir(); if (!corriendo) pintar(tActual); });
+medir();
+const vertical = () => H >= W;
+
+// Encuadre del cielo: qué parte de la imagen se ve (zona de la historia: de μ Her a Arturo)
+function encuadre(t) {
+  const iw = CIELO.width, ih = CIELO.height;
+  const zonaCielo = vertical() ? [W, H * 0.70] : [W * 0.62, H];        // donde no tapa la carta
+  const cartaOn = suave(ent(t, T_CARTA - 4, T_CARTA));
+  const zw = vertical() ? 0.40 : 0.46, zh = 0.86;
+  const zW = W - (W - zonaCielo[0]) * cartaOn, zH = H - (H - zonaCielo[1]) * cartaOn;
+  // la cámara sube del horizonte (abajo) a la zona de las estrellas
+  const sube = suave(ent(t, 22, 31));
+  const fx = 0.555, fy = 0.94 + (0.42 - 0.94) * sube;
+  let s = Math.min(zW / (zw * iw), zH / (zh * ih)); s = Math.max(s, W / iw, H / ih);
+  // que el centro de la historia pueda quedar en medio de la zona libre sin que se vea el borde de la imagen
+  let ox = zW / 2 - fx * iw * s, oy = zH / 2 - fy * ih * s;
+  ox = cl(ox, W - iw * s - (W - zW), 0); oy = cl(oy, H - ih * s - (H - zH), 0);
+  return { s, ox, oy, X: p => ox + p[0] * iw * s, Y: p => oy + p[1] * ih * s };
+}
+
+function brillo(x, y, r, color, a) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, `rgba(${color},${a})`); gr.addColorStop(0.18, `rgba(${color},${a * 0.55})`); gr.addColorStop(0.5, `rgba(${color},${a * 0.14})`); gr.addColorStop(1, `rgba(${color},0)`);
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+}
+function latido(t) { const f = ((t % 2.4) / 2.4); return Math.exp(-(((f - 0.06) / 0.05) ** 2)) + 0.7 * Math.exp(-(((f - 0.26) / 0.06) ** 2)); }
+
+function texto(lineas, x, y, ancho, tam, color, alpha, alinear = 'center', estilo = '') {
+  g.save(); g.globalAlpha = alpha; g.fillStyle = color; g.textAlign = alinear; g.textBaseline = 'top';
+  g.font = `${estilo} ${tam}px Georgia, serif`; g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = tam * 0.5;
+  let yy = y;
+  for (const frase of lineas) {
+    const pal = frase.split(' '); let l = '';
+    for (const w of pal) { const p = l ? l + ' ' + w : w; if (g.measureText(p).width > ancho && l) { g.fillText(l, x, yy); yy += tam * 1.38; l = w; } else l = p; }
+    g.fillText(l, x, yy); yy += tam * 1.38;
+  }
+  g.restore(); return yy;
+}
+
+// ── Una imagen del vídeo en el instante t ──
+function pintar(t) {
+  tActual = t;
+  g.clearRect(0, 0, W, H);
+  const m = Math.min(W, H);
+
+  // 1. La Fuente Agria (0–11 s)
+  const aFoto = 1 - suave(ent(t, 8.5, 11.5));
+  // 2. Subiendo sobre Puertollano (9–24 s)
+  const aTierra = suave(ent(t, 8.5, 11)) * (1 - suave(ent(t, 21.5, 24.5)));
+  tv.style.opacity = aTierra;
+  if (aTierra > 0) {
+    // sube mirando al pueblo y se va girando hacia el oeste; al final levanta la vista al horizonte
+    const uA = suave(ent(t, 9, 18.5)), uB = suave(ent(t, 18.5, 23.5));
+    const alt = 450 * Math.pow(4200 / 450, uA);
+    const az = (266 - 360) * suave(ent(t, 11, 19)), pA = -88 + 60 * uA, pit = pA + (-1 - pA) * uB;
+    const A = THREE.MathUtils.degToRad(az), PA = THREE.MathUtils.degToRad(pA), P = THREE.MathUtils.degToRad(pit);
+    const dist = alt / Math.sin(-PA);
+    cam.position.set(-Math.sin(A) * Math.cos(PA) * dist, alt, Math.cos(A) * Math.cos(PA) * dist);
+    cam.lookAt(cam.position.x + Math.sin(A) * Math.cos(P) * 100, alt + Math.sin(P) * 100, cam.position.z - Math.cos(A) * Math.cos(P) * 100);
+    R3.render(esc, cam);
+  }
+  // 3. El cielo de esa noche (desde los 21 s)
+  const aCielo = suave(ent(t, 21, 25));
+  if (aCielo > 0) {
+    const E = encuadre(t);
+    g.globalAlpha = aCielo; g.drawImage(CIELO, E.ox, E.oy, CIELO.width * E.s, CIELO.height * E.s); g.globalAlpha = 1;
+    const k = E.s * CIELO.width / 3200;                                  // tamaño de las cosas según el zoom
+    // constelaciones de cada uno, muy suaves (Hércules y el Boyero)
+    const aLin = 0.32 * suave(ent(t, 31, 37)) * aCielo;
+    if (aLin > 0) {
+      g.save(); g.strokeStyle = `rgba(180,200,235,${aLin})`; g.lineWidth = Math.max(1, 1.4 * k); g.lineCap = 'round';
+      for (const id of ['Her', 'Boo']) for (const pl of LINEAS[id]) { g.beginPath(); pl.forEach((p, i) => i ? g.lineTo(E.X(p), E.Y(p)) : g.moveTo(E.X(p), E.Y(p))); g.stroke(); }
+      g.restore();
+      const aN = aLin / 0.32 * 0.55;
+      g.save(); g.globalAlpha = aN; g.fillStyle = '#9fb2d6'; g.font = `${Math.max(11, 22 * k)}px Georgia, serif`; g.textAlign = 'center'; g.letterSpacing = '4px';
+      g.fillText('HÉRCULES', E.X([0.60, 0.17]), E.Y([0.60, 0.17])); g.fillText('BOYERO', E.X([0.72, 0.68]), E.Y([0.72, 0.68])); g.restore();
+    }
+    // la Corona Boreal se enciende poco a poco: estrella a estrella y luego una luz cálida suave
+    CORONA.forEach((p, i) => { const a = suave(ent(t, 41 + i * 0.9, 43 + i * 0.9)) * 0.75; if (a > 0) brillo(E.X(p), E.Y(p), 26 * k, '255,196,120', a); });
+    const aCor = suave(ent(t, 46, 52)) * (0.75 + 0.25 * Math.sin(t * 1.05));
+    if (aCor > 0) { const cx = CORONA.reduce((a, p) => a + p[0], 0) / 7, cy = CORONA.reduce((a, p) => a + p[1], 0) / 7; brillo(E.X([cx, cy]), E.Y([cx, cy]), 260 * k, '255,170,85', 0.30 * aCor); }
+    // las dos estrellas laten
+    const aLat = suave(ent(t, 32, 35));
+    for (const [p, d] of [[EL, 0], [ELLA, 0.35]]) {
+      if (!aLat) break;
+      const b = latido(t - d); brillo(E.X(p), E.Y(p), (38 + 26 * b) * k, '255,240,205', aLat * (0.55 + 0.45 * b));
+      const f = ((t - d) % 2.4) / 2.4; g.save(); g.strokeStyle = `rgba(232,196,110,${aLat * 0.6 * (1 - f)})`; g.lineWidth = Math.max(1, 1.5 * k);
+      g.beginPath(); g.arc(E.X(p), E.Y(p), (20 + 70 * f) * k, 0, 7); g.stroke(); g.restore();
+    }
+    // sus nombres
+    const aNom = suave(ent(t, 36, 39));
+    if (aNom > 0) {
+      const tam = Math.max(15, 30 * k), dx = 52 * k;
+      texto(['μ Herculis'], E.X(EL) + dx, E.Y(EL) - tam * 0.9, 9999, tam, '#f6dfa4', aNom, 'left');
+      texto(['él · Hércules'], E.X(EL) + dx, E.Y(EL) + tam * 0.45, 9999, tam * 0.72, '#cbbf9f', aNom, 'left', 'italic');
+      texto(['ξ Boötis'], E.X(ELLA) + dx, E.Y(ELLA) - tam * 0.9, 9999, tam, '#f6dfa4', aNom, 'left');
+      texto(['ella · el Boyero'], E.X(ELLA) + dx, E.Y(ELLA) + tam * 0.45, 9999, tam * 0.72, '#cbbf9f', aNom, 'left', 'italic');
+    }
+    const aLuna = suave(ent(t, 27, 30)) * (1 - suave(ent(t, 44, 47)));
+    if (aLuna > 0) texto(['la Luna, poniéndose'], E.X(LUNA), E.Y(LUNA) - Math.max(16, 34 * k), 9999, Math.max(12, 20 * k), '#b9b2a2', aLuna * 0.8, 'center', 'italic');
+  }
+  // foto encima (se va disolviendo cuando la cámara empieza a subir)
+  if (aFoto > 0) {
+    const z = 1.0 + 0.10 * ent(t, 0, 11) + 0.6 * suave(ent(t, 8.5, 11.5));
+    const s = Math.max(W / FOTO.width, H / FOTO.height) * z, fx = 0.53, fy = 0.52 - 0.06 * ent(t, 0, 11);
+    g.globalAlpha = aFoto * suave(ent(t, 0, 1.8));
+    g.drawImage(FOTO, W / 2 - fx * FOTO.width * s, H / 2 - fy * FOTO.height * s, FOTO.width * s, FOTO.height * s);
+    g.globalAlpha = 1;
+    const aT = suave(ent(t, 1.6, 3.4)) * (1 - suave(ent(t, 7, 9)));
+    if (aT > 0) {
+      const vg = g.createLinearGradient(0, H * 0.55, 0, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${0.65 * aT})`); g.fillStyle = vg; g.fillRect(0, H * 0.55, W, H * 0.45);
+      texto(['Puertollano'], W / 2, H * 0.78, W * 0.9, m * 0.085, '#f6dfa4', aT);
+      texto(['26 de septiembre de 1976 · 20:45'], W / 2, H * 0.78 + m * 0.115, W * 0.9, m * 0.040, '#e9e4d8', aT, 'center', 'italic');
+    }
+  }
+  if (aTierra > 0.05 && t > 12 && t < 22) texto(['Puertollano, desde el cielo'], W / 2, H * 0.08, W * 0.9, m * 0.036, '#cbbf9f', 0.7 * suave(ent(t, 12.5, 14)) * (1 - suave(ent(t, 19, 21))), 'center', 'italic');
+
+  // 4. La carta
+  const aCarta = suave(ent(t, T_CARTA - 4, T_CARTA)) * (1 - suave(ent(t, DUR - 9, DUR - 6)));
+  if (aCarta > 0) {
+    const V = vertical(), x0 = V ? 0 : W * 0.62, y0 = V ? H * 0.70 : 0, cw = V ? W : W * 0.38, ch = V ? H * 0.30 : H;
+    const gr = V ? g.createLinearGradient(0, y0 - H * 0.06, 0, H) : g.createLinearGradient(x0 - W * 0.05, 0, W, 0);
+    gr.addColorStop(0, 'rgba(2,3,8,0)'); gr.addColorStop(0.25, `rgba(2,3,8,${0.78 * aCarta})`); gr.addColorStop(1, `rgba(2,3,8,${0.9 * aCarta})`);
+    g.fillStyle = gr; V ? g.fillRect(0, y0 - H * 0.06, W, H) : g.fillRect(x0 - W * 0.05, 0, W, H);
+    const i = cl(Math.floor((t - T_CARTA) / PASO), 0, CARTA.length - 1), tf = t - T_CARTA - i * PASO;
+    const a = t < T_CARTA ? 0 : suave(ent(tf, 0, 1.2)) * (i === CARTA.length - 1 ? 1 : 1 - suave(ent(tf, PASO - 1, PASO)));
+    const tam = V ? Math.min(W * 0.058, ch * 0.13) : Math.min(cw * 0.075, H * 0.05);
+    texto([CARTA[i]], x0 + cw / 2, y0 + ch * (V ? 0.18 : 0.38), cw * 0.84, tam, '#efe8d8', a * aCarta, 'center', 'italic');
+    // ✦ y número de frase
+    texto(['✦'], x0 + cw / 2, y0 + ch * (V ? 0.04 : 0.28), cw, tam * 0.8, '#e8c46e', 0.8 * aCarta);
+  }
+  // 5. Final
+  const aFin = suave(ent(t, DUR - 8, DUR - 5));
+  if (aFin > 0) {
+    g.fillStyle = `rgba(0,0,0,${0.55 * aFin})`; g.fillRect(0, 0, W, H);
+    texto(['El cielo de vuestra boda'], W / 2, H * 0.36, W * 0.9, m * 0.07, '#f6dfa4', aFin);
+    texto(['Puertollano · 26 de septiembre de 1976'], W / 2, H * 0.36 + m * 0.1, W * 0.9, m * 0.036, '#e9e4d8', aFin, 'center', 'italic');
+    texto(['Vuestro cielo os espera en:', 'darwincaos.com/c/fb513cxups96'], W / 2, H * 0.36 + m * 0.2, W * 0.9, m * 0.032, '#cbbf9f', aFin);
+    texto(['Cielo real: Hipparcos, Tycho-2 y Gaia (NASA Deep Star Maps 2020). Relieve: Mapzen/Terrarium; el resplandor del pueblo es una recreación.', 'Música: «Home Was You», Scott Buckley (CC BY 4.0) · Planetarium by DarwinCaos'], W / 2, H * 0.86, W * 0.86, Math.max(10, m * 0.018), '#7f7a6e', aFin);
+  }
+  // fundido de entrada y de salida
+  const negro = 1 - suave(ent(t, 0, 1.5)) + suave(ent(t, DUR - 1.5, DUR));
+  if (negro > 0) { g.fillStyle = `rgba(0,0,0,${cl(negro)})`; g.fillRect(0, 0, W, H); }
+}
+let tActual = 0, corriendo = false;
+
+function bucle() {
+  if (!corriendo) return;
+  const t = audio.currentTime;
+  pintar(t);
+  if (t >= DUR - 6) $('fin').classList.add('on');
+  if (audio.ended || t >= DUR) { corriendo = false; pintar(DUR - 2); return; }
+  requestAnimationFrame(bucle);
+}
+function empezar() { $('inicio').style.display = 'none'; $('fin').classList.remove('on'); audio.currentTime = 0; audio.play(); corriendo = true; requestAnimationFrame(bucle); }
+$('play').onclick = empezar; $('otra').onclick = empezar;
+pintar(0);
+window.cuadro = t => { pintar(t); return true; };   // para grabar el vídeo imagen a imagen
+window.listo = true;
+</script>
+</body>
+</html>
