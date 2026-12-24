@@ -64,6 +64,8 @@ async function abrir(b, lang = 'es') {
   for (const id of con3d) {
     await p.evaluate(id => { const P = window.__planetario; P.openInfo(P.CATALOG().find(e => e.id === id)); document.getElementById('infoObject').click(); }, id);
     await p.waitForTimeout(3500);
+    // El primero en abrirse (el Sol) a veces tarda más en poner sus nombres: esperamos hasta 8 s más antes de contar
+    await p.waitForFunction(() => document.getElementById('objLabels').children.length > 0, null, { timeout: 8000 }).catch(() => {});
     foto.modo3d[id] = await p.evaluate(() => { const $ = id => document.getElementById(id); return { abierto: !$('objView').hidden && getComputedStyle($('objView')).display !== 'none', titulo: $('objTitle').textContent, nombres: $('objLabels').children.length, boton_luz: !$('objLight').hidden }; });
     await p.evaluate(() => document.getElementById('objClose').click()); await p.waitForTimeout(600);
   }
