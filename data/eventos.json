@@ -1,6 +1,22 @@
 {
- "actualizado": "2026-12-24T03:29:44.650Z",
+ "actualizado": "2026-12-24T11:44:03.790Z",
  "videos": [
+  {
+   "id": "LAUuD4KiRyw",
+   "titulo": "Esto te SALVARÍA del meteorito en Ciudad de México (y lo tienes al lado)",
+   "fecha": "2026-12-24T01:00:17+00:00",
+   "corto": true,
+   "url": "https://www.youtube.com/shorts/LAUuD4KiRyw",
+   "miniatura": "https://i1.ytimg.com/vi/LAUuD4KiRyw/hqdefault.jpg"
+  },
+  {
+   "id": "yA_U34sK1JI",
+   "titulo": "¿Naciste en DICIEMBRE? Esta constelación no sale en tu horóscopo",
+   "fecha": "2026-12-24T01:00:13+00:00",
+   "corto": true,
+   "url": "https://www.youtube.com/shorts/yA_U34sK1JI",
+   "miniatura": "https://i2.ytimg.com/vi/yA_U34sK1JI/hqdefault.jpg"
+  },
   {
    "id": "Vh52J-wLhRo",
    "titulo": "La TIERRA se TAMBALEA: por qué el Sol ya no está en tu signo",
@@ -657,19 +673,6 @@
    "relevante": false
   },
   {
-   "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fecha": "2026-12-24T19:47:00Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Long March 4B | Unknown Payload",
    "fecha": "2026-12-26T11:40:00Z",
    "estado": "Go",
@@ -692,6 +695,19 @@
    "mision": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
    "tipo": "Earth Science",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "fecha": "2026-12-26T19:18:00Z",
+   "estado": "Go",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
    "enlace": null,
    "relevante": false
   },
@@ -1167,6 +1183,18 @@
  ],
  "noticias": [
   {
+   "titulo": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+   "resumen": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+   "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-24T10:00:00Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 9,
+   "mini": "data/miniaturas/954de8f9dab7e2.jpg"
+  },
+  {
    "titulo": "La sonda europea BepiColombo no logra desprenderse del parasol de Mio en órbita de Mercurio",
    "resumen": "El pasado 9 de diciembre de 2026 la sonda japonesa Mio se separó del orbitador europeo, saliendo del enorme parasol que la había protegido del Sol durante los ocho años […] La entrada La sonda europea BepiColombo no logra desprenderse del parasol de Mio en órbita de Mercurio fue ",
    "url": "https://danielmarin.naukas.com/2026/12/24/la-sonda-europea-bepicolombo-no-logra-desprenderse-del-parasol-de-mio-en-orbita-de-mercurio/",
@@ -1216,18 +1244,6 @@
    "espacio": false,
    "puntos": 8,
    "mini": "data/miniaturas/8922c1d1a77de1.jpg"
-  },
-  {
-   "titulo": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
-   "resumen": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launc",
-   "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
-   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20260828-admin-0036large.jpg",
-   "fuente": "NASA",
-   "fecha": "2026-12-22T20:29:55Z",
-   "destacado": false,
-   "idioma": "en",
-   "puntos": 8,
-   "mini": "data/miniaturas/78346dbedc70b1.jpg"
   },
   {
    "titulo": "La ESA cancela el módulo de repostaje de la estación lunar Gateway y estudia llevar el de habitación a la superficie de la Luna",
@@ -1378,6 +1394,18 @@
   ],
   "en": [
    {
+    "titulo": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+    "resumen": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+    "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+    "imagen": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg",
+    "fuente": "NASA",
+    "fecha": "2026-12-24T10:00:00Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 9,
+    "mini": "data/miniaturas/954de8f9dab7e2.jpg"
+   },
+   {
     "titulo": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
     "resumen": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, M",
     "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
@@ -1448,18 +1476,6 @@
     "idioma": "en",
     "puntos": 6,
     "mini": "data/miniaturas/f360b568d6a5b5.jpg"
-   },
-   {
-    "titulo": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
-    "resumen": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct relevance to astrobiology and exoplanets. Its clouds are dominated by concentrated sulfuric acid, a solvent that may be m",
-    "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/niac-2026-phase-2-carr.png",
-    "fuente": "NASA",
-    "fecha": "2026-12-18T15:27:54Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/93cc0bf4a726da.jpg"
    },
    {
     "titulo": "A Lunar Long-Baseline Optical Imaging Interferometer: Artemis-enabled Stellar Imager (AeSI)",
