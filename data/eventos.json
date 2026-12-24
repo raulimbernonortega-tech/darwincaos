@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T18:58:39.275Z",
+ "actualizado": "2026-12-24T23:37:37.357Z",
  "videos": [
   {
    "id": "o9RHN4NC62E",
@@ -681,19 +681,6 @@
    "relevante": false
   },
   {
-   "nombre": "Electron | BlackSky Gen-3 7",
-   "fecha": "2026-12-26T12:45:00Z",
-   "estado": "Go",
-   "proveedor": "Rocket Lab",
-   "cohete": "Electron",
-   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "mision": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
-   "tipo": "Earth Science",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
    "fecha": "2026-12-26T19:18:00Z",
    "estado": "Go",
@@ -716,6 +703,19 @@
    "mision": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation.",
    "tipo": "Communications",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_thumbnail_20240925074607.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Electron | BlackSky Gen-3 7",
+   "fecha": "2026-12-27T12:15:00Z",
+   "estado": "Go",
+   "proveedor": "Rocket Lab",
+   "cohete": "Electron",
+   "lugar": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "mision": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
+   "tipo": "Earth Science",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -768,19 +768,6 @@
    "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
    "tipo": "Communications",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Falcon 9 Block 5 | NROL-195",
-   "fecha": "2027-01-03T08:50:00Z",
-   "estado": "TBC",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241024165957.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -900,6 +887,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192522.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | NROL-195",
+   "fecha": "2027-01-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241024165957.jpeg",
+   "enlace": null,
+   "relevante": false
   },
   {
    "nombre": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer C",
@@ -1191,6 +1191,17 @@
  ],
  "noticias": [
   {
+   "titulo": "NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration",
+   "resumen": "To cap off 2026, a year that has seen significant changes to NASA’s human exploration…\nThe post NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration appeared first on NASASpaceFlight.com.",
+   "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/",
+   "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/072A8A90-8A98-4A41-BF80-EA93C8FFB30C.jpeg",
+   "fuente": "NASASpaceflight",
+   "fecha": "2026-12-24T20:30:53Z",
+   "destacado": false,
+   "idioma": "en",
+   "puntos": 10
+  },
+  {
    "titulo": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
    "resumen": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
    "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
@@ -1201,19 +1212,6 @@
    "idioma": "en",
    "puntos": 9,
    "mini": "data/miniaturas/954de8f9dab7e2.jpg"
-  },
-  {
-   "titulo": "La sonda europea BepiColombo no logra desprenderse del parasol de Mio en órbita de Mercurio",
-   "resumen": "El pasado 9 de diciembre de 2026 la sonda japonesa Mio se separó del orbitador europeo, saliendo del enorme parasol que la había protegido del Sol durante los ocho años […] La entrada La sonda europea BepiColombo no logra desprenderse del parasol de Mio en órbita de Mercurio fue ",
-   "url": "https://danielmarin.naukas.com/2026/12/24/la-sonda-europea-bepicolombo-no-logra-desprenderse-del-parasol-de-mio-en-orbita-de-mercurio/",
-   "imagen": "https://danielmarin.naukas.com/files/2026/12/HZ1sAMJW8AA98vr-580x326.jpeg",
-   "fuente": "Eureka (Daniel Marín)",
-   "fecha": "2026-12-23T23:02:49.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 8,
-   "mini": "data/miniaturas/319634a5af51be.jpg"
   },
   {
    "titulo": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
@@ -1296,6 +1294,32 @@
  "noticiasPorIdioma": {
   "es": [
    {
+    "titulo": "Los astronautas de la Estación Espacial Internacional esperaban una Nochebuena tranquila. Hasta que algo se volvió a romper",
+    "resumen": "A la tripulación de la Estación Espacial Internacional (EEI) le esperan unas navidades moviditas . El fallo de uno de los circuitos externos de refrigeración de las instalaciones les ha llevado a tomar medidas de seguridad y a planificar tres paseos espaciales para repararlo ante",
+    "url": "https://www.xataka.com/espacio/estacion-espacial-internacional-tiene-problema-su-refrigeracion-dos-astronautas-tendran-que-trabajar-nochebuena-para-solucionarlo",
+    "imagen": "https://i.blogs.es/f6d95a/caminatas-estacion-espacial-internacional/1024_2000.jpeg",
+    "fuente": "Xataka",
+    "fecha": "2026-12-23T16:30:26.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 8,
+    "mini": "data/miniaturas/23fa4493b48a10.jpg"
+   },
+   {
+    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
+    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
+    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
+    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
+    "fuente": "El País",
+    "fecha": "2026-12-18T10:53:42.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 10,
+    "mini": "data/miniaturas/83a3e46361acd4.jpg"
+   },
+   {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
     "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
@@ -1309,17 +1333,17 @@
     "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
    },
    {
-    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
-    "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
-    "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-14T20:01:08.000Z",
+    "titulo": "La curiosa forma en que el cometa 3I/ATLAS refleja la luz…",
+    "resumen": "El cometa 3I/ATLAS es el tercer objeto interestelar que ha visitado el Sistema Solar y, ahora, se ha analizado cómo refleja la luz del Sol. Es interesantísimo porque supone una gran oportunidad para estudiar mejor un objeto que se formó en otra región de la Vía Láctea y que llegó",
+    "url": "https://www.astrobitacora.com/la-curiosa-forma-en-que-el-cometa-3i-atlas-refleja-la-luz/?utm_source=rss&utm_medium=rss&utm_campaign=la-curiosa-forma-en-que-el-cometa-3i-atlas-refleja-la-luz",
+    "imagen": "https://www.astrobitacora.com/wp-content/uploads/2025/10/3i-atlas-color-gemini.jpg",
+    "fuente": "Astrobitácora",
+    "fecha": "2026-12-14T18:11:24.000Z",
     "destacado": false,
     "idioma": "es",
     "espacio": true,
-    "puntos": 12,
-    "mini": "data/miniaturas/9a9874357a8ac4.jpg"
+    "puntos": 9,
+    "mini": "data/miniaturas/11e2611eb709fc.jpg"
    },
    {
     "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1348,19 +1372,6 @@
     "mini": "data/miniaturas/3710082728da86.jpg"
    },
    {
-    "titulo": "La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte",
-    "resumen": "La NASA ha perdido dos orbitadores marcianos en seis meses. Si en junio se daba por finalizada la misión de la sonda MAVEN, ahora le ha tocado el turno a […] La entrada La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte fue escrita en Eureka . Astronáutica M",
-    "url": "https://danielmarin.naukas.com/2026/12/10/la-sonda-mars-odyssey-finaliza-su-mision-tras-25-anos-alrededor-de-marte/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/imagesmars20141019odyssey-16-9-580x326.jpg",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-09T23:27:48.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/cc9a25e975bad9.jpg"
-   },
-   {
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
     "resumen": "Siete nuevas vistas captadas por el telescopio espacial Nancy Grace Roman de la NASA demuestran su capacidad de hacer rápidos sondeos del universo en alta resolución, y validan nuevas tecnologías que, más adelante, serán utilizadas para obtener imágenes directas de planetas fuera",
     "url": "https://ciencia.nasa.gov/universo/primeras-imagenes-telescopio-roman-nasa/",
@@ -1385,22 +1396,20 @@
     "espacio": true,
     "puntos": 11,
     "mini": "data/miniaturas/ee903150df975e.jpg"
-   },
-   {
-    "titulo": "La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa",
-    "resumen": "China se ha convertido en el tercer país en recoger muestras de un asteroide tras Japón y Estados Unidos el 5 de diciembre de 2026 al completar la sonda Tianwen […] La entrada La sonda china Tianwen 2 recoge muestras del asteroide Kamo‘oalewa fue escrita en Eureka . Astronáutica ",
-    "url": "https://danielmarin.naukas.com/2026/12/05/la-sonda-china-tianwen-2-recoge-muestras-del-asteroide-kamooalewa/",
-    "imagen": "https://danielmarin.naukas.com/files/2026/12/Captura-de-pantalla-2026-12-05-a-las-23.22.59-580x579.png",
-    "fuente": "Eureka (Daniel Marín)",
-    "fecha": "2026-12-05T21:28:22.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/6391d1759a0c43.jpg"
    }
   ],
   "en": [
+   {
+    "titulo": "NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration",
+    "resumen": "To cap off 2026, a year that has seen significant changes to NASA’s human exploration…\nThe post NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration appeared first on NASASpaceFlight.com.",
+    "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/",
+    "imagen": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/072A8A90-8A98-4A41-BF80-EA93C8FFB30C.jpeg",
+    "fuente": "NASASpaceflight",
+    "fecha": "2026-12-24T20:30:53Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 10
+   },
    {
     "titulo": "Emergency spacewalk begins to replace failed space station coolant pump",
     "resumen": "Two astronauts floated outside the International Space Station Thursday for an urgent Christmas Eve spacewalk, the first of at least two needed to replace an ammonia pump that failed Monday, shutting down one of two coolant loops that are used to keep the lab's electronics from o",
@@ -1436,18 +1445,6 @@
     "idioma": "en",
     "puntos": 9,
     "mini": "data/miniaturas/225f0d54960a42.jpg"
-   },
-   {
-    "titulo": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
-    "resumen": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover has operated for 5,112 Martian days, or sols (a Martian day is 24",
-    "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
-    "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26844-curiosity-selfie-.jpg",
-    "fuente": "NASA",
-    "fecha": "2026-12-23T16:02:41Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/5d8b8901632f92.jpg"
    },
    {
     "titulo": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
