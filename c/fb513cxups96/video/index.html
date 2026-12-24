@@ -69,7 +69,7 @@ const CARTA = [
   'Ángel, la tuya es μ Herculis, en la constelación de Hércules.',                                                        // 10
   'Su luz salió de allí en el verano de 1949, cuando tú eras un bebé. Y recorrió 256 billones de kilómetros sin detenerse ni un segundo.', // 11
   'Mari Carmen, la tuya es ξ Boötis, en la constelación del Boyero.',                                                     // 12
-  'Su luz salió casi exactamente un año antes de que nacieras, como si ya supiera que ibas a llegar. Y recorrió 207 billones de kilómetros hasta ti.', // 13
+  'Su luz salió de allí como si ya supiera que ibas a llegar. Y recorrió 207 billones de kilómetros hasta ti.', // 13
   'Las dos estrellas salieron en años distintos, desde dos lugares del universo separados entre sí por casi dieciocho años luz.', // 14
   'Y aun así, las dos llegaron a la vez al mismo cielo, sobre el mismo pueblo, la misma noche: la noche de vuestra boda.', // 15
   'Pero hay algo más.',                                                                                                   // 16
@@ -164,20 +164,25 @@ function medir() {
 addEventListener('resize', () => { medir(); if (!corriendo) pintar(tActual); });
 medir();
 const vertical = () => H >= W;
-const zonaCarta = () => vertical() ? { x: 0, y: H * 0.64, w: W, h: H * 0.36 } : { x: W * 0.60, y: 0, w: W * 0.40, h: H };
+const zonaCarta = () => vertical() ? { x: 0, y: H * 0.64, w: W, h: H * 0.36 } : { x: 0, y: 0, w: W * 0.36, h: H };   // en horizontal, la carta a la izquierda (sobre la Vía Láctea), el cielo de la historia a la derecha
 
-// Encuadre del cielo: la zona de la historia (de μ Her a Arturo) en la parte que no tapa la carta
+// Encuadre del cielo: la zona de la historia en la parte que no tapa la carta, con acercamientos a cada estrella y a la Corona
+const VISTA = { fx: 0.59, fy: 0.415, span: 0.80 };              // toda la historia: de μ Herculis a Arturo
+const CERCA = { el: { fx: 0.50, fy: 0.14, span: 0.30 }, ella: { fx: 0.635, fy: 0.665, span: 0.30 }, corona: { fx: 0.60, fy: 0.44, span: 0.24 } };
 function encuadre(t) {
   const iw = CIELO.width, ih = CIELO.height, Z = zonaCarta(), V = vertical();
   const on = suave(ent(t, T_CARTA - 5, T_CARTA));
-  const zW = V ? W : mezcla(W, Z.x, on), zH = V ? mezcla(H, Z.y, on) : H;
+  // zona libre para el cielo
+  const zx = V ? 0 : Z.w * on, zy = 0, zW = W - zx, zH = V ? mezcla(H, Z.y, on) : H;
   const sube = suave(ent(t, 39.5, 48.5));
-  const fx = 0.585, fy = mezcla(0.95, 0.425, sube);
-  // que quepa toda la historia (de μ Herculis, arriba, a Arturo, abajo); bajo la carta la imagen puede no llegar
-  let s = Math.min(zW / (0.48 * iw), zH / (0.76 * ih)); s = Math.max(s, (V ? W : zW) / iw, (V ? zH : H) / ih);
-  let ox = zW / 2 - fx * iw * s, oy = zH / 2 - fy * ih * s;
+  let fx = VISTA.fx, fy = mezcla(0.95, VISTA.fy, sube), ls = Math.log(VISTA.span);
+  const ir = (c, a, b) => { const w = suave(ent(t, a, a + 2.8)) * (1 - suave(ent(t, b, b + 2.8))); fx = mezcla(fx, c.fx, w); fy = mezcla(fy, c.fy, w); ls = mezcla(ls, Math.log(c.span), w); };
+  ir(CERCA.el, E(10), E(12) - 0.6); ir(CERCA.ella, E(12), E(14) - 0.6); ir(CERCA.corona, E(17), E(20) - 0.4);
+  let s = zH / (Math.exp(ls) * ih);
+  s = Math.max(s, W / iw, (V ? zH : H) / ih);
+  let ox = zx + zW / 2 - fx * iw * s, oy = zy + zH / 2 - fy * ih * s;
   ox = cl(ox, W - iw * s, 0); oy = cl(oy, (V ? zH : H) - ih * s, 0);
-  return { s, ox, oy, X: p => ox + p[0] * iw * s, Y: p => oy + p[1] * ih * s };
+  return { s, ox, oy, X: p => ox + p[0] * iw * s, Y: p => oy + p[1] * ih * s, zx, zW, zH };
 }
 function brillo(x, y, r, color, a) {
   if (a <= 0) return;
@@ -305,14 +310,18 @@ function pintar(t) {
       g.save(); g.strokeStyle = `rgba(232,196,110,${aLat * 0.6 * (1 - f)})`; g.lineWidth = Math.max(1, 1.5 * k);
       g.beginPath(); g.arc(x, y, (20 + 70 * f) * k, 0, 7); g.stroke(); g.restore();
     });
-    // su luz viajando hacia Puertollano
-    for (const [p, i] of [[EL, 11], [ELLA, 13]]) {
-      const u = ent(t, E(i) + 0.3, E(i) + DURF[i] - 0.5); if (u <= 0 || u >= 1) continue;
-      const x0 = X(p), y0 = Y(p), x1 = mezcla(x0, W * 0.45, 0.4), y1 = V ? zonaCarta().y : H;
-      g.save(); g.strokeStyle = `rgba(255,230,170,${0.35 * Math.sin(Math.PI * u)})`; g.lineWidth = Math.max(1, 1.2 * k);
-      g.beginPath(); g.moveTo(x0, y0); g.lineTo(mezcla(x0, x1, u), mezcla(y0, y1, u)); g.stroke(); g.restore();
-      brillo(mezcla(x0, x1, u), mezcla(y0, y1, u), 16 * k, '255,235,190', Math.sin(Math.PI * u));
+    // su luz viaja hacia Puertollano: la de él sale antes (1949), la de ella después (1954), y llegan a la vez la noche de la boda
+    const T_LLEGA = E(15) + DURF[15] * 0.62, meta = [Ec.zx + Ec.zW * 0.36, Ec.zH * 0.95];
+    for (const [p, t0] of [[EL, E(11) + 0.4], [ELLA, E(13) + 0.4]]) {
+      const u = ent(t, t0, T_LLEGA), fuera = 1 - suave(ent(t, T_LLEGA, T_LLEGA + 2)); if (u <= 0 || fuera <= 0) continue;
+      const x0 = X(p), y0 = Y(p), hx = mezcla(x0, meta[0], u), hy = mezcla(y0, meta[1], u);
+      const gl = g.createLinearGradient(x0, y0, hx, hy); gl.addColorStop(0, 'rgba(255,230,170,0)'); gl.addColorStop(0.5, `rgba(255,230,170,${0.25 * fuera})`); gl.addColorStop(1, `rgba(255,235,180,${0.9 * fuera})`);
+      g.save(); g.strokeStyle = gl; g.lineWidth = Math.max(2, 2.4 * k); g.beginPath(); g.moveTo(x0, y0); g.lineTo(hx, hy); g.stroke(); g.restore();
+      brillo(hx, hy, Math.max(16, 30 * k), '255,240,200', fuera);
     }
+    const aLlega = Math.exp(-(((t - T_LLEGA) / 1.1) ** 2)) * 1.0, aTxt = suave(ent(t, T_LLEGA, T_LLEGA + 1)) * (1 - suave(ent(t, E(16) + 1, E(16) + 2.5)));
+    brillo(meta[0], meta[1], m * 0.16, '255,225,160', 0.75 * aLlega);
+    texto(['Puertollano · 26 de septiembre de 1976'], meta[0], meta[1] - m * 0.075, W, Math.max(12, m * 0.028), '#f6dfa4', aTxt, 'center', 'italic');
     // sus nombres
     const tam = Math.max(15, 30 * k), dx = 52 * k;
     texto(['μ Herculis'], X(EL) + dx, Y(EL) - tam * 0.9, 9999, tam, '#f6dfa4', real[0], 'left');
@@ -342,9 +351,9 @@ function pintar(t) {
   const aCarta = suave(ent(t, T_CARTA - 4, T_CARTA)) * (1 - suave(ent(t, T_FIN - 1, T_FIN + 1.5)));
   if (aCarta > 0) {
     const Z = zonaCarta();
-    const gr = V ? g.createLinearGradient(0, Z.y - H * 0.07, 0, H) : g.createLinearGradient(Z.x - W * 0.06, 0, W, 0);
-    gr.addColorStop(0, 'rgba(2,3,8,0)'); gr.addColorStop(0.22, `rgba(2,3,8,${0.8 * aCarta})`); gr.addColorStop(1, `rgba(2,3,8,${0.92 * aCarta})`);
-    g.fillStyle = gr; V ? g.fillRect(0, Z.y - H * 0.07, W, H) : g.fillRect(Z.x - W * 0.06, 0, W, H);
+    const gr = V ? g.createLinearGradient(0, Z.y - H * 0.07, 0, H) : g.createLinearGradient(Z.w + W * 0.06, 0, 0, 0);
+    gr.addColorStop(0, 'rgba(2,3,8,0)'); gr.addColorStop(0.22, `rgba(2,3,8,${0.72 * aCarta})`); gr.addColorStop(1, `rgba(2,3,8,${0.88 * aCarta})`);
+    g.fillStyle = gr; V ? g.fillRect(0, Z.y - H * 0.07, W, H) : g.fillRect(0, 0, Z.w + W * 0.06, H);
     let i = -1; for (let j = 0; j < CARTA.length; j++) if (t >= INI[j]) i = j;
     if (i >= 0) {
       const tf = t - INI[i], d = DURF[i];
