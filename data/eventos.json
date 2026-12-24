@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-24T11:44:03.790Z",
+ "actualizado": "2026-12-24T18:58:39.275Z",
  "videos": [
+  {
+   "id": "o9RHN4NC62E",
+   "titulo": "¿Cuánta GRAVEDAD aguantarías? Subimos de planeta hasta tu límite",
+   "fecha": "2026-12-24T18:00:31+00:00",
+   "corto": false,
+   "url": "https://www.youtube.com/watch?v=o9RHN4NC62E",
+   "miniatura": "https://i4.ytimg.com/vi/o9RHN4NC62E/hqdefault.jpg"
+  },
   {
    "id": "LAUuD4KiRyw",
    "titulo": "Esto te SALVARÍA del meteorito en Ciudad de México (y lo tienes al lado)",
@@ -51,7 +59,7 @@
   },
   {
    "id": "LK9YNq1ht2U",
-   "titulo": "Aterrizó en mitad de la TAIGA a −25 °C (y nadie sabía dónde estaba)",
+   "titulo": "Aterrizó en mitad de la ESTEPA a −25 °C (y nadie sabía dónde estaba)",
    "fecha": "2026-12-20T01:00:19+00:00",
    "corto": true,
    "url": "https://www.youtube.com/shorts/LK9YNq1ht2U",
@@ -660,19 +668,6 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Long March 2C | Unknown Payload",
-   "fecha": "2026-12-24T14:25:00Z",
-   "estado": "Go",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 2C",
-   "lugar": "Xichang Satellite Launch Center, People's Republic of China",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193713.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Long March 4B | Unknown Payload",
    "fecha": "2026-12-26T11:40:00Z",
    "estado": "Go",
@@ -725,19 +720,6 @@
    "relevante": false
   },
   {
-   "nombre": "Falcon 9 Block 5 | USSF-494",
-   "fecha": "2026-12-28T01:48:00Z",
-   "estado": "Go",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon 9 Block 5",
-   "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Vega-C | IRIDE 1",
    "fecha": "2026-12-28T09:44:25Z",
    "estado": "Go",
@@ -751,15 +733,15 @@
    "relevante": true
   },
   {
-   "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
-   "fecha": "2026-12-30T18:21:00Z",
+   "nombre": "Falcon 9 Block 5 | USSF-494",
+   "fecha": "2026-12-30T01:20:00Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
    "lugar": "Vandenberg SFB, CA, USA",
-   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "tipo": "Communications",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
+   "mision": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+   "tipo": "Government/Top Secret",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -773,6 +755,19 @@
    "mision": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
    "tipo": "Government/Top Secret",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193901.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "fecha": "2027-01-02T17:38:00Z",
+   "estado": "Go",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Vandenberg SFB, CA, USA",
+   "mision": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
    "enlace": null,
    "relevante": false
   },
@@ -1179,6 +1174,19 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/eris_on_the_lau_image_thumbnail_20250227073032.jpeg",
    "enlace": null,
    "relevante": true
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | 5x Astranis MicroGEO",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots.\r\n\r\nThe 5 satellites include:\r\n\r\n* Apco 1 & Apco 2 (Mexico)\r\n\r\n* Thaicom-9 (Thailand)\r\n\r\n* 1x for Chunghwa Telecom (Taiwan)\r\n\r\n* 1x for MB Group (Oman)",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241221043404.jpeg",
+   "enlace": null,
+   "relevante": false
   }
  ],
  "noticias": [
@@ -1394,6 +1402,18 @@
   ],
   "en": [
    {
+    "titulo": "Emergency spacewalk begins to replace failed space station coolant pump",
+    "resumen": "Two astronauts floated outside the International Space Station Thursday for an urgent Christmas Eve spacewalk, the first of at least two needed to replace an ammonia pump that failed Monday, shutting down one of two coolant loops that are used to keep the lab's electronics from o",
+    "url": "https://spaceflightnow.com/2026/12/24/emergency-spacewalk-begins-to-replace-failed-space-station-coolant-pump/",
+    "imagen": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261224-spacewalkers.jpg",
+    "fuente": "Spaceflight Now",
+    "fecha": "2026-12-24T13:35:32Z",
+    "destacado": false,
+    "idioma": "en",
+    "puntos": 6,
+    "mini": "data/miniaturas/7aab56bfea1599.jpg"
+   },
+   {
     "titulo": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
     "resumen": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
     "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
@@ -1464,18 +1484,6 @@
     "idioma": "en",
     "puntos": 7,
     "mini": "data/miniaturas/01a42ba4a4dc00.jpg"
-   },
-   {
-    "titulo": "Private companies will land astronauts on the Moon. But who's calling the shots?",
-    "resumen": "Agency chief highlights the need for NASA to maintain \"command and control\" of lunar operations.",
-    "url": "https://arstechnica.com/space/2026/12/private-companies-will-land-astronauts-on-the-moon-but-whos-calling-the-shots/",
-    "imagen": "https://cdn.arstechnica.net/wp-content/uploads/2017/04/13-230.jpg",
-    "fuente": "Arstechnica",
-    "fecha": "2026-12-21T19:11:18Z",
-    "destacado": false,
-    "idioma": "en",
-    "puntos": 6,
-    "mini": "data/miniaturas/f360b568d6a5b5.jpg"
    },
    {
     "titulo": "A Lunar Long-Baseline Optical Imaging Interferometer: Artemis-enabled Stellar Imager (AeSI)",
