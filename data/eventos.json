@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T23:37:37.357Z",
+ "actualizado": "2026-12-25T06:31:49.725Z",
  "videos": [
   {
    "id": "o9RHN4NC62E",
@@ -1252,17 +1252,16 @@
    "mini": "data/miniaturas/8922c1d1a77de1.jpg"
   },
   {
-   "titulo": "La ESA cancela el módulo de repostaje de la estación lunar Gateway y estudia llevar el de habitación a la superficie de la Luna",
-   "resumen": "Además de suministrar propelentes a la estación, el módulo estaba diseñado para contar con seis ventanas de gran tamaño, desde las que los astronautas podrían observar la Luna y el exterior de Gateway.&nbsp;Un hábitat en la Luna o en órbita bajaLa situación es distinta para el mó",
-   "url": "https://www.infoespacial.com/texto-diario/mostrar/6137701/esa-cancela-modulo-repostaje-estacion-lunar-gateway-estudia-llevar-habitacion-superficie-luna",
-   "imagen": "https://www.infoespacial.com/images/showid/8277546",
-   "fuente": "Infoespacial",
-   "fecha": "2026-12-19T05:00:00.000Z",
+   "titulo": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+   "resumen": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launc",
+   "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+   "imagen": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20260828-admin-0036large.jpg",
+   "fuente": "NASA",
+   "fecha": "2026-12-22T20:29:55Z",
    "destacado": false,
-   "idioma": "es",
-   "espacio": true,
-   "puntos": 9,
-   "mini": "data/miniaturas/b536c3a010969b.jpg"
+   "idioma": "en",
+   "puntos": 8,
+   "mini": "data/miniaturas/78346dbedc70b1.jpg"
   },
   {
    "titulo": "El telescopio espacial Nancy Grace Roman de la NASA observa crisol estelar en el complejo de la nebulosa de Carina",
@@ -1307,6 +1306,45 @@
     "mini": "data/miniaturas/23fa4493b48a10.jpg"
    },
    {
+    "titulo": "La NASA improvisa una reparación navideña de emergencia: los astronautas intentarán arreglar la avería desde el exterior de la Estación Espacial",
+    "resumen": "La caída del sistema de refrigeración obliga a poner en marcha un paseo espacial que normalmente se prepara con semanas de antelación Ciencia Accidentes espaciales NASA Estación Espacial Internacional Astronautas Astronáutica Agencias espaciales Espacio exterior Exploración espac",
+    "url": "https://elpais.com/ciencia/2026-12-23/la-nasa-improvisa-una-reparacion-navidena-de-emergencia-los-astronautas-intentaran-arreglar-la-averia-desde-el-exterior-de-la-estacion-espacial.html",
+    "imagen": "https://imagenes.elpais.com/resizer/v2/LQJIMESMVZCZTBUJ66LQQ7EF3E.jpg?auth=d7266cf830c1129dd72c802fbaff8bdc1a26e5717077074418112730316f09d8",
+    "fuente": "El País",
+    "fecha": "2026-12-23T10:25:07.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 8,
+    "mini": "data/miniaturas/8922c1d1a77de1.jpg"
+   },
+   {
+    "titulo": "SpaceX atrapa el propulsor de Starship y pone en órbita la nave: Musk acaricia su gran hito espacial",
+    "resumen": "La decisiva misión de prueba del mayor cohete de la historia tiene como meta capturar también el vehículo este martes, tras 22 horas y media de vuelo Space X Elon Musk Exploración espacial Starship NASA Ciencia Programa Artemis La Luna Cohetes espaciales Naves espaciales Starlink",
+    "url": "https://elpais.com/ciencia/2026-12-21/lanzamiento-de-starship-de-spacex-el-reto-de-elon-musk.html",
+    "imagen": "https://imagenes.elpais.com/resizer/v2/UN63ED3QPRAONMTXNFASVIL36Q.png?auth=b8f236efa1fe21e9a84e57facef386164f8850057a0f24f8a80ffc08587ac765",
+    "fuente": "El País",
+    "fecha": "2026-12-21T22:46:23.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": false,
+    "puntos": 8,
+    "mini": "data/miniaturas/15a82a719c93c8.jpg"
+   },
+   {
+    "titulo": "El intrigante caso de Hebe: ¿Contiene estrellas primordiales?",
+    "resumen": "Un grupo de investigadores ha anunciado el descubrimiento de estrellas de población III en Hebe. Una intrigante galaxia que podría contener algunas de las estrellas más antiguas del universo. De hecho, hay motivos para pensar que podríamos estar observando una galaxia que contien",
+    "url": "https://www.astrobitacora.com/el-intrigante-caso-de-hebe-contiene-estrellas-primordiales/?utm_source=rss&utm_medium=rss&utm_campaign=el-intrigante-caso-de-hebe-contiene-estrellas-primordiales",
+    "imagen": "https://www.astrobitacora.com/wp-content/uploads/2026/12/imagen-hebe-webb.jpg",
+    "fuente": "Astrobitácora",
+    "fecha": "2026-12-21T20:34:43.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 8,
+    "mini": "data/miniaturas/fe6d3513552a37.jpg"
+   },
+   {
     "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
     "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
     "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
@@ -1318,19 +1356,6 @@
     "espacio": false,
     "puntos": 10,
     "mini": "data/miniaturas/83a3e46361acd4.jpg"
-   },
-   {
-    "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
-    "resumen": "El director general deberá evaluar fórmulas \"orientadas a la demanda y al servicio, institucionales o híbridas\", con la competencia abierta como principio rector y teniendo en cuenta la experiencia del LEO Cargo Return Service, el servicio europeo de carga cuyo desarrollo la reso",
-    "url": "https://www.infoespacial.com/texto-diario/mostrar/6133321/esa-lanza-roma-nave-tripulada-europea-reasigna-260-millones-preparar-transporte-autonomo-astronautas-robots-lunares-modulos-servicio-orion",
-    "imagen": "https://www.infoespacial.com/images/showid/8272805",
-    "fuente": "Infoespacial",
-    "fecha": "2026-12-15T17:05:02.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 13,
-    "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
    },
    {
     "titulo": "La curiosa forma en que el cometa 3I/ATLAS refleja la luz…",
@@ -1359,19 +1384,6 @@
     "mini": "data/miniaturas/7cd5d841c82937.jpg"
    },
    {
-    "titulo": "BepiColombo ya tiene dos naves en Mercurio: ESA y JAXA separan sus orbitadores a 8.847 kilómetros del planeta en la primera misión de dos satélites en su órbita",
-    "resumen": "Es la primera misión de Europa y de Japón a Mercurio y la segunda en la historia en entrar en su órbita. ",
-    "url": "https://www.infoespacial.com/texto-diario/mostrar/6126765/bepicolombo-tiene-naves-mercurio-esa-jaxa-separan-orbitadores-8847-kilometros-planeta-primera-mision-satelites-orbita",
-    "imagen": "https://www.infoespacial.com/images/showid2/8265733?w=640&h=360&zc=2&videoshadow=1",
-    "fuente": "Infoespacial",
-    "fecha": "2026-12-10T10:45:00.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 15,
-    "mini": "data/miniaturas/3710082728da86.jpg"
-   },
-   {
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
     "resumen": "Siete nuevas vistas captadas por el telescopio espacial Nancy Grace Roman de la NASA demuestran su capacidad de hacer rápidos sondeos del universo en alta resolución, y validan nuevas tecnologías que, más adelante, serán utilizadas para obtener imágenes directas de planetas fuera",
     "url": "https://ciencia.nasa.gov/universo/primeras-imagenes-telescopio-roman-nasa/",
@@ -1383,19 +1395,6 @@
     "espacio": true,
     "puntos": 11,
     "mini": "data/miniaturas/7615cfd2ae2660.jpg"
-   },
-   {
-    "titulo": "BepiColombo se parte en dos sobre Mercurio: la misión europeo-japonesa afronta su maniobra clave los días 9 y 10 de diciembre",
-    "resumen": "La complejidad de la maniobra de inserción orbital reside en la enorme atracción gravitatoria del Sol: al acercarse a Mercurio, la nave gana velocidad, por lo que debe frenar lo suficiente para que la gravedad del planeta la capture.La fase científica de la misión comenzará en ab",
-    "url": "https://www.infoespacial.com/texto-diario/mostrar/6119749/bepicolombo-parte-sobre-mercurio-mision-europeo-japonesa-afronta-maniobra-clave-dias-9-10-diciembre",
-    "imagen": "https://www.infoespacial.com/images/showid/6007499",
-    "fuente": "Infoespacial",
-    "fecha": "2026-12-07T05:00:00.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 11,
-    "mini": "data/miniaturas/ee903150df975e.jpg"
    }
   ],
   "en": [
