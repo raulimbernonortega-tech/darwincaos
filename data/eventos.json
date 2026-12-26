@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-25T20:41:27.261Z",
+ "actualizado": "2026-12-26T01:23:41.902Z",
  "videos": [
+  {
+   "id": "SdqS47XD82k",
+   "titulo": "El SOL de tu cumpleaños ya no está donde estaba (y esto lo movió)",
+   "fecha": "2026-12-26T01:00:23+00:00",
+   "corto": true,
+   "url": "https://www.youtube.com/shorts/SdqS47XD82k",
+   "miniatura": "https://i4.ytimg.com/vi/SdqS47XD82k/hqdefault.jpg"
+  },
   {
    "id": "_wt3X0T7ENE",
    "titulo": "Esta CIUDAD está encima del cráter que mató a los dinosaurios",
@@ -690,7 +698,7 @@
   },
   {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fecha": "2026-12-26T19:18:00Z",
+   "fecha": "2026-12-26T20:00:00Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -1223,6 +1231,19 @@
    "mini": "data/miniaturas/954de8f9dab7e2.jpg"
   },
   {
+   "titulo": "La sonda europea BepiColombo no logra desprenderse del parasol de Mio en órbita de Mercurio",
+   "resumen": "El pasado 9 de diciembre de 2026 la sonda japonesa Mio se separó del orbitador europeo, saliendo del enorme parasol que la había protegido del Sol durante los ocho años […] La entrada La sonda europea BepiColombo no logra desprenderse del parasol de Mio en órbita de Mercurio fue ",
+   "url": "https://danielmarin.naukas.com/2026/12/24/la-sonda-europea-bepicolombo-no-logra-desprenderse-del-parasol-de-mio-en-orbita-de-mercurio/",
+   "imagen": "https://danielmarin.naukas.com/files/2026/12/HZ1sAMJW8AA98vr-580x326.jpeg",
+   "fuente": "Eureka (Daniel Marín)",
+   "fecha": "2026-12-23T23:02:49.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": true,
+   "puntos": 8,
+   "mini": "data/miniaturas/319634a5af51be.jpg"
+  },
+  {
    "titulo": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
    "resumen": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, M",
    "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
@@ -1273,19 +1294,6 @@
    "mini": "data/miniaturas/78346dbedc70b1.jpg"
   },
   {
-   "titulo": "SpaceX atrapa el propulsor de Starship y pone en órbita la nave: Musk acaricia su gran hito espacial",
-   "resumen": "La decisiva misión de prueba del mayor cohete de la historia tiene como meta capturar también el vehículo este martes, tras 22 horas y media de vuelo Space X Elon Musk Exploración espacial Starship NASA Ciencia Programa Artemis La Luna Cohetes espaciales Naves espaciales Starlink",
-   "url": "https://elpais.com/ciencia/2026-12-21/lanzamiento-de-starship-de-spacex-el-reto-de-elon-musk.html",
-   "imagen": "https://imagenes.elpais.com/resizer/v2/UN63ED3QPRAONMTXNFASVIL36Q.png?auth=b8f236efa1fe21e9a84e57facef386164f8850057a0f24f8a80ffc08587ac765",
-   "fuente": "El País",
-   "fecha": "2026-12-21T22:46:23.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": false,
-   "puntos": 8,
-   "mini": "data/miniaturas/15a82a719c93c8.jpg"
-  },
-  {
    "titulo": "La ESA cancela el módulo de repostaje de la estación lunar Gateway y estudia llevar el de habitación a la superficie de la Luna",
    "resumen": "Además de suministrar propelentes a la estación, el módulo estaba diseñado para contar con seis ventanas de gran tamaño, desde las que los astronautas podrían observar la Luna y el exterior de Gateway.&nbsp;Un hábitat en la Luna o en órbita bajaLa situación es distinta para el mó",
    "url": "https://www.infoespacial.com/texto-diario/mostrar/6137701/esa-cancela-modulo-repostaje-estacion-lunar-gateway-estudia-llevar-habitacion-superficie-luna",
@@ -1328,17 +1336,17 @@
     "mini": "data/miniaturas/3db2ad2d562f2a.jpg"
    },
    {
-    "titulo": "La curiosa forma en que el cometa 3I/ATLAS refleja la luz…",
-    "resumen": "El cometa 3I/ATLAS es el tercer objeto interestelar que ha visitado el Sistema Solar y, ahora, se ha analizado cómo refleja la luz del Sol. Es interesantísimo porque supone una gran oportunidad para estudiar mejor un objeto que se formó en otra región de la Vía Láctea y que llegó",
-    "url": "https://www.astrobitacora.com/la-curiosa-forma-en-que-el-cometa-3i-atlas-refleja-la-luz/?utm_source=rss&utm_medium=rss&utm_campaign=la-curiosa-forma-en-que-el-cometa-3i-atlas-refleja-la-luz",
-    "imagen": "https://www.astrobitacora.com/wp-content/uploads/2025/10/3i-atlas-color-gemini.jpg",
-    "fuente": "Astrobitácora",
-    "fecha": "2026-12-14T18:11:24.000Z",
+    "titulo": "Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE",
+    "resumen": "El 3 de diciembre de 2026 a las 20:14 UTC la sonda Europa Clipper de la NASA pasó a unos 3.280 kilómetros de distancia de nuestro planeta a 52.900 km/h […] La entrada Historia de dos viajeras hacia Júpiter: Europa Clipper y JUICE fue escrita en Eureka . Astronáutica ESA Europa Cl",
+    "url": "https://danielmarin.naukas.com/2026/12/14/historia-de-dos-viajeras-hacia-jupiter-europa-clipper-y-juice/",
+    "imagen": "https://danielmarin.naukas.com/files/2026/12/HZHyQDraoAEfcE0-580x587.png",
+    "fuente": "Eureka (Daniel Marín)",
+    "fecha": "2026-12-14T20:01:08.000Z",
     "destacado": false,
     "idioma": "es",
     "espacio": true,
-    "puntos": 9,
-    "mini": "data/miniaturas/11e2611eb709fc.jpg"
+    "puntos": 12,
+    "mini": "data/miniaturas/9a9874357a8ac4.jpg"
    },
    {
     "titulo": "El asteroide Kamo’oalewa y Astrobitácora 8×09",
@@ -1354,18 +1362,6 @@
     "mini": "data/miniaturas/7cd5d841c82937.jpg"
    },
    {
-    "titulo": "Una estrella antigua revela nuevas pistas sobre las primeras estrellas del universo",
-    "resumen": "Un equipo de investigación del IAC descubre una estrella excepcionalmente pobre en hierro que contiene elementos pesados inesperados, lo que ofrece nuevas pistas sobre el enriquecimiento químico más primitivo del cosmos. El estudio se publica en la revista&nbsp; The Astrophysical",
-    "url": "https://www.iac.es/es/divulgacion/noticias/una-estrella-antigua-revela-nuevas-pistas-sobre-las-primeras-estrellas-del-universo",
-    "imagen": null,
-    "fuente": "IAC",
-    "fecha": "2026-12-14T00:00:00.000Z",
-    "destacado": false,
-    "idioma": "es",
-    "espacio": true,
-    "puntos": 10
-   },
-   {
     "titulo": "BepiColombo ya tiene dos naves en Mercurio: ESA y JAXA separan sus orbitadores a 8.847 kilómetros del planeta en la primera misión de dos satélites en su órbita",
     "resumen": "Es la primera misión de Europa y de Japón a Mercurio y la segunda en la historia en entrar en su órbita. ",
     "url": "https://www.infoespacial.com/texto-diario/mostrar/6126765/bepicolombo-tiene-naves-mercurio-esa-jaxa-separan-orbitadores-8847-kilometros-planeta-primera-mision-satelites-orbita",
@@ -1377,6 +1373,19 @@
     "espacio": true,
     "puntos": 15,
     "mini": "data/miniaturas/3710082728da86.jpg"
+   },
+   {
+    "titulo": "La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte",
+    "resumen": "La NASA ha perdido dos orbitadores marcianos en seis meses. Si en junio se daba por finalizada la misión de la sonda MAVEN, ahora le ha tocado el turno a […] La entrada La sonda Mars Odyssey finaliza su misión tras 25 años alrededor de Marte fue escrita en Eureka . Astronáutica M",
+    "url": "https://danielmarin.naukas.com/2026/12/10/la-sonda-mars-odyssey-finaliza-su-mision-tras-25-anos-alrededor-de-marte/",
+    "imagen": "https://danielmarin.naukas.com/files/2026/12/imagesmars20141019odyssey-16-9-580x326.jpg",
+    "fuente": "Eureka (Daniel Marín)",
+    "fecha": "2026-12-09T23:27:48.000Z",
+    "destacado": false,
+    "idioma": "es",
+    "espacio": true,
+    "puntos": 11,
+    "mini": "data/miniaturas/cc9a25e975bad9.jpg"
    },
    {
     "titulo": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
