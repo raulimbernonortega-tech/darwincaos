@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T01:23:41.902Z",
+ "actualizado": "2026-12-26T08:49:31.114Z",
  "videos": [
   {
    "id": "SdqS47XD82k",
@@ -1294,17 +1294,17 @@
    "mini": "data/miniaturas/78346dbedc70b1.jpg"
   },
   {
-   "titulo": "La ESA cancela el módulo de repostaje de la estación lunar Gateway y estudia llevar el de habitación a la superficie de la Luna",
-   "resumen": "Además de suministrar propelentes a la estación, el módulo estaba diseñado para contar con seis ventanas de gran tamaño, desde las que los astronautas podrían observar la Luna y el exterior de Gateway.&nbsp;Un hábitat en la Luna o en órbita bajaLa situación es distinta para el mó",
-   "url": "https://www.infoespacial.com/texto-diario/mostrar/6137701/esa-cancela-modulo-repostaje-estacion-lunar-gateway-estudia-llevar-habitacion-superficie-luna",
-   "imagen": "https://www.infoespacial.com/images/showid/8277546",
-   "fuente": "Infoespacial",
-   "fecha": "2026-12-19T05:00:00.000Z",
+   "titulo": "SpaceX atrapa el propulsor de Starship y pone en órbita la nave: Musk acaricia su gran hito espacial",
+   "resumen": "La decisiva misión de prueba del mayor cohete de la historia tiene como meta capturar también el vehículo este martes, tras 22 horas y media de vuelo Space X Elon Musk Exploración espacial Starship NASA Ciencia Programa Artemis La Luna Cohetes espaciales Naves espaciales Starlink",
+   "url": "https://elpais.com/ciencia/2026-12-21/lanzamiento-de-starship-de-spacex-el-reto-de-elon-musk.html",
+   "imagen": "https://imagenes.elpais.com/resizer/v2/UN63ED3QPRAONMTXNFASVIL36Q.png?auth=b8f236efa1fe21e9a84e57facef386164f8850057a0f24f8a80ffc08587ac765",
+   "fuente": "El País",
+   "fecha": "2026-12-21T22:46:23.000Z",
    "destacado": false,
    "idioma": "es",
-   "espacio": true,
-   "puntos": 9,
-   "mini": "data/miniaturas/b536c3a010969b.jpg"
+   "espacio": false,
+   "puntos": 8,
+   "mini": "data/miniaturas/15a82a719c93c8.jpg"
   }
  ],
  "noticiasPorIdioma": {
