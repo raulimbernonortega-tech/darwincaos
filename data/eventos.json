@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T08:49:31.114Z",
+ "actualizado": "2026-12-26T15:46:53.429Z",
  "videos": [
   {
    "id": "SdqS47XD82k",
@@ -684,21 +684,8 @@
  ],
  "lanzamientos": [
   {
-   "nombre": "Long March 4B | Unknown Payload",
-   "fecha": "2026-12-26T11:40:00Z",
-   "estado": "Go",
-   "proveedor": "China Aerospace Science and Technology Corporation",
-   "cohete": "Long March 4B",
-   "lugar": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "mision": "Details TBD.",
-   "tipo": "Unknown",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_thumbnail_20251209044052.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
    "nombre": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fecha": "2026-12-26T20:00:00Z",
+   "fecha": "2026-12-26T20:07:45Z",
    "estado": "Go",
    "proveedor": "SpaceX",
    "cohete": "Falcon 9 Block 5",
@@ -758,19 +745,6 @@
    "mision": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
    "tipo": "Government/Top Secret",
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
-   "enlace": null,
-   "relevante": false
-  },
-  {
-   "nombre": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-   "fecha": "2026-12-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "Russian Space Forces",
-   "cohete": "Soyuz 2.1b Fregat",
-   "lugar": "Plesetsk Cosmodrome, Russian Federation",
-   "mision": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
-   "tipo": "Government/Top Secret",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193901.jpeg",
    "enlace": null,
    "relevante": false
   },
@@ -944,19 +918,6 @@
    "relevante": false
   },
   {
-   "nombre": "Falcon Heavy | Griffin Mission One",
-   "fecha": "2027-01-31T00:00:00Z",
-   "estado": "TBD",
-   "proveedor": "SpaceX",
-   "cohete": "Falcon Heavy",
-   "lugar": "Kennedy Space Center, FL, USA",
-   "mision": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
-   "tipo": "Lunar Exploration",
-   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193632.jpeg",
-   "enlace": null,
-   "relevante": true
-  },
-  {
    "nombre": "SSLV | AayulSAT-1A & others",
    "fecha": "2027-01-31T00:00:00Z",
    "estado": "TBD",
@@ -1088,6 +1049,19 @@
    "relevante": false
   },
   {
+   "nombre": "Falcon Heavy | Griffin Mission One",
+   "fecha": "2027-02-28T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon Heavy",
+   "lugar": "Kennedy Space Center, FL, USA",
+   "mision": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
+   "tipo": "Lunar Exploration",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193632.jpeg",
+   "enlace": null,
+   "relevante": true
+  },
+  {
    "nombre": "New Glenn | Raven-1",
    "fecha": "2027-02-28T00:00:00Z",
    "estado": "TBD",
@@ -1203,9 +1177,48 @@
    "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241221043404.jpeg",
    "enlace": null,
    "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | BlueBird 14-16 (Block 2 #9-11)",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications. The Block 2 BlueBirds, featuring as large as 2400 square foot communications arrays, will be the largest satellites ever commercially deployed in Low Earth orbit once launched.\r\n\r\nThis launch will feature 3 satellites.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/f9_on_slc-40_2_image_thumbnail_20240919072420.jpeg",
+   "enlace": null,
+   "relevante": false
+  },
+  {
+   "nombre": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
+   "fecha": "2027-03-31T00:00:00Z",
+   "estado": "TBD",
+   "proveedor": "SpaceX",
+   "cohete": "Falcon 9 Block 5",
+   "lugar": "Cape Canaveral SFS, FL, USA",
+   "mision": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers.",
+   "tipo": "Communications",
+   "imagen": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+   "enlace": null,
+   "relevante": false
   }
  ],
  "noticias": [
+  {
+   "titulo": "La NASA puso en pausa su estación lunar y Europa se ha cansado de esperar: la ESA han cancelado uno de sus módulos y reubicará lo que ya se había construido",
+   "resumen": "Cuando se desarrolló una primera estrategia para llevar a los astronautas del programa Artemis a la Luna, esta incluía una especie de estación de servicio . Igual que cuando realizamos un viaje largo en coche paramos para estirar las piernas, los astronautas iban a hacer escala e",
+   "url": "https://www.xataka.com/espacio/nasa-puso-pausa-su-estacion-lunar-europa-se-ha-cansado-esperar-esa-han-cancelado-uno-sus-modulos-reubicara-que-se-habia-construido",
+   "imagen": "https://i.blogs.es/733082/gateway/1024_2000.jpeg",
+   "fuente": "Xataka",
+   "fecha": "2026-12-26T14:00:29.000Z",
+   "destacado": false,
+   "idioma": "es",
+   "espacio": false,
+   "puntos": 10,
+   "mini": "data/miniaturas/8e3cf7fb38dff7.jpg"
+  },
   {
    "titulo": "NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration",
    "resumen": "To cap off 2026, a year that has seen significant changes to NASA’s human exploration…\nThe post NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration appeared first on NASASpaceFlight.com.",
@@ -1292,35 +1305,22 @@
    "idioma": "en",
    "puntos": 8,
    "mini": "data/miniaturas/78346dbedc70b1.jpg"
-  },
-  {
-   "titulo": "SpaceX atrapa el propulsor de Starship y pone en órbita la nave: Musk acaricia su gran hito espacial",
-   "resumen": "La decisiva misión de prueba del mayor cohete de la historia tiene como meta capturar también el vehículo este martes, tras 22 horas y media de vuelo Space X Elon Musk Exploración espacial Starship NASA Ciencia Programa Artemis La Luna Cohetes espaciales Naves espaciales Starlink",
-   "url": "https://elpais.com/ciencia/2026-12-21/lanzamiento-de-starship-de-spacex-el-reto-de-elon-musk.html",
-   "imagen": "https://imagenes.elpais.com/resizer/v2/UN63ED3QPRAONMTXNFASVIL36Q.png?auth=b8f236efa1fe21e9a84e57facef386164f8850057a0f24f8a80ffc08587ac765",
-   "fuente": "El País",
-   "fecha": "2026-12-21T22:46:23.000Z",
-   "destacado": false,
-   "idioma": "es",
-   "espacio": false,
-   "puntos": 8,
-   "mini": "data/miniaturas/15a82a719c93c8.jpg"
   }
  ],
  "noticiasPorIdioma": {
   "es": [
    {
-    "titulo": "La ciencia descarta que la estrella de Belén fuera un fenómeno astronómico: “Es incompatible con un objeto celeste natural”",
-    "resumen": "Un nuevo estudio invalida todas las explicaciones sobre cometas, supernovas o conjunciones planetarias vinculadas al relato bíblico de una señal en el cielo que guió a los Reyes Magos Ciencia Astronomía Navidad Belenes Estrellas Cometas Planetas Historia ciencia La Biblia Jesús d",
-    "url": "https://elpais.com/ciencia/2026-12-17/la-ciencia-descarta-que-la-estrella-de-belen-fuera-un-fenomeno-astronomico-es-incompatible-con-un-objeto-celeste-natural.html",
-    "imagen": "https://imagenes.elpais.com/resizer/v2/AZ65USEWHVHCHEAFNIZKJ2H6AM.jpg?auth=f3b1e52b04c8322e4e8909ae665e47b5e2f5becb7b842f0514ac350bcb16f930",
-    "fuente": "El País",
-    "fecha": "2026-12-18T10:53:42.000Z",
+    "titulo": "La NASA puso en pausa su estación lunar y Europa se ha cansado de esperar: la ESA han cancelado uno de sus módulos y reubicará lo que ya se había construido",
+    "resumen": "Cuando se desarrolló una primera estrategia para llevar a los astronautas del programa Artemis a la Luna, esta incluía una especie de estación de servicio . Igual que cuando realizamos un viaje largo en coche paramos para estirar las piernas, los astronautas iban a hacer escala e",
+    "url": "https://www.xataka.com/espacio/nasa-puso-pausa-su-estacion-lunar-europa-se-ha-cansado-esperar-esa-han-cancelado-uno-sus-modulos-reubicara-que-se-habia-construido",
+    "imagen": "https://i.blogs.es/733082/gateway/1024_2000.jpeg",
+    "fuente": "Xataka",
+    "fecha": "2026-12-26T14:00:29.000Z",
     "destacado": false,
     "idioma": "es",
     "espacio": false,
     "puntos": 10,
-    "mini": "data/miniaturas/83a3e46361acd4.jpg"
+    "mini": "data/miniaturas/8e3cf7fb38dff7.jpg"
    },
    {
     "titulo": "La ESA lanza en Roma la nave tripulada europea: reasigna 260 millones para preparar el transporte autónomo de astronautas, robots lunares y los módulos de servicio de Orion",
